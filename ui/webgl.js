@@ -1,0 +1,246 @@
+const webRenderer=(()=>{
+ const manifest=fetch('/assets/parts.json').then(r=>r.json())
+ const sockets={RA:'Ratchet_Null',BD:'Blead_Null',AB:'Blead_Null',MB:'MainBlade_Null',MtB:'MainBlade_Null',OB:'OverbBlade_Null',LC:'LockChip_Null'}
+ const order=['BT','RA','BD','AB','MtB','OB','MB','LC']
+ const group=k=>k.split('_')[0]
+ const vertex=`#version 300 es
+ layout(location=0) in vec3 pos;
+ layout(location=1) in vec3 nor;
+ layout(location=2) in vec2 uv;
+ uniform mat3 rot;uniform vec3 move;uniform float scale;
+ out vec3 n;out vec2 u;
+ void main(){vec3 p=rot*pos+move;gl_Position=vec4(-p.x,p.y,p.z*.15,1./scale);n=rot*nor;u=uv;}`
+ const fragment=`#version 300 es
+ precision highp float;
+ precision highp int;
+in vec3 n; in vec2 u; out vec4 frag; uniform vec3 tint,capTint; uniform bool isEvo,daylight; uniform sampler2D tex; uniform int mode; uniform float opacity,light,clarity;
+void main(){vec3 N=normalize(n);vec4 t=texture(tex,mode==2?vec2(-N.x,N.y)*.48+.5:u);
+float alpha=opacity*(mode==1?t.a:1.0); if(alpha<=0.)discard;
+float l=max(dot(N,normalize(vec3(.4,.7,-.55))),0.);
+vec3 c=mode==2?t.rgb*.83+tint*.55:t.rgb*tint;
+float edge=pow(1.-abs(N.z),3.);
+vec3 lit=c*(.62+.51*l)+.28*pow(l,18.)+.08*edge;
+float soft=max(dot(N,normalize(vec3(-.65,.25,-.72))),0.);
+lit=lit*(1.04+.16*soft)+.07*c+.08*pow(soft,10.);
+if(mode==2)lit+=.035+.075*soft+.075*max(0.,N.y);
+if(opacity<1.){
+ vec3 V=N.z>0.?-N:N;
+ float rim=pow(1.-abs(V.z),1.65);
+ vec3 R=reflect(vec3(0,0,1),V);
+ float key=1.-smoothstep(.03,.17,abs(dot(R,normalize(vec3(.42,.89,.17)))-.57));
+ float fill=1.-smoothstep(.02,.10,abs(R.x-.32*R.y+.73));
+ float shine=clamp(.68*key+.42*fill+.78*rim+.48*pow(l,36.),0.,1.);
+ shine*=mix(.22,1.,smoothstep(.035,.28,1.-abs(V.z)));
+ float colored=smoothstep(.21,.52,opacity);
+ vec3 body=mix(vec3(.30,.48,.57),c, colored);
+ lit=mix(body*(.85+.55*l)+.065,vec3(.84,.96,1.),shine);
+ alpha=mix(.15,.86,colored)+(1.-mix(.15,.86,colored))*shine;
+}
+lit=pow(max(lit,vec3(0.)),vec3(.88));
+if(isEvo){
+ float fres=pow(1.-abs(N.z),2.1);
+ vec3 paint=pow(max(tint,vec3(0.)),vec3(.72));
+ vec3 reflection=t.rgb*capTint;
+ float spec=pow(l,32.)+.38*pow(soft,36.);
+ float lum=.66+.49*l+.28*soft;
+ float spread=max(tint.r,max(tint.g,tint.b))-min(tint.r,min(tint.g,tint.b));
+ if(mode==1)lit=t.rgb*(.88+.18*l+.08*soft);
+ else if(mode==2 && opacity>=1. && spread<.065)
+  lit=reflection*(.92+.21*l)+paint*.68+.082*soft+.19*spec+.025;
+ else if(opacity>.32){
+  lit=paint*lum;
+  if(mode==2)lit=lit*.83+reflection*(.26+paint*.64);
+  lit+=.24*spec+.10*fres;
+  if(opacity<1.){
+   vec3 R=reflect(vec3(0,0,1),N);
+   float strip=1.-smoothstep(.01,.115,abs(dot(R,normalize(vec3(.45,.86,.26)))-.58));
+   lit+=vec3(.16,.19,.22)*strip+.13*fres;
+   alpha=mix(opacity,1.,fres);
+  }
+ }else{
+  alpha=.18+.54*fres+.14*spec;
+  lit=mix(vec3(.38,.55,.64),vec3(.88,.97,1.),min(1.,fres+spec));
+ }
+ float gray=dot(lit,vec3(.2126,.7152,.0722));
+ lit=mix(vec3(gray),lit,1.18);
+}
+if(daylight){
+ // Broad bounce from the floor. Lift shaded pigment without clipping highlights.
+ vec3 base=clamp(lit,0.,1.);
+ float peak=max(base.r,max(base.g,base.b));
+ float bounce=max(dot(N,normalize(vec3(-.22,-.82,-.68))),0.);
+ float shadow=1.-smoothstep(.24,.94,peak);
+ float fill=(.29+.44*bounce)*shadow;
+ lit+=base*fill+(.028+.052*bounce)*shadow;
+ lit+=.065*pow(bounce,6.)*(1.-base);
+}
+lit*=light;
+if(opacity<1.) alpha=mix(alpha,1.,clarity);
+frag=vec4(lit,min(alpha,1.));}
+ `
+ function device(canvas){
+  const gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:true})
+  if(!gl)throw Error('Enable WebGL 2 to view models.')
+  const program=gl.createProgram()
+  for(const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+   const shader=gl.createShader(type)
+   gl.shaderSource(shader,src);gl.compileShader(shader)
+   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
+   gl.attachShader(program,shader)
+  }
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+  gl.useProgram(program)
+  const u={}
+  for(const key of 'rot move scale isEvo daylight light clarity mode opacity tint capTint'.split(' '))u[key]=gl.getUniformLocation(program,key)
+  gl.uniform1i(u.isEvo,1)
+  gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND)
+  gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
+  async function asset(name){
+   const response=name&&await fetch('/assets/'+name)
+   if(name&&!response.ok)throw Error(name)
+   if(name?.endsWith('.bin')){
+    const buf=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+    const count=new DataView(buf).getUint32(0,true)
+    const data=new Float32Array(buf,4,count*8),indices=new Uint32Array(buf,4+count*32)
+    const vao=gl.createVertexArray(),v=gl.createBuffer(),i=gl.createBuffer()
+    gl.bindVertexArray(vao)
+    gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW)
+    for(let j=0;j<3;j++){
+     gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,j===2?2:3,gl.FLOAT,false,32,j*12)
+    }
+    return {vao,data,count:indices.length,dispose(){gl.deleteVertexArray(vao);gl.deleteBuffer(v);gl.deleteBuffer(i)}}
+   }
+   const img=name&&await createImageBitmap(await response.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'})
+   const tex=gl.createTexture()
+   gl.bindTexture(gl.TEXTURE_2D,tex)
+   if(img){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);img.close()}
+   else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]))
+   gl.generateMipmap(gl.TEXTURE_2D)
+   return {tex,dispose(){gl.deleteTexture(tex)}}
+  }
+  async function assemble(id){
+   const catalog=await manifest,files=new Map(),layers=[],draws=[],mounts={}
+   const keys=id.split('~').map(k=>k.slice(2)).sort((a,b)=>order.indexOf(group(a))-order.indexOf(group(b)))
+   const dispose=()=>files.forEach(f=>f.then(a=>a.dispose(),()=>{}))
+   try{
+    for(const key of keys)for(const [m,t] of catalog[key][1])
+     for(const name of [m,t])if(!files.has(name))files.set(name,asset(name))
+    await Promise.all(files.values())
+    let low=Infinity,high=-Infinity,r2=0
+    for(const key of keys){
+     const [nodes,parts]=catalog[key],g=group(key)
+     const offset=keys.length===1||g==='BT'?0:mounts[sockets[g]]??mounts.Ratchet_Null??0
+     for(const [name,value] of Object.entries(nodes))mounts[name]=value+offset
+     const layer={offset,points:[]};layers.push(layer)
+     let seat=-Infinity
+     for(const [m,t,tint,mode,opacity,cap,queue] of parts){
+      const mesh=await files.get(m),{tex}=await files.get(t)
+      draws.push({mesh,tex,tint,mode,opacity,cap,queue,layer})
+      const p=mesh.data
+      layer.points.push(p)
+      for(let i=0;i<p.length;i+=8){
+       const h=p[i+1]+offset,r=p[i]**2+p[i+2]**2
+       low=Math.min(low,h);high=Math.max(high,h);r2=Math.max(r2,r)
+       if(g==='BT'&&r>.06**2&&r<.11**2&&h<.17)seat=Math.max(seat,h)
+      }
+     }
+     const error=mounts.Ratchet_Null-seat
+     if(error>.005&&error<.025)mounts.Ratchet_Null=seat
+    }
+    const center=(low+high)/2
+    let size2=r2
+    for(const {points,offset} of layers)for(const p of points)for(let i=0;i<p.length;i+=8)
+     size2=Math.max(size2,p[i]**2+p[i+2]**2+(p[i+1]+offset-center)**2)
+    return {layers,draws:draws.sort((a,b)=>a.queue-b.queue),size:Math.sqrt(size2),dispose}
+   }catch(e){dispose();throw e}
+  }
+  function paint({layers,draws,size},x,y,z,day,light,clarity,spread=0,spin=0){
+   const a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y)
+   gl.uniformMatrix3fv(u.rot,false,[c,b*d,-a*d,0,a,b,d,-b*c,a*c])
+   let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity,previous
+   for(const layer of layers){
+    let lo=Infinity,hi=-Infinity
+    for(const p of layer.points)for(let i=0;i<p.length;i+=8){
+     const X=p[i],Y=p[i+1]+layer.offset,Z=p[i+2]
+     const h=c*X+d*Z,v=a*Y+b*(d*X-c*Z)
+     const r=spin?Math.sqrt(X*X+Z*Z):0
+     left=Math.min(left,h*(1-spin)-r*spin);right=Math.max(right,h*(1-spin)+r*spin)
+     const level=v*(1-spin)+a*Y*spin,delta=Math.abs(b)*r*spin
+     lo=Math.min(lo,level-delta);hi=Math.max(hi,level+delta)
+    }
+    const shift=previous===undefined?0:previous+size*(layers.length<=3?.23:.17)-lo
+    previous=hi+shift;layer.shift=shift*spread
+    bottom=Math.min(bottom,lo+layer.shift);top=Math.max(top,hi+layer.shift)
+   }
+   gl.uniform1f(u.scale,.87*z/Math.max(size,spread?Math.max(right-left,top-bottom)/2:0))
+   gl.uniform1i(u.daylight,day);gl.uniform1f(u.light,light);gl.uniform1f(u.clarity,clarity)
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+   for(const transparent of [false,true])for(const {mesh,tex,tint,mode,opacity,cap,layer} of draws){
+    if((opacity<1)!==transparent)continue
+    gl.uniform3f(u.move,-(left+right)/2,a*layer.offset+layer.shift-(top+bottom)/2,b*layer.offset)
+    gl.uniform3fv(u.tint,tint);gl.uniform3fv(u.capTint,cap);gl.uniform1i(u.mode,mode);gl.uniform1f(u.opacity,opacity)
+    gl.bindTexture(gl.TEXTURE_2D,tex);gl.bindVertexArray(mesh.vao)
+    if(transparent){
+     gl.colorMask(false,false,false,false);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_INT,0)
+     gl.colorMask(true,true,true,true);gl.depthFunc(gl.EQUAL)
+    }
+    gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_INT,0);gl.depthFunc(gl.LESS)
+   }
+  }
+  return {assemble,paint}
+ }
+ const small=document.createElement('canvas')
+ small.width=small.height=152
+ let main,preview,scene,requested,frame,timer
+ const previews=new Map()
+ async function thumbnail(el){
+  const url=el.dataset.url,params=new URL(url,location.href).searchParams,key=params.get('id')
+  try{
+   if(!previews.has(url)){
+    preview??=device(small)
+    const part=await preview.assemble(key)
+    try{
+     preview.paint(part,key.includes('~')?-.97:-.76,.28,1.06,+params.get('day'),1.15,0)
+     previews.set(url,small.toDataURL('image/webp',.92))
+     if(previews.size>320)previews.delete(previews.keys().next().value)
+    }finally{part.dispose()}
+   }
+   if(el.dataset.url===url)el.src=previews.get(url)
+   else if(!el.hasAttribute('src'))return thumbnail(el)
+  }catch(e){console.error(e);el.dispatchEvent(new Event('error'))}
+ }
+ function schedule(){
+  if(frame)return
+  frame=requestAnimationFrame(async()=>{
+   frame=0
+   const key=id
+   try{
+    main??=device(model)
+    if(requested!==key){
+     requested=key
+     const next=await main.assemble(key)
+     if(key!==id||key!==requested){next.dispose();if(requested===key)requested=null;return}
+     scene?.dispose();scene=next;shown=key
+     model.animate([{opacity:.3,scale:.96},{opacity:1,scale:1}],{duration:320,easing:'ease-out'})
+     note.textContent='Drag to rotate   ·   Scroll to zoom'
+    }
+    if(!scene||shown!==key)return
+    main.paint(scene,x,y+spinAngle,z,document.documentElement.dataset.theme==='light',brightness.value/100,clarity.value/100,spread*spread*(3-2*spread),Math.min(1,speed*2))
+    if(model.dataset.combo!==key){
+     model.dataset.combo=key
+     fitDial(model,true);model.dispatchEvent(new Event('load'))
+    }
+    clearTimeout(timer)
+    if(!touches.size)timer=setTimeout(()=>fitDial(model),100)
+   }catch(e){
+    if(id!==key)return
+    requested=null
+    console.error(e);note.textContent=e.message.includes('Enable WebGL')?e.message:'Unable to load model. Please reload.'
+    model.dispatchEvent(new Event('error'))
+   }
+  })
+ }
+ return {schedule,thumbnail}
+})()

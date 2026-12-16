@@ -1,13 +1,17 @@
 # BBX Studio
 
-A local 3D viewer and combo builder for BEYBLADE X EVOBATTLE on Windows. Browse BX, UX and CX builds, swap parts and colors, inspect exploded views, control spin speed and export transparent PNGs.
+A 3D viewer and combo builder for BEYBLADE X EVOBATTLE. Browse BX, UX and CX builds, swap parts and colors, inspect exploded views, control spin speed and export transparent PNGs.
 
-## Requirements
+## Web viewer
+
+Run `node build-web.mjs` with Node.js 22 or later and serve `dist` at the root of a static HTTP server. Vercel builds this directory automatically and serves the viewer at both / and /evo. Use a browser with WebGL 2 and gzip DecompressionStream support.
+
+The web build uses the converted EvoBattle meshes and textures in `assets`. Game assets belong to their respective rights holders. To regenerate the pack from the installed game, run `python pack.py` in the Windows environment below before building. The public website runs independently of the game and Python.
+
+## Optional Windows renderer
 
 - A local Steam installation of BEYBLADE X EVOBATTLE with the content you want to view
 - Python 3.12 and an OpenGL 3.3 compatible graphics driver
-
-The repository contains the viewer and catalog metadata. It does not include game files, models or textures. The Python server renders the installed assets locally, so GitHub Pages alone cannot run the viewer.
 
 ## Run on Windows
 

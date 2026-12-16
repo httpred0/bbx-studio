@@ -65,6 +65,7 @@ let ids=[],group="stock",id,x,y,z,busy=false,pending=false,last
 function draw(){
  zoomRead.textContent=Math.round((z||1)*100)+'%'
  if(!id)return
+ if(typeof webRenderer!=='undefined')return webRenderer.schedule()
  if(touches.size&&model.src){queueDrag();return}
  if(busy){pending=true;return}
  if(playSpinFrame())return
@@ -121,7 +122,7 @@ function show(){
    const code=b.textContent
    const img=thumb([k],false)
    observer.unobserve(img)
-   img.loading='lazy';img.src=img.dataset.url
+   img.loading='lazy';loadThumb(img)
    b.setAttribute('aria-label','Variant '+code)
    b.prepend(img)
   }

@@ -15,7 +15,7 @@ theme.onclick=()=>{
  for(const img of document.querySelectorAll('img[data-url]')){
   img.dataset.url=img.dataset.url.replace(/day=[01]/,'day='+day)
   if(img.closest('#list')&&img.complete){img.removeAttribute('src');observer.unobserve(img);observer.observe(img)}
-  else if(img.hasAttribute('src'))img.src=img.dataset.url
+  else if(img.hasAttribute('src'))loadThumb(img)
  }
 }
 const panel=document.getElementById('lightPanel'), adjustBtn=document.getElementById('adjust')

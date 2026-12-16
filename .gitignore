@@ -12,3 +12,5 @@ __pycache__/
 /evobattle.html
 /ui/*.source
 /ui/build.py
+dist/
+.vercel/

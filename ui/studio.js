@@ -1,3 +1,7 @@
+function loadThumb(el){
+ if(typeof webRenderer!=='undefined')return webRenderer.thumbnail(el)
+ el.src=el.dataset.url
+}
 const queue=new Set()
 let loadingThumb=false
 const observer=new IntersectionObserver(entries=>{
@@ -12,7 +16,7 @@ function pump(){
   if(!el.isConnected||el.hasAttribute('src'))continue
   loadingThumb=true
   el.queued=true
-  el.src=el.dataset.url
+  loadThumb(el)
   break
  }
 }
@@ -28,12 +32,12 @@ function thumb(pieces,immediate=false){
   el.removeAttribute('src');release()
   if(++tries<=5)setTimeout(()=>{
    if(!el.isConnected||el.hasAttribute('src'))return
-   if(immediate)el.src=el.dataset.url
+   if(immediate)loadThumb(el)
    else{observer.unobserve(el);observer.observe(el)}
   },400*2**tries)
  }
  el.dataset.url='/preview?fit=3&day='+(document.documentElement.dataset.theme==='light'?1:0)+'&id='+encodeURIComponent(pieces.map(k=>'E:'+k).join('~'))
- if(immediate)el.src=el.dataset.url
+ if(immediate)loadThumb(el)
  else observer.observe(el)
  return el
 }
@@ -172,7 +176,7 @@ for(const btn of [explodeBtn,spinBtn])btn.onclick=()=>{
 document.getElementById('exportPNG').onclick=async()=>{
  const filename=titleId.textContent+' '+spec(combo)+'.png'
  try{
-  const response=await fetch(viewURL(true))
+  const response=typeof webRenderer==='undefined'?await fetch(viewURL(true)):new Response(await new Promise(resolve=>model.toBlob(resolve)))
   if(!response.ok)throw Error()
   const link=document.createElement('a')
   link.href=URL.createObjectURL(await response.blob())
@@ -385,6 +389,7 @@ dragPreview.width=dragPreview.height=448
 const dragCanvas=dragPreview.getContext('2d')
 let dragGeneration=0,dragSerial=0,dragShown=0,dragRunning=0,dragFrame=0,dragDirty=false
 function queueDrag(){
+ if(typeof webRenderer!=='undefined')return webRenderer.schedule()
  dragDirty=true
  if(!dragFrame&&dragRunning<2)dragFrame=requestAnimationFrame(renderDrag)
 }

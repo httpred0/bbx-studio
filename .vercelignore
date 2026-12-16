@@ -1,0 +1,7 @@
+*.py
+*.cmd
+requirements.txt
+lib/
+.venv/
+__pycache__/
+dist/
