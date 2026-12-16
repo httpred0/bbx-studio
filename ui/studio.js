@@ -75,13 +75,6 @@ function softEntry(el){
 }
 let shown='',camFrame,zoomTarget=0
 const dialElement=document.querySelector('.dial')
-// Compensate for the heavier silhouette above the Bit in the assembled view.
-const dialSize=new ResizeObserver(()=>{
- const offset=Math.min(12,dialElement.getBoundingClientRect().width*.023)
- dialElement.parentElement.style.setProperty('--optical-offset',offset+'px')
-})
-dialSize.observe(dialElement)
-
 const sample=document.createElement('canvas')
 sample.width=sample.height=96
 const pixels=sample.getContext('2d',{willReadFrequently:true})
@@ -104,21 +97,37 @@ function samplePaint(data){
  document.documentElement.style.setProperty('--paint-hue',peak>14?weights.indexOf(peak)*10:210)
  document.documentElement.style.setProperty('--paint-sat',peak>14?'76%':'19%')
 }
-function fitDial(pic,readPaint=false){
+// Weight the visible silhouette against the bounds already centered by the renderer.
+// Keep the spin axis stationary when only the azimuth changes.
+let opticalKey=''
+function fitDial(pic,readPaint=false,resize=true){
+ const spin=Math.min(1,speed*2)
+ const key=spin===1?[id,x,z,spread].join('|'):''
+ if(key&&key===opticalKey&&!readPaint)return
+ opticalKey=key
  pixels.clearRect(0,0,96,96)
  pixels.drawImage(pic,0,0,96,96)
  const data=pixels.getImageData(0,0,96,96).data
  if(readPaint)samplePaint(data)
- let radius2=0
+ let radius2=0,mass=0,mx=0,my=0
  for(let i=0;i<9216;i++){
   if(data[4*i+3]<28)continue
   const dx=i%96-47.5,dy=Math.floor(i/96)-47.5
+  const weight=data[4*i+3]
+  mass+=weight;mx+=dx*weight;my+=dy*weight
   radius2=Math.max(radius2,dx*dx+dy*dy)
  }
- dialElement.style.width=Math.min(116,Math.round(Math.sqrt(radius2)*100/48+37))+'cqmin'
+ if(mass){
+  const limit=Math.min(4,Math.max(0,47-Math.sqrt(radius2)))
+  const adjust=v=>Math.max(-limit,Math.min(limit,-v/mass*.46))*(1-spread)
+  const scene=dialElement.parentElement
+  scene.style.setProperty('--center-x',(adjust(mx)*(1-spin)).toFixed(3)+'cqmin')
+  scene.style.setProperty('--center-y',adjust(my).toFixed(3)+'cqmin')
+ }
+ if(resize)dialElement.style.width=Math.min(116,Math.round(Math.sqrt(radius2)*100/48+37))+'cqmin'
 }
 function presentModel(pic,request){
- if(!touches.size&&(!speed||shown!==request))fitDial(pic,shown!==request)
+ fitDial(pic,shown!==request,!touches.size&&(!speed||shown!==request))
  if(shown!==request&&!motion.matches){
   if(model.src){
    const prior=model.cloneNode();prior.removeAttribute('id');prior.className='prior'
@@ -227,7 +236,7 @@ handleSheet.onpointerup=e=>{
  if(Math.abs(delta)>12){swiped=true;if(delta>0)closeMobileSheet()}
  sheetOrigin=null
 }
-document.getElementById('search').addEventListener('focus',()=>setSheet(true))
+document.getElementById('search').addEventListener('focus',()=>{if(mobileLayout.matches)setSheet(true)})
 const touches=new Map()
 let pinchStart=0,pinchZoom=1,tapStart=null,prevTap=0
 function fingerDistance(){
@@ -412,6 +421,7 @@ function renderDrag(){
   dragRunning--
   if(e.type==='load'&&generation===dragGeneration&&source===id&&serial>dragShown&&touches.size){
    dragShown=serial
+   fitDial(pic,false,false)
    dragCanvas.clearRect(0,0,448,448)
    dragCanvas.drawImage(pic,0,0,448,448)
    if(!dragPreview.isConnected)model.after(dragPreview)

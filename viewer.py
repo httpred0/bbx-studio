@@ -68,17 +68,19 @@ if(isEvo){
  float gray=dot(lit,vec3(.2126,.7152,.0722));
  lit=mix(vec3(gray),lit,1.18);
 }
-if(daylight){
- // Broad bounce from the floor. Lift shaded pigment without clipping highlights.
- vec3 base=clamp(lit,0.,1.);
- float peak=max(base.r,max(base.g,base.b));
- float bounce=max(dot(N,normalize(vec3(-.22,-.82,-.68))),0.);
- float shadow=1.-smoothstep(.24,.94,peak);
- float fill=(.29+.44*bounce)*shadow;
- lit+=base*fill+(.028+.052*bounce)*shadow;
- lit+=.065*pow(bounce,6.)*(1.-base);
-}
 lit*=light;
+if(daylight){
+ // Preserve midtone contrast under the bright surround and roll off highlights.
+ float bounce=max(dot(N,normalize(vec3(-.22,-.82,-.68))),0.);
+ vec3 base=max(lit,vec3(0.));
+ float peak=max(base.r,max(base.g,base.b));
+ float shadow=1.-smoothstep(.08,.62,peak);
+ float diffuse=.84+.09*l+.045*soft;
+ base*=diffuse+shadow*(.08+.17*bounce);
+ base+=vec3(.012+.018*bounce)*shadow;
+ vec3 excess=max(base-.72,vec3(0.));
+ lit=min(base,vec3(.72))+excess/(1.+3.6*excess);
+}
 if(opacity<1.) alpha=mix(alpha,1.,clarity);
 frag=vec4(lit,min(alpha,1.));}
 """)
@@ -178,10 +180,13 @@ def add_piece(key,offset,level,bounds,mounts=None):
    if key.startswith('E:') and 'bey_clr' in material.m_Name.lower() and opacity>=1:
     opacity=.82
    img=Image.new('RGBA',(1,1),'white');mode=0
-   for name in ['_BaseMap','_MainTex','_MatCap_Sampler']:
+   # Some metal Lock Chips put their decal in the highlight slot.
+   for name in ['_BaseMap','_MainTex','_HighColor_Tex','_MatCap_Sampler']:
     a=dict(m.m_TexEnvs).get(name)
     if a and a.m_Texture.path_id:
-     img=a.m_Texture.read().image.convert('RGBA').transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+     source=a.m_Texture.read()
+     if name=='_HighColor_Tex' and 'sticker' not in source.m_Name.lower():continue
+     img=source.image.convert('RGBA').transpose(Image.Transpose.FLIP_TOP_BOTTOM)
      mode=2 if 'Cap' in name else 1
      break
    tex=ctx.texture(img.size,4,img.tobytes())

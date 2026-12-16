@@ -706,18 +706,18 @@ body .controls,body .viewerActions,#collection,#lightPanel,#speedPanel,#loadout 
 }
 #blader .portrait{
  position:relative;display:grid;place-items:center;width:50px;height:20px;
- clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
- background:var(--tile)
+ /* Match the native 200 x 80 portrait with 80 px diagonal ends. */
+ clip-path:polygon(40% 0,100% 0,60% 100%,0 100%);
+ background:linear-gradient(115deg,#a8afbb,#dae0e6 56%,#99a1af);color:white
 }
-#blader .portrait:not(.unknown){
- background:var(--edges,none) center/100% 100% no-repeat;
- image-rendering:pixelated
+#blader img{width:100%;height:inherit;object-fit:contain}
+#blader .unknown:before{
+ content:"";position:absolute;inset:0;
+ background:center bottom/auto 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cpath fill='%23353c49' d='M2 20L15 16 12 10 13 7 10 4 16 5 14 0 20 2 25 0 24 3 30 2 27 8 28 10 25 16 38 20Z'/%3E%3C/svg%3E")
 }
-#blader img{width:100%;height:inherit;object-fit:contain;image-rendering:auto}
-#blader .portrait.unknown{
- background:color-mix(in srgb,var(--paint) 14%,var(--tile));color:var(--paint)
-}
-#blader .unknown:after{content:"?";font:italic 750 14px/1 Inter,sans-serif}
+#blader .unknown:after{content:attr(data-label);position:relative;font:700 13px/1 Inter,sans-serif}
+#blader .unknown:not([data-label="?"]):after{font-size:10px}
+#blader .unknown:not([data-label="?"]):before{background:#394357}
 #blader .unknown img{display:none}
 @media(max-height:780px){
  #blader:not([hidden]){margin-top:8px;font-size:13px}
@@ -737,9 +737,68 @@ body .controls,body .viewerActions,#collection,#lightPanel,#speedPanel,#loadout 
 
 #scene .dial{scale:.95}
 
-#scene :is(#model,.prior){translate:0 var(--optical-offset,0px)}
-body:has(#explodeBtn[aria-pressed=true]) #scene,
-#scene.isolated{--optical-offset:0px!important}
-@media(prefers-reduced-motion:no-preference){
- #scene :is(#model,.prior){transition:translate .42s var(--ease)}
+#scene :is(#model,.prior){translate:var(--center-x,0px) var(--center-y,0px)}
+
+/* Character artwork from the game sites and earlier anime series. */
+#blader img[data-id*="."]{object-fit:cover;object-position:50% 28%}
+#blader img[data-id="Aoi.jpg"]{object-position:50% 35%}
+#blader img[data-id="Hiwatari.jpg"]{object-position:50% 34%}
+#blader img[data-id="Kon.jpg"]{object-position:50% 38%}
+#blader img[data-id="Kurenai.jpg"]{object-position:50% 18%}
+#blader img[data-id="Tategami.jpg"]{object-position:50% 23%}
+#blader img[data-id="Mizuhara.jpg"]{object-position:50% 25%}
+#blader img[data-id="Line.webp"]{object-position:50% 76%}
+#blader img[data-id="Sheer.png"]{object-position:50% 23%;transform:scale(1.9);transform-origin:52% 56%}
+
+/* X Tower, with a quiet center behind the assembly. */
+main:before,main:after{
+ content:"";position:absolute;inset:calc(-1 * var(--top) - 42px) -42px -42px;pointer-events:none;z-index:-1
+}
+main:before{
+ background:var(--tower,url("/ui/x-tower.png")) center 44%/cover no-repeat;
+ opacity:.055;filter:grayscale(.9);
+ mask-image:radial-gradient(ellipse at center,#0002 9%,#000 76%)
+}
+main:after{
+ background-image:radial-gradient(circle,currentColor .85px,transparent 1.1px),radial-gradient(circle,currentColor .85px,transparent 1.1px);
+ background-size:8px 8px;background-position:0 0,4px 4px;opacity:.095;
+ mask-image:linear-gradient(130deg,#000 0%,transparent 38%,transparent 62%,#000 100%)
+}
+:root[data-theme=light]{--bg:#e8edf2;--mid:#f9fbfd;--well:#e4e9ee}
+[data-theme=light] main:before{opacity:.095;filter:grayscale(.65)}
+[data-theme=light] main:after{opacity:.14}
+[data-theme=light] #list button.on{
+ background:linear-gradient(115deg,color-mix(in srgb,var(--paint) 24%,white),color-mix(in srgb,var(--paint) 11%,#edf2f6));
+ color:#10171c;box-shadow:0 3px 9px #192f4314,inset 0 1px 1px #ffffff80
+}
+[data-theme=light] #list button.on :is(small,span){color:#344451}
+.caption .modelName{flex-wrap:nowrap;gap:.24em;white-space:nowrap;align-items:baseline}
+.caption .modelName :is(#titleId,#specification){
+ flex:none;font:600 1em/1.08 Inter,'Segoe UI',sans-serif;letter-spacing:-.047em;
+ color:inherit;white-space:nowrap;margin:0
+}
+
+
+@media(min-width:801px){
+ body:not(.expanded) main:before,body:not(.expanded) main:after{
+  mask-image:linear-gradient(to left,transparent,#000 115px),var(--fade);
+  mask-composite:intersect
+ }
+ main:before{--fade:radial-gradient(ellipse at center,#0002 9%,#000 76%)}
+ main:after{--fade:linear-gradient(130deg,#000,transparent 38%,transparent 62%,#000)}
+}
+
+@media(min-width:801px){
+ #loadout:not(:has(button:nth-child(4))){
+  width:min(98%,368px);
+ }
+ #loadout:has(button:nth-child(2):last-child){width:min(98%,242px)}
+ #loadout:not(:has(button:nth-child(4))) button{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:34px 13px 16px;
+  gap:1px;padding:5px;text-align:center;align-content:center;justify-items:center
+ }
+ #loadout:not(:has(button:nth-child(4))) img{grid-row:1}
+ #loadout:not(:has(button:nth-child(4))) :is(small,b){
+  font-size:10px;align-self:center;max-width:100%;line-height:1.1
+ }
 }

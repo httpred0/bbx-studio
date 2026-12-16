@@ -64,17 +64,19 @@ if(isEvo){
  float gray=dot(lit,vec3(.2126,.7152,.0722));
  lit=mix(vec3(gray),lit,1.18);
 }
-if(daylight){
- // Broad bounce from the floor. Lift shaded pigment without clipping highlights.
- vec3 base=clamp(lit,0.,1.);
- float peak=max(base.r,max(base.g,base.b));
- float bounce=max(dot(N,normalize(vec3(-.22,-.82,-.68))),0.);
- float shadow=1.-smoothstep(.24,.94,peak);
- float fill=(.29+.44*bounce)*shadow;
- lit+=base*fill+(.028+.052*bounce)*shadow;
- lit+=.065*pow(bounce,6.)*(1.-base);
-}
 lit*=light;
+if(daylight){
+ // Preserve midtone contrast under the bright surround and roll off highlights.
+ float bounce=max(dot(N,normalize(vec3(-.22,-.82,-.68))),0.);
+ vec3 base=max(lit,vec3(0.));
+ float peak=max(base.r,max(base.g,base.b));
+ float shadow=1.-smoothstep(.08,.62,peak);
+ float diffuse=.84+.09*l+.045*soft;
+ base*=diffuse+shadow*(.08+.17*bounce);
+ base+=vec3(.012+.018*bounce)*shadow;
+ vec3 excess=max(base-.72,vec3(0.));
+ lit=min(base,vec3(.72))+excess/(1.+3.6*excess);
+}
 if(opacity<1.) alpha=mix(alpha,1.,clarity);
 frag=vec4(lit,min(alpha,1.));}
  `
@@ -228,9 +230,10 @@ frag=vec4(lit,min(alpha,1.));}
     }
     if(!scene||shown!==key)return
     main.paint(scene,x,y+spinAngle,z,document.documentElement.dataset.theme==='light',brightness.value/100,clarity.value/100,spread*spread*(3-2*spread),Math.min(1,speed*2))
+    fitDial(model,model.dataset.combo!==key,model.dataset.combo!==key)
     if(model.dataset.combo!==key){
      model.dataset.combo=key
-     fitDial(model,true);model.dispatchEvent(new Event('load'))
+     model.dispatchEvent(new Event('load'))
     }
     clearTimeout(timer)
     if(!touches.size)timer=setTimeout(()=>fitDial(model),100)

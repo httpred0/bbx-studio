@@ -11,12 +11,13 @@ for(const [key,[,draws]] of Object.entries(parts)){
 }
 await Promise.all([...files].map(name=>access('assets/'+name)))
 await mkdir('dist/ui',{recursive:true})
-for(const file of ['studio.css','studio.js','catalog.js','controls.js','webgl.js']){
+for(const file of ['studio.css','studio.js','catalog.js','controls.js','webgl.js','x-tower.png']){
   await copyFile('ui/'+file,'dist/ui/'+file)
 }
 await cp('ui/bladers','dist/ui/bladers',{recursive:true})
 await cp('assets','dist/assets',{recursive:true})
 const html=(await readFile('index.html','utf8'))
+  .replace(/<style id="localTower">.*?<\/style>/,'')
   .replace(/<script type="application\/json" id="localPortraits">.*?<\/script>/,'')
   .replace(/<img id="model"[^>]*>/,'<canvas id="model" src="webgl" width="960" height="960" aria-label="3D Beyblade"></canvas>')
   .replace('<script src="/ui/studio.js">','<script src="/ui/webgl.js"></script><script src="/ui/studio.js">')
