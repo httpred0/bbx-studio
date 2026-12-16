@@ -38,11 +38,25 @@ function persist(next){
  builds=next;redrawCollection();return true
 }
 function panelOpen(on){
- if(on)setSheet(true);else if(!savedPanel.hidden)setSheet(false)
+ const aside=savedPanel.parentElement
+ if(on===aside.classList.contains('collectionOpen'))return
+ closeParts()
+ if(on){
+  document.body.classList.remove('expanded')
+  setSheet(true)
+  savedPanel.hidden=false
+  redrawCollection()
+  savedPanel.getBoundingClientRect()
+ }else if(mobileLayout.matches)setSheet(false)
  collection.setAttribute('aria-expanded',String(on))
- if(on){document.body.classList.remove('expanded');savedPanel.hidden=false;redrawCollection();softEntry(savedPanel)}
- else if(!savedPanel.hidden){
-  savedPanel.animate([{opacity:1},{opacity:0,transform:'translateX(10px)'}],{duration:240,easing:ease}).onfinish=()=>{if(collection.getAttribute('aria-expanded')==='false')savedPanel.hidden=true}
+ for(const child of aside.children){
+  if(child.id!=='sheetHandle')child.inert=child===savedPanel?!on:on
+ }
+ aside.classList.toggle('collectionOpen',on)
+ if(!on){
+  const hide=()=>{if(!aside.classList.contains('collectionOpen'))savedPanel.hidden=true}
+  if(motion.matches)hide()
+  else setTimeout(hide,270)
  }
 }
 function openBuild(b){

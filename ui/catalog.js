@@ -182,7 +182,52 @@ const title=a=>a.map(k=>['BD','LC','MB','MtB'].includes(type(k))?nameOf(k):'').f
 const spec=a=>a.map(k=>type(k)==='RA'?nameOf(k):['BT','OB','AB'].includes(type(k))?short(k):'').filter(Boolean).join(' ').replace(/(\d-\d\d) /,'$1')
 let initial=sets.find(a=>a[1]===queryParams.get('set'))||sets.find(a=>a[2][0]==='BD_32_00_0'),combo=initial[2].slice(),isolated=false
 group='Game'
-for(const [k,v] of Object.entries(types))category.add(new Option(v,k))
+const picker=document.getElementById('partPicker'),partMenu=document.getElementById('partMenu')
+const partButtons=[]
+function closeParts(restore=false){
+ if(partMenu.hidden)return
+ picker.setAttribute('aria-expanded','false')
+ partMenu.inert=true
+ if(restore)picker.focus({preventScroll:true})
+ const hide=()=>{if(partMenu.inert)partMenu.hidden=true}
+ if(motion.matches)hide()
+ else partMenu.animate([{opacity:1},{opacity:0,translate:'0 -5px'}],{duration:155,easing:ease}).onfinish=hide
+}
+function openParts(){
+ filterPanel(false)
+ partMenu.getAnimations().forEach(a=>a.cancel())
+ partMenu.hidden=false;partMenu.inert=false
+ picker.setAttribute('aria-expanded','true')
+ for(const b of partButtons)b.setAttribute('aria-checked',String(b.value===category.value))
+ const bounds=partMenu.closest('aside').getBoundingClientRect()
+ partMenu.style.maxHeight=Math.max(100,bounds.bottom-picker.getBoundingClientRect().bottom-22)+'px'
+ softEntry(partMenu)
+ partButtons.find(b=>b.value===category.value)?.focus({preventScroll:true})
+ partMenu.querySelector('[aria-checked=true]')?.scrollIntoView({block:'nearest'})
+}
+for(const [k,v] of Object.entries(types)){
+ category.add(new Option(v,k))
+ const b=document.createElement('button')
+ b.type='button';b.value=k;b.textContent=v;b.tabIndex=-1
+ b.setAttribute('role','menuitemradio')
+ b.onclick=()=>{
+  closeParts(true)
+  if(category.value!==k){category.value=k;category.onchange()}
+ }
+ partButtons.push(b);partMenu.append(b)
+}
+picker.onclick=()=>partMenu.hidden||partMenu.inert?openParts():closeParts(true)
+picker.onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();openParts()}}
+partMenu.onkeydown=e=>{
+ const i=partButtons.indexOf(document.activeElement),n=partButtons.length
+ const next={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key]
+ if(next!==undefined){e.preventDefault();partButtons[next].focus()}
+ if(e.key==='Escape'){e.stopPropagation();closeParts(true)}
+ if(e.key==='Tab')closeParts(true)
+}
+document.addEventListener('pointerdown',e=>{if(!picker.parentElement.contains(e.target))closeParts()})
+window.addEventListener('resize',()=>closeParts())
+
 const isPart=()=>group==='parts'
 function show(){
  const selected=get(combo,category.value)
@@ -255,7 +300,9 @@ function menu(){
  if(heading.textContent!==(part?types[category.value]:'Library')){heading.textContent=part?types[category.value]:'Library';softEntry(heading)}
  search.placeholder=part?'Search parts':'Search Beyblades'
  markLine()
- category.hidden=!part
+ picker.hidden=!part
+ picker.setAttribute('aria-label','Part type, '+types[category.value])
+ if(!part)closeParts()
 
  observer.disconnect();queue.clear();list.replaceChildren();softEntry(list)
  let rows=[]
