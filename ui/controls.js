@@ -26,9 +26,9 @@ const expand=document.getElementById('focusMode')
 expand.onclick=()=>{const full=document.body.classList.toggle('expanded');expand.title=full?'Show library':'Expand viewer';expand.setAttribute('aria-label',expand.title)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleLight(false);if(document.body.classList.contains('expanded'))expand.click()}})
 
-const storageKey='bbx.studio.collection.v1'
+const storageKey=physicalMode?'bbx.studio.physical.v1':'bbx.studio.collection.v1'
 let builds=[],editing=null,timer
-try{builds=JSON.parse(localStorage.getItem(storageKey)||'[]').filter(b=>b.parts?.length&&b.parts.every(k=>ids.includes(k)))}catch{}
+try{builds=JSON.parse(localStorage.getItem(storageKey)||'[]').filter(b=>b.parts?.length&&b.parts.every(k=>ids.includes(k)||(typeof retail!=='undefined'&&retail.entries.has(k)&&names[base(k)])))}catch{}
 function flash(message){
  clearTimeout(timer);toast.textContent=message;toast.hidden=false;softEntry(toast)
  timer=setTimeout(()=>{toast.animate([{opacity:1},{opacity:0}],{duration:200}).onfinish=()=>toast.hidden=true},2300)

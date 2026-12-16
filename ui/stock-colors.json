@@ -1,0 +1,567 @@
+{
+ "BBX2_00_LeonFangT4-60A": [
+  "Gold",
+  "Red",
+  "Orange",
+  "Gold",
+  "Red"
+ ],
+ "00_DranSword3-60F": [
+  "Blue",
+  "Blue",
+  "Blue"
+ ],
+ "01_HellsScythe4-60T": [
+  "Red",
+  "Red",
+  "Red"
+ ],
+ "02_WizardArrow4-80B": [
+  "Yellow",
+  "Yellow",
+  "Yellow"
+ ],
+ "03_KnightShield3-80N": [
+  "Green",
+  "Green",
+  "Green"
+ ],
+ "04_CobaltDrake4-60F": [
+  "Blue",
+  "Blue",
+  "Blue"
+ ],
+ "05_KnightLance4-80HN": [
+  "Teal",
+  "Blue",
+  "Green"
+ ],
+ "06_SharkEdge3-60LF": [
+  "Purple",
+  "Purple",
+  "Purple"
+ ],
+ "07_LeonCrow5-60P": [
+  "Black",
+  "Black",
+  "Red"
+ ],
+ "08_ViperTail5-80O": [
+  "Orange",
+  "Blue",
+  "Orange"
+ ],
+ "09_RinoHorn3-80S": [
+  "White",
+  "Purple",
+  "Green"
+ ],
+ "10_DranDagger4-60R": [
+  "Blue",
+  "White",
+  "Blue"
+ ],
+ "11_HellsChain5-60HT": [
+  "Magenta",
+  "Red",
+  "Magenta"
+ ],
+ "12_PhoenixWing9-60GF": [
+  "Red",
+  "Red",
+  "Dark Purple"
+ ],
+ "13_WyvernGale5-80GB": [
+  "Green",
+  "Green",
+  "Yellow"
+ ],
+ "14_UnicornSting5-60GP": [
+  "Teal",
+  "White",
+  "Pink"
+ ],
+ "15_SphinxCowl9-80GN": [
+  "Gold",
+  "Gold",
+  "Teal"
+ ],
+ "16_DranBuster1-60A": [
+  "Blue",
+  "Blue",
+  "Blue"
+ ],
+ "17_HellsHammer3-70H": [
+  "Red",
+  "Red",
+  "Orange"
+ ],
+ "18_WizardRod5-70DB": [
+  "Yellow",
+  "Yellow",
+  "Yellow"
+ ],
+ "19_TyrannoBeat4-70Q": [
+  "Red",
+  "Red",
+  "Blue"
+ ],
+ "20_ShinobiShadow1-80MN": [
+  "Purple",
+  "Purple",
+  "Green"
+ ],
+ "21_ViceTiger3-60U": [
+  "White",
+  "White",
+  "Magenta"
+ ],
+ "22_CobaltDragoon2-60C": [
+  "Blue",
+  "Blue",
+  "Blue"
+ ],
+ "23_BlackShell4-60D": [
+  "Black",
+  "Green",
+  "Green"
+ ],
+ "24_AeroPegasus3-70A": [
+  "Teal",
+  "Blue",
+  "Blue"
+ ],
+ "25_LeonCrest7-60GN": [
+  "Black",
+  "Black",
+  "Green"
+ ],
+ "26_PhoenixRudder9-70G": [
+  "Red",
+  "Magenta",
+  "Orange"
+ ],
+ "27_WhaleWave5-80E": [
+  "Teal",
+  "Blue",
+  "Blurple"
+ ],
+ "28_SilverWolf3-80FB": [
+  "Black",
+  "Black",
+  "Yellow"
+ ],
+ "29_BearScratch5-60F": [
+  "Orange",
+  "Orange",
+  "Orange"
+ ],
+ "30_SamuraiSaber2-70L": [
+  "Purple",
+  "Green",
+  "Purple"
+ ],
+ "31_CrimsonGaruda4-70TP": [
+  "Red",
+  "Red",
+  "Red"
+ ],
+ "32_KnightMail3-85BS": [
+  "Green",
+  "Green",
+  "Teal"
+ ],
+ "33_PteraSwing7-70B": [
+  "Yellow",
+  "Red",
+  "White"
+ ],
+ "34_ShinobiKnife4-60LF": [
+  "Blue",
+  "Pink",
+  "Black"
+ ],
+ "35_MammothTusk2-80E": [
+  "Black",
+  "Pink",
+  "Pink"
+ ],
+ "36_CrocCrunch2-60Q": [
+  "Green",
+  "Black",
+  "Orange"
+ ],
+ "37_ImpactDrake9-60LR": [
+  "Red",
+  "Blue",
+  "Blurple"
+ ],
+ "38_GhostCircle0-80GB": [
+  "Magenta",
+  "Purple",
+  "Orange"
+ ],
+ "39_GolemRock1-60UN": [
+  "Orange",
+  "Orange",
+  "Green"
+ ],
+ "40_ShelterDrake7-80GP": [
+  "Red",
+  "Red",
+  "Red"
+ ],
+ "41_DranBraveS6-60V": [
+  "White",
+  "Blue",
+  "Blue",
+  "White",
+  "Blue"
+ ],
+ "42_WizardArcR4-55LO": [
+  "Chartreuse",
+  "Yellow",
+  "Chartreuse",
+  "Green",
+  "Yellow"
+ ],
+ "43_PerseusDarkB6-80W": [
+  "Purple",
+  "Black",
+  "Black",
+  "Purple",
+  "Black"
+ ],
+ "44_HellsReaperT4-70K": [
+  "Black",
+  "Red",
+  "Magenta",
+  "Black",
+  "Red"
+ ],
+ "45_ScorpioSpear0-70Z": [
+  "Yellow",
+  "Blue",
+  "Red"
+ ],
+ "46_FoxBrushJ9-70GR": [
+  "Pearl",
+  "White",
+  "Pearl",
+  "Red",
+  "Lavender"
+ ],
+ "47_TriceraPressM-85BS": [
+  "Green",
+  "Green",
+  "Green"
+ ],
+ "48_PegasusBlastATr": [
+  "Green",
+  "Teal",
+  "Green",
+  "Blue"
+ ],
+ "49_CerberusFlameW5-80WB": [
+  "Black",
+  "Red",
+  "Black",
+  "Red",
+  "Orange"
+ ],
+ "50_WhaleFlameM3-85HT": [
+  "Pink",
+  "Blue",
+  "Blue",
+  "Teal",
+  "Purple"
+ ],
+ "51_SamuraiCaribur6-70M": [
+  "Purple",
+  "Teal",
+  "Purple"
+ ],
+ "52_SharkScale4-50UF": [
+  "Purple",
+  "Purple",
+  "Blurple"
+ ],
+ "53_TyrannoRoar1-70L": [
+  "Orange",
+  "Red",
+  "Black"
+ ],
+ "54_ValkyrieVoltS4-70V": [
+  "Gold",
+  "White",
+  "Blue",
+  "White",
+  "Blue"
+ ],
+ "68_BulletGriffonH": [
+  "Red",
+  "Red"
+ ],
+ "DLC2_00_00": [
+  "Black",
+  "Blue",
+  "Clear",
+  "Yellow",
+  "Blue"
+ ],
+ "DLC3_00_00": [
+  "Orange",
+  "Teal",
+  "Orange"
+ ],
+ "DLC4_00_00": [
+  "White",
+  "Purple",
+  "Green"
+ ],
+ "DLC9_00_00": [
+  "Clear",
+  "Red",
+  "Grey",
+  "Blue",
+  "Magenta"
+ ],
+ "DLC9_00_01": [
+  "Green",
+  "Pink",
+  "Yellow"
+ ],
+ "DLC9_00_02": [
+  "Purple",
+  "Blue",
+  "Teal"
+ ],
+ "DLC10_00_00": [
+  "Black",
+  "Black",
+  "Gold",
+  "Black"
+ ],
+ "DLC10_00_01": [
+  "Teal",
+  "Black",
+  "Blue",
+  "White",
+  "White"
+ ],
+ "DLC10_00_02": [
+  "Purple",
+  "Purple",
+  "White"
+ ],
+ "DLC11_00_00": [
+  "White",
+  "Blue",
+  "Purple"
+ ],
+ "DLC11_00_01": [
+  "Gold",
+  "Brown",
+  "Green"
+ ],
+ "DLC11_00_02": [
+  "Blue",
+  "White",
+  "Blue"
+ ],
+ "DLC12_00_00": [
+  "Navy",
+  "Navy",
+  "Navy"
+ ],
+ "DLC12_00_01": [
+  "Red",
+  "Red",
+  "Gold",
+  "Red"
+ ],
+ "DLC12_00_02": [
+  "Red",
+  "Clear",
+  "White"
+ ],
+ "DLC12_00_03": [
+  "Green",
+  "Purple",
+  "White"
+ ],
+ "DLC12_00_04": [
+  "Purple Coat",
+  "Clear",
+  "Purple"
+ ],
+ "DLC13_00_01": [
+  "Red",
+  "Red",
+  "Red"
+ ],
+ "DLC14_00_00": [
+  "Red",
+  "Red",
+  "Red",
+  "Grey",
+  "Green"
+ ],
+ "DLC14_00_01": [
+  "Purple",
+  "Purple",
+  "Purple"
+ ],
+ "DLC16_00_00": [
+  "Red",
+  "Red",
+  "Blue"
+ ],
+ "DLC16_00_01": [
+  "Teal",
+  "White",
+  "White"
+ ],
+ "DLC16_00_02": [
+  "Red",
+  "Red",
+  "Red"
+ ],
+ "DLC16_00_03": [
+  "Blue",
+  "Blue",
+  "Blue"
+ ],
+ "DLC16_00_04": [
+  "Grey",
+  "Grey",
+  "Grey"
+ ],
+ "DLC16_00_05_00": [
+  "Clear",
+  "Blue",
+  "Blue"
+ ],
+ "DLC16_00_05_01": [
+  "Clear",
+  "Blue",
+  "Blue"
+ ],
+ "DLC16_00_06": [
+  "Green",
+  "Green",
+  "Green"
+ ],
+ "DLC16_00_08": [
+  "Blue",
+  "Blue",
+  "Blue"
+ ],
+ "DLC16_00_09": [
+  "Blue",
+  "Blue",
+  "Black"
+ ],
+ "DLC17_00_00": [
+  "Pink",
+  "Metal",
+  "Black",
+  "Black",
+  "Pink",
+  "Purple"
+ ],
+ "DLC17_00_01": [
+  "Grey",
+  "Metal",
+  "Green",
+  "White",
+  "Green",
+  "Green"
+ ],
+ "DLC17_00_03": [
+  "Purple",
+  "Metal",
+  "Blue",
+  "Pink",
+  "Yellow",
+  "Pink"
+ ],
+ "DLC18_00_00": [
+  "Blue",
+  "Blue",
+  "Blue"
+ ],
+ "DLC18_00_01": [
+  "Gold",
+  "Gold",
+  "Gold"
+ ],
+ "DLC20_00_00": [
+  "Red",
+  "Red"
+ ],
+ "DLC20_00_01": [
+  "Green",
+  "Metal",
+  "Lavender",
+  "Blue",
+  "Blue",
+  "Green"
+ ],
+ "DLC22_00_00": [
+  "Yellow",
+  "Yellow",
+  "Pearl",
+  "Orange",
+  "Yellow"
+ ],
+ "DLC22_00_01": [
+  "Purple",
+  "Turquoise",
+  "Purple",
+  "Teal",
+  "Purple"
+ ],
+ "DLC22_00_02": [
+  "Orange",
+  "Red",
+  "Blue",
+  "Orange",
+  "Navy"
+ ],
+ "DLC22_00_04": [
+  "Pink",
+  "Pink",
+  "Black"
+ ],
+ "DLC22_00_05": [
+  "Blue",
+  "Blue"
+ ],
+ "DLC23_00_01": [
+  "White",
+  "Blue"
+ ],
+ "DLC23_00_02": [
+  "Yellow",
+  "Pearl",
+  "Green"
+ ],
+ "DLC23_00_03": [
+  "Orange",
+  "Orange"
+ ],
+ "DLC24_00_00": [
+  "Teal",
+  "Blue"
+ ],
+ "DLC24_00_01": [
+  "White",
+  "Teal"
+ ],
+ "DLC24_00_03": [
+  "Blue",
+  "White",
+  "Blue"
+ ]
+}

@@ -1,5 +1,5 @@
 const webRenderer=(()=>{
- const manifest=fetch('/assets/parts.json').then(r=>r.json())
+ const manifest=fetch('/assets/parts.json').then(r=>r.json()).then(retail.attach)
  const sockets={RA:'Ratchet_Null',BD:'Blead_Null',AB:'Blead_Null',MB:'MainBlade_Null',MtB:'MainBlade_Null',OB:'OverbBlade_Null',LC:'LockChip_Null'}
  const order=['BT','RA','BD','AB','MtB','OB','MB','LC']
  const group=k=>k.split('_')[0]

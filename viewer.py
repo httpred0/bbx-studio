@@ -296,7 +296,19 @@ class Handler(BaseHTTPRequestHandler):
  def do_GET(self):
   u=urlsplit(self.path);q=parse_qs(u.query)
   try:
-   if u.path in ('/','/evo','/index.html'):data=Path('index.html').read_bytes();mime='text/html; charset=utf-8'
+   archived=u.path=='/original' or u.path.startswith('/original/')
+   if archived:u=u._replace(path=u.path[len('/original'):] or '/')
+   web=Path('dist-original' if archived else 'dist').resolve()
+   if archived and not (web/'index.html').is_file():return self.send_error(404)
+   home=u.path in ('/','/evo','/index.html')
+   if (web/'index.html').is_file() and (home or u.path.startswith(('/ui/','/assets/','/x-tower.png'))):
+    import mimetypes
+    target=(web/('index.html' if home else u.path[1:])).resolve()
+    if not target.is_relative_to(web) or not target.is_file():return self.send_error(404)
+    data=target.read_bytes()
+    if archived and home:data=data.replace(b'"/ui/',b'"/original/ui/')
+    mime=mimetypes.guess_type(target.name)[0] or 'application/octet-stream'
+   elif home:data=Path('index.html').read_bytes();mime='text/html; charset=utf-8'
    elif u.path=='/xone':
     self.send_response(302);self.send_header('Location','/');self.end_headers();return
    elif u.path=='/preview':data=preview(q['id'][0],q.get('day')==['1']);mime='image/webp'
