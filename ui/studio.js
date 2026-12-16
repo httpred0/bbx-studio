@@ -32,7 +32,7 @@ function thumb(pieces,immediate=false){
    else{observer.unobserve(el);observer.observe(el)}
   },400*2**tries)
  }
- el.dataset.url='/preview?fit=2&id='+encodeURIComponent(pieces.map(k=>'E:'+k).join('~'))
+ el.dataset.url='/preview?fit=3&day='+(document.documentElement.dataset.theme==='light'?1:0)+'&id='+encodeURIComponent(pieces.map(k=>'E:'+k).join('~'))
  if(immediate)el.src=el.dataset.url
  else observer.observe(el)
  return el
@@ -63,7 +63,7 @@ function renderLoadout(selected){
  }
  for(const b of dock.children)b.classList.toggle('on',isPart()&&selected===b.dataset.code)
 }
-const ease='cubic-bezier(.22,.72,.2,1)'
+const ease='cubic-bezier(.34,.02,.16,1)'
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 function softEntry(el){
  if(!motion.matches)el.animate([{opacity:.22,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:390,easing:ease})
@@ -73,10 +73,30 @@ const dialElement=document.querySelector('.dial')
 const sample=document.createElement('canvas')
 sample.width=sample.height=96
 const pixels=sample.getContext('2d',{willReadFrequently:true})
-function fitDial(pic){
+// Use the dominant chromatic hue of the first frame, stable while orbiting.
+function samplePaint(data){
+ const weights=new Float32Array(36)
+ for(let i=0;i<data.length;i+=4){
+  if(data[i+3]<150)continue
+  const r=data[i],g=data[i+1],b=data[i+2]
+  const hi=Math.max(r,g,b),lo=Math.min(r,g,b),chroma=hi-lo
+  if(chroma<32||hi<50)continue
+  const h=hi===r?(g-b)/chroma:hi===g?2+(b-r)/chroma:4+(r-g)/chroma
+  const bin=Math.round(6*h+36)%36
+  const weight=chroma/255
+  weights[bin]+=weight
+  weights[(bin+35)%36]+=weight*.45
+  weights[(bin+1)%36]+=weight*.45
+ }
+ const peak=Math.max(...weights)
+ document.documentElement.style.setProperty('--paint-hue',peak>14?weights.indexOf(peak)*10:210)
+ document.documentElement.style.setProperty('--paint-sat',peak>14?'76%':'19%')
+}
+function fitDial(pic,readPaint=false){
  pixels.clearRect(0,0,96,96)
  pixels.drawImage(pic,0,0,96,96)
  const data=pixels.getImageData(0,0,96,96).data
+ if(readPaint)samplePaint(data)
  let radius2=0
  for(let i=0;i<9216;i++){
   if(data[4*i+3]<28)continue
@@ -86,14 +106,14 @@ function fitDial(pic){
  dialElement.style.width=Math.min(116,Math.round(Math.sqrt(radius2)*100/48+37))+'cqmin'
 }
 function presentModel(pic,request){
- if(!touches.size&&(!speed||shown!==request))fitDial(pic)
+ if(!touches.size&&(!speed||shown!==request))fitDial(pic,shown!==request)
  if(shown!==request&&!motion.matches){
   if(model.src){
    const prior=model.cloneNode();prior.removeAttribute('id');prior.className='prior'
    prior.style.pointerEvents='none';model.after(prior)
    prior.animate([{opacity:1},{opacity:0,transform:'scale(.96)'}],{duration:320,easing:ease,fill:'forwards'}).onfinish=()=>prior.remove()
   }
-  model.animate([{opacity:0,transform:'scale(.965)'},{opacity:1,transform:'scale(1)'}],{duration:440,easing:ease})
+  model.animate([{opacity:0,scale:.945},{opacity:1,scale:1.009,offset:.78},{opacity:1,scale:1}],{duration:480,easing:ease})
  }
  shown=request;model.src=pic.src
  if(!touches.size&&dragPreview.isConnected){
@@ -109,7 +129,7 @@ function camera(tx,ty,tz){
  const start=performance.now(),from=[x,y,z],delta=[tx-x,ty-y,tz-z]
  zoomTarget=tz
  function step(now){
-  const f=Math.min(1,(now-start)/520),r=1-(1-f)**3
+  const f=Math.min(1,(now-start)/520),r=f*f*(3-2*f)
   ;[x,y,z]=from.map((n,i)=>n+delta[i]*r)
   draw()
   if(f<1)camFrame=requestAnimationFrame(step);else zoomTarget=0
@@ -122,7 +142,7 @@ let spread=0,spinAngle=0,speed=0,actionFrame=0,actionTime=0
 const explodeBtn=document.getElementById('explodeBtn'),spinBtn=document.getElementById('spinBtn')
 const pressed=btn=>btn.getAttribute('aria-pressed')==='true'
 function viewURL(png=false,angle=y+spinAngle){
- const params=new URLSearchParams({spin:Math.min(1,speed*2),id,x,y:angle,z,light:brightness.value/100,clarity:clarity.value/100,spread:spread*spread*(3-2*spread)})
+ const params=new URLSearchParams({day:document.documentElement.dataset.theme==='light'?1:0,spin:Math.min(1,speed*2),id,x,y:angle,z,light:brightness.value/100,clarity:clarity.value/100,spread:spread*spread*(3-2*spread)})
  if(png)params.set('png','1')
  else if(speed||actionFrame||touches.size)params.set('fast','1')
  return '/view?'+params
@@ -136,10 +156,10 @@ function advanceActions(now){
  speed=Math.min(1,Math.max(0,speed+(run?1:-1)*dt*2.3))
  currentRPM+=(Number(rateInput.value)-currentRPM)*(1-Math.exp(-dt*15))
  if(speed&&!motion.matches){
-  dialGoal+=dt*speed*currentRPM*.095
+  dialGoal+=dt*(speed*speed*(3-2*speed))*currentRPM*.095
   if(!dialRAF){dialLast=now;dialRAF=requestAnimationFrame(easeDial)}
  }
- spinAngle=(spinAngle+dt*speed*currentRPM*Math.PI/30)%(2*Math.PI)
+ spinAngle=(spinAngle+dt*(speed*speed*(3-2*speed))*currentRPM*Math.PI/30)%(2*Math.PI)
  actionFrame=(speed||run||spread!==target)?requestAnimationFrame(advanceActions):0
  draw()
 }
@@ -400,7 +420,7 @@ function constrainDial(){
  const scene=document.getElementById('scene').getBoundingClientRect()
  const dock=document.getElementById('loadout').getBoundingClientRect()
  const hint=document.getElementById('note').getBoundingClientRect()
- const title=document.getElementById('specification').getBoundingClientRect()
+ const title=document.querySelector('.caption').getBoundingClientRect()
  const middle=scene.top+scene.height/2
  const ceiling=document.body.classList.contains('expanded')?scene.top:title.bottom
  const floor=document.body.classList.contains('expanded')?scene.bottom:(hint.height?Math.min(hint.top,dock.top):dock.top)
@@ -433,19 +453,17 @@ for(const el of document.querySelectorAll('#scene,.caption,#loadout,#note'))dial
   layer.style.pointerEvents='none'
   document.removeEventListener('keydown',cancel)
   if(quick){layer.animate([{opacity:1},{opacity:0}],{duration:165}).onfinish=()=>layer.remove();return}
-  const from=ring.getBoundingClientRect(),to=dialElement.getBoundingClientRect()
-  const dx=to.x+to.width/2-from.x-from.width/2,dy=to.y+to.height/2-from.y-from.height/2
-  animate(ring,[{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+to.width/from.width+') rotate(60deg)',opacity:0}],740)
+  ring.animate([{transform:'none',opacity:1},{transform:'scale(1.18) rotate(18deg)',opacity:0}],{duration:400,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'})
   mark.animate([{opacity:1,scale:1},{opacity:0,scale:.7}],{duration:340,fill:'forwards'})
   layer.querySelector('.introText').animate([{opacity:1},{opacity:0,translate:'0 12px'}],{duration:260,fill:'forwards'})
-  animate(layer,[{opacity:1},{opacity:0}],520,165).onfinish=()=>layer.remove()
+  animate(layer,[{opacity:1},{opacity:0}],480,340).onfinish=()=>layer.remove()
   const enter=(selector,start,delay)=>animate(document.querySelector(selector),[{opacity:0,...start},{opacity:1,translate:'0 0',scale:1}],650,delay)
-  enter('#scene',{scale:.86},190)
+  enter('#scene',{scale:.965},390)
   enter('header',{translate:'0 -12px'},240)
   enter('.caption',{translate:'0 14px'},310)
-  enter('aside',{translate:'25px 0'},350)
-  enter('.controls',{translate:'-15px 0'},400)
-  enter('.viewerActions',{translate:mobileLayout.matches?'0 14px':'15px 0'},400)
+  enter('aside',{translate:'0 12px'},490)
+  enter('.controls',{translate:'0 10px'},480)
+  enter('.viewerActions',{translate:'0 10px'},480)
   document.querySelectorAll('#loadout button').forEach((el,i)=>animate(el,[{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],500,430+i*45))
  }
  function cancel(e){if(e.key==='Escape')finish(true)}
@@ -478,3 +496,18 @@ cursorStyles.setProperty('--point',studioCursor('M18 25V12a2 2 0 0 1 4 0v8a2 2 0
 cursorStyles.setProperty('--open-hand',studioCursor('M16 24l-2-8q-.5-3.8 3-2.8l3 7-1-9q1-3.6 3.6-1l1.4 9.4 1-8.2q2-3 3.6.2L28 21l2.8-6q3.3-2 3.5 1.5L32 27q-.5 4-4 7H18l-8-10q-1.5-4 2.3-3Z',22,22))
 cursorStyles.setProperty('--closed-hand',studioCursor('M14 23v-5q.8-4 4.5-2.5V19v-4q2-4 5-1v5-4q3-3 5 1v4-2.5q3-2 4.5 1.5v6q0 4-4.5 8h-11l-6-8q-1-4 3-4Z',22,22))
 
+// Two opposed runs of teeth follow the dial, leaving the center clear.
+const railSvg=dialElement.querySelector('svg')
+for(const start of [48,228]){
+ const rail=document.createElementNS(railSvg.namespaceURI,'g')
+ rail.setAttribute('class','rail')
+ rail.setAttribute('transform','rotate('+start+')')
+ for(let i=0;i<9;i++){
+  const tooth=document.createElementNS(railSvg.namespaceURI,'path')
+  tooth.setAttribute('transform','rotate('+i*3+')')
+  tooth.setAttribute('d','M-4 -239H4L1 -231H-4Z')
+  tooth.setAttribute('opacity',String(.38+.62*(1-Math.abs(i-4)/5)))
+  rail.append(tooth)
+ }
+ railSvg.append(rail)
+}

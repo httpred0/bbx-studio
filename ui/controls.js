@@ -8,7 +8,16 @@ function setTheme(t){
  try{localStorage.setItem('bbxTheme',t)}catch{}
 }
 try{setTheme(localStorage.getItem('bbxTheme')||'dark')}catch{setTheme('dark')}
-theme.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')
+theme.onclick=()=>{
+ setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')
+ draw()
+ const day=document.documentElement.dataset.theme==='light'?1:0
+ for(const img of document.querySelectorAll('img[data-url]')){
+  img.dataset.url=img.dataset.url.replace(/day=[01]/,'day='+day)
+  if(img.closest('#list')&&img.complete){img.removeAttribute('src');observer.unobserve(img);observer.observe(img)}
+  else if(img.hasAttribute('src'))img.src=img.dataset.url
+ }
+}
 const panel=document.getElementById('lightPanel'), adjustBtn=document.getElementById('adjust')
 function toggleLight(open){if(open){panel.hidden=false;softEntry(panel)}else if(!panel.hidden){const anim=panel.animate([{opacity:1},{opacity:0,transform:'translateY(6px)'}],{duration:190});anim.onfinish=()=>{if(adjustBtn.getAttribute('aria-expanded')==='false')panel.hidden=true}};adjustBtn.setAttribute('aria-expanded',String(open))}
 adjustBtn.onclick=()=>toggleLight(panel.hidden)
@@ -100,7 +109,3 @@ saveForm.onsubmit=e=>{e.preventDefault();commit()}
 
 total.textContent=builds.length?' ('+builds.length+')':''
 menu();reset();requestAnimationFrame(reveal)
-
-
-
-

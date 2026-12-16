@@ -17,7 +17,7 @@ in vec3 pos,nor; in float layer; uniform float offsets[6]; in vec2 uv; out vec3 
 uniform mat3 rot; uniform vec3 center; uniform float scale;
 void main(){vec3 p=rot*(pos-center);p.y+=offsets[int(layer)];gl_Position=vec4(-p.x,p.y,p.z*.15,1./scale);n=rot*nor;u=uv;}
 """,fragment_shader="""#version 330
-in vec3 n; in vec2 u; out vec4 frag; uniform vec3 tint,capTint; uniform bool isEvo; uniform sampler2D tex; uniform int mode; uniform float opacity,light,clarity;
+in vec3 n; in vec2 u; out vec4 frag; uniform vec3 tint,capTint; uniform bool isEvo,daylight; uniform sampler2D tex; uniform int mode; uniform float opacity,light,clarity;
 void main(){vec3 N=normalize(n);vec4 t=texture(tex,mode==2?vec2(-N.x,N.y)*.48+.5:u);
 float alpha=opacity*(mode==1?t.a:1.0); if(alpha<=0.)discard;
 float l=max(dot(N,normalize(vec3(.4,.7,-.55))),0.);
@@ -67,6 +67,16 @@ if(isEvo){
  }
  float gray=dot(lit,vec3(.2126,.7152,.0722));
  lit=mix(vec3(gray),lit,1.18);
+}
+if(daylight){
+ // Broad bounce from the floor. Lift shaded pigment without clipping highlights.
+ vec3 base=clamp(lit,0.,1.);
+ float peak=max(base.r,max(base.g,base.b));
+ float bounce=max(dot(N,normalize(vec3(-.22,-.82,-.68))),0.);
+ float shadow=1.-smoothstep(.24,.94,peak);
+ float fill=(.29+.44*bounce)*shadow;
+ lit+=base*fill+(.028+.052*bounce)*shadow;
+ lit+=.065*pow(bounce,6.)*(1.-base);
 }
 lit*=light;
 if(opacity<1.) alpha=mix(alpha,1.,clarity);
@@ -179,9 +189,10 @@ def add_piece(key,offset,level,bounds,mounts=None):
    vao=ctx.simple_vertex_array(pr,buf,'pos','layer','nor','uv')
    vao.extra=buf
    parts.append((vao,(tex,tint,mode,opacity,capTint),material.m_CustomRenderQueue))
-def render(key,x,y,z,light=1.,clarity=0.,spread=0.,fast=False,png=False,spin=0.):
+def render(key,x,y,z,light=1.,clarity=0.,spread=0.,fast=False,png=False,spin=0.,daylight=False):
  target=fast_frame if fast else fb
  target.use()
+ pr['daylight'].value=daylight
  pr['light'].value=light
  pr['clarity'].value=clarity
  if key!=current:load(key)
@@ -259,13 +270,13 @@ def render(key,x,y,z,light=1.,clarity=0.,spread=0.,fast=False,png=False,spin=0.)
  else:frame.save(out,'WEBP',quality=81 if fast else 92,method=0 if fast else 1)
  return out.getvalue()
 @functools.lru_cache(maxsize=480)
-def preview(key):
+def preview(key,daylight=False):
  global current,parts,center,size,vertices
  saved=(current,parts,globals().get('center'),globals().get('size'),globals().get('vertices'))
  current=None
  parts=[]
  try:
-  raw=render(key,-.97 if '~' in key else -.76,.28,1.06,1.15)
+  raw=render(key,-.97 if '~' in key else -.76,.28,1.06,1.15,daylight=daylight)
   im=Image.open(io.BytesIO(raw)).resize((152,152),Image.Resampling.LANCZOS)
   out=io.BytesIO()
   im.save(out,'WEBP',quality=90)
@@ -283,11 +294,11 @@ class Handler(BaseHTTPRequestHandler):
    if u.path in ('/','/evo','/index.html'):data=Path('index.html').read_bytes();mime='text/html; charset=utf-8'
    elif u.path=='/xone':
     self.send_response(302);self.send_header('Location','/');self.end_headers();return
-   elif u.path=='/preview':data=preview(q['id'][0]);mime='image/webp'
+   elif u.path=='/preview':data=preview(q['id'][0],q.get('day')==['1']);mime='image/webp'
    elif u.path in ('/ui/studio.css','/ui/studio.js','/ui/catalog.js','/ui/controls.js'):
     data=Path(u.path[1:]).read_bytes();mime='text/css' if u.path.endswith('css') else 'text/javascript; charset=utf-8'
    elif u.path=='/ids':data=json.dumps(list(evo.files)).encode();mime='application/json'
-   elif u.path=='/view':data=render(q['id'][0],*[float(q[i][0]) for i in 'xyz'],float(q.get('light',[1])[0]),float(q.get('clarity',[0])[0]),max(0,min(1,float(q.get('spread',[0])[0]))),'fast' in q,'png' in q,max(0,min(1,float(q.get('spin',[0])[0]))));mime='image/png' if 'png' in q else 'image/webp'
+   elif u.path=='/view':data=render(q['id'][0],*[float(q[i][0]) for i in 'xyz'],float(q.get('light',[1])[0]),float(q.get('clarity',[0])[0]),max(0,min(1,float(q.get('spread',[0])[0]))),'fast' in q,'png' in q,max(0,min(1,float(q.get('spin',[0])[0]))),q.get('day')==['1']);mime='image/png' if 'png' in q else 'image/webp'
    else:return self.send_error(404)
   except Exception:traceback.print_exc();return self.send_error(500)
   self.send_response(200);self.send_header('Content-Type',mime);self.send_header('Cache-Control','private, max-age=86400' if u.path=='/preview' else 'no-store');self.end_headers();self.wfile.write(data)
