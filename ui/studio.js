@@ -1,0 +1,480 @@
+const queue=new Set()
+let loadingThumb=false
+const observer=new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting)queue.add(entry.target);else queue.delete(entry.target)
+ pump()
+},{root:document.querySelector('#list'),rootMargin:'120px 0px'})
+function pump(){
+ if(loadingThumb||touches.size)return
+ while(queue.size){
+  const el=queue.values().next().value
+  queue.delete(el)
+  if(!el.isConnected||el.hasAttribute('src'))continue
+  loadingThumb=true
+  el.queued=true
+  el.src=el.dataset.url
+  break
+ }
+}
+function thumb(pieces,immediate=false){
+ const el=new Image()
+ el.alt=''
+ let tries=0
+ function release(){
+  if(el.queued){el.queued=false;loadingThumb=false;pump()}
+ }
+ el.onload=()=>{el.classList.add('ready');observer.unobserve(el);release()}
+ el.onerror=()=>{
+  el.removeAttribute('src');release()
+  if(++tries<=5)setTimeout(()=>{
+   if(!el.isConnected||el.hasAttribute('src'))return
+   if(immediate)el.src=el.dataset.url
+   else{observer.unobserve(el);observer.observe(el)}
+  },400*2**tries)
+ }
+ el.dataset.url='/preview?fit=2&id='+encodeURIComponent(pieces.map(k=>'E:'+k).join('~'))
+ if(immediate)el.src=el.dataset.url
+ else observer.observe(el)
+ return el
+}
+function renderLoadout(selected){
+ const dock=document.getElementById('loadout')
+ if(dock.dataset.combo!==combo.join()){
+  dock.dataset.combo=combo.join()
+  dock.replaceChildren();softEntry(dock)
+  for(const k of combo){
+   const b=document.createElement('button')
+   b.dataset.code=k
+   b.title='Change '+types[type(k)]+' · '+nameOf(k)
+   const small=document.createElement('small'),label=document.createElement('b')
+   small.textContent=types[type(k)]
+   label.textContent=nameOf(k)
+   b.append(thumb([k],true),small,label)
+   b.onclick=()=>{
+    const active=b.classList.contains('on')
+    panelOpen(false)
+    setSheet(true)
+    if(active){switchTab('Game');return}
+    category.value=type(k)
+    group='parts';isolated=false;search.value='';menu()
+   }
+   dock.append(b)
+  }
+ }
+ for(const b of dock.children)b.classList.toggle('on',isPart()&&selected===b.dataset.code)
+}
+const ease='cubic-bezier(.22,.72,.2,1)'
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+function softEntry(el){
+ if(!motion.matches)el.animate([{opacity:.22,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:390,easing:ease})
+}
+let shown='',camFrame,zoomTarget=0
+const dialElement=document.querySelector('.dial')
+const sample=document.createElement('canvas')
+sample.width=sample.height=96
+const pixels=sample.getContext('2d',{willReadFrequently:true})
+function fitDial(pic){
+ pixels.clearRect(0,0,96,96)
+ pixels.drawImage(pic,0,0,96,96)
+ const data=pixels.getImageData(0,0,96,96).data
+ let radius2=0
+ for(let i=0;i<9216;i++){
+  if(data[4*i+3]<28)continue
+  const dx=i%96-47.5,dy=Math.floor(i/96)-47.5
+  radius2=Math.max(radius2,dx*dx+dy*dy)
+ }
+ dialElement.style.width=Math.min(116,Math.round(Math.sqrt(radius2)*100/48+37))+'cqmin'
+}
+function presentModel(pic,request){
+ if(!touches.size&&(!speed||shown!==request))fitDial(pic)
+ if(shown!==request&&!motion.matches){
+  if(model.src){
+   const prior=model.cloneNode();prior.removeAttribute('id');prior.className='prior'
+   prior.style.pointerEvents='none';model.after(prior)
+   prior.animate([{opacity:1},{opacity:0,transform:'scale(.96)'}],{duration:320,easing:ease,fill:'forwards'}).onfinish=()=>prior.remove()
+  }
+  model.animate([{opacity:0,transform:'scale(.965)'},{opacity:1,transform:'scale(1)'}],{duration:440,easing:ease})
+ }
+ shown=request;model.src=pic.src
+ if(!touches.size&&dragPreview.isConnected){
+  const generation=dragGeneration
+  const reveal=()=>{if(!touches.size&&dragGeneration===generation){dragPreview.remove();model.style.opacity=''}}
+  model.decode().then(reveal,()=>{})
+ }
+}
+function camera(tx,ty,tz){
+ if(!speed && spinAngle){if(ty===y)ty+=spinAngle;y+=spinAngle;spinAngle=0}
+ cancelAnimationFrame(camFrame)
+ if(x===undefined||motion.matches){x=tx;y=ty;z=tz;draw();return}
+ const start=performance.now(),from=[x,y,z],delta=[tx-x,ty-y,tz-z]
+ zoomTarget=tz
+ function step(now){
+  const f=Math.min(1,(now-start)/520),r=1-(1-f)**3
+  ;[x,y,z]=from.map((n,i)=>n+delta[i]*r)
+  draw()
+  if(f<1)camFrame=requestAnimationFrame(step);else zoomTarget=0
+ }
+ camFrame=requestAnimationFrame(step)
+}
+
+
+let spread=0,spinAngle=0,speed=0,actionFrame=0,actionTime=0
+const explodeBtn=document.getElementById('explodeBtn'),spinBtn=document.getElementById('spinBtn')
+const pressed=btn=>btn.getAttribute('aria-pressed')==='true'
+function viewURL(png=false,angle=y+spinAngle){
+ const params=new URLSearchParams({spin:Math.min(1,speed*2),id,x,y:angle,z,light:brightness.value/100,clarity:clarity.value/100,spread:spread*spread*(3-2*spread)})
+ if(png)params.set('png','1')
+ else if(speed||actionFrame||touches.size)params.set('fast','1')
+ return '/view?'+params
+}
+function advanceActions(now){
+ const dt=Math.min(.15,Math.max(0,(now-actionTime)/1000))
+ actionTime=now
+ const target=pressed(explodeBtn)?1:0,run=pressed(spinBtn)
+ const next=Math.min(1,Math.max(0,spread+(target?1:-1)*dt*1.6))
+ spread=motion.matches?target:next
+ speed=Math.min(1,Math.max(0,speed+(run?1:-1)*dt*2.3))
+ currentRPM+=(Number(rateInput.value)-currentRPM)*(1-Math.exp(-dt*15))
+ if(speed&&!motion.matches){
+  dialGoal+=dt*speed*currentRPM*.095
+  if(!dialRAF){dialLast=now;dialRAF=requestAnimationFrame(easeDial)}
+ }
+ spinAngle=(spinAngle+dt*speed*currentRPM*Math.PI/30)%(2*Math.PI)
+ actionFrame=(speed||run||spread!==target)?requestAnimationFrame(advanceActions):0
+ draw()
+}
+for(const btn of [explodeBtn,spinBtn])btn.onclick=()=>{
+ btn.setAttribute('aria-pressed',String(!pressed(btn)))
+ if(btn===spinBtn)showSpeed(pressed(btn))
+ if(btn===explodeBtn&&pressed(btn))camera(-.24,y,Math.min(z,1))
+ if(!actionFrame){actionTime=performance.now();actionFrame=requestAnimationFrame(advanceActions)}
+}
+document.getElementById('exportPNG').onclick=async()=>{
+ const filename=titleId.textContent+' '+spec(combo)+'.png'
+ try{
+  const response=await fetch(viewURL(true))
+  if(!response.ok)throw Error()
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(await response.blob())
+  link.download=filename.replace(/[^a-zA-Z0-9_ .-]/g,'_');link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ }catch{flash('Could not export PNG')}
+}
+
+
+
+
+const mobileLayout=matchMedia('(max-width:800px) and (orientation:portrait), (max-width:599px)')
+const handleSheet=document.getElementById('sheetHandle')
+function setSheet(raised){
+ const on=raised&&mobileLayout.matches
+ if(on){
+  mobileTools(false)
+  if(document.body.classList.contains('expanded'))document.getElementById('focusMode').click()
+ }
+ if(!on&&mobileLayout.matches&&typeof isolated!=='undefined'&&isolated){isolated=false;show()}
+ document.body.classList.toggle('browsing',on)
+ handleSheet.setAttribute('aria-expanded',String(on))
+ handleSheet.setAttribute('aria-label',on?'Collapse library':'Expand library')
+ if(!on){
+  if(document.activeElement===search)search.blur()
+  if(!raised&&!typeOptions.hidden)filterPanel(false)
+ }
+}
+mobileLayout.addEventListener('change',()=>setSheet(false))
+let sheetOrigin=null,swiped=false
+handleSheet.onclick=e=>{
+ if(!swiped||!e.detail)closeMobileSheet()
+ swiped=false
+}
+handleSheet.onpointerdown=e=>{
+ sheetOrigin=e.clientY;swiped=false;handleSheet.setPointerCapture(e.pointerId)
+}
+handleSheet.onpointerup=e=>{
+ const delta=e.clientY-sheetOrigin
+ if(Math.abs(delta)>12){swiped=true;if(delta>0)closeMobileSheet()}
+ sheetOrigin=null
+}
+document.getElementById('search').addEventListener('focus',()=>setSheet(true))
+const touches=new Map()
+let pinchStart=0,pinchZoom=1,tapStart=null,prevTap=0
+function fingerDistance(){
+ const [a,b]=touches.values()
+ return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)
+}
+model.onpointerdown=e=>{
+ cancelAnimationFrame(camFrame);zoomTarget=0
+ model.setPointerCapture(e.pointerId);touches.set(e.pointerId,e)
+ tapStart=touches.size===1?e:null
+ if(touches.size===2){pinchStart=Math.max(1,fingerDistance());pinchZoom=z}
+}
+model.onpointermove=e=>{
+ const prev=touches.get(e.pointerId)
+ if(!prev)return
+ touches.set(e.pointerId,e)
+ if(touches.size===2)z=Math.max(.4,Math.min(4,pinchZoom*fingerDistance()/pinchStart))
+ else if(touches.size===1){
+  turnDial(e.clientX-prev.clientX,e.clientY-prev.clientY)
+  y-=(e.clientX-prev.clientX)*.012;x+=(e.clientY-prev.clientY)*.012
+  if(tapStart&&Math.hypot(e.clientX-tapStart.clientX,e.clientY-tapStart.clientY)>6)tapStart=null
+ }
+ queueDrag()
+}
+model.onpointerup=e=>{
+ touches.delete(e.pointerId)
+ if(tapStart&&e.timeStamp-tapStart.timeStamp<260){
+  if(prevTap&&e.timeStamp-prevTap<310){prevTap=0;reset()}
+  else prevTap=e.timeStamp
+ }
+ if(!touches.size)endDrag()
+ tapStart=null
+}
+model.onlostpointercapture=model.onpointercancel=e=>{
+ if(touches.delete(e.pointerId)&&!touches.size)endDrag()
+}
+
+let dialGoal=0,dialAngle=0,dialRAF=0,dialLast=0,dialTimer
+function easeDial(now){
+ const dt=Math.max(1,Math.min(48,now-dialLast))
+ dialLast=now
+ dialAngle+=(dialGoal-dialAngle)*(1-Math.exp(-dt/62))
+ if(Math.abs(dialGoal-dialAngle)<.04)dialAngle=dialGoal
+ dialElement.style.rotate=dialAngle+'deg'
+
+ dialRAF=dialGoal===dialAngle?0:requestAnimationFrame(easeDial)
+}
+function turnDial(dx,dy){
+ if(motion.matches)return
+ dialGoal+=dx*.75+dy*.54
+ dialElement.classList.add('turning')
+ clearTimeout(dialTimer)
+ dialTimer=setTimeout(()=>dialElement.classList.remove('turning'),200)
+ if(!dialRAF){dialLast=performance.now();dialRAF=requestAnimationFrame(easeDial)}
+}
+function restDial(){
+ dialAngle%=360;dialGoal=Math.round(dialAngle/360)*360
+ if(!dialRAF&&dialAngle)dialRAF=requestAnimationFrame(easeDial)
+}
+
+// Keep one revolution of the current camera and material settings in memory.
+let loopKey='',loopFrames=[],loopLoading=false
+function clearRevolution(){
+ loopKey=''
+ for(const frame of loopFrames)if(frame)URL.revokeObjectURL(frame.src)
+ loopFrames=[]
+}
+async function fillRevolution(key,index){
+ loopLoading=true
+ let url
+ try{
+  const response=await fetch(viewURL(false,index*Math.PI/15))
+  if(!response.ok)return
+  const frame=new Image()
+  url=URL.createObjectURL(await response.blob())
+  frame.src=url
+  await frame.decode()
+  if(loopKey===key){loopFrames[index]=frame;url=null}
+ }finally{
+  if(url)URL.revokeObjectURL(url)
+  loopLoading=false
+ }
+}
+function playSpinFrame(){
+ if(speed!==1||touches.size||spread!==Number(pressed(explodeBtn))){
+  if(loopKey)clearRevolution()
+  return false
+ }
+ const key=viewURL(false,0)
+ if(key!==loopKey){clearRevolution();loopKey=key}
+ const index=(Math.round((y+spinAngle)*15/Math.PI)%30+30)%30
+ if(!loopLoading){
+  let next=index
+  for(let i=0;i<30&&loopFrames[next];i++)next=(next+7)%30
+  if(!loopFrames[next])fillRevolution(key,next).catch(()=>{})
+ }
+ if(!loopFrames[index])return false
+ presentModel(loopFrames[index],id)
+ return true
+}
+
+const rateInput=document.getElementById('spinRate')
+const ratePanel=document.getElementById('speedPanel')
+const rateButton=document.getElementById('speedToggle')
+const rateBox=document.getElementById('speedControl')
+try{rateInput.value=localStorage.getItem('bbx.spin.rpm')||720}catch{}
+let currentRPM=Number(rateInput.value)
+function displayRate(){
+ const label=rateInput.value+' RPM'
+ rateButton.textContent=label
+ document.getElementById('rateText').textContent=label
+ rateInput.setAttribute('aria-valuetext',label)
+}
+displayRate()
+rateInput.oninput=displayRate
+rateInput.onchange=()=>{try{localStorage.setItem('bbx.spin.rpm',rateInput.value)}catch{}}
+function openRate(open){
+ ratePanel.inert=!open
+ rateButton.setAttribute('aria-expanded',String(open))
+}
+function showSpeed(on){
+ spinBtn.title=on?'Stop spin':'Start spin'
+ if(on){mobileTools(false);rateBox.hidden=false;softEntry(rateBox)}
+ openRate(on)
+ if(!on)rateBox.hidden=true
+}
+rateButton.onclick=()=>openRate(ratePanel.inert)
+document.addEventListener('pointerdown',e=>{
+ if(!rateBox.contains(e.target)&&!spinBtn.contains(e.target))openRate(false)
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!ratePanel.inert){openRate(false);rateButton.focus()}
+})
+
+const toolsToggle=document.getElementById('mobileView')
+function mobileTools(open){
+ document.body.classList.toggle('cameraOpen',open)
+ toolsToggle.setAttribute('aria-expanded',String(open))
+ if(open)openRate(false)
+}
+toolsToggle.onclick=()=>mobileTools(!document.body.classList.contains('cameraOpen'))
+function closeMobileSheet(){
+ if(!document.getElementById('savedPanel').hidden)panelOpen(false)
+ else setSheet(false)
+}
+document.getElementById('browseBeys').onclick=()=>{
+ switchTab('Game');setSheet(true)
+ requestAnimationFrame(reveal)
+}
+document.getElementById('sheetDone').onclick=closeMobileSheet
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&mobileLayout.matches&&!document.querySelector('dialog[open]')){
+  mobileTools(false);closeMobileSheet()
+ }
+})
+document.addEventListener('pointerdown',e=>{
+ if(!mobileLayout.matches)return
+ if(!e.target.closest('#mobileView,#viewTools'))mobileTools(false)
+})
+document.getElementById('focusMode').addEventListener('click',()=>mobileTools(false))
+
+// Keep at most two small renders in flight. Coalesce pointer samples per paint.
+const dragPreview=document.createElement('canvas')
+dragPreview.className='prior'
+dragPreview.style.pointerEvents='none'
+dragPreview.width=dragPreview.height=448
+const dragCanvas=dragPreview.getContext('2d')
+let dragGeneration=0,dragSerial=0,dragShown=0,dragRunning=0,dragFrame=0,dragDirty=false
+function queueDrag(){
+ dragDirty=true
+ if(!dragFrame&&dragRunning<2)dragFrame=requestAnimationFrame(renderDrag)
+}
+function renderDrag(){
+ dragFrame=0
+ if(!touches.size||!dragDirty)return
+ dragDirty=false
+ const generation=dragGeneration,serial=++dragSerial,source=id
+ const pic=new Image()
+ dragRunning++
+ pic.onload=pic.onerror=e=>{
+  dragRunning--
+  if(e.type==='load'&&generation===dragGeneration&&source===id&&serial>dragShown&&touches.size){
+   dragShown=serial
+   dragCanvas.clearRect(0,0,448,448)
+   dragCanvas.drawImage(pic,0,0,448,448)
+   if(!dragPreview.isConnected)model.after(dragPreview)
+   model.style.opacity='0'
+  }
+  if(dragDirty)queueDrag()
+ }
+ pic.src=viewURL()
+}
+function endDrag(){
+ dragGeneration++
+ dragDirty=false
+ draw()
+ pump()
+}
+
+
+function constrainDial(){
+ const scene=document.getElementById('scene').getBoundingClientRect()
+ const dock=document.getElementById('loadout').getBoundingClientRect()
+ const hint=document.getElementById('note').getBoundingClientRect()
+ const title=document.getElementById('specification').getBoundingClientRect()
+ const middle=scene.top+scene.height/2
+ const ceiling=document.body.classList.contains('expanded')?scene.top:title.bottom
+ const floor=document.body.classList.contains('expanded')?scene.bottom:(hint.height?Math.min(hint.top,dock.top):dock.top)
+ const diameter=2*Math.min(middle-ceiling-7,floor-middle-7,scene.width/2-75)
+ dialElement.style.setProperty('--available',Math.max(0,diameter)+'px')
+}
+const dialBounds=new ResizeObserver(constrainDial)
+for(const el of document.querySelectorAll('#scene,.caption,#loadout,#note'))dialBounds.observe(el)
+
+;(()=>{
+ const layer=document.getElementById('intro')
+ if(!layer||motion.matches){layer?.remove();return}
+ const mark=layer.querySelector('.introMark'),ring=layer.querySelector('.introDial')
+ const label=layer.querySelector('#bootMessage'),skip=layer.querySelector('button')
+ const timers=[]
+ let closed=false,ready=false,minTime=false
+ const later=(fn,ms)=>timers.push(setTimeout(fn,ms))
+ const animate=(node,frames,duration,delay=0)=>node?.animate(frames,{duration,delay,easing:ease,fill:'backwards'})
+ const sections=[...document.querySelectorAll('body>header,body>main,body>aside')]
+ sections.forEach(el=>el.inert=true)
+ layer.classList.add('running')
+ animate(mark,[{opacity:0,transform:'scale(.76) rotate(-12deg)'},{opacity:1,transform:'none'}],670)
+ animate(ring,[{opacity:0,transform:'scale(.78) rotate(-38deg)'},{opacity:1,transform:'none'}],800)
+ animate(layer.querySelector('.introText'),[{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],450)
+ function finish(quick=false){
+  if(closed)return
+  closed=true
+  timers.forEach(clearTimeout)
+  sections.forEach(el=>el.inert=false)
+  layer.style.pointerEvents='none'
+  document.removeEventListener('keydown',cancel)
+  if(quick){layer.animate([{opacity:1},{opacity:0}],{duration:165}).onfinish=()=>layer.remove();return}
+  const from=ring.getBoundingClientRect(),to=dialElement.getBoundingClientRect()
+  const dx=to.x+to.width/2-from.x-from.width/2,dy=to.y+to.height/2-from.y-from.height/2
+  animate(ring,[{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+to.width/from.width+') rotate(60deg)',opacity:0}],740)
+  mark.animate([{opacity:1,scale:1},{opacity:0,scale:.7}],{duration:340,fill:'forwards'})
+  layer.querySelector('.introText').animate([{opacity:1},{opacity:0,translate:'0 12px'}],{duration:260,fill:'forwards'})
+  animate(layer,[{opacity:1},{opacity:0}],520,165).onfinish=()=>layer.remove()
+  const enter=(selector,start,delay)=>animate(document.querySelector(selector),[{opacity:0,...start},{opacity:1,translate:'0 0',scale:1}],650,delay)
+  enter('#scene',{scale:.86},190)
+  enter('header',{translate:'0 -12px'},240)
+  enter('.caption',{translate:'0 14px'},310)
+  enter('aside',{translate:'25px 0'},350)
+  enter('.controls',{translate:'-15px 0'},400)
+  enter('.viewerActions',{translate:mobileLayout.matches?'0 14px':'15px 0'},400)
+  document.querySelectorAll('#loadout button').forEach((el,i)=>animate(el,[{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],500,430+i*45))
+ }
+ function cancel(e){if(e.key==='Escape')finish(true)}
+ skip.onclick=()=>finish(true)
+ document.addEventListener('keydown',cancel)
+ ;['Sorting Ratchets','Matching Bits','Assembling your Bey'].forEach((text,i)=>later(()=>{
+  label.animate([{opacity:1},{opacity:0,translate:'0 -4px'}],{duration:105}).onfinish=()=>{
+   if(closed)return
+   label.textContent=text
+   label.animate([{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:210})
+  }
+ },(i+1)*630))
+ model.addEventListener('load',()=>{ready=true;if(minTime)finish()},{once:true})
+ model.addEventListener('error',()=>finish(true),{once:true})
+ later(()=>{minTime=true;if(ready)finish()},2580)
+ later(()=>finish(true),7000)
+})()
+
+// Browser-rendered cursors keep the hotspot synchronized with pointer input.
+function studioCursor(shape,x,y){
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">'+
+ '<defs><filter id="glow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3.1"/></filter></defs>'+
+ '<g stroke-linejoin="round" stroke-linecap="round"><path d="'+shape+'" fill="#76afff" stroke="#76afff" stroke-width="3.8" opacity=".72" filter="url(#glow)"/>'+
+ '<path d="'+shape+'" fill="#10141c" stroke="#e4f0ff" stroke-width="1.45"/></g></svg>'
+ return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'") '+x+' '+y
+}
+const cursorStyles=document.documentElement.style
+cursorStyles.setProperty('--arrow',studioCursor('M12 13Q11.3 10.8 13.6 11.5L28.7 17.2Q31 18.3 28.7 19.7L22 22L19.7 28.6Q18.6 31 17.4 28.6Z',12,12))
+cursorStyles.setProperty('--point',studioCursor('M18 25V12a2 2 0 0 1 4 0v8a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v4q0 4-4 8H20l-8-10q-2-4 2-3Z',20,10))
+cursorStyles.setProperty('--open-hand',studioCursor('M16 24l-2-8q-.5-3.8 3-2.8l3 7-1-9q1-3.6 3.6-1l1.4 9.4 1-8.2q2-3 3.6.2L28 21l2.8-6q3.3-2 3.5 1.5L32 27q-.5 4-4 7H18l-8-10q-1.5-4 2.3-3Z',22,22))
+cursorStyles.setProperty('--closed-hand',studioCursor('M14 23v-5q.8-4 4.5-2.5V19v-4q2-4 5-1v5-4q3-3 5 1v4-2.5q3-2 4.5 1.5v6q0 4-4.5 8h-11l-6-8q-1-4 3-4Z',22,22))
+

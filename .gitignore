@@ -1,0 +1,14 @@
+.venv/
+lib/
+__pycache__/
+*.py[cod]
+*.log
+*.bundle
+.env*
+*.csv
+/combos.json
+/evo-data.json
+/evo-ui.js
+/evobattle.html
+/ui/*.source
+/ui/build.py
