@@ -14,7 +14,7 @@ theme.onclick=()=>{
  const day=document.documentElement.dataset.theme==='light'?1:0
  for(const img of document.querySelectorAll('img[data-url]')){
   img.dataset.url=img.dataset.url.replace(/day=[01]/,'day='+day)
-  if(img.closest('#list')&&img.complete){img.removeAttribute('src');observer.unobserve(img);observer.observe(img)}
+  if(img.closest('#list')&&img.complete){img.dataset.refresh='1';observer.unobserve(img);observer.observe(img)}
   else if(img.hasAttribute('src'))loadThumb(img)
  }
 }

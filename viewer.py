@@ -297,6 +297,8 @@ class Handler(BaseHTTPRequestHandler):
    elif u.path=='/preview':data=preview(q['id'][0],q.get('day')==['1']);mime='image/webp'
    elif u.path in ('/ui/studio.css','/ui/studio.js','/ui/catalog.js','/ui/controls.js'):
     data=Path(u.path[1:]).read_bytes();mime='text/css' if u.path.endswith('css') else 'text/javascript; charset=utf-8'
+   elif evo.re.fullmatch(r'/ui/bladers/charaNav[0-9]{2}[BC]?\.png',u.path):
+    data=Path(u.path[1:]).read_bytes();mime='image/png'
    elif u.path=='/ids':data=json.dumps(list(evo.files)).encode();mime='application/json'
    elif u.path=='/view':data=render(q['id'][0],*[float(q[i][0]) for i in 'xyz'],float(q.get('light',[1])[0]),float(q.get('clarity',[0])[0]),max(0,min(1,float(q.get('spread',[0])[0]))),'fast' in q,'png' in q,max(0,min(1,float(q.get('spin',[0])[0]))),q.get('day')==['1']);mime='image/png' if 'png' in q else 'image/webp'
    else:return self.send_error(404)

@@ -13,7 +13,8 @@ function pump(){
  while(queue.size){
   const el=queue.values().next().value
   queue.delete(el)
-  if(!el.isConnected||el.hasAttribute('src'))continue
+  if(!el.isConnected||(el.hasAttribute('src')&&!el.dataset.refresh))continue
+  delete el.dataset.refresh
   loadingThumb=true
   el.queued=true
   loadThumb(el)

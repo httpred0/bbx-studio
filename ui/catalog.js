@@ -1,4 +1,62 @@
 const bladeLines={"BD_01": "BX", "BD_02": "BX", "BD_03": "BX", "BD_04": "BX", "BD_33": "BX", "BD_13": "BX", "BD_14": "BX", "BD_15": "BX", "BD_16": "BX", "BD_19": "BX", "BD_20": "BX", "BD_21": "BX", "BD_30": "BX", "BD_23": "BX", "BD_24": "BX", "BD_26": "BX", "BD_27": "BX", "BD_05": "UX", "BD_06": "UX", "BD_07": "UX", "BD_18": "BX", "BD_28": "UX", "BD_08": "BX", "BD_22": "BX", "BD_09": "BX", "BD_32": "UX", "BD_11": "UX", "BD_10": "UX", "BD_12": "BX", "BD_25": "UX", "BD_37": "BX", "BD_31": "UX", "BD_38": "BX", "BD_17": "UX", "BD_39": "BX", "BD_29": "BX", "BD_45": "BX", "BD_49": "BX", "BD_46": "UX", "BD_47": "UX", "BD_48": "UX", "BD_50": "BX", "BD_51": "UX", "BD_52": "BX", "BD_53": "BX", "BD_54": "UX", "BD_55": "BX", "BD_57": "BX", "BD_59": "UX", "BD_60": "BX", "BD_61": "UX", "BD_63": "UX", "BD_62": "BX", "BD_64": "UX", "BD_65": "UX", "BD_56": "BX", "BD_58": "BX", "BD_66": "BX", "BD_34": "BX", "BD_41": "BX", "BD_36": "BX", "BD_35": "BX", "BD_40": "BX", "BD_42": "BX", "BD_43": "BX", "BD_44": "BX", "BD_67": "BX", "BD_68": "UX", "BD_69": "UX", "BD_70": "BX", "BD_71": "UX", "BD_72": "UX"}
+// Anime portraits from https://beyblade.takaratomy.co.jp/anime/character/
+const bladerByBlade=new Map()
+for(const [portrait,name,keys] of [
+ ['01C','Jaxon Cross','01 05 20 LC_Dran'],
+ ['02C','Robin Kazami','02 06 21 71 LC_Hells'],
+ ['03C','Multi Nana-iro','03 04 07 13 17'],
+ ['04','Meiko Myoden','14 54'],
+ ['06B','Titus Manju','15 11 LC_Leon'],
+ ['07','Jian Strong','19'],
+ ['08','Toguro Okunaga','16'],
+ ['09','Warden','24'],
+ ['10C','Blaze Fujiwara','23 10'],
+ ['11','Zonamos Nekoyama','27'],
+ ['12','Yuni Naniwa','26'],
+ ['14','Rex Jura','18'],
+ ['15','Quinn Manju','28'],
+ ['16','Sigrid Nana-iro','08'],
+ ['17','Ciel Kaminari','09'],
+ ['18B','Khrome Ryugu','22 33 46'],
+ ['19','Tenka Shiroboshi','31'],
+ ['20','Karura','38'],
+ ['21','Ginro','25'],
+ ['22','Omega Shiroboshi','32 LC_Pegasus']
+])for(const key of keys.split(' '))bladerByBlade.set(key.startsWith('LC_')?key:'BD_'+key,{portrait,name})
+function showBlader(key){
+ const row=document.getElementById('blader'),owner=bladerByBlade.get(key)
+ row.hidden=!key
+ if(!key)return
+ const photo=row.querySelector('img')
+ if(photo.parentElement===row){
+  const frame=document.createElement('div')
+  frame.className='portrait'
+  photo.replaceWith(frame)
+  frame.append(photo)
+ }
+ const frame=photo.parentElement
+ const name=owner?.name||'Unknown'
+ row.querySelector('span').textContent=name
+ row.title='Original Blader · '+name
+ frame.classList.toggle('unknown',!owner)
+ photo.hidden=!owner
+ if(!owner)return
+ if(photo.dataset.id===owner.portrait&&photo.naturalWidth)return
+ photo.dataset.id=owner.portrait
+ const local=document.getElementById('localPortraits')
+ photo.onerror=()=>{photo.hidden=true;frame.classList.add('unknown')}
+ photo.onload=()=>{
+  // Extend only the outermost background pixels, keeping the face at its native aspect ratio.
+  const strip=document.createElement('canvas')
+  strip.width=2;strip.height=photo.naturalHeight
+  const ctx=strip.getContext('2d')
+  for(let side=0;side<2;side++){
+   ctx.drawImage(photo,side*(photo.naturalWidth-1),0,1,strip.height,side,0,1,strip.height)
+  }
+  frame.style.setProperty('--edges','url('+strip.toDataURL()+')')
+ }
+ photo.src=local?'data:image/png;base64,'+JSON.parse(local.textContent)[owner.portrait]:'/ui/bladers/charaNav'+owner.portrait+'.png'
+}
 const queryParams=new URLSearchParams(location.search)
 let line=['BX','UX','CX'].includes(queryParams.get('line'))?queryParams.get('line'):'All'
 const seriesBar=document.querySelector('.series')
@@ -99,9 +157,11 @@ function show(){
  explodeBtn.disabled=!!single||combo.length<2
  if(explodeBtn.disabled){spread=0;explodeBtn.setAttribute('aria-pressed','false')}
  const previous=id;id=(single?[selected]:combo).map(k=>'E:'+k).join('~')
+ showBlader(single||editing||changed?null:base(combo[0]))
  titleId.textContent=single?nameOf(selected):title(combo)
  document.getElementById('specification').textContent=single?types[type(selected)]:spec(combo)
  document.getElementById('family').textContent=bladeLines[base(combo[0])]||'CX'
+ document.getElementById('identity').dataset.type=bitType(combo)
  document.getElementById('identity').textContent=[bitType(combo),(editing||changed)?'Custom':''].filter(Boolean).join(' · ')
  renderLoadout(selected);saveBuild.querySelector('span').textContent='Save'
  ref.textContent=single?nameOf(selected):combo.map(nameOf).join(' / ')
