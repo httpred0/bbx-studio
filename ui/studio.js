@@ -75,6 +75,13 @@ function softEntry(el){
 }
 let shown='',camFrame,zoomTarget=0
 const dialElement=document.querySelector('.dial')
+// Compensate for the heavier silhouette above the Bit in the assembled view.
+const dialSize=new ResizeObserver(()=>{
+ const offset=Math.min(12,dialElement.getBoundingClientRect().width*.023)
+ dialElement.parentElement.style.setProperty('--optical-offset',offset+'px')
+})
+dialSize.observe(dialElement)
+
 const sample=document.createElement('canvas')
 sample.width=sample.height=96
 const pixels=sample.getContext('2d',{willReadFrequently:true})

@@ -157,6 +157,7 @@ function show(){
  explodeBtn.disabled=!!single||combo.length<2
  if(explodeBtn.disabled){spread=0;explodeBtn.setAttribute('aria-pressed','false')}
  const previous=id;id=(single?[selected]:combo).map(k=>'E:'+k).join('~')
+ dialElement.parentElement.classList.toggle('isolated',!!single)
  showBlader(single||editing||changed?null:base(combo[0]))
  titleId.textContent=single?nameOf(selected):title(combo)
  document.getElementById('specification').textContent=single?types[type(selected)]:spec(combo)
