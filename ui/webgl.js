@@ -15,7 +15,30 @@ const webRenderer=(()=>{
  precision highp int;
 in vec3 n; in vec2 u; out vec4 frag; uniform vec3 tint,capTint; uniform bool isEvo,daylight; uniform sampler2D tex; uniform int mode; uniform float opacity,light,clarity;
 void main(){vec3 N=normalize(n);vec4 t=texture(tex,mode==2?vec2(-N.x,N.y)*.48+.5:u);
-float alpha=opacity*(mode==1?t.a:1.0); if(alpha<=0.)discard;
+// G3497 uses the same UV artwork as the red Bison, with a brown head and orange rim.
+if(mode==3){
+ vec3 ink=t.rgb;
+ if(ink.r>.7 && ink.g<.24) t.rgb=vec3(.94,.40,.075);
+ else if(ink.r>ink.g*2. && ink.g>.045 && abs(ink.g-ink.b)<.06)
+  t.rgb=ink.r*vec3(.69,.46,.29);
+ else if(ink.r>.65 && ink.g>.46 && ink.r-ink.b>.15)
+  t.rgb=vec3(.52,.36,.205);
+}
+// Dranzer shares one printed mesh. Replace only the blue sticker backing.
+if(mode>=4 && mode<=6){
+ float blue=smoothstep(.08,.48,t.b-max(t.r,t.g));
+ vec3 backing=mode==4?vec3(.075,.095,.135):mode==5?vec3(.84,.14,.055):vec3(.0,.64,.60);
+ t.rgb=mix(t.rgb,backing,blue);
+
+}
+// Limited editions use the same outlines with different printed inks.
+if(mode==7 && t.b>t.r+.08)t.rgb=mix(vec3(.10,.18,.39),vec3(.78,.93,.18),smoothstep(.25,.72,t.g));
+if(mode==8 && t.r>t.b+.09)t.rgb=vec3(.21,.43,.71)*t.r;
+if(mode>=9 && mode<=11){
+ vec3 metal=mode==9?vec3(.69,.45,.30):mode==10?vec3(.78,.78,.81):vec3(.98,.77,.19);
+ t.rgb=metal*max(max(t.r,t.g),t.b);
+}
+float alpha=opacity*((mode==1||mode>=3)?t.a:1.0); if(alpha<=0.)discard;
 float l=max(dot(N,normalize(vec3(.4,.7,-.55))),0.);
 vec3 c=mode==2?t.rgb*.83+tint*.55:t.rgb*tint;
 float edge=pow(1.-abs(N.z),3.);
@@ -44,7 +67,7 @@ if(isEvo){
  float spec=pow(l,32.)+.38*pow(soft,36.);
  float lum=.66+.49*l+.28*soft;
  float spread=max(tint.r,max(tint.g,tint.b))-min(tint.r,min(tint.g,tint.b));
- if(mode==1)lit=t.rgb*(.88+.18*l+.08*soft);
+ if(mode==1||mode>=3)lit=t.rgb*(.88+.18*l+.08*soft);
  else if(mode==2 && opacity>=1. && spread<.065)
   lit=reflection*(.92+.21*l)+paint*.68+.082*soft+.19*spec+.025;
  else if(opacity>.32){
@@ -77,7 +100,11 @@ if(daylight){
  vec3 excess=max(base-.72,vec3(0.));
  lit=min(base,vec3(.72))+excess/(1.+3.6*excess);
 }
-if(opacity<1.) alpha=mix(alpha,1.,clarity);
+// Clear chip windows must keep the printed emblem visible even at 100%.
+if(opacity<1.){
+ float target=opacity<=.32?min(.38,alpha+.16):1.;
+ alpha=mix(alpha,max(alpha,target),clarity);
+}
 frag=vec4(lit,min(alpha,1.));}
  `
  function device(canvas){

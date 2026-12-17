@@ -7,7 +7,7 @@ const retail=(()=>{
   for(const [color,releases] of Object.entries(colors)){
    const key=part+'_real_'+color.replaceAll(/[- ]/g,'')
    const hex=finishProfiles[key]?.swatch||palette[color]
-   entries.set(key,{part,color,releases,hex,key,rgb:hex.match(/../g).map(v=>parseInt(v,16)/255)})
+   entries.set(key,{part,color:finishProfiles[key]?.displayColor||color,releases,hex,key,rgb:hex.match(/../g).map(v=>parseInt(v,16)/255)})
   }
  }
  // Color the selected material before lighting. Preserve printed chips, metal,
@@ -40,6 +40,11 @@ const retail=(()=>{
  // UVs, transparency and specular response of each material.
  function fromPhoto([nodes,draws],profile){
   return [nodes,draws.map((draw,index)=>{
+   if(draw[3]===1&&profile.decal){
+    const printed=draw.slice()
+    printed[3]=({G3497:3,DranzerBlack:4,DranzerRed:5,DranzerTeal:6,NavyWing:7,BlueScythe:8,PrizeBronze:9,PrizeSilver:10,PrizeGold:11})[profile.decal]??1
+    return printed
+   }
    const hex=profile.slots[index]
    if(!hex)return draw
    const rgb=hex.match(/../g).map(channel=>parseInt(channel,16)/255)

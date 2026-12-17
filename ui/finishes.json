@@ -761,13 +761,17 @@
  "BD_72_real_Orange": {
   "source": "HB-G3497",
   "view": "part",
-  "swatch": "ef721e",
+  "swatch": "ff7b21",
   "slots": {
-   "0": "e05902",
-   "1": "ef7611",
-   "7": "dd6c0c",
-   "8": "dd6c0c"
-  }
+   "0": "66ccef",
+   "1": "ac5e32",
+   "2": "ce793f",
+   "4": "66ccef",
+   "5": "ff7b21",
+   "8": "66ccef"
+  },
+  "model": "BD_72_02_0",
+  "decal": "G3497"
  },
  "AB_S_real_Orange": {
   "source": "SR-PRD-939634-01",
@@ -2527,7 +2531,15 @@
    "1": "7dd828"
   }
  },
- "BT_FB_real_Brown": {},
+ "BT_FB_real_Brown": {
+  "source": "HB-G3497",
+  "view": "part",
+  "swatch": "893521",
+  "slots": {
+   "0": "893521",
+   "1": "893521"
+  }
+ },
  "BT_FB_real_Teal": {
   "source": "HB-G4569",
   "view": "part",

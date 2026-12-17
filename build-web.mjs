@@ -120,6 +120,29 @@ if(!original){
   }
 }
 if(!original){
+  // Package-specific finishes apply after resolving the base stock variants.
+  const editions=JSON.parse(await readFile('ui/edition-finishes.json','utf8'))
+  for(const {product,blade,key,variant,...finish} of editions){
+    const matches=data.sets.filter(([,id,parts])=>data.products[id].includes(product)
+      && parts[0].startsWith(blade+'_real_') && parts.includes(key))
+    if(matches.length!==1)throw Error('Ambiguous edition '+product+' / '+key)
+    const [,id,combo]=matches[0]
+    const part=key.split('_real_')[0]
+    let target=key
+    if(variant){
+      target=colorKey(part,variant)
+      if(data.ids.includes(target))throw Error('Duplicate finish '+target)
+      const originalColor=Object.keys(colors[part]).find(c=>colorKey(part,c)===key)
+      const products=data.products[id]
+      const remaining=colors[part][originalColor].filter(code=>!products.includes(code))
+      if(!remaining.length&&!data.sets.some(s=>s!==matches[0]&&s[2].includes(key)))throw Error('Unused finish '+key)
+      colors[part][originalColor]=remaining
+      colors[part][variant]=products.slice()
+      data.ids.push(target)
+      combo[combo.indexOf(key)]=target
+    }
+    finishes[target]={...finish,view:data.partPhotos[target]?'part':'assembly'}
+  }
   const unique=(values,label)=>{
     if(new Set(values).size!==values.length)throw Error('Duplicate '+label)
   }
@@ -150,5 +173,5 @@ const html=(await readFile('index.html','utf8'))
   .replace(/<script type="application\/json" id="localPortraits">.*?<\/script>/,'')
   .replace(/<img id="model"[^>]*>/,'<canvas id="model" src="webgl" width="960" height="960" aria-label="3D Beyblade"></canvas>')
   .replace('<script src="/ui/studio.js">','<script src="/ui/retail.js"></script><script src="/ui/webgl.js"></script><script src="/ui/studio.js">')
-await writeFile(output+'/index.html',html.replace(/(src="\/ui\/(?:catalog|retail)\.js)"/g,'$1?v=physical4"'))
+await writeFile(output+'/index.html',html.replace(/(src="\/ui\/(?:catalog|retail|webgl)\.js)"/g,'$1?v=physical7"'))
 console.log('Ready:',Object.keys(parts).length,'parts and variants,',files.size,'shared assets')

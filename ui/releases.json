@@ -879,8 +879,8 @@
   ],
   "parts": [
    "BD_15_real_Yellow",
-   "RA_260_real_Black",
-   "BT_N_real_Black"
+   "RA_080_real_Green",
+   "BT_E_real_Yellow"
   ]
  },
  {
@@ -996,16 +996,7 @@
  },
  {
   "products": [
-   "TT UX-12-5"
-  ],
-  "parts": [
-   "BD_30_real_Black",
-   "RA_380_real_Blue",
-   "BT_F_real_White"
-  ]
- },
- {
-  "products": [
+   "TT UX-12-5",
    "Hasbro G2740"
   ],
   "parts": [
@@ -1316,8 +1307,8 @@
   ],
   "parts": [
    "BD_28_real_Blue",
-   "RA_080_real_Green",
-   "BT_E_real_Yellow"
+   "RA_380_real_Blue",
+   "BT_F_real_White"
   ]
  },
  {
@@ -2547,6 +2538,15 @@
    "AB_B_real_Purple",
    "RA_260_real_Purple",
    "BT_HN_real_Navy"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G3497"
+  ],
+  "parts": [
+   "BD_72_real_Orange",
+   "BT_FB_real_Brown"
   ]
  }
 ]

@@ -1,0 +1,1026 @@
+[
+ {
+  "product": "TT App (Sept 9 2023 - Aug 16 2024)",
+  "blade": "BD_33",
+  "key": "RA_460_real_Blue",
+  "model": "RA_460_00_0",
+  "slots": {
+   "1": "41348c",
+   "5": "e12c44"
+  },
+  "source": "SR-PRD-910510-00",
+  "variant": "Violet Red",
+  "swatch": "41348c",
+  "core": "e12c44"
+ },
+ {
+  "product": "TT App (Sept 9 2023 - Aug 16 2024)",
+  "blade": "BD_33",
+  "key": "BT_F_real_Blue",
+  "model": "BT_F_00_0",
+  "slots": {
+   "0": "dc2342",
+   "1": "5041ab"
+  },
+  "source": "SR-PRD-910510-00",
+  "variant": "Violet Red",
+  "swatch": "dc2342"
+ },
+ {
+  "product": "TT UX-01",
+  "blade": "BD_05",
+  "key": "BD_05_real_Blue",
+  "model": "BD_05_00_0",
+  "slots": {
+   "1": "028ac4",
+   "2": "19377d"
+  },
+  "source": "SR-PRD-914471-00",
+  "swatch": "028ac4"
+ },
+ {
+  "product": "TT App (July 30 2024 - July31 2025)",
+  "blade": "BD_32",
+  "key": "BD_32_real_Teal",
+  "model": "BD_32_00_0",
+  "slots": {
+   "2": "038fab",
+   "3": "00717e",
+   "4": "143582"
+  },
+  "source": "SR-PRD-941569-00",
+  "swatch": "038fab"
+ },
+ {
+  "product": "TT CX-01",
+  "blade": "LC_Dran",
+  "key": "MB_Brave_real_Blue",
+  "model": "MB_Brave_00_0",
+  "slots": {
+   "3": "1379c2"
+  },
+  "source": "SR-PRD-939597-00",
+  "swatch": "1379c2"
+ },
+ {
+  "product": "TT CX-01",
+  "blade": "LC_Dran",
+  "key": "AB_S_real_Blue",
+  "model": "AB_S_00_0",
+  "slots": {
+   "0": "153779"
+  },
+  "source": "SR-PRD-939597-00",
+  "variant": "Navy Blue",
+  "swatch": "153779"
+ },
+ {
+  "product": "TT CX-06-1 (Prize)",
+  "blade": "LC_Fox",
+  "key": "MB_Brush_real_White",
+  "model": "MB_Brush_00_0",
+  "slots": {
+   "2": "e4e1eb",
+   "3": "e73726"
+  },
+  "source": "SR-PRD-956969-01",
+  "swatch": "e4e1eb"
+ },
+ {
+  "product": "TT CX-06-1 (Prize)",
+  "blade": "LC_Fox",
+  "key": "BT_GR_real_Lavender",
+  "model": "BT_GR_00_0",
+  "slots": {
+   "0": "805096",
+   "1": "805096"
+  },
+  "source": "SR-PRD-956969-01",
+  "swatch": "805096"
+ },
+ {
+  "product": "TT CX-08-1 (Prize)",
+  "blade": "LC_Cerberus",
+  "key": "AB_W_real_Black",
+  "model": "AB_W_00_0",
+  "slots": {
+   "0": "19191d"
+  },
+  "source": "SR-PRD-956983-01",
+  "swatch": "19191d"
+ },
+ {
+  "product": "TT App (July 2025 - )",
+  "blade": "LC_Valkyrie",
+  "key": "BT_V_real_Blue",
+  "model": "BT_V_02_1",
+  "slots": {
+   "0": "1585d1",
+   "1": "edc237"
+  },
+  "source": "SR-PRD-954316-00",
+  "variant": "Sky Blue Gold",
+  "swatch": "1585d1"
+ },
+ {
+  "product": "TT July 2025 Corocoro 100 Lottery",
+  "blade": "LC_Dran",
+  "key": "MB_Arc_real_Blue",
+  "model": "MB_Arc_03_1",
+  "slots": {
+   "0": "d0cdee",
+   "2": "1958bd"
+  },
+  "source": "SR-PRD-993872-00",
+  "variant": "Metal Blue",
+  "swatch": "1958bd"
+ },
+ {
+  "product": "TT July 2025 Corocoro 100 Lottery",
+  "blade": "LC_Dran",
+  "key": "RA_270_real_Yellow",
+  "model": "RA_270_03_1",
+  "slots": {
+   "0": "d6dc27",
+   "5": "68cde6"
+  },
+  "source": "SR-PRD-993872-00",
+  "swatch": "d6dc27",
+  "core": "68cde6"
+ },
+ {
+  "product": "TT July 2025 Corocoro 100 Lottery",
+  "blade": "LC_Dran",
+  "key": "BT_K_real_Blue",
+  "model": "BT_K_03_0",
+  "slots": {
+   "0": "77d4f1",
+   "1": "195ea0"
+  },
+  "source": "SR-PRD-993872-00",
+  "swatch": "77d4f1"
+ },
+ {
+  "product": "TT June 2025 Corocoro Mail-In",
+  "blade": "BD_57",
+  "key": "RA_570_real_Purple",
+  "model": "RA_570_00_1",
+  "slots": {
+   "0": "c8afe2",
+   "5": "ede8ef"
+  },
+  "source": "SR-PRD-993766-00",
+  "swatch": "c8afe2",
+  "core": "ede8ef"
+ },
+ {
+  "product": "TT DMM Lottery 2025 A Prize",
+  "blade": "BD_61",
+  "key": "RA_280_real_Purple",
+  "model": "RA_280_00_1",
+  "slots": {
+   "0": "563567",
+   "4": "17171e"
+  },
+  "source": "SR-PRD-993636-00",
+  "swatch": "563567",
+  "core": "17171e"
+ },
+ {
+  "product": "TT DMM Lottery 2025 Last Chance Prize",
+  "blade": "BD_61",
+  "key": "RA_280_real_Clear",
+  "model": "RA_280_03_0",
+  "slots": {
+   "4": "9993a1",
+   "5": "191923"
+  },
+  "source": "SR-PRD-993643-00",
+  "swatch": "9993a1",
+  "core": "191923"
+ },
+ {
+  "product": "TT BX-00 (Spriggan)",
+  "blade": "BD_66",
+  "key": "BD_66_real_Red",
+  "model": "BD_66_00_0",
+  "slots": {
+   "0": "82192a",
+   "3": "84232a",
+   "4": "b3252b",
+   "9": "75302a",
+   "11": "a02025"
+  },
+  "source": "SR-PRD-997351-00",
+  "swatch": "82192a"
+ },
+ {
+  "product": "TT BX-00 (25th Anniversary Set)/BX-00",
+  "blade": "BD_43",
+  "key": "BD_43_real_Blue",
+  "model": "BD_43_00_0",
+  "slots": {
+   "1": "164caa",
+   "3": "18479b"
+  },
+  "source": "SR-PRD-946816-02",
+  "swatch": "164caa"
+ },
+ {
+  "product": "TT BX-00 (25th Anniversary Set)",
+  "blade": "BD_44",
+  "key": "BD_44_real_Blue",
+  "model": "BD_44_00_0",
+  "slots": {
+   "1": "28459b",
+   "7": "26408c"
+  },
+  "source": "SR-PRD-946816-03",
+  "swatch": "28459b"
+ },
+ {
+  "product": "TT BX-00 (25th Anniversary Set)",
+  "blade": "BD_44",
+  "key": "RA_260_real_Blue",
+  "model": "RA_260_00_0",
+  "slots": {
+   "1": "4d8cdb",
+   "2": "8fceee"
+  },
+  "source": "SR-PRD-946816-03",
+  "variant": "Light Blue",
+  "swatch": "4d8cdb",
+  "core": "8fceee"
+ },
+ {
+  "product": "TT BX-00 (25th Anniversary Set)",
+  "blade": "BD_44",
+  "key": "BT_RA_real_Black",
+  "model": "BT_RA_00_3",
+  "slots": {
+   "0": "6aace4",
+   "1": "283247",
+   "2": "26334c"
+  },
+  "source": "SR-PRD-946816-03",
+  "swatch": "6aace4"
+ },
+ {
+  "product": "TT CX-14",
+  "blade": "LC_Knight",
+  "key": "RA_870_real_Green",
+  "model": "RA_870_00_0",
+  "slots": {
+   "0": "10a483",
+   "4": "a8d722"
+  },
+  "source": "SR-PRD-097266-00",
+  "swatch": "a8d722",
+  "core": "10a483",
+  "displayColor": "Lime / Teal"
+ },
+ {
+  "product": "TT UX-20",
+  "blade": "BD_69",
+  "key": "BD_69_real_White",
+  "model": "BD_69_00_0",
+  "slots": {
+   "10": "bd812d"
+  },
+  "source": "SR-PRD-096139-00",
+  "swatch": "bd812d"
+ },
+ {
+  "product": "TT DMM Lottery 2026 A Prize",
+  "blade": "BD_72",
+  "key": "BD_72_real_Teal",
+  "model": "BD_72_00_0",
+  "slots": {
+   "0": "cc6533",
+   "1": "208887",
+   "7": "cc6533",
+   "8": "cc6533"
+  },
+  "source": "SR-PRD-065180-00",
+  "swatch": "cc6533"
+ },
+ {
+  "product": "TT DMM Lottery 2026 A Prize",
+  "blade": "BD_72",
+  "key": "BT_DB_real_Blue",
+  "model": "BT_DB_00_2",
+  "slots": {
+   "0": "264bb3",
+   "1": "26252d"
+  },
+  "source": "SR-PRD-065180-00",
+  "swatch": "264bb3"
+ },
+ {
+  "product": "TT DMM Lottery 2026 Last Chance Prize",
+  "blade": "BD_72",
+  "key": "BT_DB_real_Teal",
+  "model": "BT_DB_03_3",
+  "slots": {
+   "0": "00afa3",
+   "1": "c7e41a"
+  },
+  "source": "SR-PRD-065173-00",
+  "swatch": "00afa3"
+ },
+ {
+  "product": "TT CX-05-2 (Prize)",
+  "blade": "LC_Rino",
+  "key": "AB_C_real_Purple",
+  "model": "AB_C_00_0",
+  "slots": {
+   "0": "754190"
+  },
+  "source": "SR-PRD-939627-02",
+  "swatch": "754190"
+ },
+ {
+  "product": "TT CX-05-2 (Prize)",
+  "blade": "LC_Rino",
+  "key": "RA_455_real_Grey",
+  "model": "RA_455_00_0",
+  "slots": {
+   "1": "b69abc"
+  },
+  "source": "SR-PRD-939627-02",
+  "swatch": "b69abc",
+  "core": "b69abc",
+  "displayColor": "Smoky Lavender"
+ },
+ {
+  "product": "TT UX-18-4",
+  "blade": "LC_Sol",
+  "key": "RA_970_real_White",
+  "model": "RA_970_00_0",
+  "slots": {
+   "0": "ffb8da",
+   "5": "f34a9d"
+  },
+  "source": "SR-PRD-097167-04",
+  "swatch": "f34a9d",
+  "core": "ffb8da",
+  "displayColor": "Pink / White"
+ },
+ {
+  "product": "TT UX-18-4",
+  "blade": "LC_Sol",
+  "key": "MB_Brave_real_Clear",
+  "model": "MB_Brave_00_0",
+  "slots": {
+   "1": "9da4ad",
+   "3": "ee388f"
+  },
+  "source": "SR-PRD-097167-04",
+  "swatch": "9da4ad"
+ },
+ {
+  "product": "Hasbro G2748",
+  "blade": "LC_Leon",
+  "key": "MB_Fang_real_Yellow",
+  "model": "MB_Fang_04_0",
+  "slots": {
+   "0": "ab732d",
+   "2": "a2a0a1"
+  },
+  "source": "HB-G2748",
+  "swatch": "ab732d",
+  "displayColor": "Silver / Bronze"
+ },
+ {
+  "product": "Hasbro G2748",
+  "blade": "LC_Leon",
+  "key": "AB_T_real_Black",
+  "model": "AB_T_00_0",
+  "slots": {
+   "0": "191919",
+   "1": "191919"
+  },
+  "source": "HB-G2748",
+  "swatch": "191919"
+ },
+ {
+  "product": "Hasbro G2748",
+  "blade": "LC_Leon",
+  "key": "RA_460_real_Black",
+  "model": "RA_460_01_2",
+  "slots": {
+   "3": "afb0bb",
+   "4": "1b1b20"
+  },
+  "source": "HB-G2748",
+  "swatch": "1b1b20",
+  "core": "afb0bb"
+ },
+ {
+  "product": "Hasbro G2748",
+  "blade": "LC_Leon",
+  "key": "BT_U_real_Purple",
+  "model": "BT_U_00_0",
+  "slots": {
+   "0": "30204c",
+   "1": "31204e"
+  },
+  "source": "HB-G2748",
+  "swatch": "30204c"
+ },
+ {
+  "product": "Hasbro G1682",
+  "blade": "LC_Hornet",
+  "key": "MB_Fort_real_Yellow",
+  "model": "MB_Fort_00_0",
+  "slots": {
+   "0": "93979a",
+   "2": "ffbe18"
+  },
+  "source": "HB-G1682",
+  "variant": "Silver Yellow",
+  "swatch": "93979a"
+ },
+ {
+  "product": "Hasbro G1682",
+  "blade": "LC_Hornet",
+  "key": "AB_R_real_Blue",
+  "model": "AB_R_00_0",
+  "slots": {
+   "0": "183966"
+  },
+  "source": "HB-G1682",
+  "swatch": "183966"
+ },
+ {
+  "product": "Hasbro G1682",
+  "blade": "LC_Hornet",
+  "key": "RA_760_real_Yellow",
+  "model": "RA_760_00_0",
+  "slots": {
+   "4": "f5a324",
+   "5": "bbd727"
+  },
+  "source": "HB-G1682",
+  "swatch": "bbd727",
+  "core": "f5a324"
+ },
+ {
+  "product": "Hasbro G1683",
+  "blade": "LC_Kraken",
+  "key": "MB_Wriggle_real_Blue",
+  "model": "MB_Wriggle_00_0",
+  "slots": {
+   "0": "058dc1",
+   "2": "899399"
+  },
+  "source": "HB-G1683",
+  "swatch": "058dc1"
+ },
+ {
+  "product": "TT BX-48-2",
+  "blade": "BD_14",
+  "key": "BD_14_real_Blue",
+  "model": "BD_14_03_0",
+  "slots": {
+   "1": "017f9e",
+   "4": "0871a3"
+  },
+  "source": "SR-PRD-096092-02",
+  "variant": "Aqua Blue",
+  "swatch": "017f9e"
+ },
+ {
+  "product": "TT Tatsuya Kitani Pre Order Feb 3 - Feb 14 2025 & March 21 - April 30 2025",
+  "blade": "BD_23",
+  "key": "BD_23_real_Black",
+  "model": "BD_23_00_0",
+  "slots": {
+   "3": "971d19",
+   "4": "25262d"
+  },
+  "source": "SR-PRD-982128-00",
+  "swatch": "25262d"
+ },
+ {
+  "product": "TT Blue FC Barcelona Ver.",
+  "blade": "BD_05",
+  "key": "BD_05_real_Blue",
+  "model": "BD_05_00_0",
+  "slots": {
+   "1": "b32639",
+   "2": "9d1a2a",
+   "4": "203f96"
+  },
+  "source": "SR-PRD-952312-00",
+  "variant": "Barcelona Blue",
+  "swatch": "203f96"
+ },
+ {
+  "product": "TT Blue FC Barcelona Ver.",
+  "blade": "BD_05",
+  "key": "RA_160_real_Red",
+  "model": "RA_160_03_0",
+  "slots": {
+   "0": "9a243b",
+   "4": "304997"
+  },
+  "source": "SR-PRD-952312-00",
+  "swatch": "9a243b",
+  "core": "304997"
+ },
+ {
+  "product": "TT Bey Kick-Off Set FC Barcelona Ver",
+  "blade": "BD_06",
+  "key": "BD_06_real_Red",
+  "model": "BD_06_00_0",
+  "slots": {
+   "0": "b91b32",
+   "2": "243786",
+   "3": "233b91"
+  },
+  "source": "SR-PRD-952329-00",
+  "variant": "Barcelona Red",
+  "swatch": "b91b32"
+ },
+ {
+  "product": "TT Bey Kick-Off Set FC Barcelona Ver",
+  "blade": "BD_06",
+  "key": "RA_370_real_Blue",
+  "model": "RA_370_00_1",
+  "slots": {
+   "1": "b72838",
+   "2": "343490"
+  },
+  "source": "SR-PRD-952329-00",
+  "variant": "Barcelona Blue",
+  "swatch": "343490",
+  "core": "b72838"
+ },
+ {
+  "product": "TT Tokyo Toy Show 2024",
+  "blade": "BD_22",
+  "key": "RA_260_real_Red",
+  "model": "RA_260_03_0",
+  "slots": {
+   "0": "303038",
+   "2": "cc3727"
+  },
+  "source": "SR-PRD-941576-00",
+  "swatch": "cc3727",
+  "core": "303038"
+ },
+ {
+  "product": "TT Tokyo Toy Show 2024",
+  "blade": "BD_22",
+  "key": "BT_C_real_Black",
+  "model": "BT_C_00_0",
+  "slots": {
+   "0": "ed2044",
+   "1": "181922"
+  },
+  "source": "SR-PRD-941576-00",
+  "variant": "Black Red",
+  "swatch": "ed2044"
+ },
+ {
+  "product": "TT CX-05-5",
+  "blade": "BD_10",
+  "key": "RA_470_real_Blue",
+  "model": "RA_470_00_0",
+  "slots": {
+   "0": "203955",
+   "5": "333e49"
+  },
+  "source": "SR-PRD-939627-05",
+  "swatch": "203955",
+  "core": "333e49"
+ },
+ {
+  "product": "TT Fishing Spirits Collab",
+  "blade": "BD_12",
+  "key": "BD_12_real_Blue",
+  "model": "BD_12_02_1",
+  "slots": {
+   "1": "1889d3",
+   "2": "ff9d17",
+   "3": "2472b0"
+  },
+  "source": "SR-PRD-085690-00",
+  "swatch": "1889d3"
+ },
+ {
+  "product": "TT Fishing Spirits Collab",
+  "blade": "BD_12",
+  "key": "BT_GF_real_Blue",
+  "model": "BT_GF_00_2",
+  "slots": {
+   "0": "414099",
+   "1": "dab853"
+  },
+  "source": "SR-PRD-085690-00",
+  "variant": "Indigo Gold",
+  "swatch": "414099"
+ },
+ {
+  "product": "TT BX-00 (25th Anniversary Set)/BX-00",
+  "blade": "BD_42",
+  "key": "RA_460_real_White",
+  "model": "RA_460_00_0",
+  "slots": {
+   "1": "e7e4d6",
+   "5": "eae8dc"
+  },
+  "source": "SR-PRD-946816-01",
+  "variant": "Ivory",
+  "swatch": "e7e4d6",
+  "core": "eae8dc"
+ },
+ {
+  "product": "TT J League Collab",
+  "blade": "BD_22",
+  "key": "BT_F_real_White",
+  "model": "BT_F_01_5",
+  "slots": {
+   "0": "1c1918",
+   "1": "e8e5df"
+  },
+  "source": "SR-PRD-098843-00",
+  "variant": "White Black",
+  "swatch": "1c1918"
+ },
+ {
+  "product": "TT UX-21",
+  "blade": "BD_25",
+  "key": "RA_970_real_Blue",
+  "model": "RA_970_00_0",
+  "slots": {
+   "0": "52267f",
+   "5": "058199"
+  },
+  "source": "SR-PRD-085546-02",
+  "swatch": "058199",
+  "core": "52267f"
+ },
+ {
+  "product": "Hasbro G1684",
+  "blade": "LC_Bucks",
+  "key": "MB_Antlers_real_Pink",
+  "model": "MB_Antlers_00_0",
+  "slots": {
+   "0": "d42590",
+   "2": "969799",
+   "3": "242231"
+  },
+  "source": "HB-G1684",
+  "swatch": "d42590",
+  "displayColor": "Silver / Pink"
+ },
+ {
+  "product": "Hasbro F9584",
+  "blade": "BD_34",
+  "key": "BD_34_real_Red",
+  "slots": {
+   "0": "dc311c",
+   "2": "dc311c",
+   "4": "dc311c"
+  },
+  "source": "HB-F9584",
+  "swatch": "dc311c",
+  "decal": "DranzerRed"
+ },
+ {
+  "product": "Hasbro F9584",
+  "blade": "BD_34",
+  "key": "RA_380_real_Red",
+  "slots": {
+   "0": "f93e10",
+   "5": "f93e10"
+  },
+  "model": "RA_380_00_0",
+  "source": "HB-F9584",
+  "swatch": "f93e10",
+  "core": "f93e10"
+ },
+ {
+  "product": "Hasbro F9585",
+  "blade": "BD_34",
+  "key": "BD_34_real_Teal",
+  "slots": {
+   "0": "04ab9b",
+   "2": "04ab9b",
+   "4": "04ab9b"
+  },
+  "source": "HB-F9585",
+  "swatch": "04ab9b",
+  "decal": "DranzerTeal"
+ },
+ {
+  "product": "TT Beyblade Bar then App (TBD)",
+  "blade": "BD_34",
+  "key": "BD_34_real_Black",
+  "slots": {
+   "0": "202735",
+   "2": "202735",
+   "4": "202735"
+  },
+  "source": "SR-PRD-947110-00",
+  "swatch": "202735",
+  "decal": "DranzerBlack"
+ },
+ {
+  "product": "TT Beyblade Bar then App (TBD)",
+  "blade": "BD_34",
+  "key": "RA_380_real_Black",
+  "slots": {
+   "0": "233c49",
+   "5": "233c49"
+  },
+  "model": "RA_380_00_0",
+  "source": "SR-PRD-947110-00",
+  "swatch": "233c49",
+  "core": "233c49",
+  "variant": "Smoke Blue"
+ },
+ {
+  "product": "TT Oct 2024 Corocoro Mail-in",
+  "blade": "BD_23",
+  "key": "BD_23_real_Blue",
+  "source": "SR-PRD-953654-00",
+  "slots": {
+   "0": "5354be",
+   "1": "4545a4",
+   "2": "c2e92c",
+   "5": "beea30"
+  },
+  "swatch": "5354be",
+  "variant": "Navy Lime",
+  "model": "BD_23_01_0",
+  "decal": "NavyWing"
+ },
+ {
+  "product": "TT Oct 2024 Corocoro Mail-in",
+  "blade": "BD_23",
+  "key": "RA_980_real_Green",
+  "source": "SR-PRD-953654-00",
+  "slots": {
+   "1": "c3ea39",
+   "5": "36c7ee"
+  },
+  "swatch": "c3ea39",
+  "variant": "Lime Aqua",
+  "model": "RA_980_00_0"
+ },
+ {
+  "product": "TT Oct 2024 Corocoro Mail-in",
+  "blade": "BD_23",
+  "key": "BT_DB_real_Yellow",
+  "source": "SR-PRD-953654-00",
+  "slots": {
+   "0": "60c8df",
+   "1": "dded31"
+  },
+  "swatch": "dded31",
+  "variant": "Lemon Aqua",
+  "model": "BT_DB_00_0"
+ },
+ {
+  "product": "TT Feb 2024 Corocoro Mail-in",
+  "blade": "BD_02",
+  "key": "BD_02_real_Blue",
+  "source": "SR-PRD-932970-00",
+  "slots": {
+   "0": "335990",
+   "3": "274269"
+  },
+  "swatch": "335990",
+  "decal": "BlueScythe"
+ },
+ {
+  "product": "TT Feb 2024 Corocoro Mail-in",
+  "blade": "BD_02",
+  "key": "RA_380_real_Blue",
+  "source": "SR-PRD-932970-00",
+  "slots": {
+   "0": "244daf",
+   "5": "394e64"
+  },
+  "swatch": "244daf",
+  "variant": "Blue Smoke",
+  "model": "RA_380_00_0"
+ },
+ {
+  "product": "TT Feb 2024 Corocoro Mail-in",
+  "blade": "BD_02",
+  "key": "BT_F_real_Blue",
+  "source": "SR-PRD-932970-00",
+  "slots": {
+   "0": "425467",
+   "1": "1957ce"
+  },
+  "swatch": "1957ce",
+  "variant": "Blue Smoke",
+  "model": "BT_F_00_0"
+ },
+ {
+  "product": "TT UX-12-3",
+  "blade": "BD_28",
+  "key": "RA_380_real_Blue",
+  "source": "SR-PRD-939566-03",
+  "slots": {
+   "0": "599deb",
+   "5": "eff4fa"
+  },
+  "swatch": "599deb",
+  "variant": "Sky White",
+  "model": "RA_380_00_0"
+ },
+ {
+  "product": "TT UX-12-5",
+  "blade": "BD_30",
+  "key": "BT_N_real_Black",
+  "source": "SR-PRD-939566-05",
+  "slots": {
+   "0": "273145",
+   "1": "273145"
+  },
+  "swatch": "273145"
+ },
+ {
+  "product": "TT UX-12-4",
+  "blade": "BD_15",
+  "key": "RA_080_real_Green",
+  "source": "SR-PRD-939566-04",
+  "slots": {
+   "0": "17cbb4",
+   "1": "43be74"
+  },
+  "swatch": "43be74",
+  "model": "RA_080_00_0"
+ },
+ {
+  "product": "TT App (Aug 9 2025 - )",
+  "blade": "LC_Wizard",
+  "key": "BT_LO_real_Pink",
+  "source": "SR-PRD-930907-00",
+  "slots": {
+   "0": "22273a",
+   "1": "ef4596"
+  },
+  "swatch": "22273a",
+  "variant": "Black Pink"
+ },
+ {
+  "product": "TT CX-05-3",
+  "blade": "LC_Hells",
+  "key": "BT_O_real_Blue",
+  "source": "SR-PRD-939627-03",
+  "slots": {
+   "0": "5ab9ce",
+   "1": "5ab9ce"
+  },
+  "swatch": "5ab9ce",
+  "variant": "Aqua"
+ },
+ {
+  "product": "TT Corocoro Mail-In (Aug 2026)",
+  "blade": "BD_59",
+  "key": "BT_S_real_Blue",
+  "source": "SR-PRD-067900-00",
+  "slots": {
+   "0": "ddd065",
+   "1": "75dced"
+  },
+  "swatch": "75dced",
+  "variant": "Aqua Yellow"
+ },
+ {
+  "product": "TT App (Sept 2025 - )",
+  "blade": "BD_17",
+  "key": "BT_BS_real_Navy",
+  "source": "SR-PRD-919124-00",
+  "slots": {
+   "0": "d9d36c",
+   "1": "535f92"
+  },
+  "swatch": "535f92"
+ },
+ {
+  "product": "TT BXA-01 Sushiro Collab (Feb 14 2024)",
+  "blade": "BD_01",
+  "key": "BT_F_real_Green",
+  "source": "SR-PRD-939672-00",
+  "slots": {
+   "0": "a2dc34",
+   "1": "a2dc34"
+  },
+  "swatch": "a2dc34",
+  "variant": "Lime",
+  "model": "BT_F_00_0"
+ },
+ {
+  "product": "TT G1 3rd Prize (May 2025 - )",
+  "blade": "LC_Dran",
+  "key": "LC_Dran_real_Bronze",
+  "source": "SR-EVE-982524-03",
+  "slots": {
+   "1": "a26b4d"
+  },
+  "swatch": "a26b4d",
+  "decal": "PrizeBronze"
+ },
+ {
+  "product": "TT G1 3rd Prize (May 2025 - )",
+  "blade": "LC_Dran",
+  "key": "RA_660_real_Bronze",
+  "source": "SR-EVE-982524-03",
+  "slots": {
+   "1": "ac761f",
+   "2": "a26b4d"
+  },
+  "swatch": "a26b4d",
+  "model": "RA_660_00_0"
+ },
+ {
+  "product": "TT G1 3rd Prize (May 2025 - )",
+  "blade": "LC_Dran",
+  "key": "BT_V_real_Bronze",
+  "source": "SR-EVE-982524-03",
+  "slots": {
+   "0": "ac761f",
+   "1": "a26b4d"
+  },
+  "swatch": "a26b4d",
+  "model": "BT_V_00_0"
+ },
+ {
+  "product": "TT G1 2nd Prize (May 2025 - )",
+  "blade": "LC_Dran",
+  "key": "LC_Dran_real_Silver",
+  "source": "SR-EVE-982524-02",
+  "slots": {
+   "1": "a9a7a3"
+  },
+  "swatch": "a9a7a3",
+  "decal": "PrizeSilver"
+ },
+ {
+  "product": "TT G1 2nd Prize (May 2025 - )",
+  "blade": "LC_Dran",
+  "key": "RA_660_real_Silver",
+  "source": "SR-EVE-982524-02",
+  "slots": {
+   "1": "615e60",
+   "2": "a9a7a3"
+  },
+  "swatch": "a9a7a3",
+  "model": "RA_660_00_0"
+ },
+ {
+  "product": "TT G1 2nd Prize (May 2025 - )",
+  "blade": "LC_Dran",
+  "key": "BT_V_real_Silver",
+  "source": "SR-EVE-982524-02",
+  "slots": {
+   "0": "615e60",
+   "1": "a9a7a3"
+  },
+  "swatch": "a9a7a3",
+  "model": "BT_V_00_0"
+ },
+ {
+  "product": "TT G1 1st Prize (May 2025 - )",
+  "blade": "LC_Dran",
+  "key": "LC_Dran_real_Gold",
+  "source": "SR-EVE-982524-01",
+  "slots": {
+   "1": "f39837"
+  },
+  "swatch": "f39837",
+  "decal": "PrizeGold"
+ },
+ {
+  "product": "TT G1 1st Prize (May 2025 - )",
+  "blade": "LC_Dran",
+  "key": "RA_660_real_Gold",
+  "source": "SR-EVE-982524-01",
+  "slots": {
+   "1": "f3ce52",
+   "2": "f39837"
+  },
+  "swatch": "f39837",
+  "model": "RA_660_00_0"
+ },
+ {
+  "product": "TT G1 1st Prize (May 2025 - )",
+  "blade": "LC_Dran",
+  "key": "BT_V_real_Gold",
+  "source": "SR-EVE-982524-01",
+  "slots": {
+   "0": "f3ce52",
+   "1": "f39837"
+  },
+  "swatch": "f39837",
+  "model": "BT_V_00_0"
+ }
+]

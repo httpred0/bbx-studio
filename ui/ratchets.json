@@ -676,17 +676,6 @@
   "swatch": "365be2",
   "core": "13bcc0"
  },
- "Hasbro G2740": {
-  "key": "RA_260_real_Black",
-  "source": "HB-G2740",
-  "model": "RA_260_00_1",
-  "slots": {
-   "0": "242636",
-   "5": "686977"
-  },
-  "swatch": "242636",
-  "core": "686977"
- },
  "TT BX-23": {
   "key": "RA_960_real_Red",
   "source": "SR-PRD-913092-00",
@@ -1575,5 +1564,16 @@
    "2": "9e2c19"
   },
   "label": "Pegasus"
+ },
+ "TT UX-12-5": {
+  "key": "RA_260_real_Black",
+  "source": "HB-G2740",
+  "model": "RA_260_00_1",
+  "slots": {
+   "0": "242636",
+   "5": "686977"
+  },
+  "swatch": "242636",
+  "core": "686977"
  }
 }
