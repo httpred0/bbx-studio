@@ -3,6 +3,12 @@ import {mkdir,copyFile,readFile,writeFile,cp,access} from 'node:fs/promises'
 const original=process.argv.includes('--original')
 const output=original?'dist-original':'dist'
 const parts=JSON.parse(await readFile('assets/parts.json','utf8'))
+// UX-21 has no native 8-80. Fit the eight-contact ring to the 80-height core.
+if(!original){
+  const [mounts,core]=parts.RA_980_00_0
+  const ring=parts.RA_870_00_0[1][4]
+  parts.RA_880_00_0=[mounts,core.map((draw,i)=>i===1?ring:draw)]
+}
 const files=new Set()
 for(const [key,[,draws]] of Object.entries(parts)){
   if(!draws.length)throw Error('Empty part '+key)
@@ -21,15 +27,22 @@ await cp('assets',output+'/assets',{recursive:true})
 const colors=original?{}:JSON.parse(await readFile('ui/physical.json','utf8'))
 const stock=original?{}:JSON.parse(await readFile('ui/stock-colors.json','utf8'))
 const archive=JSON.parse(await readFile('archive/evo-stock.json','utf8'))
+const finishes=original?{}:JSON.parse(await readFile('ui/finishes.json','utf8'))
 const donors={}
 const data=original?archive:{names:archive.names,ids:[],sets:[]}
 const colorKey=(key,color)=>key+'_real_'+color.replaceAll(/[- ]/g,'')
 if(!original){
+  data.names.RA_880='8-80'
+  colors.RA_880={White:colors['5/8-80'].White}
+  await writeFile(output+'/assets/parts.json',JSON.stringify(parts))
   for(const part of Object.keys(data.names)){
     for(const color of Object.keys(colors[part]))data.ids.push(colorKey(part,color))
   }
+  data.partPhotos=JSON.parse(await readFile('ui/part-photos.json','utf8'))
+  await cp('ui/part-photos',output+'/ui/part-photos',{recursive:true})
   data.photos=JSON.parse(await readFile('ui/photo-catalog.json','utf8'))
   await cp('ui/photos',output+'/ui/photos',{recursive:true})
+  data.aliases=JSON.parse(await readFile('ui/aliases.json','utf8'))
   data.products={}
   const seen=new Set()
   for(const [group,id,keys] of archive.sets){
@@ -58,20 +71,84 @@ if(!original){
   const releases=JSON.parse(await readFile('ui/releases.json','utf8'))
   for(const {products,parts:combo} of releases){
     for(const id of combo)if(!data.ids.includes(id))throw Error('Invalid release '+id)
-    const match=data.sets.find(s=>s[2].join()===combo.join())
+    const match=data.sets.find(s=>s[2].join()===combo.join() ||
+      (products.includes('TT UX-17') && s[2][0]===combo[0] && s[2][2]===combo[2]))
+    if(match)match[2]=combo
     const id=match?.[1]||'release-'+combo.join('-')
     data.products[id]=products
     if(!match)data.sets.push(['Physical',id,combo])
   }
 }
+// A shared outer color can hide different core colors. Keep existing save IDs
+// for the first finish and split only distinct pairs for the same part.
+if(!original){
+  for(const file of ['ratchets','bits']){
+    const profiles=JSON.parse(await readFile('ui/'+file+'.json','utf8'))
+    const assigned=new Map(), seen=new Set()
+    for(const [,id,combo] of data.sets){
+      const products=data.products[id]
+      const ref=profiles[products[0]]
+      if(!ref)continue
+      const index=combo.indexOf(ref.key)
+      if(index<0)continue
+      seen.add(products[0])
+      const [part]=ref.key.split('_real_')
+      const variants=colors[part]
+      const color=Object.keys(variants).find(c=>colorKey(part,c)===ref.key)
+      const signature=ref.key+':'+ref.swatch+ref.core
+      let variant=assigned.get(signature)
+      if(!variant){
+        const first=!ref.label&&![...assigned.values()].some(v=>v.original===ref.key)
+        const label=first?color:color+' '+(ref.label||products[0].split(' ')[1])
+        const key=colorKey(part,label)
+        if(!first){
+          if(data.ids.includes(key))throw Error('Duplicate variant '+key)
+          variants[label]=[]
+          data.ids.push(key)
+        }
+        variant={original:ref.key,key,label}
+        assigned.set(signature,variant)
+        finishes[key]={...ref,view:'part'}
+      }
+      if(variant.key!==ref.key){
+        variants[color]=variants[color].filter(code=>!products.includes(code))
+        variants[variant.label].push(...products)
+        combo[index]=variant.key
+      }
+    }
+    if(seen.size!==Object.keys(profiles).length)throw Error('Unmapped '+file)
+  }
+}
+if(!original){
+  const unique=(values,label)=>{
+    if(new Set(values).size!==values.length)throw Error('Duplicate '+label)
+  }
+  unique(data.ids,'part ID')
+  unique(data.sets.map(s=>s[2].join()),'stock combo')
+  unique(data.photos.map(p=>p.key),'photo ID')
+  for(const [,id,combo] of data.sets){
+    if(!data.products[id]?.length||combo.some(k=>!data.ids.includes(k)))throw Error('Invalid stock '+id)
+  }
+}
 const catalog=await readFile('ui/catalog.js','utf8')
 await writeFile(output+'/ui/catalog.js',catalog.replace(/^const data=.*$/m,()=> 'const data='+JSON.stringify(data)))
 console.log(output,data.sets.length,'combos',data.ids.length,'choices')
-await writeFile(output+'/ui/retail.js','const stockDonors='+JSON.stringify(donors)+';const physicalColors='+JSON.stringify(colors)+';\n'+await readFile('ui/retail.js','utf8'))
+
+for(const [id,profile] of Object.entries(finishes)){
+  if(!data.ids.includes(id))throw Error('Unexpected finish '+id)
+  const prefix=id.split('_real_')[0]
+  if(profile.model&&!profile.model.startsWith(prefix+'_'))throw Error('Wrong model '+id)
+  const donor=profile.model||(parts[prefix+'_00_0']?prefix+'_00_0':Object.keys(parts).find(k=>k.startsWith(prefix+'_')))
+  for(const [slot,hex] of Object.entries(profile.slots||{})){
+    const draw=parts[donor]?.[1][slot]
+    if(!draw||draw[3]===1||!/^#[0-9a-f]{6}$/i.test('#'+hex))throw Error('Invalid finish '+id+' / '+slot)
+  }
+}
+await writeFile(output+'/ui/retail.js','const finishProfiles='+JSON.stringify(finishes)+';const stockDonors='+JSON.stringify(donors)+';const physicalColors='+JSON.stringify(colors)+';\n'+await readFile('ui/retail.js','utf8'))
 const html=(await readFile('index.html','utf8'))
   .replace(/<style id="localTower">.*?<\/style>/,'')
   .replace(/<script type="application\/json" id="localPortraits">.*?<\/script>/,'')
   .replace(/<img id="model"[^>]*>/,'<canvas id="model" src="webgl" width="960" height="960" aria-label="3D Beyblade"></canvas>')
   .replace('<script src="/ui/studio.js">','<script src="/ui/retail.js"></script><script src="/ui/webgl.js"></script><script src="/ui/studio.js">')
-await writeFile(output+'/index.html',html)
+await writeFile(output+'/index.html',html.replace(/(src="\/ui\/(?:catalog|retail)\.js)"/g,'$1?v=physical4"'))
 console.log('Ready:',Object.keys(parts).length,'parts and variants,',files.size,'shared assets')

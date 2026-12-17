@@ -34,22 +34,6 @@
   "also": "BXG-34"
  },
  {
-  "key": "G0195",
-  "product": "G0195 Talon Ptera 3-80B",
-  "name": "Talon Ptera",
-  "ratchet": "3-80",
-  "bit": "B",
-  "brand": "Hasbro",
-  "link": "https://beyblade.phstudy.org/p/en-US/HB-G0195.html",
-  "parts": [
-   [
-    "Blade",
-    "Talon Ptera"
-   ]
-  ],
-  "family": "BX"
- },
- {
   "key": "G0198-01",
   "product": "G0198 Yell Kong and Helm Knight Dual Pack",
   "name": "Yell Kong",
@@ -61,22 +45,6 @@
    [
     "Blade",
     "Yell Kong"
-   ]
-  ],
-  "family": "BX"
- },
- {
-  "key": "G0199-01",
-  "product": "G0199 Bite Croc and Sting Unicorn Dual Pack",
-  "name": "Bite Croc",
-  "ratchet": "3-60",
-  "bit": "LF",
-  "brand": "Hasbro",
-  "link": "https://beyblade.phstudy.org/p/en-US/HB-G0199-01.html",
-  "parts": [
-   [
-    "Blade",
-    "Bite Croc"
    ]
   ],
   "family": "BX"
@@ -250,30 +218,6 @@
   ],
   "family": "BX",
   "also": "BXG-36"
- },
- {
-  "key": "G1684",
-  "product": "G1684 Antler Stag B 2-60HN",
-  "name": "Antler Stag B",
-  "ratchet": "2-60",
-  "bit": "HN",
-  "brand": "Hasbro",
-  "link": "https://beyblade.phstudy.org/p/en-US/HB-G1684.html",
-  "parts": [
-   [
-    "Lock Chip",
-    "Stag"
-   ],
-   [
-    "Main Blade",
-    "Antler"
-   ],
-   [
-    "Assist Blade",
-    "B"
-   ]
-  ],
-  "family": "CX"
  },
  {
   "key": "G1690-01",
@@ -704,22 +648,6 @@
   "family": "BX"
  },
  {
-  "key": "G3083",
-  "product": "G3083 Bite Croc Deluxe String Launcher & Custom Grip Set",
-  "name": "Bite Croc",
-  "ratchet": "2-60",
-  "bit": "Q",
-  "brand": "Hasbro",
-  "link": "https://beyblade.phstudy.org/p/en-US/HB-G3083.html",
-  "parts": [
-   [
-    "Blade",
-    "Bite Croc"
-   ]
-  ],
-  "family": "BX"
- },
- {
   "key": "G3392",
   "product": "G3392 Ridge Triceratops 9-80GN",
   "name": "Ridge Triceratops",
@@ -734,22 +662,6 @@
    ]
   ],
   "family": "BX"
- },
- {
-  "key": "G3491",
-  "product": "G3491 Meteoroid Dragoon Deluxe Left-Spin String Launcher Set",
-  "name": "Meteoroid Dragoon",
-  "ratchet": "3-70",
-  "bit": "J",
-  "brand": "Hasbro",
-  "link": "https://beyblade.phstudy.org/p/en-US/HB-G3491.html",
-  "parts": [
-   [
-    "Blade",
-    "Meteoroid Dragoon"
-   ]
-  ],
-  "family": "UX"
  },
  {
   "key": "G3607-01",
@@ -832,22 +744,6 @@
   "family": "BX"
  },
  {
-  "key": "G4561",
-  "product": "G4561 Rocket Griffon H",
-  "name": "Rocket Griffon",
-  "ratchet": "",
-  "bit": "H",
-  "brand": "Hasbro",
-  "link": "https://beyblade.phstudy.org/p/en-US/HB-G4561.html",
-  "parts": [
-   [
-    "Blade",
-    "Rocket Griffon"
-   ]
-  ],
-  "family": "UX"
- },
- {
   "key": "G4567",
   "product": "G4567 Shatter Horus 9-65GB",
   "name": "Shatter Horus",
@@ -878,22 +774,6 @@
    ]
   ],
   "family": "BX"
- },
- {
-  "key": "G4571",
-  "product": "G4571 Ring Aether 0-80DS",
-  "name": "Ring Aether",
-  "ratchet": "0-80",
-  "bit": "DS",
-  "brand": "Hasbro",
-  "link": "https://beyblade.phstudy.org/p/en-US/HB-G4571.html",
-  "parts": [
-   [
-    "Blade",
-    "Ring Aether"
-   ]
-  ],
-  "family": "UX"
  },
  {
   "key": "BX52",
@@ -928,29 +808,13 @@
   "family": "BX"
  },
  {
-  "key": "UX21",
-  "product": "UX-21 Hells Nether Deck Set",
-  "name": "Wyvern Hover",
-  "ratchet": "8-80",
-  "bit": "B",
-  "brand": "Takara Tomy",
-  "link": "https://beyblade.phstudy.org/p/en-US/BL-PRD-085546-03.html",
-  "parts": [
-   [
-    "Blade",
-    "Wyvern Hover"
-   ]
-  ],
-  "family": "UX"
- },
- {
-  "key": "CX19",
+  "key": "CX19-01",
   "product": "CX-19 Random Booster Croco Tread Select · 01",
   "name": "Croco Tread",
   "ratchet": "5-50",
   "bit": "GN",
   "brand": "Takara Tomy",
-  "link": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/cx19.html",
+  "link": "https://beyblade.phstudy.org/p/en-US/BL-PRD-080626-01.html",
   "parts": [
    [
     "Lock Chip",
@@ -973,13 +837,13 @@
   "variant": "Green"
  },
  {
-  "key": "CX19",
+  "key": "CX19-02",
   "product": "CX-19 Random Booster Croco Tread Select · 02",
   "name": "Croco Tread",
   "ratchet": "5-50",
   "bit": "GN",
   "brand": "Takara Tomy",
-  "link": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/cx19.html",
+  "link": "https://beyblade.phstudy.org/p/en-US/BL-PRD-080626-02.html",
   "parts": [
    [
     "Lock Chip",
@@ -1002,13 +866,13 @@
   "variant": "Blue"
  },
  {
-  "key": "CX19",
+  "key": "CX19-03",
   "product": "CX-19 Random Booster Croco Tread Select · 03",
   "name": "Croco Tread",
   "ratchet": "5-50",
   "bit": "GN",
   "brand": "Takara Tomy",
-  "link": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/cx19.html",
+  "link": "https://beyblade.phstudy.org/p/en-US/BL-PRD-080626-03.html",
   "parts": [
    [
     "Lock Chip",

@@ -1,0 +1,3808 @@
+{
+ "LC_Dran_real_Orange": {
+  "source": "SR-PRD-939634-01",
+  "view": "part",
+  "swatch": "f6761b",
+  "slots": {
+   "1": "f6761b"
+  }
+ },
+ "LC_Dran_real_Bronze": {
+  "source": "SR-EVE-982524-03",
+  "view": "part",
+  "swatch": "966344",
+  "slots": {
+   "1": "966344"
+  }
+ },
+ "LC_Dran_real_Silver": {
+  "source": "SR-EVE-982524-02",
+  "view": "part",
+  "swatch": "a3a3a9",
+  "slots": {
+   "1": "a3a3a9"
+  }
+ },
+ "LC_Dran_real_Gold": {
+  "source": "SR-EVE-982524-01",
+  "view": "part",
+  "swatch": "d4961c",
+  "slots": {
+   "1": "d4961c"
+  }
+ },
+ "LC_Wizard_real_Pink": {
+  "source": "SR-PRD-930907-00",
+  "view": "part",
+  "swatch": "f9169f",
+  "slots": {
+   "1": "f9169f"
+  }
+ },
+ "LC_Perseus_real_Blue": {
+  "source": "SR-PRD-939634-02",
+  "view": "part",
+  "swatch": "0874bf",
+  "slots": {
+   "1": "0874bf"
+  }
+ },
+ "LC_Perseus_real_Gold": {
+  "source": "SR-EVE-958772-00",
+  "view": "assembly",
+  "swatch": "d99b19",
+  "slots": {
+   "1": "d99b19"
+  }
+ },
+ "LC_Hells_real_Blue": {
+  "source": "SR-PRD-939627-03",
+  "view": "part",
+  "swatch": "2775bf",
+  "slots": {
+   "1": "2775bf"
+  }
+ },
+ "LC_Hells_real_Yellow": {
+  "source": "SR-PRD-982432-03",
+  "view": "part",
+  "swatch": "d9d622",
+  "slots": {
+   "1": "d9d622"
+  }
+ },
+ "LC_Rino_real_Grey": {
+  "source": "SR-PRD-939627-02",
+  "view": "part",
+  "swatch": "a8c0ca",
+  "slots": {
+   "1": "a8c0ca"
+  }
+ },
+ "LC_Fox_real_Black": {
+  "source": "SR-PRD-956969-02",
+  "view": "part",
+  "swatch": "35445c",
+  "slots": {
+   "1": "35445c"
+  }
+ },
+ "LC_Fox_real_Gold": {
+  "source": "SR-PRD-956969-03",
+  "view": "part",
+  "swatch": "ffba17",
+  "slots": {
+   "1": "ffba17"
+  }
+ },
+ "LC_Pegasus_real_Blue": {
+  "source": "SR-PRD-097167-03",
+  "view": "part",
+  "swatch": "8271d1",
+  "slots": {
+   "1": "8271d1"
+  }
+ },
+ "LC_Cerberus_real_Lavender": {
+  "source": "SR-PRD-956983-03",
+  "view": "part",
+  "swatch": "9781ce",
+  "slots": {
+   "1": "9781ce"
+  }
+ },
+ "LC_Cerberus_real_Yellow": {
+  "source": "SR-PRD-084174-06",
+  "view": "part",
+  "swatch": "f8cf24",
+  "slots": {
+   "1": "f8cf24"
+  }
+ },
+ "LC_Sol_real_White": {
+  "source": "SR-PRD-097167-04",
+  "view": "part",
+  "swatch": "f6f5ed",
+  "slots": {
+   "1": "f6f5ed"
+  }
+ },
+ "LC_Leon_real_Black": {
+  "source": "HB-G2748",
+  "view": "part",
+  "swatch": "231b19",
+  "slots": {
+   "1": "231b19"
+  }
+ },
+ "LC_Wolf_real_Black": {
+  "source": "SR-PRD-084174-05",
+  "view": "part",
+  "swatch": "25242a",
+  "slots": {
+   "1": "25242a"
+  }
+ },
+ "LC_Phenix_real_Clear": {
+  "source": "SR-PRD-077596-01",
+  "view": "part",
+  "swatch": "d3d7d8",
+  "slots": {
+   "1": "d3d7d8"
+  }
+ },
+ "LC_Bahamut_real_White": {
+  "source": "SR-PRD-097280-00",
+  "view": "part",
+  "swatch": "ece5cf",
+  "slots": {
+   "1": "ece5cf"
+  }
+ },
+ "LC_Bahamut_real_Gold": {
+  "source": "SR-PRD-990012-00",
+  "view": "part",
+  "swatch": "e69a32",
+  "slots": {
+   "1": "e69a32"
+  }
+ },
+ "LC_Ragna_real_Orange": {
+  "source": "SR-PRD-097273-00",
+  "view": "part",
+  "swatch": "eb6d12",
+  "slots": {
+   "1": "eb6d12"
+  }
+ },
+ "LC_Ragna_real_Gold": {
+  "source": "SR-EVE-088899-00",
+  "view": "assembly",
+  "swatch": "f6c127",
+  "slots": {
+   "1": "f6c127"
+  }
+ },
+ "LC_Unicorn_real_Pink": {
+  "source": "SR-PRD-096146-02",
+  "view": "part",
+  "swatch": "eb1388",
+  "slots": {
+   "1": "eb1388"
+  }
+ },
+ "LC_Brachio_real_Gold": {
+  "source": "SR-PRD-096177-02",
+  "view": "part",
+  "swatch": "fac41b",
+  "slots": {
+   "1": "fac41b"
+  }
+ },
+ "LC_Brachio_real_Black": {
+  "source": "SR-PRD-096177-03",
+  "view": "part",
+  "swatch": "211e25",
+  "slots": {
+   "1": "211e25"
+  }
+ },
+ "LC_Drake_real_Blue": {
+  "source": "SR-PRD-077398-00",
+  "view": "part",
+  "swatch": "2669ca",
+  "slots": {
+   "1": "2669ca"
+  }
+ },
+ "LC_Hornet_real_Orange": {
+  "source": "HB-G1682",
+  "view": "part",
+  "swatch": "f5b95a",
+  "slots": {
+   "1": "f5b95a"
+  }
+ },
+ "LC_Kraken_real_Green": {
+  "source": "HB-G1683",
+  "view": "part",
+  "swatch": "a1fb34",
+  "slots": {
+   "1": "a1fb34"
+  }
+ },
+ "OB_B_real_Blue": {
+  "source": "SR-PRD-097280-00",
+  "view": "part",
+  "swatch": "14428e",
+  "slots": {
+   "0": "14428e"
+  }
+ },
+ "OB_B_real_White": {
+  "source": "SR-PRD-990012-00",
+  "view": "part",
+  "swatch": "e7deff",
+  "slots": {
+   "0": "e7deff"
+  }
+ },
+ "OB_F_real_Clear": {
+  "source": "SR-PRD-097273-00",
+  "view": "part",
+  "swatch": "c3d7dc",
+  "slots": {
+   "0": "c3d7dc"
+  }
+ },
+ "OB_F_real_Gold": {
+  "source": "SR-EVE-088899-00",
+  "view": "assembly",
+  "swatch": "ffc026",
+  "slots": {
+   "0": "ffc026"
+  }
+ },
+ "OB_F_real_Blue": {
+  "source": "SR-PRD-080640-02",
+  "view": "part",
+  "swatch": "4033a7",
+  "slots": {
+   "0": "4033a7"
+  }
+ },
+ "OB_F_real_Red": {
+  "source": "SR-PRD-080640-03",
+  "view": "part",
+  "swatch": "be1320",
+  "slots": {
+   "0": "be1320"
+  }
+ },
+ "OB_P_real_White": {
+  "source": "SR-PRD-096146-02",
+  "view": "assembly",
+  "swatch": "e8e6f0",
+  "slots": {
+   "0": "e8e6f0",
+   "1": "e8e6f0"
+  }
+ },
+ "OB_O_real_Gold": {
+  "source": "SR-PRD-096177-02",
+  "view": "part",
+  "swatch": "f8aa11",
+  "slots": {
+   "0": "f8aa11"
+  }
+ },
+ "OB_O_real_Black": {
+  "source": "SR-PRD-096177-03",
+  "view": "part",
+  "swatch": "777270",
+  "slots": {
+   "0": "777270"
+  }
+ },
+ "BD_01_real_BlackCoat": {
+  "source": "SR-PRD-090960-00",
+  "view": "part",
+  "swatch": "17151b",
+  "slots": {
+   "3": "1e1a23",
+   "4": "35323b",
+   "0": "caa92c"
+  }
+ },
+ "BD_02_real_Blue": {},
+ "BD_34_real_Black": {
+  "source": "SR-PRD-947110-00",
+  "view": "part",
+  "swatch": "222434",
+  "slots": {
+   "0": "222434",
+   "4": "222434"
+  }
+ },
+ "BD_34_real_Red": {
+  "source": "HB-F9584",
+  "view": "part",
+  "swatch": "ed1534",
+  "slots": {
+   "0": "ed1534",
+   "4": "ed1534"
+  }
+ },
+ "BD_34_real_Teal": {
+  "source": "HB-F9585",
+  "view": "part",
+  "swatch": "04ab9b",
+  "slots": {
+   "0": "04ab9b",
+   "4": "04ab9b"
+  }
+ },
+ "BD_23_real_Black": {
+  "source": "SR-PRD-982128-00",
+  "view": "part",
+  "swatch": "071e2a",
+  "slots": {
+   "0": "9c2531",
+   "3": "971227",
+   "4": "0f2229",
+   "5": "122a36"
+  }
+ },
+ "BD_26_real_Yellow": {
+  "source": "HB-G0199-02",
+  "view": "part",
+  "swatch": "d1d546",
+  "slots": {
+   "0": "d1d546",
+   "1": "d1d546"
+  }
+ },
+ "BD_05_real_Black": {
+  "source": "SR-PRD-956983-04",
+  "view": "part",
+  "swatch": "342940",
+  "slots": {
+   "1": "2c2143",
+   "2": "174764"
+  }
+ },
+ "BD_05_real_Magenta": {
+  "source": "SR-PRD-957799-03",
+  "view": "part",
+  "swatch": "a30069",
+  "slots": {
+   "1": "272339",
+   "2": "8d146f",
+   "4": "931164"
+  }
+ },
+ "BD_06_real_Yellow": {
+  "source": "SR-PRD-096146-04",
+  "view": "part",
+  "swatch": "125d9e",
+  "slots": {
+   "2": "e6bf26",
+   "3": "10567f"
+  }
+ },
+ "BD_18_real_Green": {
+  "source": "SR-PRD-914532-02",
+  "view": "part",
+  "swatch": "11b885",
+  "slots": {
+   "1": "11b885",
+   "3": "11b885"
+  }
+ },
+ "BD_18_real_Orange": {
+  "source": "SR-PRD-749987-01",
+  "view": "part",
+  "swatch": "cb7824",
+  "slots": {
+   "1": "cb7824",
+   "3": "cb7824"
+  }
+ },
+ "BD_18_real_Pink": {
+  "source": "SR-PRD-096146-05",
+  "view": "part",
+  "swatch": "ea5080",
+  "slots": {
+   "1": "ea5080",
+   "3": "ea5080"
+  }
+ },
+ "BD_22_real_White": {
+  "source": "SR-PRD-098843-00",
+  "view": "part",
+  "swatch": "eae8ef",
+  "slots": {
+   "0": "101217",
+   "1": "e9e8e6",
+   "4": "ffffff"
+  },
+  "model": "BD_22_03_0"
+ },
+ "BD_22_real_BlackAmber": {
+  "source": "SR-PRD-096092-01",
+  "view": "part",
+  "model": "BD_22_03_0",
+  "swatch": "f67600",
+  "slots": {
+   "0": "b50909",
+   "1": "fa8303",
+   "4": "1a181c"
+  }
+ },
+ "BD_09_real_Yellow": {
+  "source": "SR-PRD-914570-02",
+  "view": "part",
+  "swatch": "f6b926",
+  "slots": {
+   "1": "b7d5d7",
+   "3": "e9ab14"
+  }
+ },
+ "BD_37_real_Yellow": {
+  "source": "HB-G0286",
+  "view": "part",
+  "swatch": "eb9a0d",
+  "slots": {
+   "3": "eb9a0d"
+  }
+ },
+ "BD_31_real_Red": {
+  "source": "SR-PRD-096146-03",
+  "view": "part",
+  "swatch": "b71027",
+  "slots": {
+   "1": "b61a27",
+   "4": "a81325"
+  }
+ },
+ "BD_31_real_Navy": {
+  "source": "SR-PRD-085515-00",
+  "view": "part",
+  "swatch": "173678",
+  "slots": {
+   "0": "183b7e",
+   "1": "e9edf5",
+   "4": "1e3053"
+  }
+ },
+ "BD_46_real_Mint": {
+  "source": "SR-PRD-084174-03",
+  "view": "part",
+  "swatch": "62cda7",
+  "slots": {
+   "3": "62cda7"
+  }
+ },
+ "MB_Brave_real_Red": {
+  "source": "SR-PRD-939634-01",
+  "view": "part",
+  "swatch": "e83344",
+  "slots": {
+   "3": "e83344"
+  }
+ },
+ "MB_Brave_real_Bronze": {
+  "source": "SR-EVE-982524-03",
+  "view": "assembly",
+  "swatch": "9b5e3c",
+  "slots": {
+   "1": "9b5e3c",
+   "3": "9b5e3c"
+  }
+ },
+ "MB_Brave_real_Silver": {
+  "source": "SR-EVE-982524-02",
+  "view": "assembly",
+  "swatch": "b9b8bd",
+  "slots": {
+   "1": "b9b8bd",
+   "3": "b9b8bd"
+  }
+ },
+ "MB_Brave_real_Gold": {
+  "source": "SR-EVE-982524-01",
+  "view": "assembly",
+  "swatch": "edb524",
+  "slots": {
+   "1": "edb524",
+   "3": "edb524"
+  }
+ },
+ "MB_Brave_real_Black": {
+  "source": "SR-PRD-982432-03",
+  "view": "part",
+  "swatch": "292d32",
+  "slots": {
+   "3": "202229",
+   "1": "51565a"
+  }
+ },
+ "MB_Brave_real_Clear": {
+  "source": "SR-PRD-097167-04",
+  "view": "part",
+  "swatch": "dbe2f1",
+  "slots": {
+   "3": "dbe2f1"
+  }
+ },
+ "MB_Brave_real_Purple": {
+  "source": "SR-PRD-085683-02",
+  "view": "part",
+  "swatch": "3f1881",
+  "slots": {
+   "1": "451884",
+   "3": "371461"
+  }
+ },
+ "MB_Arc_real_Black": {
+  "source": "SR-PRD-930907-00",
+  "view": "part",
+  "swatch": "2c303d",
+  "slots": {
+   "3": "313849",
+   "1": "2b2f40"
+  }
+ },
+ "MB_Arc_real_Orange": {
+  "source": "SR-PRD-085683-01",
+  "view": "part",
+  "swatch": "e2751c",
+  "slots": {
+   "3": "d96c0e",
+   "1": "ee8314"
+  }
+ },
+ "MB_Dark_real_White": {
+  "source": "SR-PRD-939634-02",
+  "view": "part",
+  "swatch": "f5f5ff",
+  "slots": {
+   "2": "f5f5ff",
+   "3": "f5f5ff"
+  }
+ },
+ "MB_Dark_real_Gold": {
+  "source": "SR-EVE-958772-00",
+  "view": "assembly",
+  "swatch": "edb01b",
+  "slots": {
+   "0": "edb01b",
+   "2": "edb01b",
+   "3": "edb01b"
+  }
+ },
+ "MB_Dark_real_Green": {
+  "source": "SR-PRD-956983-03",
+  "view": "part",
+  "swatch": "1ac762",
+  "slots": {
+   "2": "1ac762",
+   "3": "1ac762"
+  }
+ },
+ "MB_Reaper_real_Teal": {
+  "source": "SR-PRD-939627-02",
+  "view": "part",
+  "swatch": "00b29c",
+  "slots": {
+   "3": "00b29c"
+  }
+ },
+ "MB_Reaper_real_Magenta": {
+  "source": "SR-PRD-084174-06",
+  "view": "part",
+  "swatch": "d32699",
+  "slots": {
+   "3": "d32699"
+  }
+ },
+ "BD_57_real_Red": {
+  "source": "HB-G0188",
+  "view": "part",
+  "swatch": "b40622",
+  "slots": {
+   "1": "b40622",
+   "2": "b40622"
+  }
+ },
+ "MB_Brush_real_Black": {
+  "source": "SR-PRD-956969-02",
+  "view": "part",
+  "swatch": "33405a",
+  "slots": {
+   "2": "33405a",
+   "3": "33405a"
+  }
+ },
+ "MB_Brush_real_Gold": {
+  "source": "SR-PRD-956969-03",
+  "view": "part",
+  "swatch": "e3b451",
+  "slots": {
+   "0": "c09547",
+   "2": "ebae42"
+  }
+ },
+ "MB_Brush_real_Blue": {
+  "source": "SR-PRD-097167-03",
+  "view": "part",
+  "swatch": "499bdf",
+  "slots": {
+   "2": "499bdf",
+   "3": "499bdf"
+  }
+ },
+ "MB_Brush_real_Red": {
+  "source": "SR-PRD-085683-03",
+  "view": "part",
+  "swatch": "a31322",
+  "slots": {
+   "0": "a50c21",
+   "2": "891519"
+  }
+ },
+ "MB_Flame_real_Yellow": {
+  "source": "SR-PRD-084174-05",
+  "view": "part",
+  "swatch": "eed631",
+  "slots": {
+   "2": "eed631"
+  }
+ },
+ "BD_54_real_Orange": {
+  "source": "SR-PRD-077596-02",
+  "view": "part",
+  "swatch": "ef7015",
+  "slots": {
+   "1": "ef7015",
+   "3": "ef7015"
+  }
+ },
+ "BD_55_real_Red": {},
+ "BD_60_real_Blue": {
+  "source": "HB-G1688-01",
+  "view": "part",
+  "swatch": "1e6197",
+  "slots": {
+   "0": "1e6197",
+   "3": "1e6197"
+  }
+ },
+ "BD_59_real_Black": {
+  "source": "SR-PRD-067900-00",
+  "view": "part",
+  "swatch": "026694",
+  "slots": {
+   "0": "191e25",
+   "1": "075590",
+   "2": "dcb039",
+   "4": "035589"
+  }
+ },
+ "MB_Fang_real_Yellow": {
+  "source": "HB-G2748",
+  "view": "part",
+  "swatch": "c12937",
+  "slots": {
+   "0": "c12937"
+  }
+ },
+ "BD_62_real_Orange": {
+  "source": "HB-G1686-02",
+  "view": "part",
+  "swatch": "f5711b",
+  "slots": {
+   "1": "f5711b",
+   "3": "f5711b"
+  }
+ },
+ "MtB_Blitz_real_Black": {
+  "source": "SR-PRD-990012-00",
+  "view": "part",
+  "swatch": "211413",
+  "slots": {
+   "0": "271a1c",
+   "1": "bb591d"
+  }
+ },
+ "MtB_Rage_real_Metal": {
+  "source": "SR-PRD-097273-00",
+  "view": "part",
+  "swatch": "c1c6cf",
+  "slots": {
+   "1": "ea751d"
+  }
+ },
+ "MtB_Rage_real_Gold": {
+  "source": "SR-EVE-088899-00",
+  "view": "assembly",
+  "swatch": "e8b020",
+  "slots": {
+   "0": "dfa11a",
+   "1": "f8c123"
+  }
+ },
+ "BD_70_real_Black": {
+  "source": "SR-PRD-084174-02",
+  "view": "part",
+  "swatch": "181919",
+  "slots": {
+   "0": "202024"
+  }
+ },
+ "MB_Antlers_real_Pink": {
+  "source": "HB-G1684",
+  "view": "part",
+  "swatch": "f84b98",
+  "slots": {
+   "0": "f84b98",
+   "2": "d62995",
+   "3": "20212d"
+  }
+ },
+ "MB_Wriggle_real_Blue": {
+  "source": "HB-G1683",
+  "view": "part",
+  "swatch": "15daf3",
+  "slots": {
+   "0": "15daf3"
+  }
+ },
+ "BD_72_real_Orange": {
+  "source": "HB-G3497",
+  "view": "part",
+  "swatch": "ef721e",
+  "slots": {
+   "0": "e05902",
+   "1": "ef7611",
+   "7": "dd6c0c",
+   "8": "dd6c0c"
+  }
+ },
+ "AB_S_real_Orange": {
+  "source": "SR-PRD-939634-01",
+  "view": "part",
+  "swatch": "f79309",
+  "slots": {
+   "0": "f79309"
+  }
+ },
+ "AB_S_real_Bronze": {},
+ "AB_S_real_Silver": {},
+ "AB_S_real_Gold": {},
+ "AB_S_real_Black": {},
+ "AB_S_real_Pink": {
+  "source": "HB-G1683",
+  "view": "part",
+  "swatch": "ff80b3",
+  "slots": {
+   "0": "ff80b3"
+  }
+ },
+ "AB_S_real_Teal": {
+  "source": "HB-G2750",
+  "view": "part",
+  "swatch": "008c93",
+  "slots": {
+   "0": "008c93"
+  }
+ },
+ "AB_S_real_Magenta": {
+  "source": "HB-G3607-01",
+  "view": "part"
+ },
+ "AB_R_real_Pink": {
+  "source": "SR-PRD-930907-00",
+  "view": "part",
+  "swatch": "f600ba",
+  "slots": {
+   "0": "f600ba"
+  }
+ },
+ "AB_R_real_Blue": {
+  "source": "HB-G1682",
+  "view": "part",
+  "swatch": "045dad",
+  "slots": {
+   "0": "045dad"
+  }
+ },
+ "AB_B_real_SparklingClear": {
+  "source": "SR-PRD-939634-02",
+  "view": "part",
+  "swatch": "cbd7e7",
+  "slots": {
+   "0": "cbd7e7"
+  }
+ },
+ "AB_B_real_Gold": {},
+ "AB_B_real_Pink": {
+  "source": "SR-PRD-084174-06",
+  "view": "part",
+  "swatch": "f261a1",
+  "slots": {
+   "0": "f261a1"
+  }
+ },
+ "AB_B_real_White": {
+  "source": "SR-PRD-085683-01",
+  "view": "part",
+  "swatch": "efe9dc",
+  "slots": {
+   "0": "efe9dc"
+  }
+ },
+ "AB_B_real_Purple": {
+  "source": "HB-G1684",
+  "view": "part",
+  "swatch": "b599e7",
+  "slots": {
+   "0": "b599e7"
+  }
+ },
+ "AB_T_real_Blue": {
+  "source": "SR-PRD-939627-03",
+  "view": "part",
+  "swatch": "468bec",
+  "slots": {
+   "0": "468bec",
+   "1": "468bec"
+  }
+ },
+ "AB_T_real_Gold": {
+  "source": "SR-PRD-085683-03",
+  "view": "part",
+  "swatch": "eea123",
+  "slots": {
+   "0": "eea123",
+   "1": "eea123"
+  }
+ },
+ "AB_T_real_Silver": {
+  "source": "SR-PRD-080640-00",
+  "view": "part",
+  "swatch": "737880",
+  "slots": {
+   "0": "b82330",
+   "1": "737880"
+  }
+ },
+ "AB_T_real_Pink": {
+  "source": "HB-G1678",
+  "view": "part",
+  "swatch": "f91962",
+  "slots": {
+   "0": "f91962",
+   "1": "f91962"
+  }
+ },
+ "AB_T_real_Black": {
+  "source": "HB-G2748",
+  "view": "part"
+ },
+ "AB_C_real_Purple": {
+  "source": "SR-PRD-939627-02",
+  "view": "part",
+  "swatch": "6329c2",
+  "slots": {
+   "0": "6329c2"
+  }
+ },
+ "AB_C_real_Pearl": {
+  "source": "SR-PRD-097167-04",
+  "view": "part",
+  "swatch": "d2d1f2",
+  "slots": {
+   "0": "d2d1f2"
+  }
+ },
+ "AB_J_real_Black": {
+  "source": "SR-PRD-956969-02",
+  "view": "part",
+  "swatch": "26293a",
+  "slots": {
+   "0": "26293a"
+  }
+ },
+ "AB_J_real_Gold": {
+  "source": "SR-PRD-956969-03",
+  "view": "part",
+  "swatch": "f9ac00",
+  "slots": {
+   "0": "f9ac00"
+  }
+ },
+ "AB_J_real_Pink": {},
+ "AB_J_real_Yellow": {
+  "source": "SR-PRD-982432-03",
+  "view": "part",
+  "swatch": "e1e324",
+  "slots": {
+   "0": "e1e324"
+  }
+ },
+ "AB_W_real_Lavender": {
+  "source": "SR-PRD-956983-03",
+  "view": "part",
+  "swatch": "ab6de9",
+  "slots": {
+   "0": "ab6de9"
+  }
+ },
+ "AB_W_real_Gold": {
+  "source": "SR-PRD-096177-02",
+  "view": "part",
+  "swatch": "e8a816",
+  "slots": {
+   "0": "e8a816"
+  }
+ },
+ "AB_W_real_Grey": {
+  "source": "SR-PRD-096177-03",
+  "view": "part",
+  "swatch": "737f8b",
+  "slots": {
+   "0": "737f8b"
+  }
+ },
+ "AB_M_real_SparklingBlack": {
+  "source": "SR-PRD-097167-03",
+  "view": "part",
+  "swatch": "35394e",
+  "slots": {
+   "0": "35394e"
+  }
+ },
+ "AB_D_real_Yellow": {
+  "source": "SR-PRD-084174-05",
+  "view": "part",
+  "swatch": "f6d75f",
+  "slots": {
+   "0": "f6d75f",
+   "1": "f6d75f"
+  }
+ },
+ "AB_H_real_Blue": {
+  "source": "SR-PRD-077596-01",
+  "view": "part",
+  "swatch": "1695ee",
+  "slots": {
+   "0": "1695ee",
+   "1": "1695ee"
+  }
+ },
+ "AB_K_real_Pearl": {
+  "source": "SR-PRD-097280-00",
+  "view": "part",
+  "swatch": "c7c5ba",
+  "slots": {
+   "0": "c7c5ba"
+  }
+ },
+ "AB_K_real_Gold": {
+  "source": "SR-PRD-990012-00",
+  "view": "part",
+  "swatch": "d99310",
+  "slots": {
+   "0": "d99310"
+  }
+ },
+ "AB_E_real_Orange": {
+  "source": "SR-PRD-097273-00",
+  "view": "part",
+  "swatch": "f45112",
+  "slots": {
+   "0": "f45112"
+  }
+ },
+ "AB_E_real_Gold": {},
+ "AB_O_real_White": {},
+ "AB_G_real_Red": {
+  "source": "SR-PRD-077398-00",
+  "view": "part",
+  "swatch": "921226",
+  "slots": {
+   "0": "921226",
+   "1": "921226",
+   "2": "921226"
+  }
+ },
+ "RA_360_real_Bronze": {
+  "slots": {
+   "5": "ae613b"
+  },
+  "swatch": "ae613b",
+  "estimated": true
+ },
+ "RA_360_real_Silver": {
+  "source": "SR-PRD-080640-02",
+  "view": "part",
+  "swatch": "7b828d",
+  "slots": {
+   "0": "7b828d",
+   "1": "edeae4",
+   "2": "edeae4",
+   "5": "7b828d"
+  }
+ },
+ "RA_360_real_Gold": {
+  "slots": {
+   "5": "d99a16"
+  },
+  "swatch": "d99a16",
+  "estimated": true
+ },
+ "RA_460_real_Clear": {
+  "source": "HB-G2736",
+  "view": "part",
+  "swatch": "e1e3da",
+  "slots": {
+   "0": "edeae4",
+   "1": "e1e3da",
+   "2": "edeae4",
+   "5": "e1e3da"
+  }
+ },
+ "RA_460_real_Orange": {
+  "source": "HB-G0290-02",
+  "view": "part",
+  "swatch": "db3723",
+  "slots": {
+   "0": "edeae4",
+   "1": "db3723",
+   "2": "edeae4",
+   "5": "262c39"
+  }
+ },
+ "RA_460_real_Lavender": {
+  "source": "HB-G0199-02",
+  "view": "part",
+  "swatch": "bd99ec",
+  "slots": {
+   "0": "edeae4",
+   "1": "bd99ec",
+   "2": "edeae4",
+   "5": "c6c4ed"
+  }
+ },
+ "RA_480_real_Gold": {
+  "source": "SR-PRD-953982-01",
+  "view": "part",
+  "swatch": "e8b356",
+  "slots": {
+   "0": "334054",
+   "1": "edeae4",
+   "4": "e8b356",
+   "5": "edeae4"
+  }
+ },
+ "RA_480_real_Clear": {
+  "source": "HB-G0290-01",
+  "view": "part",
+  "swatch": "d6d2c1",
+  "slots": {
+   "0": "292730",
+   "1": "edeae4",
+   "4": "d6d2c1",
+   "5": "edeae4"
+  }
+ },
+ "RA_480_real_Brown": {
+  "source": "HB-G1695-01",
+  "view": "part",
+  "swatch": "6a2e22",
+  "slots": {
+   "0": "342525",
+   "1": "edeae4",
+   "4": "6a2e22",
+   "5": "edeae4"
+  }
+ },
+ "RA_380_real_Gold": {
+  "source": "SR-EVE-910879-01",
+  "view": "part",
+  "swatch": "faaf0d",
+  "slots": {
+   "0": "faaf0d",
+   "1": "edeae4",
+   "2": "edeae4",
+   "5": "faaf0d"
+  }
+ },
+ "RA_380_real_Grey": {
+  "source": "HB-G0288-02",
+  "view": "part",
+  "swatch": "474957",
+  "slots": {
+   "0": "474957",
+   "1": "edeae4",
+   "2": "edeae4",
+   "5": "474957"
+  }
+ },
+ "RA_380_real_Tan": {
+  "source": "HB-G1694-02",
+  "view": "part",
+  "swatch": "bfab86",
+  "slots": {
+   "0": "bfab86",
+   "1": "edeae4",
+   "2": "edeae4",
+   "5": "771222"
+  }
+ },
+ "RA_560_real_Pearl": {
+  "source": "SR-PRD-913115-03",
+  "view": "part",
+  "swatch": "e7e5f3",
+  "slots": {
+   "0": "e7e5f3",
+   "2": "e7e5f3",
+   "3": "edeae4",
+   "4": "edeae4"
+  }
+ },
+ "RA_560_real_Pink": {
+  "slots": {
+   "0": "eb5796"
+  },
+  "swatch": "eb5796",
+  "estimated": true
+ },
+ "RA_560_real_Navy": {
+  "source": "SR-PRD-085515-00",
+  "view": "part",
+  "swatch": "003b90",
+  "slots": {
+   "0": "003b90",
+   "2": "181921",
+   "3": "edeae4",
+   "4": "edeae4"
+  }
+ },
+ "RA_580_real_Orange": {
+  "slots": {
+   "1": "f37916"
+  },
+  "swatch": "f37916",
+  "estimated": true
+ },
+ "RA_580_real_Black": {
+  "source": "HB-G1692-02",
+  "view": "part",
+  "swatch": "1b1d25",
+  "slots": {
+   "0": "edeae4",
+   "1": "1b1d25",
+   "2": "ed287d",
+   "5": "edeae4"
+  }
+ },
+ "RA_960_real_White": {
+  "source": "HB-G0284",
+  "view": "part",
+  "swatch": "eae8ff",
+  "slots": {
+   "0": "24116b",
+   "1": "edeae4",
+   "2": "eae8ff",
+   "3": "edeae4"
+  }
+ },
+ "RA_960_real_Pearl": {
+  "source": "HB-G2738",
+  "view": "part",
+  "swatch": "efe1f0",
+  "slots": {
+   "0": "c99d14",
+   "1": "edeae4",
+   "2": "efe1f0",
+   "3": "edeae4"
+  }
+ },
+ "RA_960_real_Grey": {
+  "source": "HB-G3607-02",
+  "view": "part",
+  "swatch": "1b424c",
+  "slots": {
+   "0": "ede9e8",
+   "1": "edeae4",
+   "2": "1b424c",
+   "3": "edeae4"
+  }
+ },
+ "RA_980_real_Green": {
+  "source": "HB-G3392",
+  "view": "part",
+  "swatch": "108e66",
+  "slots": {
+   "0": "edeae4",
+   "1": "108e66",
+   "4": "edeae4",
+   "5": "9da5a5"
+  }
+ },
+ "RA_980_real_Lavender": {
+  "source": "HB-G1691-02",
+  "view": "part",
+  "swatch": "8c5a93",
+  "slots": {
+   "0": "edeae4",
+   "1": "8c5a93",
+   "4": "edeae4",
+   "5": "420f19"
+  }
+ },
+ "RA_160_real_White": {
+  "source": "SR-PRD-090960-00",
+  "view": "part",
+  "swatch": "e4e4e5",
+  "slots": {
+   "0": "e4e4e5",
+   "1": "222124",
+   "2": "edeae4",
+   "3": "edeae4"
+  }
+ },
+ "RA_370_real_Yellow": {
+  "source": "SR-PRD-914549-03",
+  "view": "part",
+  "swatch": "f7b31a",
+  "slots": {
+   "0": "edeae4",
+   "3": "f7b31a",
+   "4": "f7b31a",
+   "5": "edeae4"
+  }
+ },
+ "RA_370_real_Gold": {
+  "source": "SR-PRD-953982-02",
+  "view": "part",
+  "swatch": "e7bd64",
+  "slots": {
+   "0": "edeae4",
+   "3": "364764",
+   "4": "e7bd64",
+   "5": "edeae4"
+  }
+ },
+ "RA_570_real_Gold": {
+  "source": "SR-EVE-936138-00",
+  "view": "part",
+  "swatch": "e5a01e",
+  "slots": {
+   "0": "edeae4",
+   "3": "edeae4",
+   "4": "e5a01e",
+   "5": "e5a01e"
+  }
+ },
+ "RA_470_real_Pearl": {
+  "source": "HB-G1690-01",
+  "view": "part",
+  "swatch": "dbd8df",
+  "slots": {
+   "0": "dbd8df",
+   "1": "edeae4",
+   "2": "edeae4",
+   "5": "dbd8df"
+  }
+ },
+ "RA_470_real_Pink": {
+  "source": "HB-G1686-02",
+  "view": "part",
+  "swatch": "fd3894",
+  "slots": {
+   "0": "fd3894",
+   "1": "edeae4",
+   "2": "edeae4",
+   "5": "fd3894"
+  }
+ },
+ "RA_180_real_Blue": {
+  "source": "SR-PRD-914594-03",
+  "view": "part",
+  "swatch": "296bee",
+  "slots": {
+   "0": "edeae4",
+   "3": "2140ad",
+   "4": "edeae4",
+   "5": "296bee"
+  }
+ },
+ "RA_180_real_Tan": {
+  "source": "SR-PRD-749987-01",
+  "view": "part",
+  "swatch": "e6d691",
+  "slots": {
+   "0": "edeae4",
+   "3": "e6d691",
+   "4": "edeae4",
+   "5": "e6d691"
+  }
+ },
+ "RA_180_real_Black": {
+  "source": "SR-PRD-096146-02",
+  "view": "part",
+  "swatch": "29252c",
+  "slots": {
+   "0": "edeae4",
+   "3": "c2c3cc",
+   "4": "edeae4",
+   "5": "29252c"
+  }
+ },
+ "RA_260_real_Silver": {
+  "source": "SR-PRD-914594-02",
+  "view": "part",
+  "swatch": "a7afb3",
+  "slots": {
+   "0": "edeae4",
+   "1": "a7afb3",
+   "2": "354353",
+   "3": "edeae4"
+  }
+ },
+ "RA_260_real_Yellow": {
+  "source": "SR-PRD-956969-03",
+  "view": "part",
+  "swatch": "f7b614",
+  "slots": {
+   "0": "edeae4",
+   "1": "f7b614",
+   "2": "f7b614",
+   "3": "edeae4"
+  }
+ },
+ "RA_260_real_Purple": {
+  "source": "HB-G1684",
+  "view": "part",
+  "swatch": "572288",
+  "slots": {
+   "0": "edeae4",
+   "1": "572288",
+   "2": "291934",
+   "3": "edeae4"
+  }
+ },
+ "RA_280_real_Orange": {
+  "source": "SR-PRD-946830-00",
+  "view": "part",
+  "swatch": "e37621",
+  "slots": {
+   "0": "e37621",
+   "1": "edeae4",
+   "4": "edeae4",
+   "5": "45423b"
+  }
+ },
+ "RA_280_real_Black": {
+  "source": "SR-PRD-096092-05",
+  "view": "part",
+  "swatch": "291f1b",
+  "slots": {
+   "0": "291f1b",
+   "1": "edeae4",
+   "4": "edeae4",
+   "5": "291f1b"
+  }
+ },
+ "RA_760_real_White": {
+  "source": "SR-PRD-939627-06",
+  "view": "part",
+  "swatch": "efefdd",
+  "slots": {
+   "0": "edeae4",
+   "1": "edeae4",
+   "4": "b9de11",
+   "5": "efefdd"
+  }
+ },
+ "RA_760_real_Purple": {
+  "source": "SR-PRD-096092-03",
+  "view": "part",
+  "swatch": "39107c",
+  "slots": {
+   "0": "edeae4",
+   "1": "edeae4",
+   "4": "b91555",
+   "5": "39107c"
+  }
+ },
+ "RA_760_real_Yellow": {
+  "source": "HB-G1682",
+  "view": "part",
+  "swatch": "f1e227",
+  "slots": {
+   "0": "edeae4",
+   "1": "edeae4",
+   "4": "d55e13",
+   "5": "f1e227"
+  }
+ },
+ "RA_760_real_OffWhite": {
+  "source": "HB-G3061-02",
+  "view": "part",
+  "swatch": "d5c8b4",
+  "slots": {
+   "0": "edeae4",
+   "1": "edeae4",
+   "4": "d5c8b4",
+   "5": "d5c8b4"
+  }
+ },
+ "RA_970_real_White": {
+  "source": "SR-PRD-097167-04",
+  "view": "part",
+  "slots": {
+   "5": "f0eff4"
+  },
+  "swatch": "f0eff4",
+  "estimated": true
+ },
+ "RA_970_real_Blue": {
+  "source": "SR-PRD-085546-02",
+  "view": "part",
+  "swatch": "075391",
+  "slots": {
+   "0": "421173",
+   "1": "edeae4",
+   "4": "edeae4",
+   "5": "075391"
+  }
+ },
+ "RA_270_real_White": {
+  "source": "SR-PRD-085683-03",
+  "view": "part",
+  "swatch": "f2e6d9",
+  "slots": {
+   "0": "d82117",
+   "1": "edeae4",
+   "4": "edeae4",
+   "5": "f2e6d9"
+  }
+ },
+ "RA_270_real_Clear": {
+  "source": "HB-G1688-01",
+  "view": "part",
+  "swatch": "d7efff",
+  "slots": {
+   "0": "d01813",
+   "1": "edeae4",
+   "4": "edeae4",
+   "5": "d7efff"
+  }
+ },
+ "RA_385_real_Blue": {
+  "source": "SR-PRD-939627-03",
+  "view": "part",
+  "swatch": "99bde5",
+  "slots": {
+   "1": "99bde5"
+  }
+ },
+ "RA_385_real_SparklingClear": {
+  "source": "SR-PRD-097167-03",
+  "view": "part",
+  "swatch": "d9d6eb",
+  "slots": {
+   "1": "d9d6eb"
+  }
+ },
+ "RA_385_real_Red": {
+  "source": "SR-PRD-096092-04",
+  "view": "part",
+  "swatch": "d41318",
+  "slots": {
+   "1": "d41318"
+  }
+ },
+ "RA_385_real_Yellow": {
+  "source": "SR-PRD-096146-04",
+  "view": "part",
+  "swatch": "ffb827",
+  "slots": {
+   "1": "ffb827"
+  }
+ },
+ "RA_385_real_Brown": {
+  "source": "HB-G1899-01",
+  "view": "part",
+  "swatch": "604a39",
+  "slots": {
+   "1": "604a39"
+  }
+ },
+ "RA_385_real_Pink": {
+  "source": "HB-G1683",
+  "view": "part",
+  "swatch": "ff91a5",
+  "slots": {
+   "1": "ff91a5"
+  }
+ },
+ "RA_385_real_Gold": {
+  "source": "HB-G2754-02",
+  "view": "part",
+  "swatch": "c6811d",
+  "slots": {
+   "1": "c6811d"
+  }
+ },
+ "RA_385_real_Black": {
+  "source": "HB-G2733",
+  "view": "part",
+  "swatch": "1d212a",
+  "slots": {
+   "1": "1d212a"
+  }
+ },
+ "RA_385_real_Orange": {
+  "source": "HB-G2762-02",
+  "view": "part",
+  "swatch": "ec6118",
+  "slots": {
+   "1": "ec6118"
+  }
+ },
+ "RA_770_real_Pink": {
+  "source": "SR-PRD-956983-05",
+  "view": "part",
+  "swatch": "e11779",
+  "slots": {
+   "0": "e11779",
+   "1": "edeae4",
+   "2": "e11779",
+   "3": "edeae4"
+  }
+ },
+ "RA_080_real_Green": {
+  "source": "HB-G3063-02",
+  "view": "part",
+  "swatch": "389529",
+  "slots": {
+   "0": "389529",
+   "1": "389529",
+   "4": "edeae4",
+   "5": "edeae4"
+  }
+ },
+ "RA_080_real_Red": {
+  "source": "SR-PRD-939566-06",
+  "view": "part",
+  "swatch": "e52644",
+  "slots": {
+   "0": "e52644",
+   "1": "e52644",
+   "4": "edeae4",
+   "5": "edeae4"
+  }
+ },
+ "RA_080_real_Black": {
+  "source": "SR-PRD-956969-02",
+  "view": "part",
+  "swatch": "222c3d",
+  "slots": {
+   "0": "222c3d",
+   "1": "222c3d",
+   "4": "edeae4",
+   "5": "edeae4"
+  }
+ },
+ "RA_780_real_Green": {
+  "source": "SR-PRD-096146-06",
+  "view": "part",
+  "swatch": "327333",
+  "slots": {
+   "0": "327333",
+   "1": "edeae4",
+   "2": "dce8da",
+   "5": "edeae4"
+  }
+ },
+ "RA_660_real_Red": {
+  "source": "SR-PRD-939634-01",
+  "view": "part",
+  "swatch": "ff4e69",
+  "slots": {
+   "0": "edeae4",
+   "1": "ff4e69",
+   "2": "ff4e69",
+   "4": "edeae4"
+  }
+ },
+ "RA_660_real_Bronze": {
+  "source": "SR-EVE-982524-03",
+  "view": "part",
+  "swatch": "8a4c22",
+  "slots": {
+   "0": "edeae4",
+   "1": "8a4c22",
+   "2": "8a4c22",
+   "4": "edeae4"
+  }
+ },
+ "RA_660_real_Silver": {
+  "source": "SR-EVE-982524-02",
+  "view": "part",
+  "swatch": "94939a",
+  "slots": {
+   "0": "edeae4",
+   "1": "94939a",
+   "2": "94939a",
+   "4": "edeae4"
+  }
+ },
+ "RA_660_real_Gold": {
+  "source": "SR-EVE-982524-01",
+  "view": "part",
+  "swatch": "ec9b09",
+  "slots": {
+   "0": "edeae4",
+   "1": "ec9b09",
+   "2": "ec9b09",
+   "4": "edeae4"
+  }
+ },
+ "RA_660_real_Blue": {
+  "source": "SR-PRD-084174-02",
+  "view": "part",
+  "swatch": "123b89",
+  "slots": {
+   "0": "edeae4",
+   "1": "123b89",
+   "2": "123b89",
+   "4": "edeae4"
+  }
+ },
+ "RA_455_real_Grey": {
+  "source": "SR-PRD-939627-02",
+  "view": "part",
+  "swatch": "aaa6ae",
+  "slots": {
+   "1": "aaa6ae"
+  }
+ },
+ "RA_455_real_Yellow": {
+  "source": "SR-PRD-097273-00",
+  "view": "part",
+  "swatch": "f4c413",
+  "slots": {
+   "1": "f4c413"
+  }
+ },
+ "RA_455_real_Gold": {
+  "source": "HB-G4562",
+  "view": "part",
+  "swatch": "e9a21c",
+  "slots": {
+   "1": "e9a21c"
+  }
+ },
+ "RA_455_real_Blue": {
+  "source": "SR-PRD-067900-00",
+  "view": "part",
+  "swatch": "019df0",
+  "slots": {
+   "1": "019df0"
+  }
+ },
+ "RA_455_real_Clear": {
+  "source": "HB-G1899-02",
+  "view": "part",
+  "swatch": "96a498",
+  "slots": {
+   "1": "96a498"
+  }
+ },
+ "RA_455_real_SteelBlue": {
+  "source": "HB-G2755-01",
+  "view": "part",
+  "swatch": "265a79",
+  "slots": {
+   "1": "265a79"
+  }
+ },
+ "RA_455_real_Orange": {
+  "source": "HB-G2759-02",
+  "view": "part",
+  "swatch": "ec4620",
+  "slots": {
+   "1": "ec4620"
+  }
+ },
+ "RA_680_real_Blue": {
+  "source": "SR-PRD-939634-02",
+  "view": "part",
+  "swatch": "225cb8",
+  "slots": {
+   "1": "edeae4",
+   "2": "edeae4",
+   "3": "ece7ee",
+   "4": "225cb8"
+  }
+ },
+ "RA_680_real_Gold": {
+  "source": "SR-EVE-958772-00",
+  "view": "part",
+  "swatch": "e89c0e",
+  "slots": {
+   "1": "edeae4",
+   "2": "edeae4",
+   "3": "e89c0e",
+   "4": "e89c0e"
+  }
+ },
+ "RA_070_real_Gold": {
+  "source": "SR-PRD-085683-01",
+  "view": "part",
+  "swatch": "e1a21b",
+  "slots": {
+   "0": "edeae4",
+   "1": "e1a21b",
+   "2": "19191d",
+   "4": "edeae4"
+  }
+ },
+ "RA_070_real_Pearl": {
+  "source": "SR-PRD-080763-00",
+  "view": "part",
+  "swatch": "f5ebdc",
+  "slots": {
+   "0": "edeae4",
+   "1": "f5ebdc",
+   "2": "cc9a28",
+   "4": "edeae4"
+  }
+ },
+ "RA_M85_real_Red": {
+  "source": "SR-PRD-084174-04",
+  "view": "part",
+  "swatch": "ec3025",
+  "slots": {
+   "0": "ec3025"
+  }
+ },
+ "RA_170_real_Purple": {
+  "source": "SR-PRD-085683-02",
+  "view": "part",
+  "swatch": "511483",
+  "slots": {
+   "0": "511483",
+   "1": "edeae4",
+   "2": "e7af12",
+   "4": "edeae4"
+  }
+ },
+ "RA_170_real_White": {
+  "source": "SR-PRD-077596-02",
+  "view": "part",
+  "swatch": "f8ecdd",
+  "slots": {
+   "0": "f8ecdd",
+   "1": "edeae4",
+   "2": "f6ad13",
+   "4": "edeae4"
+  }
+ },
+ "RA_670_real_White": {
+  "source": "HB-G3607-01",
+  "view": "part",
+  "swatch": "b1c0c4",
+  "slots": {
+   "0": "edeae4",
+   "1": "b1c0c4",
+   "3": "edeae4",
+   "4": "b1c0c4"
+  }
+ },
+ "RA_965_real_Grey": {
+  "source": "SR-PRD-990154-02",
+  "view": "part",
+  "swatch": "476683",
+  "slots": {
+   "1": "476683"
+  }
+ },
+ "RA_965_real_White": {
+  "source": "SR-PRD-990154-03",
+  "view": "part",
+  "swatch": "eceafb",
+  "slots": {
+   "1": "eceafb"
+  }
+ },
+ "RA_965_real_Red": {
+  "source": "SR-PRD-096146-03",
+  "view": "part",
+  "swatch": "ce1721",
+  "slots": {
+   "1": "ce1721"
+  }
+ },
+ "RA_965_real_Yellow": {
+  "source": "SR-PRD-084174-05",
+  "view": "part",
+  "swatch": "f8e451",
+  "slots": {
+   "1": "f8e451"
+  }
+ },
+ "RA_965_real_Blue": {
+  "source": "HB-G2759-01",
+  "view": "part",
+  "swatch": "0d7299",
+  "slots": {
+   "1": "0d7299"
+  }
+ },
+ "RA_755_real_Purple": {
+  "source": "SR-PRD-097167-05",
+  "view": "part",
+  "swatch": "9678d8",
+  "slots": {
+   "0": "9678d8"
+  }
+ },
+ "RA_755_real_Green": {
+  "source": "SR-PRD-084174-03",
+  "view": "part",
+  "swatch": "0acbaf",
+  "slots": {
+   "0": "0acbaf"
+  }
+ },
+ "RA_755_real_PinkishPearl": {
+  "source": "HB-G2750",
+  "view": "part",
+  "swatch": "d9a6ca",
+  "slots": {
+   "0": "d9a6ca"
+  }
+ },
+ "RA_755_real_Clear": {
+  "source": "HB-G4569",
+  "view": "part",
+  "swatch": "7c7f84",
+  "slots": {
+   "0": "7c7f84"
+  }
+ },
+ "RA_150_real_Blue": {
+  "source": "SR-PRD-097280-00",
+  "view": "part",
+  "swatch": "073d97",
+  "slots": {
+   "0": "073d97",
+   "1": "073d97",
+   "2": "edeae4",
+   "4": "edeae4"
+  }
+ },
+ "RA_150_real_White": {
+  "source": "SR-PRD-990012-00",
+  "view": "part",
+  "swatch": "f8ebef",
+  "slots": {
+   "0": "a55a09",
+   "1": "f8ebef",
+   "2": "edeae4",
+   "4": "edeae4"
+  }
+ },
+ "BT_F_real_Red": {
+  "source": "SR-PRD-913047-01",
+  "view": "part",
+  "swatch": "f62b43",
+  "slots": {
+   "0": "f62b43",
+   "1": "f62b43"
+  }
+ },
+ "BT_F_real_Bronze": {},
+ "BT_F_real_Silver": {},
+ "BT_F_real_Gold": {},
+ "BT_F_real_Brown": {
+  "source": "HB-F9589-01",
+  "view": "part",
+  "swatch": "7c5140",
+  "slots": {
+   "0": "7c5140",
+   "1": "7c5140"
+  }
+ },
+ "BT_T_real_Magenta": {
+  "source": "SR-PRD-910572-02",
+  "view": "part",
+  "swatch": "e22b64",
+  "slots": {
+   "0": "e22b64",
+   "1": "e22b64"
+  }
+ },
+ "BT_T_real_Gold": {},
+ "BT_T_real_Black": {
+  "source": "SR-PRD-947110-00",
+  "view": "part",
+  "swatch": "142435",
+  "slots": {
+   "0": "142435",
+   "1": "142435"
+  }
+ },
+ "BT_T_real_White": {
+  "source": "HB-G0188",
+  "view": "part",
+  "swatch": "f8f2ef",
+  "slots": {
+   "0": "f8f2ef",
+   "1": "f8f2ef"
+  }
+ },
+ "BT_T_real_Grey": {
+  "source": "SR-PRD-080640-00",
+  "view": "part",
+  "swatch": "696a68",
+  "slots": {
+   "0": "696a68",
+   "1": "696a68"
+  }
+ },
+ "BT_T_real_Green": {
+  "source": "HB-F9585",
+  "view": "part",
+  "swatch": "00a98b",
+  "slots": {
+   "0": "00a98b",
+   "1": "00a98b"
+  }
+ },
+ "BT_T_real_Navy": {
+  "source": "HB-G1682",
+  "view": "part",
+  "swatch": "18112d",
+  "slots": {
+   "0": "18112d",
+   "1": "18112d"
+  }
+ },
+ "BT_B_real_Orange": {
+  "source": "SR-PRD-910497-00",
+  "view": "part",
+  "swatch": "fe9700",
+  "slots": {
+   "0": "fe9700",
+   "1": "fe9700"
+  }
+ },
+ "BT_B_real_Red": {
+  "source": "SR-PRD-914570-02",
+  "view": "part",
+  "swatch": "e63254",
+  "slots": {
+   "0": "e63254",
+   "1": "e63254"
+  }
+ },
+ "BT_B_real_Grey": {
+  "source": "SR-PRD-990154-02",
+  "view": "part",
+  "swatch": "34434a",
+  "slots": {
+   "0": "34434a",
+   "1": "34434a"
+  }
+ },
+ "BT_N_real_Gold": {
+  "source": "SR-EVE-910879-01",
+  "view": "part",
+  "swatch": "e2a111",
+  "slots": {
+   "0": "f4e287",
+   "1": "e2a111"
+  }
+ },
+ "BT_N_real_Yellow": {
+  "source": "SR-PRD-912965-02",
+  "view": "part",
+  "swatch": "f8bc0a",
+  "slots": {
+   "0": "f8bc0a",
+   "1": "f8bc0a"
+  }
+ },
+ "BT_N_real_White": {
+  "source": "HB-G1688-01",
+  "view": "part",
+  "swatch": "f5f4ff",
+  "slots": {
+   "0": "f5f4ff",
+   "1": "f5f4ff"
+  }
+ },
+ "BT_N_real_Blue": {
+  "source": "SR-PRD-096146-05",
+  "view": "part",
+  "swatch": "42318e",
+  "slots": {
+   "0": "42318e",
+   "1": "42318e"
+  }
+ },
+ "BT_HN_real_Gold": {
+  "source": "SR-PRD-912972-03",
+  "view": "part",
+  "swatch": "ddad4f",
+  "slots": {
+   "0": "ddad4f",
+   "1": "ddad4f"
+  }
+ },
+ "BT_HN_real_Red": {
+  "source": "SR-PRD-913108-05",
+  "view": "part",
+  "swatch": "be1532",
+  "slots": {
+   "0": "be1532",
+   "1": "be1532"
+  }
+ },
+ "BT_HN_real_Black": {
+  "source": "SR-PRD-914617-02",
+  "view": "part",
+  "swatch": "112635",
+  "slots": {
+   "0": "112635",
+   "1": "112635"
+  }
+ },
+ "BT_HN_real_Purple": {
+  "source": "SR-PRD-077596-03",
+  "view": "part",
+  "swatch": "b21f84",
+  "slots": {
+   "0": "b21f84",
+   "1": "b21f84"
+  }
+ },
+ "BT_HN_real_Blue": {
+  "source": "HB-G0190-01",
+  "view": "part",
+  "swatch": "262073",
+  "slots": {
+   "0": "262073",
+   "1": "262073"
+  }
+ },
+ "BT_HN_real_Brown": {
+  "source": "HB-G1694-02",
+  "view": "part",
+  "swatch": "4a261a",
+  "slots": {
+   "0": "4a261a",
+   "1": "4a261a"
+  }
+ },
+ "BT_HN_real_Navy": {
+  "source": "HB-G1684",
+  "view": "part",
+  "swatch": "043072",
+  "slots": {
+   "0": "043072",
+   "1": "043072"
+  }
+ },
+ "BT_LF_real_Gold": {
+  "source": "SR-PRD-953982-03",
+  "view": "part",
+  "swatch": "b58442",
+  "slots": {
+   "0": "b58442",
+   "1": "d9d5cb"
+  }
+ },
+ "BT_LF_real_Grey": {
+  "source": "SR-PRD-939627-05",
+  "view": "part",
+  "swatch": "343942",
+  "slots": {
+   "0": "343942",
+   "1": "343942"
+  }
+ },
+ "BT_LF_real_Brown": {
+  "source": "HB-G1695-01",
+  "view": "part",
+  "swatch": "563325",
+  "slots": {
+   "0": "563325",
+   "1": "563325"
+  }
+ },
+ "BT_P_real_Gold": {
+  "source": "SR-PRD-936114-00",
+  "view": "part",
+  "swatch": "efa001",
+  "slots": {
+   "0": "efa001",
+   "1": "f8ec54"
+  }
+ },
+ "BT_P_real_Orange": {
+  "source": "SR-PRD-914532-04",
+  "view": "part",
+  "swatch": "ff970b",
+  "slots": {
+   "0": "ff970b",
+   "1": "ff970b"
+  }
+ },
+ "BT_P_real_Blue": {
+  "source": "HB-G0353-01",
+  "view": "part",
+  "swatch": "526dc1",
+  "slots": {
+   "0": "526dc1",
+   "1": "526dc1"
+  }
+ },
+ "BT_P_real_Brown": {
+  "source": "HB-G0287-02",
+  "view": "part",
+  "swatch": "765040",
+  "slots": {
+   "0": "765040",
+   "1": "765040"
+  }
+ },
+ "BT_P_real_Black": {
+  "source": "HB-G0290-02",
+  "view": "part",
+  "swatch": "131627",
+  "slots": {
+   "0": "131627",
+   "1": "131627"
+  }
+ },
+ "BT_O_real_White": {
+  "source": "SR-PRD-913115-03",
+  "view": "part",
+  "swatch": "f4f3f9",
+  "slots": {
+   "0": "f4f3f9",
+   "1": "f4f3f9"
+  }
+ },
+ "BT_O_real_Blue": {
+  "source": "SR-PRD-914532-03",
+  "view": "part",
+  "swatch": "3732bf",
+  "slots": {
+   "0": "3732bf",
+   "1": "3732bf"
+  }
+ },
+ "BT_O_real_Yellow": {
+  "source": "SR-PRD-939511-02",
+  "view": "part",
+  "swatch": "f6df08",
+  "slots": {
+   "0": "f6df08",
+   "1": "f6df08"
+  }
+ },
+ "BT_O_real_Pink": {
+  "source": "HB-G1683",
+  "view": "part",
+  "swatch": "ff479b",
+  "slots": {
+   "0": "ff479b",
+   "1": "ff479b"
+  }
+ },
+ "BT_O_real_Grey": {
+  "source": "HB-G1692-02",
+  "view": "part",
+  "swatch": "555253",
+  "slots": {
+   "0": "555253",
+   "1": "555253"
+  }
+ },
+ "BT_O_real_OffWhite": {
+  "source": "HB-G3061-02",
+  "view": "part",
+  "swatch": "b0a49a",
+  "slots": {
+   "0": "b0a49a",
+   "1": "b0a49a"
+  }
+ },
+ "BT_S_real_White": {
+  "source": "SR-PRD-096092-03",
+  "view": "part",
+  "swatch": "f1f4fc",
+  "slots": {
+   "0": "f1f4fc",
+   "1": "f1f4fc"
+  }
+ },
+ "BT_HT_real_Black": {
+  "source": "SR-PRD-913115-02",
+  "view": "part",
+  "swatch": "151c2f",
+  "slots": {
+   "0": "151c2f",
+   "1": "151c2f"
+  }
+ },
+ "BT_HT_real_Orange": {
+  "source": "HB-G1691-02",
+  "view": "part",
+  "swatch": "f65b29",
+  "slots": {
+   "0": "f65b29",
+   "1": "f65b29"
+  }
+ },
+ "BT_GF_real_Red": {
+  "source": "HB-G3745-01",
+  "view": "part",
+  "swatch": "fb342f",
+  "slots": {
+   "0": "fb342f",
+   "1": "fb342f"
+  }
+ },
+ "BT_GF_real_Black": {
+  "source": "SR-PRD-982128-00",
+  "view": "part",
+  "swatch": "131623",
+  "slots": {
+   "0": "131623",
+   "1": "ab0f32"
+  }
+ },
+ "BT_GF_real_Yellow": {
+  "source": "SR-PRD-982432-03",
+  "view": "part",
+  "swatch": "f5de00",
+  "slots": {
+   "0": "f5de00",
+   "1": "f5de00"
+  }
+ },
+ "BT_GB_real_Grey": {
+  "source": "SR-PRD-749987-01",
+  "view": "part",
+  "swatch": "152932",
+  "slots": {
+   "0": "152932",
+   "1": "152932"
+  }
+ },
+ "BT_GB_real_Green": {
+  "source": "HB-G0198-01",
+  "view": "part",
+  "swatch": "10a044",
+  "slots": {
+   "0": "10a044",
+   "1": "10a044"
+  }
+ },
+ "BT_GP_real_Gold": {
+  "source": "SR-PRD-914549-03",
+  "view": "part",
+  "swatch": "d2b268",
+  "slots": {
+   "0": "d2b268",
+   "1": "d2b268"
+  }
+ },
+ "BT_GP_real_Black": {
+  "source": "SR-PRD-946830-00",
+  "view": "part",
+  "swatch": "142638",
+  "slots": {
+   "0": "e6a325",
+   "1": "142638"
+  }
+ },
+ "BT_GP_real_Grey": {
+  "source": "HB-G1692-01",
+  "view": "part",
+  "swatch": "282829",
+  "slots": {
+   "0": "282829",
+   "1": "282829"
+  }
+ },
+ "BT_GN_real_Yellow": {
+  "source": "SR-PRD-080626-01",
+  "view": "part",
+  "swatch": "f7ef77",
+  "slots": {
+   "0": "f7ef77",
+   "1": "f7ef77"
+  }
+ },
+ "BT_GN_real_Blue": {
+  "source": "SR-PRD-080626-02",
+  "view": "part",
+  "swatch": "6cd9f5",
+  "slots": {
+   "0": "6cd9f5",
+   "1": "6cd9f5"
+  }
+ },
+ "BT_GN_real_Red": {
+  "source": "SR-PRD-080626-03",
+  "view": "part",
+  "swatch": "ff452c",
+  "slots": {
+   "0": "ff452c",
+   "1": "ff452c"
+  }
+ },
+ "BT_A_real_Green": {
+  "source": "SR-PRD-957799-02",
+  "view": "part",
+  "swatch": "68c763",
+  "slots": {
+   "0": "68c763",
+   "1": "362c33"
+  }
+ },
+ "BT_A_real_Indigo": {
+  "source": "HB-G1536",
+  "view": "part",
+  "swatch": "3733bd",
+  "slots": {
+   "0": "3733bd",
+   "1": "3733bd"
+  }
+ },
+ "BT_DB_real_Gold": {
+  "source": "SR-EVE-936138-00",
+  "view": "part",
+  "swatch": "ec9a0e",
+  "slots": {
+   "0": "eed968",
+   "1": "ec9a0e"
+  }
+ },
+ "BT_DB_real_Black": {
+  "source": "SR-PRD-956969-02",
+  "view": "part",
+  "swatch": "1b2025",
+  "slots": {
+   "0": "1b2025",
+   "1": "1b2025"
+  }
+ },
+ "BT_MN_real_Black": {
+  "source": "SR-PRD-956983-04",
+  "view": "part",
+  "swatch": "141925",
+  "slots": {
+   "0": "141925",
+   "1": "141925",
+   "2": "141925"
+  }
+ },
+ "BT_U_real_Gold": {
+  "source": "SR-PRD-956969-03",
+  "view": "part",
+  "swatch": "d7ab59",
+  "slots": {
+   "0": "d7ab59",
+   "1": "d7ab59"
+  }
+ },
+ "BT_U_real_Blue": {
+  "source": "SR-PRD-749987-02",
+  "view": "part",
+  "swatch": "195990",
+  "slots": {
+   "0": "195990",
+   "1": "195990"
+  }
+ },
+ "BT_U_real_Purple": {
+  "source": "HB-G2748",
+  "view": "part",
+  "swatch": "85224b",
+  "slots": {
+   "0": "85224b",
+   "1": "85224b"
+  }
+ },
+ "BT_C_real_Black": {
+  "source": "SR-PRD-941576-00",
+  "view": "part",
+  "swatch": "161b2b",
+  "slots": {
+   "0": "c60c38",
+   "1": "161b2b"
+  }
+ },
+ "BT_C_real_Red": {
+  "source": "SR-PRD-939566-06",
+  "view": "part",
+  "swatch": "9b1e39",
+  "slots": {
+   "0": "9b1e39",
+   "1": "9b1e39"
+  }
+ },
+ "BT_C_real_Green": {
+  "source": "SR-PRD-097167-02",
+  "view": "part",
+  "swatch": "7ee32c",
+  "slots": {
+   "0": "7ee32c",
+   "1": "7ee32c"
+  }
+ },
+ "BT_D_real_Magenta": {
+  "source": "SR-PRD-914570-03",
+  "view": "part",
+  "swatch": "af1e5b",
+  "slots": {
+   "0": "af1e5b",
+   "1": "af1e5b"
+  }
+ },
+ "BT_D_real_Pink": {
+  "source": "SR-PRD-914570-06",
+  "view": "part",
+  "swatch": "ab1cb1",
+  "slots": {
+   "0": "ab1cb1",
+   "1": "ab1cb1"
+  }
+ },
+ "BT_D_real_Orange": {
+  "source": "HB-G1899-02",
+  "view": "part",
+  "swatch": "f87913",
+  "slots": {
+   "0": "f87913",
+   "1": "f87913"
+  }
+ },
+ "BT_G_real_Pink": {
+  "source": "SR-PRD-097167-05",
+  "view": "part",
+  "swatch": "f259ba",
+  "slots": {
+   "0": "f259ba",
+   "1": "f259ba",
+   "2": "f259ba"
+  }
+ },
+ "BT_E_real_Yellow": {
+  "source": "SR-PRD-085683-01",
+  "view": "part",
+  "swatch": "f8c41c",
+  "slots": {
+   "0": "f6f5ee",
+   "1": "f8c41c"
+  }
+ },
+ "BT_E_real_Teal": {
+  "source": "SR-PRD-096092-02",
+  "view": "part",
+  "swatch": "00a69e",
+  "slots": {
+   "0": "00a69e",
+   "1": "00a69e"
+  }
+ },
+ "BT_E_real_Grey": {
+  "source": "HB-G3061-01",
+  "view": "part",
+  "swatch": "74747f",
+  "slots": {
+   "0": "a5211c",
+   "1": "74747f"
+  }
+ },
+ "BT_FB_real_Green": {
+  "source": "SR-PRD-084174-03",
+  "view": "part",
+  "swatch": "7dd828",
+  "slots": {
+   "0": "7dd828",
+   "1": "7dd828"
+  }
+ },
+ "BT_FB_real_Brown": {},
+ "BT_FB_real_Teal": {
+  "source": "HB-G4569",
+  "view": "part",
+  "swatch": "00775e",
+  "slots": {
+   "0": "00775e",
+   "1": "00775e"
+  }
+ },
+ "BT_TP_real_White": {
+  "source": "SR-PRD-097167-04",
+  "view": "part",
+  "swatch": "eaeaf8",
+  "slots": {
+   "0": "eaeaf8",
+   "1": "eaeaf8"
+  }
+ },
+ "BT_TP_real_Lavender": {
+  "source": "SR-PRD-084174-02",
+  "view": "part",
+  "swatch": "ad76d2",
+  "slots": {
+   "0": "ad76d2",
+   "1": "ad76d2"
+  }
+ },
+ "BT_L_real_Yellow": {
+  "source": "SR-PRD-084174-05",
+  "view": "part",
+  "swatch": "f9db42",
+  "slots": {
+   "0": "f9db42",
+   "1": "f9db42"
+  }
+ },
+ "BT_L_real_Blue": {
+  "source": "HB-G3797-01",
+  "view": "part",
+  "swatch": "055aa8",
+  "slots": {
+   "0": "03cbea",
+   "1": "055aa8"
+  }
+ },
+ "BT_RA_real_Purple": {
+  "source": "SR-PRD-939542-02",
+  "view": "part",
+  "swatch": "565096",
+  "slots": {
+   "0": "565096",
+   "1": "c4e259",
+   "2": "565096"
+  }
+ },
+ "BT_RA_real_White": {
+  "source": "SR-PRD-946816-01",
+  "view": "part",
+  "swatch": "f5eee9",
+  "slots": {
+   "0": "f5eee9",
+   "1": "2051af",
+   "2": "f5eee9"
+  }
+ },
+ "BT_LR_real_Red": {
+  "source": "SR-PRD-097167-06",
+  "view": "part",
+  "swatch": "b51443",
+  "slots": {
+   "0": "b51443",
+   "1": "b51443"
+  }
+ },
+ "BT_LR_real_Yellow": {
+  "source": "SR-PRD-077596-02",
+  "view": "part",
+  "swatch": "edcf00",
+  "slots": {
+   "0": "edcf00",
+   "1": "edcf00"
+  }
+ },
+ "BT_LR_real_Green": {
+  "source": "HB-G2755-02",
+  "view": "part",
+  "swatch": "02442d",
+  "slots": {
+   "0": "02442d",
+   "1": "02442d"
+  }
+ },
+ "BT_V_real_Orange": {
+  "source": "SR-PRD-939634-01",
+  "view": "part",
+  "swatch": "ff6945",
+  "slots": {
+   "0": "ff6945",
+   "1": "ff6945"
+  }
+ },
+ "BT_V_real_Bronze": {
+  "source": "SR-EVE-982524-03",
+  "view": "part",
+  "swatch": "ac5228",
+  "slots": {
+   "0": "ab781d",
+   "1": "ac5228"
+  }
+ },
+ "BT_V_real_Silver": {
+  "source": "SR-EVE-982524-02",
+  "view": "part",
+  "swatch": "aaa39b",
+  "slots": {
+   "0": "69615d",
+   "1": "aaa39b"
+  }
+ },
+ "BT_V_real_Gold": {
+  "source": "SR-EVE-982524-01",
+  "view": "part",
+  "swatch": "f69652",
+  "slots": {
+   "0": "efcc59",
+   "1": "f69652"
+  }
+ },
+ "BT_V_real_Black": {
+  "source": "SR-PRD-090960-00",
+  "view": "part",
+  "swatch": "141315",
+  "slots": {
+   "0": "898989",
+   "1": "141315"
+  }
+ },
+ "BT_V_real_Purple": {
+  "source": "SR-PRD-085683-02",
+  "view": "part",
+  "swatch": "752383",
+  "slots": {
+   "0": "73bf4c",
+   "1": "752383"
+  }
+ },
+ "BT_LO_real_Pink": {
+  "source": "HB-G2758-02",
+  "view": "part",
+  "swatch": "bc2cc1",
+  "slots": {
+   "0": "bc2cc1",
+   "1": "bc2cc1"
+  }
+ },
+ "BT_LO_real_Red": {
+  "source": "SR-PRD-096146-03",
+  "view": "part",
+  "swatch": "ff4329",
+  "slots": {
+   "0": "ff4329",
+   "1": "ff4329"
+  }
+ },
+ "BT_LO_real_Green": {
+  "source": "SR-PRD-077596-07",
+  "view": "part",
+  "swatch": "008876",
+  "slots": {
+   "0": "008876",
+   "1": "008876"
+  }
+ },
+ "BT_LO_real_Grey": {
+  "source": "HB-G3063-02",
+  "view": "part",
+  "swatch": "464745",
+  "slots": {
+   "0": "464745",
+   "1": "464745"
+  }
+ },
+ "BT_LO_real_Black": {
+  "source": "HB-G3607-02",
+  "view": "part",
+  "swatch": "131015",
+  "slots": {
+   "0": "131015",
+   "1": "131015"
+  }
+ },
+ "BT_W_real_White": {
+  "source": "SR-PRD-939634-02",
+  "view": "part",
+  "swatch": "e2dbe3",
+  "slots": {
+   "0": "e2dbe3",
+   "1": "e2dbe3"
+  }
+ },
+ "BT_W_real_Gold": {
+  "source": "SR-EVE-958772-00",
+  "view": "part",
+  "swatch": "ebad53",
+  "slots": {
+   "0": "eccf7c",
+   "1": "ebad53"
+  }
+ },
+ "BT_W_real_Blue": {
+  "source": "SR-PRD-097167-03",
+  "view": "part",
+  "swatch": "1681da",
+  "slots": {
+   "0": "1681da",
+   "1": "1681da"
+  }
+ },
+ "BT_W_real_Yellow": {
+  "source": "HB-G3797-02",
+  "view": "part",
+  "swatch": "f9cf11",
+  "slots": {
+   "0": "0089bf",
+   "1": "f9cf11"
+  }
+ },
+ "BT_K_real_White": {
+  "source": "SR-PRD-939627-04",
+  "view": "part",
+  "swatch": "f7f3ff",
+  "slots": {
+   "0": "f7f3ff",
+   "1": "f7f3ff"
+  }
+ },
+ "BT_K_real_Yellow": {
+  "source": "SR-PRD-939627-06",
+  "view": "part",
+  "swatch": "f5df00",
+  "slots": {
+   "0": "f5df00",
+   "1": "f5df00"
+  }
+ },
+ "BT_K_real_Navy": {
+  "source": "SR-PRD-085515-00",
+  "view": "part",
+  "swatch": "172135",
+  "slots": {
+   "0": "172135",
+   "1": "0c3eab"
+  }
+ },
+ "BT_K_real_Pink": {
+  "source": "HB-G2763-02",
+  "view": "part",
+  "swatch": "924365",
+  "slots": {
+   "0": "924365",
+   "1": "924365"
+  }
+ },
+ "BT_GR_real_White": {
+  "source": "SR-PRD-096146-02",
+  "view": "part",
+  "swatch": "f5f4fa",
+  "slots": {
+   "0": "f5f4fa",
+   "1": "f5f4fa"
+  }
+ },
+ "BT_WB_real_Lavender": {
+  "source": "SR-PRD-956983-05",
+  "view": "part",
+  "swatch": "b88bf8",
+  "slots": {
+   "0": "b88bf8",
+   "1": "b88bf8"
+  }
+ },
+ "BT_WB_real_White": {
+  "source": "SR-PRD-956983-06",
+  "view": "part",
+  "swatch": "e4eef9",
+  "slots": {
+   "0": "e4eef9",
+   "1": "e4eef9"
+  }
+ },
+ "BT_WB_real_Pink": {
+  "source": "SR-PRD-084174-06",
+  "view": "part",
+  "swatch": "f34a9d",
+  "slots": {
+   "0": "f34a9d",
+   "1": "f34a9d"
+  }
+ },
+ "BT_WB_real_Red": {
+  "source": "HB-G2762-02",
+  "view": "part",
+  "swatch": "8e1b28",
+  "slots": {
+   "0": "8e1b28",
+   "1": "8e1b28"
+  }
+ },
+ "BT_UF_real_White": {
+  "source": "SR-PRD-077596-05",
+  "view": "part",
+  "swatch": "f5f4ff",
+  "slots": {
+   "0": "f5f4ff",
+   "1": "f5f4ff"
+  }
+ },
+ "BT_I_real_White": {
+  "source": "SR-PRD-097280-00",
+  "view": "part",
+  "swatch": "d8d5d1",
+  "slots": {
+   "0": "d8d5d1",
+   "1": "d8d5d1"
+  }
+ },
+ "BT_I_real_Blue": {
+  "source": "SR-PRD-077398-00",
+  "view": "part",
+  "swatch": "383290",
+  "slots": {
+   "0": "383290",
+   "1": "951128"
+  }
+ },
+ "BT_I_real_Gold": {
+  "source": "SR-PRD-990012-00",
+  "view": "part",
+  "swatch": "f59d08",
+  "slots": {
+   "0": "f59d08",
+   "1": "524239"
+  }
+ },
+ "BT_I_real_Indigo": {
+  "source": "HB-G4572",
+  "view": "part",
+  "swatch": "352172",
+  "slots": {
+   "0": "352172",
+   "1": "352172"
+  }
+ },
+ "BT_Y_real_Yellow": {
+  "source": "SR-PRD-097273-00",
+  "view": "part",
+  "swatch": "f5a327",
+  "slots": {
+   "0": "f5a327",
+   "1": "f5a327"
+  }
+ },
+ "BT_Y_real_Gold": {
+  "source": "SR-EVE-088899-00",
+  "view": "part",
+  "swatch": "e99305",
+  "slots": {
+   "0": "e99305",
+   "1": "e99305"
+  }
+ },
+ "BT_GU_real_Yellow": {
+  "source": "SR-PRD-096146-04",
+  "view": "part",
+  "swatch": "f8b515",
+  "slots": {
+   "0": "f8b515",
+   "1": "f8b515"
+  }
+ },
+ "BT_GU_real_SteelBlue": {
+  "source": "SR-PRD-096146-06",
+  "view": "part",
+  "swatch": "375171",
+  "slots": {
+   "0": "375171",
+   "1": "375171"
+  }
+ },
+ "BT_Nr_real_Tan": {
+  "source": "SR-PRD-096177-02",
+  "view": "part",
+  "swatch": "d9a204",
+  "slots": {
+   "0": "d9a204",
+   "1": "d9a204"
+  }
+ },
+ "BT_Nr_real_Black": {
+  "source": "SR-PRD-096177-03",
+  "view": "part",
+  "swatch": "171719",
+  "slots": {
+   "0": "171719",
+   "1": "171719"
+  }
+ },
+ "BT_DS_real_Black": {
+  "source": "SR-PRD-084174-04",
+  "view": "part",
+  "swatch": "14171a",
+  "slots": {
+   "0": "14171a",
+   "1": "14171a"
+  }
+ },
+ "RA_880_real_White": {
+  "source": "RC-PRD-085546-03",
+  "view": "part",
+  "swatch": "eeeeef",
+  "slots": {
+   "1": "faf9fa",
+   "5": "9bd31b"
+  },
+  "reconstructed": true
+ },
+ "RA_370_real_CobaltBlue": {
+  "source": "SR-PRD-997627-00",
+  "view": "part",
+  "swatch": "3857de",
+  "slots": {
+   "1": "82baff",
+   "2": "364fe2"
+  },
+  "model": "RA_370_00_1"
+ },
+ "BT_J_real_Purple": {
+  "source": "SR-PRD-997627-00",
+  "view": "part",
+  "swatch": "9866b3",
+  "slots": {
+   "0": "9866b3",
+   "1": "9866b3"
+  },
+  "model": "BT_J_00_0"
+ },
+ "BD_64_real_White": {
+  "source": "SR-PRD-997627-00",
+  "view": "part",
+  "swatch": "f8f8f7",
+  "slots": {
+   "0": "ffffff",
+   "2": "bf141d",
+   "4": "342566"
+  },
+  "model": "BD_64_00_0"
+ },
+ "BD_39_real_Orange": {
+  "source": "HB-G0195",
+  "view": "part",
+  "swatch": "ed7520",
+  "slots": {
+   "0": "f78a12",
+   "4": "ee7716",
+   "5": "ed6812"
+  }
+ },
+ "BD_49_real_Blue": {
+  "source": "HB-G0199-01",
+  "view": "part",
+  "swatch": "3c94ba",
+  "slots": {
+   "0": "a1a6a8",
+   "2": "328aba",
+   "3": "ffa81b"
+  }
+ },
+ "BD_49_real_ClearGreen": {
+  "source": "HB-G3083",
+  "view": "part",
+  "swatch": "35bc69",
+  "slots": {
+   "0": "43bd68",
+   "2": "efc428",
+   "3": "ffb829"
+  }
+ },
+ "LC_Bucks_real_Yellow": {
+  "source": "HB-G1684",
+  "view": "part",
+  "swatch": "ffbf15",
+  "slots": {
+   "1": "ffbf15"
+  }
+ },
+ "BT_B_real_Yellow": {
+  "model": "BT_B_00_0",
+  "source": "SR-PRD-910473-00",
+  "view": "part",
+  "swatch": "efdc53",
+  "slots": {
+   "0": "efdc53",
+   "1": "efdc53"
+  }
+ },
+ "BT_N_real_Green": {
+  "model": "BT_N_00_0",
+  "source": "SR-PRD-910404-00",
+  "view": "part",
+  "swatch": "3bb96a",
+  "slots": {
+   "0": "3bb96a",
+   "1": "3bb96a"
+  }
+ },
+ "BT_LF_real_Purple": {
+  "model": "BT_LF_00_0",
+  "source": "SR-PRD-912965-01",
+  "view": "part",
+  "swatch": "665cb2",
+  "slots": {
+   "0": "665cb2",
+   "1": "665cb2"
+  }
+ },
+ "BT_P_real_Red": {
+  "model": "BT_P_00_0",
+  "source": "SR-PRD-913030-00",
+  "view": "part",
+  "swatch": "af3758",
+  "slots": {
+   "0": "af3758",
+   "1": "af3758"
+  }
+ },
+ "BT_O_real_Orange": {
+  "model": "BT_O_00_0",
+  "source": "SR-PRD-912972-01",
+  "view": "part",
+  "swatch": "ef6a44",
+  "slots": {
+   "0": "ef6a44",
+   "1": "ef6a44"
+  }
+ },
+ "BT_R_real_Blue": {
+  "model": "BT_R_00_0",
+  "source": "SR-PRD-913078-01",
+  "view": "part",
+  "swatch": "4956a5",
+  "slots": {
+   "0": "4956a5",
+   "1": "4956a5"
+  }
+ },
+ "BT_HT_real_Magenta": {
+  "model": "BT_HT_00_0",
+  "source": "SR-PRD-913085-01",
+  "view": "part",
+  "swatch": "b23a63",
+  "slots": {
+   "0": "b23a63",
+   "1": "b23a63"
+  }
+ },
+ "BT_GF_real_DarkPurple": {
+  "model": "BT_GF_00_0",
+  "source": "SR-PRD-913092-00",
+  "view": "part",
+  "swatch": "33394f",
+  "slots": {
+   "0": "33394f",
+   "1": "33394f"
+  }
+ },
+ "BT_GB_real_Yellow": {
+  "model": "BT_GB_00_0",
+  "source": "SR-PRD-913108-01",
+  "view": "part",
+  "swatch": "e1be2b",
+  "slots": {
+   "0": "e1be2b",
+   "1": "e1be2b"
+  }
+ },
+ "BT_GP_real_Pink": {
+  "model": "BT_GP_00_0",
+  "source": "SR-PRD-914464-00",
+  "view": "part",
+  "swatch": "b657c5",
+  "slots": {
+   "0": "b657c5",
+   "1": "b657c5"
+  }
+ },
+ "BT_GN_real_Teal": {
+  "model": "BT_GN_00_0",
+  "source": "SR-PRD-913115-01",
+  "view": "part",
+  "swatch": "4a81a6",
+  "slots": {
+   "0": "4a81a6",
+   "1": "4a81a6"
+  }
+ },
+ "BT_H_real_Orange": {
+  "model": "BT_H_00_0",
+  "source": "SR-PRD-914488-00",
+  "view": "part",
+  "swatch": "d44439",
+  "slots": {
+   "0": "d44439",
+   "1": "d44439"
+  }
+ },
+ "BT_DB_real_Yellow": {
+  "model": "BT_DB_00_0",
+  "source": "SR-PRD-914495-00",
+  "view": "part",
+  "swatch": "eded00",
+  "slots": {
+   "0": "eded00",
+   "1": "eded00"
+  }
+ },
+ "BT_Q_real_Blue": {
+  "model": "BT_Q_02_1",
+  "source": "SR-PRD-914532-01",
+  "view": "part",
+  "swatch": "4dc8ee",
+  "slots": {
+   "0": "4dc8ee",
+   "1": "4dc8ee"
+  }
+ },
+ "BT_U_real_Magenta": {
+  "model": "BT_U_00_0",
+  "source": "SR-PRD-914556-00",
+  "view": "part",
+  "swatch": "804057",
+  "slots": {
+   "0": "804057",
+   "1": "804057"
+  }
+ },
+ "BT_C_real_Blue": {
+  "model": "BT_C_00_0",
+  "source": "SR-PRD-914563-00",
+  "view": "part",
+  "swatch": "3242ac",
+  "slots": {
+   "0": "3242ac",
+   "1": "3242ac"
+  }
+ },
+ "BT_G_real_Orange": {
+  "model": "BT_G_00_0",
+  "source": "SR-PRD-914594-01",
+  "view": "part",
+  "swatch": "e97a4b",
+  "slots": {
+   "0": "e97a4b",
+   "1": "e97a4b",
+   "2": "e97a4b"
+  }
+ },
+ "BT_E_real_Blurple": {
+  "model": "BT_E_00_0",
+  "source": "SR-PRD-914617-01",
+  "view": "part",
+  "swatch": "494d9a",
+  "slots": {
+   "0": "494d9a",
+   "1": "494d9a"
+  }
+ },
+ "BT_FB_real_Yellow": {
+  "model": "BT_FB_00_0",
+  "source": "SR-PRD-939498-00",
+  "view": "part",
+  "swatch": "d5dc41",
+  "slots": {
+   "0": "d5dc41",
+   "1": "d5dc41"
+  }
+ },
+ "BT_F_real_Orange": {
+  "model": "BT_F_00_2",
+  "source": "SR-PRD-939481-00",
+  "view": "part",
+  "swatch": "f7882e",
+  "slots": {
+   "0": "f7882e",
+   "1": "f7882e"
+  }
+ },
+ "BT_L_real_Purple": {
+  "model": "BT_L_00_0",
+  "source": "SR-PRD-939535-00",
+  "view": "part",
+  "swatch": "7e67ad",
+  "slots": {
+   "0": "7e67ad",
+   "1": "7e67ad"
+  }
+ },
+ "BT_TP_real_Red": {
+  "model": "BT_TP_00_0",
+  "source": "SR-PRD-939504-00",
+  "view": "part",
+  "swatch": "c8555f",
+  "slots": {
+   "0": "c8555f",
+   "1": "c8555f"
+  }
+ },
+ "BT_BS_real_Teal": {
+  "model": "BT_BS_00_0",
+  "source": "SR-PRD-939542-01",
+  "view": "part",
+  "swatch": "06b6b3",
+  "slots": {
+   "0": "06b6b3",
+   "1": "06b6b3"
+  }
+ },
+ "BT_B_real_White": {
+  "model": "BT_B_04_0",
+  "source": "SR-PRD-939542-03",
+  "view": "part",
+  "swatch": "bfc1cf",
+  "slots": {
+   "0": "bfc1cf",
+   "1": "bfc1cf"
+  }
+ },
+ "BT_GB_real_Orange": {
+  "model": "BT_GB_00_1",
+  "source": "SR-PRD-939566-01",
+  "view": "part",
+  "swatch": "d96336",
+  "slots": {
+   "0": "d96336",
+   "1": "d96336"
+  }
+ },
+ "BT_GP_real_Red": {
+  "model": "BT_GP_00_1",
+  "source": "SR-PRD-939511-01",
+  "view": "part",
+  "swatch": "cb293f",
+  "slots": {
+   "0": "cb293f",
+   "1": "cb293f"
+  }
+ },
+ "BT_V_real_Blue": {
+  "model": "BT_V_02_1",
+  "source": "SR-PRD-939597-00",
+  "view": "part",
+  "swatch": "394a96",
+  "slots": {
+   "0": "394a96",
+   "1": "394a96"
+  }
+ },
+ "BT_LO_real_Yellow": {
+  "model": "BT_LO_00_0",
+  "source": "SR-PRD-939603-00",
+  "view": "part",
+  "swatch": "d5da33",
+  "slots": {
+   "0": "d5da33",
+   "1": "d5da33"
+  }
+ },
+ "BT_W_real_Black": {
+  "model": "BT_W_00_0",
+  "source": "SR-PRD-939610-00",
+  "view": "part",
+  "swatch": "2d3e51",
+  "slots": {
+   "0": "2d3e51",
+   "1": "2d3e51"
+  }
+ },
+ "BT_K_real_Red": {
+  "model": "BT_K_00_0",
+  "source": "SR-PRD-939627-01",
+  "view": "part",
+  "swatch": "c33143",
+  "slots": {
+   "0": "c33143",
+   "1": "c33143"
+  }
+ },
+ "BT_Z_real_Red": {
+  "model": "BT_Z_00_0",
+  "source": "SR-PRD-958499-00",
+  "view": "part",
+  "swatch": "8f3f5e",
+  "slots": {
+   "0": "8f3f5e",
+   "1": "8f3f5e"
+  }
+ },
+ "BT_GR_real_Lavender": {
+  "model": "BT_GR_00_0",
+  "source": "SR-PRD-956969-01",
+  "view": "part",
+  "swatch": "877cbd",
+  "slots": {
+   "0": "877cbd",
+   "1": "877cbd"
+  }
+ },
+ "BT_BS_real_Green": {
+  "model": "BT_BS_00_1",
+  "source": "SR-PRD-939528-00",
+  "view": "part",
+  "swatch": "4e7344",
+  "slots": {
+   "0": "4e7344",
+   "1": "4e7344"
+  }
+ },
+ "BT_WB_real_Orange": {
+  "model": "BT_WB_00_0",
+  "source": "SR-PRD-956983-01",
+  "view": "part",
+  "swatch": "fb5833",
+  "slots": {
+   "0": "fb5833",
+   "1": "fb5833"
+  }
+ },
+ "BT_HT_real_Purple": {
+  "model": "BT_HT_00_1",
+  "source": "SR-PRD-956983-02",
+  "view": "part",
+  "swatch": "38366a",
+  "slots": {
+   "0": "38366a",
+   "1": "38366a"
+  }
+ },
+ "BT_M_real_Purple": {
+  "model": "BT_M_00_0",
+  "source": "SR-PRD-939580-00",
+  "view": "part",
+  "swatch": "7f6698",
+  "slots": {
+   "0": "7f6698",
+   "1": "7f6698",
+   "2": "7f6698"
+  }
+ },
+ "BT_UF_real_Blurple": {
+  "model": "BT_UF_00_0",
+  "source": "HB-G2731",
+  "view": "part",
+  "swatch": "4045b6",
+  "slots": {
+   "0": "4045b6",
+   "1": "4045b6"
+  }
+ },
+ "BT_L_real_Black": {
+  "model": "BT_L_00_1",
+  "source": "SR-PRD-982432-02",
+  "view": "part",
+  "swatch": "2f3f45",
+  "slots": {
+   "0": "2f3f45",
+   "1": "2f3f45"
+  }
+ },
+ "BT_H_real_Red": {
+  "model": "BT_H_02_0",
+  "source": "SR-PRD-096160-00",
+  "view": "part",
+  "swatch": "ce1121",
+  "slots": {
+   "0": "ce1121",
+   "1": "ce1121"
+  }
+ },
+ "BT_TK_real_Magenta": {
+  "model": "BT_TK_00_0",
+  "source": "SR-PRD-995678-00",
+  "view": "part",
+  "swatch": "79586f",
+  "slots": {
+   "0": "79586f",
+   "1": "79586f"
+  }
+ },
+ "BT_T_real_Teal": {
+  "model": "BT_T_00_1",
+  "source": "SR-PRD-997610-02",
+  "view": "part",
+  "swatch": "028f9e",
+  "slots": {
+   "0": "028f9e",
+   "1": "028f9e"
+  }
+ },
+ "BT_DB_real_White": {
+  "model": "BT_DB_00_1",
+  "source": "SR-PRD-097242-00",
+  "view": "part",
+  "swatch": "ccc9d0",
+  "slots": {
+   "0": "ccc9d0",
+   "1": "ccc9d0"
+  }
+ },
+ "BT_FB_real_Blue": {
+  "model": "BT_FB_00_1",
+  "source": "SR-PRD-098775-03",
+  "view": "part",
+  "swatch": "2aabd4",
+  "slots": {
+   "0": "2aabd4",
+   "1": "2aabd4"
+  }
+ },
+ "BT_R_real_White": {
+  "model": "BT_R_03_0",
+  "source": "SR-PRD-997610-01",
+  "view": "part",
+  "swatch": "c8c8c9",
+  "slots": {
+   "0": "c8c8c9",
+   "1": "c8c8c9"
+  }
+ },
+ "BT_HN_real_White": {
+  "model": "BT_HN_03_0",
+  "source": "SR-PRD-098775-02",
+  "view": "part",
+  "swatch": "bacbda",
+  "slots": {
+   "0": "bacbda",
+   "1": "bacbda"
+  }
+ },
+ "BT_T_real_Blue": {
+  "model": "BT_T_00_2",
+  "source": "HB-G1842",
+  "view": "part",
+  "swatch": "2b3d9c",
+  "slots": {
+   "0": "2b3d9c",
+   "1": "2b3d9c"
+  }
+ },
+ "BT_P_real_Grey": {
+  "model": "BT_P_00_1",
+  "source": "HB-G1843",
+  "view": "part",
+  "swatch": "afbfbc",
+  "slots": {
+   "0": "afbfbc",
+   "1": "afbfbc"
+  }
+ },
+ "BT_I_real_Purple": {
+  "model": "BT_I_00_0",
+  "source": "SR-PRD-097259-00",
+  "view": "part",
+  "swatch": "402d83",
+  "slots": {
+   "0": "402d83",
+   "1": "402d83"
+  }
+ },
+ "BT_FF_real_Blue": {
+  "model": "BT_FF_00_0",
+  "source": "SR-PRD-096122-00",
+  "view": "part",
+  "swatch": "0071b8",
+  "slots": {
+   "0": "0071b8",
+   "1": "0071b8"
+  }
+ },
+ "BT_Z_real_Orange": {
+  "model": "BT_Z_00_1",
+  "source": "SR-PRD-085546-01",
+  "view": "part",
+  "swatch": "e75d20",
+  "slots": {
+   "0": "e75d20",
+   "1": "e75d20"
+  }
+ },
+ "BT_B_real_Black": {
+  "model": "BT_B_01_2",
+  "source": "SR-PRD-912965-03",
+  "view": "part",
+  "swatch": "3d4555",
+  "slots": {
+   "0": "3d4555",
+   "1": "3d4555"
+  }
+ },
+ "BT_LF_real_Teal": {
+  "model": "BT_LF_01_0",
+  "source": "SR-PRD-912965-04",
+  "view": "part",
+  "swatch": "1f887f",
+  "slots": {
+   "0": "1f887f",
+   "1": "1f887f"
+  }
+ },
+ "BT_GB_real_Red": {
+  "model": "BT_GB_02_0",
+  "source": "SR-PRD-096092-04",
+  "view": "part",
+  "swatch": "ee3e1a",
+  "slots": {
+   "0": "ee3e1a",
+   "1": "ee3e1a"
+  }
+ },
+ "BT_T_real_Orange": {
+  "model": "BT_T_01_1",
+  "source": "SR-PRD-912965-06",
+  "view": "part",
+  "swatch": "d95a4c",
+  "slots": {
+   "0": "d95a4c",
+   "1": "d95a4c"
+  }
+ },
+ "BT_GB_real_Purple": {
+  "model": "BT_GB_01_1",
+  "source": "SR-PRD-913108-06",
+  "view": "part",
+  "swatch": "4b3c94",
+  "slots": {
+   "0": "4b3c94",
+   "1": "4b3c94"
+  }
+ },
+ "BT_N_real_Teal": {
+  "model": "BT_N_01_0",
+  "source": "SR-PRD-910480-00",
+  "view": "part",
+  "swatch": "01c2b7",
+  "slots": {
+   "0": "01c2b7",
+   "1": "01c2b7"
+  }
+ },
+ "BT_LF_real_Yellow": {
+  "model": "BT_LF_01_2",
+  "source": "HB-G1671",
+  "view": "part",
+  "swatch": "e3d500",
+  "slots": {
+   "0": "e3d500",
+   "1": "e3d500"
+  }
+ },
+ "BT_GB_real_Black": {
+  "model": "BT_GB_01_0",
+  "source": "SR-PRD-913108-03",
+  "view": "part",
+  "swatch": "2c3341",
+  "slots": {
+   "0": "2c3341",
+   "1": "2c3341"
+  }
+ },
+ "BT_Q_real_White": {
+  "model": "BT_Q_01_0",
+  "source": "SR-PRD-914532-05",
+  "view": "part",
+  "swatch": "ced4d0",
+  "slots": {
+   "0": "ced4d0",
+   "1": "ced4d0"
+  }
+ },
+ "BT_F_real_White": {
+  "model": "BT_F_01_5",
+  "source": "HB-G2736",
+  "view": "part",
+  "swatch": "cfd0d2",
+  "slots": {
+   "0": "cfd0d2",
+   "1": "cfd0d2"
+  }
+ },
+ "BT_F_real_Black": {
+  "model": "BT_F_01_1",
+  "source": "SR-PRD-912972-02",
+  "view": "part",
+  "swatch": "363d4a",
+  "slots": {
+   "0": "363d4a",
+   "1": "363d4a"
+  }
+ },
+ "BT_Q_real_Purple": {
+  "model": "BT_Q_01_1",
+  "source": "SR-PRD-914532-06",
+  "view": "part",
+  "swatch": "6e45c2",
+  "slots": {
+   "0": "6e45c2",
+   "1": "6e45c2"
+  }
+ },
+ "BT_Q_real_Orange": {
+  "model": "BT_Q_00_1",
+  "source": "HB-G1670",
+  "view": "part",
+  "swatch": "f8aa3a",
+  "slots": {
+   "0": "f8aa3a",
+   "1": "f8aa3a"
+  }
+ },
+ "BT_N_real_Black": {
+  "model": "BT_N_01_4",
+  "source": "HB-G2740",
+  "view": "part",
+  "swatch": "383e4c",
+  "slots": {
+   "0": "383e4c",
+   "1": "383e4c"
+  }
+ },
+ "BT_H_real_Blue": {
+  "model": "BT_H_01_0",
+  "source": "SR-PRD-914570-05",
+  "view": "part",
+  "swatch": "2d89ec",
+  "slots": {
+   "0": "2d89ec",
+   "1": "2d89ec"
+  }
+ },
+ "BT_T_real_Yellow": {
+  "model": "BT_T_01_3",
+  "source": "SR-PRD-913108-02",
+  "view": "part",
+  "swatch": "cebd38",
+  "slots": {
+   "0": "cebd38",
+   "1": "cebd38"
+  }
+ },
+ "BT_Q_real_Black": {
+  "model": "BT_Q_04_0",
+  "source": "SR-PRD-096092-05",
+  "view": "part",
+  "swatch": "212325",
+  "slots": {
+   "0": "212325",
+   "1": "212325"
+  }
+ },
+ "BT_R_real_Green": {
+  "model": "BT_R_01_0",
+  "source": "SR-PRD-914570-04",
+  "view": "part",
+  "swatch": "2d9351",
+  "slots": {
+   "0": "2d9351",
+   "1": "2d9351"
+  }
+ },
+ "BT_LF_real_Black": {
+  "model": "BT_LF_01_3",
+  "source": "SR-PRD-914549-02",
+  "view": "part",
+  "swatch": "404e64",
+  "slots": {
+   "0": "404e64",
+   "1": "404e64"
+  }
+ },
+ "BT_F_real_Yellow": {
+  "model": "BT_F_02_2",
+  "source": "SR-PRD-096092-01",
+  "view": "part",
+  "swatch": "f6c92c",
+  "slots": {
+   "0": "f6c92c",
+   "1": "f6c92c"
+  }
+ },
+ "BT_GB_real_White": {
+  "model": "BT_GB_01_2",
+  "source": "SR-PRD-914617-03",
+  "view": "part",
+  "swatch": "c9d0d5",
+  "slots": {
+   "0": "c9d0d5",
+   "1": "c9d0d5"
+  }
+ },
+ "BT_S_real_Yellow": {
+  "model": "BT_S_00_0",
+  "source": "HB-G0286",
+  "view": "part",
+  "swatch": "f7d503",
+  "slots": {
+   "0": "f7d503",
+   "1": "f7d503"
+  }
+ },
+ "BT_H_real_Green": {
+  "model": "BT_H_01_1",
+  "source": "SR-PRD-939566-02",
+  "view": "part",
+  "swatch": "32824a",
+  "slots": {
+   "0": "32824a",
+   "1": "32824a"
+  }
+ },
+ "BT_GF_real_Blue": {
+  "model": "BT_GF_00_2",
+  "source": "HB-G0284",
+  "view": "part",
+  "swatch": "5471c2",
+  "slots": {
+   "0": "5471c2",
+   "1": "5471c2"
+  }
+ },
+ "BT_T_real_Purple": {
+  "model": "BT_T_01_2",
+  "source": "SR-PRD-913078-03",
+  "view": "part",
+  "swatch": "7d4a97",
+  "slots": {
+   "0": "7d4a97",
+   "1": "7d4a97"
+  }
+ },
+ "BT_N_real_Orange": {
+  "model": "BT_N_01_3",
+  "source": "SR-PRD-913085-03",
+  "view": "part",
+  "swatch": "f96d22",
+  "slots": {
+   "0": "f96d22",
+   "1": "f96d22"
+  }
+ },
+ "BT_S_real_Black": {
+  "model": "BT_S_01_1",
+  "source": "SR-PRD-914594-02",
+  "view": "part",
+  "swatch": "3f536a",
+  "slots": {
+   "0": "3f536a",
+   "1": "3f536a"
+  }
+ },
+ "BT_R_real_Black": {
+  "model": "BT_R_01_2",
+  "source": "SR-PRD-085546-02",
+  "view": "part",
+  "swatch": "252525",
+  "slots": {
+   "0": "252525",
+   "1": "252525"
+  }
+ }
+}

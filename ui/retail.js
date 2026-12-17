@@ -5,7 +5,8 @@ const retail=(()=>{
  const entries=new Map()
  for(const [part,colors] of Object.entries(physicalColors)){
   for(const [color,releases] of Object.entries(colors)){
-   const hex=palette[color],key=part+'_real_'+color.replaceAll(/[- ]/g,'')
+   const key=part+'_real_'+color.replaceAll(/[- ]/g,'')
+   const hex=finishProfiles[key]?.swatch||palette[color]
    entries.set(key,{part,color,releases,hex,key,rgb:hex.match(/../g).map(v=>parseInt(v,16)/255)})
   }
  }
@@ -35,6 +36,20 @@ const retail=(()=>{
    return row
   })]
  }
+ // Photo-matched sRGB midtones. Convert per draw call, keeping the original
+ // UVs, transparency and specular response of each material.
+ function fromPhoto([nodes,draws],profile){
+  return [nodes,draws.map((draw,index)=>{
+   const hex=profile.slots[index]
+   if(!hex)return draw
+   const rgb=hex.match(/../g).map(channel=>parseInt(channel,16)/255)
+   const layer=draw.slice()
+   const reflective=draw[3]===2
+   layer[2]=rgb.map(v=>Math.pow(v,1.51)*(reflective?.60:.74))
+   if(reflective)layer[5]=rgb.map(v=>.09+.38*v)
+   return layer
+  })]
+ }
  function attach(models){
   const donors=new Map()
   for(const [key,model] of Object.entries(models)){
@@ -45,12 +60,9 @@ const retail=(()=>{
    const donor=donors.get(item.part)
    if(!donor)continue
    const source=models[stockDonors[id]]
-   if(id==='BD_22_real_BlackAmber'){
-    // BX-48 shares the black coat but has an amber inner ring.
-    const [nodes,draws]=models.BD_22_03_0
-    models[id]=[nodes,draws.map(d=>d[3]===2&&d[4]<1&&d[2][1]>.1
-     ?[d[0],d[1],[.56,.14,.004],d[3],d[4],[.82,.26,.01],d[6]]:d)]
-   }else if(id==='BD_33_real_Blue'){
+   const profile=finishProfiles[id]
+   if(profile?.slots)models[id]=fromPhoto(models[profile.model]||donor,profile)
+   else if(id==='BD_33_real_Blue'){
     const [nodes,draws]=source
     models[id]=[nodes,draws.map(d=>d[3]===2&&d[4]===1
      ?[d[0],d[1],[.027,.025,.27],d[3],d[4],[.18,.21,.76],d[6]]:d)]
@@ -65,7 +77,7 @@ const retail=(()=>{
   image.className='ready'
   image.alt=item.name
   image.loading='lazy'
-  image.src='/ui/photos/'+item.key+'.png'
+  image.src='/ui/photos/'+item.key+'.png?v=full4'
   return image
  }
  function element(tag,text){
@@ -76,7 +88,8 @@ const retail=(()=>{
  function details(title,subtitle){
   const dialog=document.createElement('dialog')
   dialog.className='productSheet'
-  const close=element('button','×')
+  const close=element('button','')
+  close.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg>'
   close.setAttribute('aria-label','Close')
   close.onclick=()=>dialog.close()
   dialog.append(close,element('h2',title),element('p',subtitle))
@@ -101,9 +114,9 @@ const retail=(()=>{
   dialog.append(a)
  }
  function photo(item){
-  const dialog=details(item.name,item.ratchet+item.bit+' · '+item.family+' · Photo only')
+  const dialog=details(item.name+(item.variant?' · '+item.variant:''),item.ratchet+item.bit+' · '+item.family+' · Photo only')
   dialog.append(picture(item))
-  if(item.key==='CX19')dialog.append(element('p','Assortment photo · '+item.variant+' edition'))
+
   field(dialog,item.brand,item.product)
   if(item.also)field(dialog,'Takara Tomy',item.also+' · Double Starter')
   for(const [kind,name] of item.parts)field(dialog,kind,name)
@@ -114,10 +127,20 @@ const retail=(()=>{
  function sources(label,id){
   const item=entries.get(id)
   label.textContent='Colors · '+item.color
-  const button=element('button','Products ↗')
+  const button=element('button','Products')
+  button.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.3"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.1-1.5 2.2M12 16.4v.1"/></svg>')
   label.append(button)
   button.onclick=()=>{
-   const dialog=details(nameOf(id),types[type(id)]+' · '+item.color+(stockDonors[id]?' · Model finish':' · Estimated finish'))
+   const profile=finishProfiles[id]
+   const status=stockDonors[id]&&!profile?.slots?'Model finish':profile?.reconstructed?'Reconstructed model':profile?.slots&&!profile.estimated?
+     (profile.view==='assembly'?'Assembly reference':'Photo reference'):'Estimated finish'
+   const dialog=details(nameOf(id),types[type(id)]+' · '+item.color+' · '+status)
+   const photoFile=data.partPhotos?.[id]
+   const preview=photoFile?new Image():thumb([id],true)
+   if(photoFile)preview.src='/ui/part-photos/'+photoFile
+   preview.alt=nameOf(id)+' · '+item.color
+   dialog.append(preview)
+   if(!photoFile)dialog.append(element('small','3D preview'))
    for(const [prefix,maker] of [['TT ','Takara Tomy'],['Hasbro ','Hasbro']]){
     const codes=new Set(item.releases.filter(v=>v.startsWith(prefix)).flatMap(v=>v.slice(prefix.length).split(/, (?=[BCU]X-|[FG]\d{4})/)))
     for(const [release,products] of Object.entries(data.products)){
@@ -128,10 +151,11 @@ const retail=(()=>{
      const combos=sets.filter(s=>s[2].includes(id)&&data.products[s[1]]?.includes(prefix+code))
      const namesForCode=combos.map(s=>title(s[2])+' '+spec(s[2]))
      const pack=data.photos.find(p=>p.product.startsWith(code+' '))
-     return pack?pack.product:[code,...namesForCode].join(' · ')
+     return pack?pack.product:[code,data.aliases?.[code],...namesForCode].filter(Boolean).join(' · ')
     })
-    field(dialog,maker,desc.join('\n')||'No confirmed release for this color')
+    field(dialog,maker,desc.join('\n')||'No confirmed release')
    }
+   if(profile?.source)link(dialog,'View reference','https://beyblade.phstudy.org/p/en-US/'+profile.source+'.html')
    link(dialog,'Color chart','https://docs.google.com/spreadsheets/d/1WThlEwh0r5HhnjixXQ7TmN_4BRToVweYaiiFVT1UaKY/edit')
   }
  }

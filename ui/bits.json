@@ -1,0 +1,236 @@
+{
+ "TT BX-01": {
+  "key": "BT_F_real_Blue",
+  "source": "SR-PRD-910381-00",
+  "model": "BT_F_00_0",
+  "swatch": "0655be",
+  "slots": {
+   "0": "0655be",
+   "1": "0655be"
+  }
+ },
+ "TT BX-24-4": {
+  "key": "BT_F_real_Blue",
+  "source": "SR-PRD-913108-04",
+  "model": "BT_F_00_0",
+  "swatch": "484790",
+  "slots": {
+   "0": "484790",
+   "1": "484790"
+  }
+ },
+ "TT BX-02": {
+  "key": "BT_T_real_Red",
+  "source": "SR-PRD-910398-00",
+  "model": "BT_T_00_0",
+  "swatch": "ce515d",
+  "slots": {
+   "0": "ce515d",
+   "1": "ce515d"
+  }
+ },
+ "Hasbro F9584": {
+  "key": "BT_T_real_Red",
+  "source": "HB-F9584",
+  "model": "BT_T_00_0",
+  "swatch": "f93e10",
+  "slots": {
+   "0": "f93e10",
+   "1": "f93e10"
+  }
+ },
+ "TT BX-19": {
+  "key": "BT_S_real_Green",
+  "source": "SR-PRD-913061-00",
+  "model": "BT_S_02_3",
+  "swatch": "cbd954",
+  "slots": {
+   "0": "cbd954",
+   "1": "cbd954"
+  }
+ },
+ "TT BX-31-2 (Prize)": {
+  "key": "BT_S_real_Green",
+  "source": "SR-PRD-914532-02",
+  "model": "BT_S_02_3",
+  "swatch": "37c765",
+  "slots": {
+   "0": "37c765",
+   "1": "37c765"
+  }
+ },
+ "TT UX-01": {
+  "key": "BT_A_real_Blue",
+  "source": "SR-PRD-914471-00",
+  "model": "BT_A_02_1",
+  "swatch": "524cd1",
+  "slots": {
+   "0": "524cd1",
+   "1": "524cd1"
+  }
+ },
+ "TT BX-53": {
+  "key": "BT_A_real_Blue",
+  "source": "SR-PRD-073734-01",
+  "model": "BT_A_02_1",
+  "swatch": "52bbd3",
+  "slots": {
+   "0": "52bbd3",
+   "1": "52bbd3"
+  }
+ },
+ "TT BX-35-1 (Prize)": {
+  "key": "BT_D_real_Green",
+  "source": "SR-PRD-914570-01",
+  "model": "BT_D_00_0",
+  "swatch": "5e7575",
+  "slots": {
+   "0": "5e7575",
+   "1": "5e7575"
+  }
+ },
+ "TT BX-00 (Draciel Shield)": {
+  "key": "BT_D_real_Green",
+  "source": "HB-G2218",
+  "model": "BT_D_00_0",
+  "swatch": "257440",
+  "slots": {
+   "0": "257440",
+   "1": "257440"
+  }
+ },
+ "TT CX-05-2 (Prize)": {
+  "key": "BT_D_real_Green",
+  "source": "SR-PRD-939627-02",
+  "model": "BT_D_00_0",
+  "swatch": "7bb031",
+  "slots": {
+   "0": "7bb031",
+   "1": "7bb031"
+  }
+ },
+ "TT BX-39-3": {
+  "key": "BT_D_real_Green",
+  "source": "SR-PRD-939511-03",
+  "model": "BT_D_00_0",
+  "swatch": "30be66",
+  "slots": {
+   "0": "30be66",
+   "1": "30be66"
+  }
+ },
+ "TT UX-13": {
+  "key": "BT_UN_real_Green",
+  "source": "SR-PRD-939573-00",
+  "model": "BT_UN_00_0",
+  "swatch": "b0d440",
+  "slots": {
+   "0": "b0d440",
+   "1": "b0d440"
+  }
+ },
+ "TT CX-14": {
+  "key": "BT_UN_real_Green",
+  "source": "SR-PRD-097266-00",
+  "model": "BT_UN_00_0",
+  "swatch": "788a7f",
+  "slots": {
+   "0": "788a7f",
+   "1": "788a7f"
+  }
+ },
+ "TT UX-20": {
+  "key": "BT_LF_real_Blue",
+  "source": "SR-PRD-096139-00",
+  "model": "BT_LF_00_2",
+  "swatch": "224884",
+  "slots": {
+   "0": "224884",
+   "1": "224884"
+  }
+ },
+ "TT BX-14-5": {
+  "key": "BT_LF_real_Blue",
+  "source": "SR-PRD-912965-05",
+  "model": "BT_LF_00_2",
+  "swatch": "2f465e",
+  "slots": {
+   "0": "2f465e",
+   "1": "2f465e"
+  }
+ },
+ "Hasbro G0199": {
+  "key": "BT_LF_real_Blue",
+  "source": "HB-G0199-01",
+  "model": "BT_LF_00_2",
+  "swatch": "67a3bc",
+  "slots": {
+   "0": "67a3bc",
+   "1": "67a3bc"
+  }
+ },
+ "TT CX-08-3": {
+  "key": "BT_F_real_Green",
+  "source": "SR-PRD-956983-03",
+  "model": "BT_F_01_6",
+  "swatch": "328567",
+  "slots": {
+   "0": "328567",
+   "1": "328567"
+  }
+ },
+ "TT BX-20": {
+  "key": "BT_F_real_Green",
+  "source": "SR-PRD-913078-02",
+  "model": "BT_F_01_6",
+  "swatch": "a7d263",
+  "slots": {
+   "0": "a7d263",
+   "1": "a7d263"
+  }
+ },
+ "TT UX-16-3": {
+  "key": "BT_B_real_Blue",
+  "source": "SR-PRD-990154-03",
+  "model": "BT_B_02_1",
+  "swatch": "645bb1",
+  "slots": {
+   "0": "645bb1",
+   "1": "645bb1"
+  }
+ },
+ "TT BX-17": {
+  "key": "BT_B_real_Blue",
+  "source": "SR-PRD-913047-02",
+  "model": "BT_B_02_1",
+  "swatch": "2c76f9",
+  "slots": {
+   "0": "2c76f9",
+   "1": "2c76f9"
+  }
+ },
+ "TT App (July 30 2024 - July31 2025)": {
+  "key": "BT_A_real_Blue",
+  "source": "SR-PRD-941569-00",
+  "model": "BT_A_02_1",
+  "swatch": "293eb7",
+  "core": "aad655",
+  "slots": {
+   "0": "aad655",
+   "1": "293eb7"
+  },
+  "label": "Pegasus"
+ },
+ "TT App (Feb 2026 - )": {
+  "key": "BT_A_real_Red",
+  "source": "SR-PRD-096528-00",
+  "model": "BT_A_02_1",
+  "swatch": "bc3638",
+  "core": "534540",
+  "slots": {
+   "0": "534540",
+   "1": "bc3638"
+  },
+  "label": "Pegasus"
+ }
+}

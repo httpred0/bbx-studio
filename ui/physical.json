@@ -201,6 +201,9 @@
  "LC_Bucks": {
   "Orange": [
    "TT App (June 2026 -  )"
+  ],
+  "Yellow": [
+   "Hasbro G1684"
   ]
  },
  "LC_Hornet": {
@@ -892,6 +895,9 @@
  "BD_39": {
   "Yellow": [
    "TT UX-10"
+  ],
+  "Orange": [
+   "Hasbro G0195"
   ]
  },
  "BD_29": {
@@ -952,6 +958,12 @@
  "BD_49": {
   "Green": [
    "TT Feb 2025 Corocoro Mail-in"
+  ],
+  "Blue": [
+   "Hasbro G0199"
+  ],
+  "Clear Green": [
+   "Hasbro G3083"
   ]
  },
  "BD_50": {
@@ -2153,9 +2165,7 @@
   "Blue": [
    "TT App (July 30 2024 - July31 2025)",
    "TT Bey Kick-Off Set FC Barcelona Ver",
-   "TT BX-00 (25th Anniversary Set)/BX-00",
-   "TT UX-17",
-   "Hasbro G3491"
+   "TT BX-00 (25th Anniversary Set)/BX-00"
   ],
   "Gold": [
    "TT UX-00 (White Dran Deck)"
@@ -2165,6 +2175,10 @@
   ],
   "White": [
    "TT BX-53"
+  ],
+  "Cobalt Blue": [
+   "TT UX-17",
+   "Hasbro G3491"
   ]
  },
  "RA_570": {

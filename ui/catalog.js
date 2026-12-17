@@ -112,12 +112,12 @@ function filterPanel(open){
  if(open){softEntry(typeOptions);setSheet(true)}
 }
 typeToggle.onclick=()=>filterPanel(typeOptions.hidden)
-const partFilters=new Map()
+const partFilters=new Map(),ratchetNumbers=new Set()
 let filterScope=null
 function configureFilters(scope){
  const filters=scope==='library'?chosenTypes:(partFilters.get(scope)||new Set())
  if(scope!=='library')partFilters.set(scope,filters)
- typeToggle.classList.toggle('active',filters.size>0)
+ typeToggle.classList.toggle('active',filters.size>0||(scope==='RA'&&ratchetNumbers.size>0))
  if(scope===filterScope)return filters
  filterScope=scope
  filterPanel(false)
@@ -136,18 +136,33 @@ function configureFilters(scope){
  typeOptions.querySelector('strong').textContent=label
  const choices=document.getElementById('typeChoices')
  choices.replaceChildren()
- function update(){
-  for(const btn of choices.children)btn.setAttribute('aria-pressed',String(filters.has(btn.textContent)))
+ function addOptions(values,selected){
+  for(const option of values){
+   const btn=document.createElement('button')
+   btn.textContent=option
+   btn.setAttribute('aria-pressed',String(selected.has(option)))
+   btn.onclick=()=>{
+    if(selected.has(option))selected.delete(option)
+    else selected.add(option)
+    btn.setAttribute('aria-pressed',String(selected.has(option)))
+    menu()
+   }
+   choices.append(btn)
+  }
+ }
+ addOptions(options,filters)
+ if(scope==='RA'){
+  const heading=document.createElement('strong')
+  heading.textContent='Ratchet number'
+  choices.append(heading)
+  addOptions([...new Set(keys.map(k=>names[k].split('-')[0]))].sort(),ratchetNumbers)
+ }
+ document.getElementById('clearTypes').onclick=()=>{
+  filters.clear()
+  if(scope==='RA')ratchetNumbers.clear()
+  for(const btn of choices.querySelectorAll('button'))btn.setAttribute('aria-pressed','false')
   menu()
  }
- for(const option of options){
-  const btn=document.createElement('button')
-  btn.textContent=option
-  btn.setAttribute('aria-pressed',String(filters.has(option)))
-  btn.onclick=()=>{if(filters.has(option))filters.delete(option);else filters.add(option);update()}
-  choices.append(btn)
- }
- document.getElementById('clearTypes').onclick=()=>{filters.clear();update()}
  return filters
 }
 function inLine(series){return line==='All'||line===series}
@@ -257,12 +272,15 @@ function show(){
  const choices=isPart()?(selected?variantsOf(selected):[]):[]
  for(const k of choices){
   let b=document.createElement('button');b.title=types[type(k)]+' · '+k
-  b.textContent=isPart()?k.split('_').slice(-2).map(Number).join('.'):types[type(k)]
+  if(!physicalMode)b.textContent=isPart()?k.split('_').slice(-2).map(Number).join('.'):types[type(k)]
   if(physicalMode){
    const item=retail.entries.get(k)
-   b.textContent=item.color
+   b.setAttribute('aria-label',item.color)
+   b.setAttribute('aria-pressed',String(k===selected))
    b.title=item.color+' · '+item.releases.join(' / ')
    b.style.setProperty('--swatch','#'+item.hex)
+   const core=finishProfiles[k]?.core
+   if(core)b.style.setProperty('--swatch','radial-gradient(circle, #'+core+' 42%, #'+item.hex+' 46%)')
    b.className='physicalColor'
   }
   b.style.cssText+=';width:auto;padding:0 10px;border-radius:14px;font-size:12px'
@@ -277,6 +295,7 @@ function show(){
    b.prepend(img)
   }
   variants.append(b)
+  if(physicalMode&&k===selected)requestAnimationFrame(()=>{if(b.isConnected)b.scrollIntoView({block:"nearest",inline:"nearest"})})
  }
  for(const b of list.children)b.classList.toggle('on',isPart()?!!selected&&b.dataset.k===base(selected):!editing&&!changed&&b.dataset.k===initial[1])
  fitHeading()
@@ -323,6 +342,7 @@ function menu(){
    const all=variantsOf(key+'_00_0')
    const value=category.value==='BD'?family:category.value==='RA'?names[key].split('-').at(-1):category.value==='BT'?bitTypes.get(key.slice(3)):all.length<=3?'1–3':all.length<=6?'4–6':all.length<=9?'7–9':'10+'
    if(filters.size&&!filters.has(value))continue
+   if(category.value==='RA'&&ratchetNumbers.size&&!ratchetNumbers.has(names[key].split('-')[0]))continue
    const target=all.find(i=>norm(i)===q)||[...combo,...initial[2]].find(i=>base(i)===key)||all[0]
    rows.push([names[key],short(target)+' · '+all.length+(physicalMode?' colors':' variants'),key,()=>{search.blur();category.value=type(target);swap(target)},all.map(k=>physicalMode?k+' '+retail.entries.get(k).releases.join(' '):k).join(' '),[target]])
   }
@@ -331,7 +351,7 @@ function menu(){
   const family=bladeLines[base(a[0])]||'CX'
   if(!inLine(family)||(chosenTypes.size&&!chosenTypes.has(bitType(a))))continue
   const products=physicalMode?(data.products[s[1]]||[]).map(retail.brand):[]
-  rows.push([title(a),family+' · '+spec(a)+' · '+(products.join(' / ')||bitType(a)),s[1],()=>{search.blur();setSheet(false);editing=null;initial=s;combo=a.slice();isolated=false;show()},[...a.map(nameOf),...products].join(' '),a])
+  rows.push([title(a),family+' · '+spec(a)+' · '+(products.join(' / ')||bitType(a)),s[1],()=>{search.blur();setSheet(false);editing=null;initial=s;combo=a.slice();isolated=false;show()},[...a.map(nameOf),...products,...products.map(product=>data.aliases?.[product.split(' ').pop()]||'')].join(' '),a])
  }
  if(!part&&physicalMode)for(const photo of data.photos){
   const kind=bitTypes.get(photo.bit)||''

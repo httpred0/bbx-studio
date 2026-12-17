@@ -1,0 +1,1579 @@
+{
+ "TT CX-01": {
+  "key": "RA_660_real_White",
+  "source": "SR-PRD-939597-00",
+  "model": "RA_660_00_0",
+  "slots": {
+   "2": "f1eff3",
+   "1": "13bcc0"
+  },
+  "swatch": "f1eff3",
+  "core": "13bcc0"
+ },
+ "TT CX-03": {
+  "key": "RA_680_real_Purple",
+  "source": "SR-PRD-939610-00",
+  "model": "RA_680_00_0",
+  "slots": {
+   "4": "633aad",
+   "3": "242636"
+  },
+  "swatch": "633aad",
+  "core": "242636"
+ },
+ "TT CX-05-1 (Prize)": {
+  "key": "RA_470_real_Black",
+  "source": "SR-PRD-939627-01",
+  "model": "RA_470_00_2",
+  "slots": {
+   "4": "242636",
+   "0": "d91832"
+  },
+  "swatch": "242636",
+  "core": "d91832"
+ },
+ "Hasbro G1678": {
+  "key": "RA_470_real_Black",
+  "source": "HB-G1678",
+  "model": "RA_470_00_2",
+  "slots": {
+   "4": "242636",
+   "0": "d91832"
+  },
+  "swatch": "242636",
+  "core": "d91832"
+ },
+ "TT CX-05-3": {
+  "key": "RA_385_real_Blue",
+  "source": "SR-PRD-939627-03",
+  "model": "RA_385_00_0",
+  "slots": {
+   "1": "d7ecff"
+  },
+  "swatch": "d7ecff",
+  "core": "85d3eb"
+ },
+ "TT CX-06-1 (Prize)": {
+  "key": "RA_970_real_Red",
+  "source": "HB-G1681",
+  "model": "RA_970_00_1",
+  "slots": {
+   "4": "d91832",
+   "0": "f1eff3"
+  },
+  "swatch": "d91832",
+  "core": "f1eff3"
+ },
+ "TT CX-06-2": {
+  "key": "RA_080_real_Black",
+  "source": "SR-PRD-956969-02",
+  "model": "RA_080_00_0",
+  "slots": {
+   "1": "242636",
+   "0": "686977"
+  },
+  "swatch": "242636",
+  "core": "686977"
+ },
+ "TT CX-06-3": {
+  "key": "RA_260_real_Yellow",
+  "source": "SR-PRD-956969-03",
+  "model": "RA_260_00_0",
+  "slots": {
+   "1": "ffd429",
+   "2": "ff951a"
+  },
+  "swatch": "ffd429",
+  "core": "ff951a"
+ },
+ "TT UX-18-3": {
+  "key": "RA_385_real_SparklingClear",
+  "source": "SR-PRD-097167-03",
+  "model": "RA_385_00_0",
+  "slots": {
+   "1": "f1eff3"
+  },
+  "swatch": "f1eff3",
+  "core": "d7ecff"
+ },
+ "TT CX-08-1 (Prize)": {
+  "key": "RA_580_real_Red",
+  "source": "SR-PRD-956983-01",
+  "model": "RA_580_00_3",
+  "slots": {
+   "0": "d91832",
+   "1": "242636"
+  },
+  "swatch": "d91832",
+  "core": "242636"
+ },
+ "TT CX-08-3": {
+  "key": "RA_160_real_Green",
+  "source": "SR-PRD-956983-03",
+  "model": "RA_160_01_2",
+  "slots": {
+   "5": "22bb54",
+   "0": "ffd429"
+  },
+  "swatch": "22bb54",
+  "core": "ffd429"
+ },
+ "TT BX-50-5": {
+  "key": "RA_965_real_Yellow",
+  "source": "SR-PRD-084174-05",
+  "model": "RA_965_00_0",
+  "slots": {
+   "1": "ffd429"
+  },
+  "swatch": "ffd429",
+  "core": "f1eff3"
+ },
+ "TT CX-09": {
+  "key": "RA_570_real_Blue",
+  "source": "SR-PRD-995678-00",
+  "model": "RA_570_00_2",
+  "slots": {
+   "1": "365be2",
+   "0": "633aad"
+  },
+  "swatch": "365be2",
+  "core": "633aad"
+ },
+ "Hasbro G2748": {
+  "key": "RA_460_real_Black",
+  "source": "HB-G2748",
+  "model": "RA_460_01_2",
+  "slots": {
+   "4": "242636",
+   "3": "d69d37"
+  },
+  "swatch": "242636",
+  "core": "d69d37"
+ },
+ "TT CX-10": {
+  "key": "RA_060_real_White",
+  "source": "SR-PRD-097242-00",
+  "model": "RA_060_02_4",
+  "slots": {
+   "4": "f1eff3",
+   "3": "d7ecff"
+  },
+  "swatch": "f1eff3",
+  "core": "d7ecff"
+ },
+ "TT BX-50-6": {
+  "key": "RA_080_real_Black",
+  "source": "SR-PRD-084174-06",
+  "model": "RA_080_00_0",
+  "slots": {
+   "1": "242636",
+   "0": "242636"
+  },
+  "swatch": "242636",
+  "core": "242636"
+ },
+ "TT CX-13": {
+  "key": "RA_150_real_Pink",
+  "source": "SR-PRD-097259-00",
+  "model": "RA_150_02_4",
+  "slots": {
+   "4": "ec4296",
+   "1": "242636"
+  },
+  "swatch": "ec4296",
+  "core": "242636"
+ },
+ "Hasbro G4572": {
+  "key": "RA_150_real_Pink",
+  "source": "HB-G4572",
+  "model": "RA_150_02_4",
+  "slots": {
+   "4": "ec4296",
+   "1": "242636"
+  },
+  "swatch": "ec4296",
+  "core": "242636"
+ },
+ "TT CX-16": {
+  "key": "RA_150_real_Blue",
+  "source": "SR-PRD-097280-00",
+  "model": "RA_150_02_4",
+  "slots": {
+   "4": "365be2",
+   "1": "34375f"
+  },
+  "swatch": "365be2",
+  "core": "34375f"
+ },
+ "TT CX-14": {
+  "key": "RA_870_real_Green",
+  "source": "SR-PRD-097266-00",
+  "model": "RA_870_00_0",
+  "slots": {
+   "4": "22bb54",
+   "0": "85d3eb"
+  },
+  "swatch": "22bb54",
+  "core": "85d3eb"
+ },
+ "TT CX-17-1 (Prize)": {
+  "key": "RA_360_real_Yellow",
+  "source": "SR-PRD-096146-01",
+  "model": "RA_360_01_3",
+  "slots": {
+   "1": "ffd429",
+   "0": "85d3eb"
+  },
+  "swatch": "ffd429",
+  "core": "85d3eb"
+ },
+ "TT CX-17-2": {
+  "key": "RA_180_real_Black",
+  "source": "SR-PRD-096146-02",
+  "model": "RA_180_00_0",
+  "slots": {
+   "5": "242636",
+   "3": "f1eff3"
+  },
+  "swatch": "242636",
+  "core": "f1eff3"
+ },
+ "TT CX-18-1 (Prize)": {
+  "key": "RA_570_real_Blue",
+  "source": "SR-PRD-096177-01",
+  "model": "RA_570_00_2",
+  "slots": {
+   "1": "34375f",
+   "0": "633aad"
+  },
+  "swatch": "34375f",
+  "core": "633aad"
+ },
+ "TT CX-18-2": {
+  "key": "RA_570_real_White",
+  "source": "SR-PRD-096177-02",
+  "model": "RA_570_01_3",
+  "slots": {
+   "0": "f1eff3",
+   "2": "d7ecff"
+  },
+  "swatch": "f1eff3",
+  "core": "d7ecff"
+ },
+ "Hasbro G1682": {
+  "key": "RA_760_real_Yellow",
+  "source": "HB-G1682",
+  "model": "RA_760_00_0",
+  "slots": {
+   "5": "ffd429",
+   "4": "d91832"
+  },
+  "swatch": "ffd429",
+  "core": "d91832"
+ },
+ "Hasbro G1683": {
+  "key": "RA_385_real_Pink",
+  "source": "HB-G1683",
+  "model": "RA_385_00_0",
+  "slots": {
+   "1": "ec4296"
+  },
+  "swatch": "ec4296",
+  "core": "f1eff3"
+ },
+ "TT BX-01": {
+  "key": "RA_360_real_Blue",
+  "source": "SR-PRD-910381-00",
+  "model": "RA_360_00_0",
+  "slots": {
+   "5": "365be2",
+   "0": "9982da"
+  },
+  "swatch": "365be2",
+  "core": "9982da"
+ },
+ "TT BX-14-3": {
+  "key": "RA_380_real_White",
+  "source": "SR-PRD-912965-03",
+  "model": "RA_380_01_2",
+  "slots": {
+   "2": "f1eff3",
+   "1": "d7ecff"
+  },
+  "swatch": "f1eff3",
+  "core": "d7ecff"
+ },
+ "TT BX-02": {
+  "key": "RA_460_real_Red",
+  "source": "SR-PRD-910398-00",
+  "model": "RA_460_00_0",
+  "slots": {
+   "1": "d91832",
+   "5": "f1eff3"
+  },
+  "swatch": "d91832",
+  "core": "f1eff3"
+ },
+ "Hasbro G0285": {
+  "key": "RA_380_real_Orange",
+  "source": "HB-G0285",
+  "model": "RA_380_01_1",
+  "slots": {
+   "5": "ff951a",
+   "4": "ffd429"
+  },
+  "swatch": "ff951a",
+  "core": "ffd429"
+ },
+ "TT BX-14-4": {
+  "key": "RA_480_real_Green",
+  "source": "SR-PRD-912965-04",
+  "model": "RA_480_00_0",
+  "slots": {
+   "4": "22bb54",
+   "0": "85d3eb"
+  },
+  "swatch": "22bb54",
+  "core": "85d3eb"
+ },
+ "TT BX-03": {
+  "key": "RA_480_real_Yellow",
+  "source": "SR-PRD-910473-00",
+  "model": "RA_480_00_0",
+  "slots": {
+   "4": "ffd429",
+   "0": "f1eff3"
+  },
+  "swatch": "ffd429",
+  "core": "f1eff3"
+ },
+ "TT BX-05": {
+  "key": "RA_480_real_Red",
+  "source": "SR-PRD-910497-00",
+  "model": "RA_480_00_0",
+  "slots": {
+   "4": "d91832",
+   "0": "ff951a"
+  },
+  "swatch": "d91832",
+  "core": "ff951a"
+ },
+ "TT BX-14-6": {
+  "key": "RA_360_real_Orange",
+  "source": "SR-PRD-912965-06",
+  "model": "RA_360_01_1",
+  "slots": {
+   "1": "ff951a",
+   "5": "ffd429"
+  },
+  "swatch": "ff951a",
+  "core": "ffd429"
+ },
+ "Hasbro G1755": {
+  "key": "RA_480_real_Orange",
+  "source": "HB-G1755",
+  "model": "RA_480_01_5",
+  "slots": {
+   "4": "ff951a",
+   "5": "f1eff3"
+  },
+  "swatch": "ff951a",
+  "core": "f1eff3"
+ },
+ "TT BX-24-6": {
+  "key": "RA_480_real_Purple",
+  "source": "SR-PRD-913108-06",
+  "model": "RA_480_01_6",
+  "slots": {
+   "0": "9982da",
+   "2": "9982da"
+  },
+  "swatch": "9982da",
+  "core": "9982da"
+ },
+ "TT BX-04": {
+  "key": "RA_380_real_Green",
+  "source": "SR-PRD-910404-00",
+  "model": "RA_380_00_0",
+  "slots": {
+   "0": "22bb54",
+   "5": "13bcc0"
+  },
+  "swatch": "22bb54",
+  "core": "13bcc0"
+ },
+ "TT BX-06": {
+  "key": "RA_380_real_Blue",
+  "source": "SR-PRD-910480-00",
+  "model": "RA_380_00_0",
+  "slots": {
+   "0": "85d3eb",
+   "5": "85d3eb"
+  },
+  "swatch": "85d3eb",
+  "core": "85d3eb"
+ },
+ "TT BX-14-5": {
+  "key": "RA_460_real_Blue",
+  "source": "SR-PRD-912965-05",
+  "model": "RA_460_00_0",
+  "slots": {
+   "1": "85d3eb",
+   "5": "85d3eb"
+  },
+  "swatch": "85d3eb",
+  "core": "85d3eb"
+ },
+ "Hasbro G1842": {
+  "key": "RA_380_real_Blue",
+  "source": "HB-G1842",
+  "model": "RA_380_00_0",
+  "slots": {
+   "0": "365be2",
+   "5": "365be2"
+  },
+  "swatch": "365be2",
+  "core": "365be2"
+ },
+ "Hasbro F9584": {
+  "key": "RA_380_real_Red",
+  "source": "HB-F9584",
+  "model": "RA_380_00_0",
+  "slots": {
+   "0": "d91832",
+   "5": "d91832"
+  },
+  "swatch": "d91832",
+  "core": "d91832"
+ },
+ "Hasbro F9585": {
+  "key": "RA_380_real_Teal",
+  "source": "HB-F9585",
+  "model": "RA_380_01_4",
+  "slots": {
+   "1": "13bcc0",
+   "0": "13bcc0"
+  },
+  "swatch": "13bcc0",
+  "core": "13bcc0"
+ },
+ "TT BX-13": {
+  "key": "RA_480_real_Blue",
+  "source": "SR-PRD-910565-00",
+  "model": "RA_480_01_4",
+  "slots": {
+   "5": "85d3eb",
+   "4": "633aad"
+  },
+  "swatch": "85d3eb",
+  "core": "633aad"
+ },
+ "Hasbro G1671": {
+  "key": "RA_360_real_Yellow",
+  "source": "HB-G1671",
+  "model": "RA_360_01_3",
+  "slots": {
+   "1": "ffd429",
+   "0": "f1eff3"
+  },
+  "swatch": "ffd429",
+  "core": "f1eff3"
+ },
+ "TT BX-24-3": {
+  "key": "RA_460_real_Black",
+  "source": "SR-PRD-913108-03",
+  "model": "RA_460_01_2",
+  "slots": {
+   "4": "242636",
+   "3": "686977"
+  },
+  "swatch": "242636",
+  "core": "686977"
+ },
+ "TT BX-14-1 (Prize)": {
+  "key": "RA_360_real_Purple",
+  "source": "SR-PRD-912965-01",
+  "model": "RA_360_00_1",
+  "slots": {
+   "4": "9982da",
+   "3": "f1eff3"
+  },
+  "swatch": "9982da",
+  "core": "f1eff3"
+ },
+ "TT BX-48-2": {
+  "key": "RA_470_real_Teal",
+  "source": "SR-PRD-096092-02",
+  "model": "RA_470_04_0",
+  "slots": {
+   "0": "13bcc0",
+   "1": "85d3eb"
+  },
+  "swatch": "13bcc0",
+  "core": "85d3eb"
+ },
+ "TT BX-31-5": {
+  "key": "RA_160_real_Black",
+  "source": "SR-PRD-914532-05",
+  "model": "RA_160_01_1",
+  "slots": {
+   "0": "242636",
+   "5": "686977"
+  },
+  "swatch": "242636",
+  "core": "686977"
+ },
+ "TT App (Nov 28 2024 - Present)": {
+  "key": "RA_460_real_Clear",
+  "source": "HB-G2736",
+  "model": "RA_460_00_0",
+  "slots": {
+   "1": "f1eff3",
+   "5": "f1eff3"
+  },
+  "swatch": "f1eff3",
+  "core": "f1eff3"
+ },
+ "TT BX-15": {
+  "key": "RA_560_real_Black",
+  "source": "SR-PRD-913030-00",
+  "model": "RA_560_00_0",
+  "slots": {
+   "0": "242636",
+   "2": "686977"
+  },
+  "swatch": "242636",
+  "core": "686977"
+ },
+ "TT BX-24-5": {
+  "key": "RA_380_real_Magenta",
+  "source": "SR-PRD-913108-05",
+  "model": "RA_380_01_5",
+  "slots": {
+   "4": "ec4296",
+   "5": "ec4296"
+  },
+  "swatch": "ec4296",
+  "core": "ec4296"
+ },
+ "TT BX-16-1 (Prize)": {
+  "key": "RA_580_real_Blue",
+  "source": "SR-PRD-912972-01",
+  "model": "RA_580_00_0",
+  "slots": {
+   "1": "365be2",
+   "2": "d91832"
+  },
+  "swatch": "365be2",
+  "core": "d91832"
+ },
+ "TT BX-16-2": {
+  "key": "RA_460_real_Black",
+  "source": "SR-PRD-912972-02",
+  "model": "RA_460_01_2",
+  "slots": {
+   "4": "242636",
+   "3": "242636"
+  },
+  "swatch": "242636",
+  "core": "242636"
+ },
+ "TT BX-16-3": {
+  "key": "RA_380_real_Yellow",
+  "source": "SR-PRD-912972-03",
+  "model": "RA_380_01_3",
+  "slots": {
+   "1": "ffd429",
+   "0": "ff951a"
+  },
+  "swatch": "ffd429",
+  "core": "ff951a"
+ },
+ "TT BX-24-4": {
+  "key": "RA_560_real_Blue",
+  "source": "SR-PRD-913108-04",
+  "model": "RA_560_00_0",
+  "slots": {
+   "0": "365be2",
+   "2": "365be2"
+  },
+  "swatch": "365be2",
+  "core": "365be2"
+ },
+ "TT BX-35-6": {
+  "key": "RA_570_real_Pink",
+  "source": "SR-PRD-914570-06",
+  "model": "RA_570_01_1",
+  "slots": {
+   "5": "ec4296",
+   "4": "633aad"
+  },
+  "swatch": "ec4296",
+  "core": "633aad"
+ },
+ "TT BX-19": {
+  "key": "RA_380_real_Purple",
+  "source": "SR-PRD-913061-00",
+  "model": "RA_380_00_1",
+  "slots": {
+   "5": "9982da",
+   "4": "9982da"
+  },
+  "swatch": "9982da",
+  "core": "9982da"
+ },
+ "TT BX-31-6": {
+  "key": "RA_580_real_Purple",
+  "source": "SR-PRD-914532-06",
+  "model": "RA_580_00_2",
+  "slots": {
+   "0": "633aad",
+   "1": "9982da"
+  },
+  "swatch": "633aad",
+  "core": "9982da"
+ },
+ "TT BX-31-4": {
+  "key": "RA_470_real_Yellow",
+  "source": "SR-PRD-914532-04",
+  "model": "RA_470_01_0",
+  "slots": {
+   "1": "ffd429",
+   "0": "ff951a"
+  },
+  "swatch": "ffd429",
+  "core": "ff951a"
+ },
+ "Hasbro G1670": {
+  "key": "RA_470_real_Yellow",
+  "source": "HB-G1670",
+  "model": "RA_470_01_0",
+  "slots": {
+   "1": "ffd429",
+   "0": "ff951a"
+  },
+  "swatch": "ffd429",
+  "core": "ff951a"
+ },
+ "TT UX-18-5": {
+  "key": "RA_755_real_Purple",
+  "source": "SR-PRD-097167-05",
+  "model": "RA_755_00_0",
+  "slots": {
+   "0": "633aad"
+  },
+  "swatch": "633aad",
+  "core": "9982da"
+ },
+ "TT BX-31-3": {
+  "key": "RA_980_real_Blue",
+  "source": "SR-PRD-914532-03",
+  "model": "RA_980_01_0",
+  "slots": {
+   "3": "365be2",
+   "5": "13bcc0"
+  },
+  "swatch": "365be2",
+  "core": "13bcc0"
+ },
+ "Hasbro G2740": {
+  "key": "RA_260_real_Black",
+  "source": "HB-G2740",
+  "model": "RA_260_00_1",
+  "slots": {
+   "0": "242636",
+   "5": "686977"
+  },
+  "swatch": "242636",
+  "core": "686977"
+ },
+ "TT BX-23": {
+  "key": "RA_960_real_Red",
+  "source": "SR-PRD-913092-00",
+  "model": "RA_960_00_0",
+  "slots": {
+   "2": "d91832",
+   "0": "f1eff3"
+  },
+  "swatch": "d91832",
+  "core": "f1eff3"
+ },
+ "TT BX-35-5": {
+  "key": "RA_580_real_Blue",
+  "source": "SR-PRD-914570-05",
+  "model": "RA_580_00_0",
+  "slots": {
+   "1": "365be2",
+   "2": "365be2"
+  },
+  "swatch": "365be2",
+  "core": "365be2"
+ },
+ "TT BX-24-1 (Prize)": {
+  "key": "RA_580_real_Green",
+  "source": "SR-PRD-913108-01",
+  "model": "RA_580_00_1",
+  "slots": {
+   "1": "22bb54",
+   "6": "f1eff3"
+  },
+  "swatch": "22bb54",
+  "core": "f1eff3"
+ },
+ "TT BX-24-2 (Prize)": {
+  "key": "RA_360_real_Orange",
+  "source": "SR-PRD-913108-02",
+  "model": "RA_360_01_1",
+  "slots": {
+   "1": "ff951a",
+   "5": "ff951a"
+  },
+  "swatch": "ff951a",
+  "core": "ff951a"
+ },
+ "TT UX-12-6": {
+  "key": "RA_080_real_Red",
+  "source": "SR-PRD-939566-06",
+  "model": "RA_080_00_0",
+  "slots": {
+   "1": "d91832",
+   "0": "d91832"
+  },
+  "swatch": "d91832",
+  "core": "d91832"
+ },
+ "TT BX-26": {
+  "key": "RA_560_real_White",
+  "source": "SR-PRD-914464-00",
+  "model": "RA_560_00_4",
+  "slots": {
+   "3": "f1eff3",
+   "1": "13bcc0"
+  },
+  "swatch": "f1eff3",
+  "core": "13bcc0"
+ },
+ "TT BX-35-3": {
+  "key": "RA_370_real_Red",
+  "source": "SR-PRD-914570-03",
+  "model": "RA_370_00_0",
+  "slots": {
+   "4": "d91832",
+   "3": "d91832"
+  },
+  "swatch": "d91832",
+  "core": "d91832"
+ },
+ "TT BX-27-1 (Prize)": {
+  "key": "RA_980_real_Gold",
+  "source": "SR-PRD-913115-01",
+  "model": "RA_980_00_0",
+  "slots": {
+   "1": "d69d37",
+   "5": "13bcc0"
+  },
+  "swatch": "d69d37",
+  "core": "13bcc0"
+ },
+ "TT BX-27-2": {
+  "key": "RA_480_real_Black",
+  "source": "SR-PRD-913115-02",
+  "model": "RA_480_01_7",
+  "slots": {
+   "5": "242636",
+   "4": "686977"
+  },
+  "swatch": "242636",
+  "core": "686977"
+ },
+ "TT BX-27-3": {
+  "key": "RA_560_real_Pearl",
+  "source": "SR-PRD-913115-03",
+  "model": "RA_560_00_0",
+  "slots": {
+   "0": "f1eff3",
+   "2": "f1eff3"
+  },
+  "swatch": "f1eff3",
+  "core": "f1eff3"
+ },
+ "Hasbro G1536": {
+  "key": "RA_160_real_Blue",
+  "source": "HB-G1536",
+  "model": "RA_160_00_0",
+  "slots": {
+   "0": "365be2",
+   "1": "13bcc0"
+  },
+  "swatch": "365be2",
+  "core": "13bcc0"
+ },
+ "TT BX-48-5": {
+  "key": "RA_280_real_Black",
+  "source": "SR-PRD-096092-05",
+  "model": "RA_280_00_0",
+  "slots": {
+   "0": "242636",
+   "5": "242636"
+  },
+  "swatch": "242636",
+  "core": "242636"
+ },
+ "TT CX-08-4": {
+  "key": "RA_580_real_Purple",
+  "source": "SR-PRD-956983-04",
+  "model": "RA_580_00_2",
+  "slots": {
+   "0": "633aad",
+   "1": "9982da"
+  },
+  "swatch": "633aad",
+  "core": "9982da"
+ },
+ "TT UX-02": {
+  "key": "RA_370_real_Red",
+  "source": "HB-G1752",
+  "model": "RA_370_00_0",
+  "slots": {
+   "4": "d91832",
+   "3": "ff951a"
+  },
+  "swatch": "d91832",
+  "core": "ff951a"
+ },
+ "TT UX-03": {
+  "key": "RA_570_real_Yellow",
+  "source": "SR-PRD-914495-00",
+  "model": "RA_570_00_0",
+  "slots": {
+   "4": "ffd429",
+   "5": "ffd429"
+  },
+  "swatch": "ffd429",
+  "core": "ffd429"
+ },
+ "TT BX-35-4": {
+  "key": "RA_160_real_Green",
+  "source": "SR-PRD-914570-04",
+  "model": "RA_160_01_2",
+  "slots": {
+   "5": "22bb54",
+   "0": "22bb54"
+  },
+  "swatch": "22bb54",
+  "core": "22bb54"
+ },
+ "Hasbro G1843": {
+  "key": "RA_480_real_Grey",
+  "source": "HB-G1843",
+  "model": "RA_480_00_0",
+  "slots": {
+   "4": "686977",
+   "0": "686977"
+  },
+  "swatch": "686977",
+  "core": "686977"
+ },
+ "TT BX-31-1 (Prize)": {
+  "key": "RA_470_real_Red",
+  "source": "SR-PRD-914532-01",
+  "model": "RA_470_00_0",
+  "slots": {
+   "0": "d91832",
+   "5": "242636"
+  },
+  "swatch": "d91832",
+  "core": "242636"
+ },
+ "TT BX-31-2 (Prize)": {
+  "key": "RA_360_real_Green",
+  "source": "SR-PRD-914532-02",
+  "model": "RA_360_01_6",
+  "slots": {
+   "5": "cef122",
+   "0": "ffd429"
+  },
+  "swatch": "cef122",
+  "core": "ffd429"
+ },
+ "TT CX-17-5": {
+  "key": "RA_360_real_Pink",
+  "source": "SR-PRD-096146-05",
+  "model": "RA_360_01_2",
+  "slots": {
+   "1": "ec4296",
+   "0": "f1eff3"
+  },
+  "swatch": "ec4296",
+  "core": "f1eff3"
+ },
+ "TT UX-05-1 (Prize)": {
+  "key": "RA_180_real_Purple",
+  "source": "SR-PRD-914549-01",
+  "model": "RA_180_00_0",
+  "slots": {
+   "5": "f1eff3",
+   "3": "9982da"
+  },
+  "swatch": "f1eff3",
+  "core": "9982da"
+ },
+ "TT UX-05-2": {
+  "key": "RA_960_real_Black",
+  "source": "SR-PRD-914549-02",
+  "model": "RA_960_04_3",
+  "slots": {
+   "3": "242636",
+   "5": "686977"
+  },
+  "swatch": "242636",
+  "core": "686977"
+ },
+ "TT UX-05-3": {
+  "key": "RA_370_real_Yellow",
+  "source": "SR-PRD-914549-03",
+  "model": "RA_370_00_0",
+  "slots": {
+   "4": "ffd429",
+   "3": "ff951a"
+  },
+  "swatch": "ffd429",
+  "core": "ff951a"
+ },
+ "TT BX-33": {
+  "key": "RA_360_real_White",
+  "source": "SR-PRD-914556-00",
+  "model": "RA_360_03_1",
+  "slots": {
+   "1": "f1eff3",
+   "0": "242636"
+  },
+  "swatch": "f1eff3",
+  "core": "242636"
+ },
+ "TT UX-18-6": {
+  "key": "RA_480_real_Orange",
+  "source": "SR-PRD-097167-06",
+  "model": "RA_480_01_5",
+  "slots": {
+   "4": "ff951a",
+   "5": "686977"
+  },
+  "swatch": "ff951a",
+  "core": "686977"
+ },
+ "TT BX-34": {
+  "key": "RA_260_real_Blue",
+  "source": "SR-PRD-914563-00",
+  "model": "RA_260_00_0",
+  "slots": {
+   "1": "365be2",
+   "2": "d91832"
+  },
+  "swatch": "365be2",
+  "core": "d91832"
+ },
+ "TT BX-48-1": {
+  "key": "RA_980_real_Yellow",
+  "source": "SR-PRD-096092-01",
+  "model": "RA_980_00_0",
+  "slots": {
+   "1": "ffd429",
+   "5": "d91832"
+  },
+  "swatch": "ffd429",
+  "core": "d91832"
+ },
+ "TT CX-08-6": {
+  "key": "RA_455_real_Black",
+  "source": "SR-PRD-956983-06",
+  "model": "RA_455_01_0",
+  "slots": {
+   "1": "242636"
+  },
+  "swatch": "242636",
+  "core": "686977"
+ },
+ "TT BX-35-1 (Prize)": {
+  "key": "RA_460_real_Green",
+  "source": "SR-PRD-914570-01",
+  "model": "RA_460_01_5",
+  "slots": {
+   "1": "22bb54",
+   "5": "242636"
+  },
+  "swatch": "22bb54",
+  "core": "242636"
+ },
+ "TT BX-35-2 (Prize)": {
+  "key": "RA_980_real_Yellow",
+  "source": "SR-PRD-914570-02",
+  "model": "RA_980_00_0",
+  "slots": {
+   "1": "ffd429",
+   "5": "ff951a"
+  },
+  "swatch": "ffd429",
+  "core": "ff951a"
+ },
+ "TT CX-08-5": {
+  "key": "RA_770_real_Pink",
+  "source": "SR-PRD-956983-05",
+  "model": "RA_770_00_0",
+  "slots": {
+   "0": "ec4296",
+   "2": "ec4296"
+  },
+  "swatch": "ec4296",
+  "core": "ec4296"
+ },
+ "TT CX-05-4": {
+  "key": "RA_980_real_Red",
+  "source": "SR-PRD-939627-04",
+  "model": "RA_980_00_0",
+  "slots": {
+   "1": "d91832",
+   "5": "d91832"
+  },
+  "swatch": "d91832",
+  "core": "d91832"
+ },
+ "TT CX-05-5": {
+  "key": "RA_470_real_Blue",
+  "source": "SR-PRD-939627-05",
+  "model": "RA_470_00_0",
+  "slots": {
+   "0": "365be2",
+   "5": "686977"
+  },
+  "swatch": "365be2",
+  "core": "686977"
+ },
+ "TT BX-36-1 (Prize)": {
+  "key": "RA_580_real_Blue",
+  "source": "SR-PRD-914617-01",
+  "model": "RA_580_00_0",
+  "slots": {
+   "1": "365be2",
+   "2": "633aad"
+  },
+  "swatch": "365be2",
+  "core": "633aad"
+ },
+ "TT BX-36-2": {
+  "key": "RA_470_real_Black",
+  "source": "SR-PRD-914617-02",
+  "model": "RA_470_00_2",
+  "slots": {
+   "4": "242636",
+   "0": "242636"
+  },
+  "swatch": "242636",
+  "core": "242636"
+ },
+ "TT BX-36-3": {
+  "key": "RA_380_real_White",
+  "source": "SR-PRD-914617-03",
+  "model": "RA_380_01_2",
+  "slots": {
+   "2": "f1eff3",
+   "1": "f1eff3"
+  },
+  "swatch": "f1eff3",
+  "core": "f1eff3"
+ },
+ "TT CX-05-6": {
+  "key": "RA_760_real_White",
+  "source": "SR-PRD-939627-06",
+  "model": "RA_760_00_0",
+  "slots": {
+   "5": "f1eff3",
+   "4": "cef122"
+  },
+  "swatch": "f1eff3",
+  "core": "cef122"
+ },
+ "TT BX-37": {
+  "key": "RA_560_real_Orange",
+  "source": "SR-PRD-939481-00",
+  "model": "RA_560_00_3",
+  "slots": {
+   "0": "ff951a",
+   "2": "f1eff3"
+  },
+  "swatch": "ff951a",
+  "core": "f1eff3"
+ },
+ "Hasbro G0286": {
+  "key": "RA_360_real_Orange",
+  "source": "HB-G0286",
+  "model": "RA_360_01_1",
+  "slots": {
+   "1": "ffd429",
+   "5": "d91832"
+  },
+  "swatch": "ffd429",
+  "core": "d91832"
+ },
+ "TT UX-08": {
+  "key": "RA_380_real_Black",
+  "source": "HB-G1674",
+  "model": "RA_380_00_2",
+  "slots": {
+   "2": "242636",
+   "1": "f1eff3"
+  },
+  "swatch": "242636",
+  "core": "f1eff3"
+ },
+ "TT BX-38": {
+  "key": "RA_470_real_Red",
+  "source": "SR-PRD-939504-00",
+  "model": "RA_470_00_0",
+  "slots": {
+   "0": "d91832",
+   "5": "d91832"
+  },
+  "swatch": "d91832",
+  "core": "d91832"
+ },
+ "TT CX-17-6": {
+  "key": "RA_780_real_Green",
+  "source": "SR-PRD-096146-06",
+  "model": "RA_780_00_0",
+  "slots": {
+   "0": "22bb54",
+   "2": "f1eff3"
+  },
+  "swatch": "22bb54",
+  "core": "f1eff3"
+ },
+ "TT UX-09": {
+  "key": "RA_270_real_Green",
+  "source": "SR-PRD-939535-00",
+  "model": "RA_270_00_0",
+  "slots": {
+   "5": "cef122",
+   "0": "f1eff3"
+  },
+  "swatch": "cef122",
+  "core": "f1eff3"
+ },
+ "TT UX-11": {
+  "key": "RA_960_real_Blue",
+  "source": "SR-PRD-939559-00",
+  "model": "RA_960_00_0",
+  "slots": {
+   "2": "365be2",
+   "0": "34375f"
+  },
+  "swatch": "365be2",
+  "core": "34375f"
+ },
+ "TT UX-12-1 (Prize)": {
+  "key": "RA_080_real_Purple",
+  "source": "SR-PRD-939566-01",
+  "model": "RA_080_00_0",
+  "slots": {
+   "1": "9982da",
+   "0": "9982da"
+  },
+  "swatch": "9982da",
+  "core": "9982da"
+ },
+ "TT UX-12-2 (Prize)": {
+  "key": "RA_460_real_Yellow",
+  "source": "SR-PRD-939566-02",
+  "model": "RA_460_00_0",
+  "slots": {
+   "1": "ffd429",
+   "5": "22bb54"
+  },
+  "swatch": "ffd429",
+  "core": "22bb54"
+ },
+ "TT BX-50-4": {
+  "key": "RA_M85_real_Red",
+  "source": "SR-PRD-084174-04",
+  "model": "RA_M85_00_0",
+  "slots": {
+   "0": "d91832"
+  },
+  "swatch": "d91832",
+  "core": "f1eff3"
+ },
+ "TT BX-00 (Draciel Shield)": {
+  "key": "RA_760_real_Green",
+  "source": "HB-G2218",
+  "model": "RA_760_00_0",
+  "slots": {
+   "5": "22bb54",
+   "4": "22bb54"
+  },
+  "swatch": "22bb54",
+  "core": "22bb54"
+ },
+ "TT BX-48-3": {
+  "key": "RA_760_real_Purple",
+  "source": "SR-PRD-096092-03",
+  "model": "RA_760_00_0",
+  "slots": {
+   "5": "633aad",
+   "4": "d91832"
+  },
+  "swatch": "633aad",
+  "core": "d91832"
+ },
+ "TT UX-13": {
+  "key": "RA_160_real_Orange",
+  "source": "SR-PRD-939573-00",
+  "model": "RA_160_00_0",
+  "slots": {
+   "0": "ff951a",
+   "1": "f1eff3"
+  },
+  "swatch": "ff951a",
+  "core": "f1eff3"
+ },
+ "TT BX-39-1 (Prize)": {
+  "key": "RA_780_real_Red",
+  "source": "SR-PRD-939511-01",
+  "model": "RA_780_00_0",
+  "slots": {
+   "0": "ec4296",
+   "2": "d91832"
+  },
+  "swatch": "ec4296",
+  "core": "d91832"
+ },
+ "TT BX-39-2": {
+  "key": "RA_570_real_Yellow",
+  "source": "SR-PRD-939511-02",
+  "model": "RA_570_00_0",
+  "slots": {
+   "4": "ffd429",
+   "5": "ffd429"
+  },
+  "swatch": "ffd429",
+  "core": "ffd429"
+ },
+ "TT BX-39-3": {
+  "key": "RA_360_real_Green",
+  "source": "SR-PRD-939511-03",
+  "model": "RA_360_01_6",
+  "slots": {
+   "5": "22bb54",
+   "0": "22bb54"
+  },
+  "swatch": "22bb54",
+  "core": "22bb54"
+ },
+ "TT UX-14": {
+  "key": "RA_070_real_Blue",
+  "source": "SR-PRD-958499-00",
+  "model": "RA_070_00_0",
+  "slots": {
+   "1": "34375f",
+   "2": "d91832"
+  },
+  "swatch": "34375f",
+  "core": "d91832"
+ },
+ "Hasbro G0188": {
+  "key": "RA_480_real_Red",
+  "source": "HB-G0188",
+  "model": "RA_480_00_0",
+  "slots": {
+   "4": "d91832",
+   "0": "85d3eb"
+  },
+  "swatch": "d91832",
+  "core": "85d3eb"
+ },
+ "TT BX-44": {
+  "key": "RA_M85_real_Green",
+  "source": "SR-PRD-939528-00",
+  "model": "RA_M85_00_0",
+  "slots": {
+   "0": "22bb54"
+  },
+  "swatch": "22bb54",
+  "core": "13bcc0"
+ },
+ "Hasbro G2731": {
+  "key": "RA_450_real_Purple",
+  "source": "HB-G2731",
+  "model": "RA_450_00_0",
+  "slots": {
+   "3": "633aad",
+   "0": "ec4296"
+  },
+  "swatch": "633aad",
+  "core": "ec4296"
+ },
+ "Hasbro G0284": {
+  "key": "RA_960_real_White",
+  "source": "HB-G0284",
+  "model": "RA_960_00_0",
+  "slots": {
+   "2": "f1eff3",
+   "0": "365be2"
+  },
+  "swatch": "f1eff3",
+  "core": "365be2"
+ },
+ "TT BX-45": {
+  "key": "RA_670_real_Teal",
+  "source": "SR-PRD-939580-00",
+  "model": "RA_670_00_0",
+  "slots": {
+   "1": "13bcc0",
+   "4": "85d3eb"
+  },
+  "swatch": "13bcc0",
+  "core": "85d3eb"
+ },
+ "TT UX-18-2": {
+  "key": "RA_460_real_Green",
+  "source": "SR-PRD-097167-02",
+  "model": "RA_460_01_5",
+  "slots": {
+   "1": "22bb54",
+   "5": "686977"
+  },
+  "swatch": "22bb54",
+  "core": "686977"
+ },
+ "TT BX-49": {
+  "key": "RA_450_real_Blue",
+  "source": "SR-PRD-096122-00",
+  "model": "RA_450_00_0",
+  "slots": {
+   "3": "85d3eb",
+   "0": "f1eff3"
+  },
+  "swatch": "85d3eb",
+  "core": "f1eff3"
+ },
+ "TT BX-50-1 (Prize)": {
+  "key": "RA_080_real_Pearl",
+  "source": "SR-PRD-084174-01",
+  "model": "RA_080_00_1",
+  "slots": {
+   "0": "f1eff3",
+   "1": "cef122"
+  },
+  "swatch": "f1eff3",
+  "core": "cef122"
+ },
+ "TT BX-08": {
+  "key": "RA_380_real_Orange",
+  "source": "SR-PRD-910572-01",
+  "model": "RA_380_01_1",
+  "slots": {
+   "5": "ff951a",
+   "4": "ffd429"
+  },
+  "swatch": "ff951a",
+  "core": "ffd429"
+ },
+ "TT BX-17": {
+  "key": "RA_480_real_Blue",
+  "source": "SR-PRD-913047-02",
+  "model": "RA_480_01_4",
+  "slots": {
+   "5": "365be2",
+   "4": "365be2"
+  },
+  "swatch": "365be2",
+  "core": "365be2"
+ },
+ "TT BX-20": {
+  "key": "RA_460_real_White",
+  "source": "SR-PRD-913078-01",
+  "model": "RA_460_00_0",
+  "slots": {
+   "1": "f1eff3",
+   "5": "365be2"
+  },
+  "swatch": "f1eff3",
+  "core": "365be2"
+ },
+ "TT BX-21": {
+  "key": "RA_560_real_Red",
+  "source": "SR-PRD-913085-01",
+  "model": "RA_560_00_1",
+  "slots": {
+   "5": "d91832",
+   "1": "f1eff3"
+  },
+  "swatch": "d91832",
+  "core": "f1eff3"
+ },
+ "TT UX-07": {
+  "key": "RA_970_real_Magenta",
+  "source": "SR-PRD-914594-01",
+  "model": "RA_970_00_0",
+  "slots": {
+   "5": "ec4296",
+   "0": "242636"
+  },
+  "swatch": "ec4296",
+  "core": "242636"
+ },
+ "TT UX-15": {
+  "key": "RA_170_real_Red",
+  "source": "SR-PRD-982432-02",
+  "model": "RA_170_00_0",
+  "slots": {
+   "0": "d91832",
+   "2": "f1eff3"
+  },
+  "swatch": "d91832",
+  "core": "f1eff3"
+ },
+ "TT BX-53": {
+  "key": "RA_370_real_White",
+  "source": "SR-PRD-073734-01",
+  "model": "RA_370_01_2",
+  "slots": {
+   "1": "f1eff3",
+   "2": "365be2"
+  },
+  "swatch": "f1eff3",
+  "core": "365be2"
+ },
+ "TT BX-14-2": {
+  "key": "RA_480_real_Yellow",
+  "source": "SR-PRD-912965-02",
+  "model": "RA_480_00_0",
+  "slots": {
+   "4": "ffd429",
+   "0": "ff951a"
+  },
+  "swatch": "ffd429",
+  "core": "ff951a"
+ },
+ "TT BX-50-2": {
+  "key": "RA_660_real_Blue",
+  "source": "SR-PRD-084174-02",
+  "model": "RA_660_00_0",
+  "slots": {
+   "2": "365be2",
+   "1": "633aad"
+  },
+  "swatch": "365be2",
+  "core": "633aad"
+ },
+ "TT UX-10": {
+  "key": "RA_770_real_Red",
+  "source": "SR-PRD-939542-03",
+  "model": "RA_770_00_0",
+  "slots": {
+   "0": "d91832",
+   "2": "f1eff3"
+  },
+  "swatch": "d91832",
+  "core": "f1eff3"
+ },
+ "TT BX-46": {
+  "key": "RA_960_real_Clear",
+  "source": "SR-PRD-997610-01",
+  "model": "RA_960_00_0",
+  "slots": {
+   "2": "f1eff3",
+   "0": "d91832"
+  },
+  "swatch": "f1eff3",
+  "core": "d91832"
+ },
+ "TT CX-11": {
+  "key": "RA_M85_real_Purple",
+  "source": "SR-PRD-098775-02",
+  "model": "RA_M85_03_0",
+  "slots": {
+   "0": "633aad"
+  },
+  "swatch": "633aad",
+  "core": "9982da"
+ },
+ "TT UX-21": {
+  "key": "RA_970_real_Blue",
+  "source": "SR-PRD-085546-02",
+  "model": "RA_970_00_0",
+  "slots": {
+   "5": "365be2",
+   "0": "633aad"
+  },
+  "swatch": "365be2",
+  "core": "633aad"
+ },
+ "Hasbro G0195": {
+  "key": "RA_380_real_Black",
+  "source": "HB-G0195",
+  "model": "RA_380_00_2",
+  "slots": {
+   "2": "242636",
+   "1": "ffd429"
+  },
+  "swatch": "242636",
+  "core": "ffd429"
+ },
+ "Hasbro G0199": {
+  "key": "RA_360_real_Blue",
+  "source": "HB-G0199-01",
+  "model": "RA_360_00_0",
+  "slots": {
+   "5": "85d3eb",
+   "0": "85d3eb"
+  },
+  "swatch": "85d3eb",
+  "core": "85d3eb"
+ },
+ "Hasbro G3083": {
+  "key": "RA_260_real_Black",
+  "source": "HB-G3083",
+  "model": "RA_260_00_1",
+  "slots": {
+   "0": "242636",
+   "5": "ffd429"
+  },
+  "swatch": "242636",
+  "core": "ffd429"
+ },
+ "Hasbro G1684": {
+  "key": "RA_260_real_Purple",
+  "source": "HB-G1684",
+  "model": "RA_260_00_0",
+  "slots": {
+   "1": "633aad",
+   "2": "242636"
+  },
+  "swatch": "633aad",
+  "core": "242636"
+ },
+ "TT App (July 30 2024 - July31 2025)": {
+  "key": "RA_370_real_Blue",
+  "source": "SR-PRD-941569-00",
+  "model": "RA_370_00_1",
+  "swatch": "0687bd",
+  "core": "aad655",
+  "slots": {
+   "1": "aad655",
+   "2": "0687bd"
+  },
+  "label": "Pegasus"
+ },
+ "TT App (Feb 2026 - )": {
+  "key": "RA_370_real_Red",
+  "source": "SR-PRD-096528-00",
+  "model": "RA_370_00_1",
+  "swatch": "9e2c19",
+  "core": "534540",
+  "slots": {
+   "1": "534540",
+   "2": "9e2c19"
+  },
+  "label": "Pegasus"
+ }
+}

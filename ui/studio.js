@@ -379,12 +379,11 @@ function mobileTools(open){
 }
 toolsToggle.onclick=()=>mobileTools(!document.body.classList.contains('cameraOpen'))
 function closeMobileSheet(){
- if(!document.getElementById('savedPanel').hidden)panelOpen(false)
+ if(!document.getElementById('savedPanel').hidden||collection.getAttribute('aria-pressed')==='true')panelOpen(false)
  else setSheet(false)
 }
 document.getElementById('browseBeys').onclick=()=>{
- switchTab('Game');setSheet(true)
- requestAnimationFrame(reveal)
+ panelOpen(false,true)
 }
 document.getElementById('sheetDone').onclick=closeMobileSheet
 document.addEventListener('keydown',e=>{

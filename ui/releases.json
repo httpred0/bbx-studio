@@ -1927,11 +1927,12 @@
  },
  {
   "products": [
-   "TT UX-17"
+   "TT UX-17",
+   "Hasbro G3491"
   ],
   "parts": [
    "BD_64_real_White",
-   "RA_370_real_Blue",
+   "RA_370_real_CobaltBlue",
    "BT_J_real_Purple"
   ]
  },
@@ -1968,7 +1969,8 @@
  },
  {
   "products": [
-   "TT UX-19"
+   "TT UX-19",
+   "Hasbro G4561"
   ],
   "parts": [
    "BD_68_real_Red",
@@ -1998,7 +2000,8 @@
  },
  {
   "products": [
-   "TT BX-50-1 (Prize)"
+   "TT BX-50-1 (Prize)",
+   "Hasbro G4571"
   ],
   "parts": [
    "BD_70_real_Yellow",
@@ -2492,6 +2495,58 @@
    "BD_25_real_Purple",
    "RA_970_real_Blue",
    "BT_R_real_Black"
+  ]
+ },
+ {
+  "products": [
+   "TT UX-21"
+  ],
+  "parts": [
+   "BD_61_real_Green",
+   "RA_880_real_White",
+   "BT_B_real_Green"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G0195"
+  ],
+  "parts": [
+   "BD_39_real_Orange",
+   "RA_380_real_Black",
+   "BT_B_real_Red"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G0199"
+  ],
+  "parts": [
+   "BD_49_real_Blue",
+   "RA_360_real_Blue",
+   "BT_LF_real_Blue"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G3083"
+  ],
+  "parts": [
+   "BD_49_real_ClearGreen",
+   "RA_260_real_Black",
+   "BT_Q_real_Orange"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G1684"
+  ],
+  "parts": [
+   "LC_Bucks_real_Yellow",
+   "MB_Antlers_real_Pink",
+   "AB_B_real_Purple",
+   "RA_260_real_Purple",
+   "BT_HN_real_Navy"
   ]
  }
 ]

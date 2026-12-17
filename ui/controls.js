@@ -37,26 +37,55 @@ function persist(next){
  try{localStorage.setItem(storageKey,JSON.stringify(next))}catch{return false}
  builds=next;redrawCollection();return true
 }
-function panelOpen(on){
+const panelSwitch=collection.parentElement
+const libraryButton=document.getElementById('browseBeys')
+let panelAnimation
+async function panelOpen(on,fromSwitch=false,startBuild=false){
  const aside=savedPanel.parentElement
- if(on===aside.classList.contains('collectionOpen'))return
+ const visible=!mobileLayout.matches||document.body.classList.contains('browsing')
+ const changed=aside.classList.contains('collectionOpen')!==on
+ if(!changed&&!panelAnimation&&!fromSwitch)return
  closeParts()
- if(on){
+ panelAnimation?.cancel()
+ panelAnimation=null
+ panelSwitch.dataset.view=on?'collection':'library'
+ collection.setAttribute('aria-pressed',String(on))
+ libraryButton.setAttribute('aria-pressed',String(!on))
+ if(on||fromSwitch){
   document.body.classList.remove('expanded')
   setSheet(true)
-  savedPanel.hidden=false
-  redrawCollection()
-  savedPanel.getBoundingClientRect()
  }else if(mobileLayout.matches)setSheet(false)
- collection.setAttribute('aria-expanded',String(on))
+ const animate=visible&&!motion.matches&&(fromSwitch||!mobileLayout.matches)
+ const offset=mobileLayout.matches?'0 42px':'65% 0'
+ const center={translate:'0 0',opacity:1}
+ const edge={translate:offset,opacity:0}
+ if(animate&&changed){
+  panelAnimation=aside.animate([center,edge],{duration:195,easing:'cubic-bezier(.45,0,.8,.45)',fill:'forwards'})
+  try{await panelAnimation.finished}catch{return}
+  panelAnimation.cancel()
+ }
+ document.body.classList.toggle('choosingBuild',on)
+ if(on)redrawCollection()
+ savedPanel.hidden=!on
  for(const child of aside.children){
   if(child.id!=='sheetHandle')child.inert=child===savedPanel?!on:on
  }
  aside.classList.toggle('collectionOpen',on)
- if(!on){
-  const hide=()=>{if(!aside.classList.contains('collectionOpen'))savedPanel.hidden=true}
-  if(motion.matches)hide()
-  else setTimeout(hide,270)
+ if(!on&&fromSwitch){
+  if(startBuild){
+   line='All'
+   partFilters.get('BD')?.clear()
+   switchTab('parts')
+   list.scrollTop=0
+  }else{
+   switchTab('Game')
+   requestAnimationFrame(reveal)
+  }
+ }
+ if(animate&&changed){
+  panelAnimation=aside.animate([edge,center],{duration:340,easing:'cubic-bezier(.16,.85,.25,1)'})
+  try{await panelAnimation.finished}catch{return}
+  panelAnimation=null
  }
 }
 function openBuild(b){
@@ -68,12 +97,18 @@ function openBuild(b){
  ;[x,y,z]=b.view
  panelOpen(false);menu();draw();flash('Opened '+b.name)
 }
+const collectionPrompt=document.createElement('strong')
+collectionPrompt.className='collectionPrompt'
+document.querySelector('.caption').append(collectionPrompt)
 function redrawCollection(){
+ collectionPrompt.textContent=builds.length?'Choose a saved combo':'Choose a Bey to get started'
  total.textContent=builds.length?' ('+builds.length+')':''
  savedList.replaceChildren()
  if(!builds.length){
   const blank=document.createElement('div');blank.className='empty'
-  blank.innerHTML='<b>No saved combos yet</b><p>Choose your parts and colors, then select Save.</p>'
+  blank.innerHTML='<b>Your collection is empty</b><p>Pick a Bey, customize its parts and colors, then select Save.</p><button type="button">Build your first combo</button>'
+  blank.prepend(thumb(initial[2],true))
+  blank.querySelector('button').onclick=()=>panelOpen(false,true,true)
   savedList.append(blank)
  }
  for(const b of builds){
@@ -96,7 +131,7 @@ function redrawCollection(){
   row.append(open,del);savedList.append(row)
  }
 }
-collection.onclick=()=>panelOpen(collection.getAttribute('aria-expanded')!=='true')
+collection.onclick=()=>panelOpen(true,true)
 closeCollection.onclick=()=>panelOpen(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!saveDialog.open)panelOpen(false)})
 saveBuild.onclick=()=>{
