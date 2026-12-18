@@ -248,8 +248,10 @@ frag=vec4(lit,min(alpha,1.));}
   const pixel=new Uint8Array(4)
   function pick(args,event){
    const bounds=canvas.getBoundingClientRect()
-   const ix=Math.floor((event.clientX-bounds.left)*canvas.width/bounds.width)
-   const iy=canvas.height-1-Math.floor((event.clientY-bounds.top)*canvas.height/bounds.height)
+   // Map the pointer to the centered object-fit: contain image.
+   const scale=Math.min(bounds.width/canvas.width,bounds.height/canvas.height)
+   const ix=Math.floor((event.clientX-bounds.left-bounds.width/2)/scale+canvas.width/2)
+   const iy=canvas.height-1-Math.floor((event.clientY-bounds.top-bounds.height/2)/scale+canvas.height/2)
    if(ix<0||iy<0||ix>=canvas.width||iy>=canvas.height)return null
    if(!hitBuffer){
     hitBuffer=gl.createFramebuffer()

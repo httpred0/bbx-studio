@@ -25,16 +25,72 @@
  function read(key,fallback){try{return JSON.parse(localStorage.getItem('bbx.paint.'+key))||fallback}catch{return fallback}}
  let palette=read('palette',defaults),recent=read('recent',[])
  function store(key,value){try{localStorage.setItem('bbx.paint.'+key,JSON.stringify(value))}catch{flash('Storage unavailable')}}
+ // Mobile reuses the desktop controls and paint history.
+ const dock=document.createElement('div')
+ dock.className='paintDock'
+ dock.innerHTML=`
+  <div class="dockHead"></div>
+  <div class="dockPage" data-page="quick"></div>
+  <div class="dockPage" data-page="color"></div>
+  <div class="dockPage" data-page="finish"></div>
+  <div class="dockPage" data-page="more"><div class="pRow"><strong>Recent colors</strong></div></div>
+  <div class="dockTools">
+   <button data-tab="color"><i></i>Color</button>
+   <button data-tab="finish">Finish</button>
+   <button data-tab="more" aria-label="More paint options"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button>
+  </div>`
+ panel.append(dock)
+ const pages=[...dock.querySelectorAll('.dockPage')]
+ const tabs=[...dock.querySelectorAll('[data-tab]')]
+ const [savedColors,recentColors]=panel.querySelectorAll('.pSwatches')
+ const positions=new Map()
+ const controls=[
+  [$('.dockHead'),select,act('brush'),act('done')],
+  [pages[0],savedColors],
+  [pages[1],$('.pColor'),$('.pValues')],
+  [pages[2],$('.pFinishes'),$('label')],
+  [pages[3],recentColors,$('.pReset')],
+  [$('.dockTools'),act('undo'),act('redo')]
+ ]
+ const hint=document.createElement('div')
+ hint.className='paintHint'
+ document.querySelector('main').append(hint)
+ function page(key,animate=true){
+  hideMenu()
+  panel.dataset.page=key
+  for(const el of pages){
+   el.hidden=el.dataset.page!==key
+   if(!el.hidden&&animate&&!motion.matches)softEntry(el)
+  }
+  for(const tab of tabs)tab.setAttribute('aria-expanded',String(tab.dataset.tab===key))
+  panel.scrollTop=0
+ }
+ for(const tab of tabs)tab.onclick=()=>page(tab.dataset.tab===panel.dataset.page?'quick':tab.dataset.tab)
+ function layout(){
+  if(mobileLayout.matches&&!positions.size){
+   for(const [parent,...nodes] of [...controls,[pages[3].firstChild,act('favorite')],[hint,status]]){
+    for(const node of nodes){
+     const anchor=document.createComment('desktop')
+     positions.set(node,anchor);node.before(anchor);parent.append(node)
+    }
+   }
+   page('quick',false)
+  }else if(!mobileLayout.matches&&positions.size){
+   for(const [node,anchor] of positions)anchor.replaceWith(node)
+   positions.clear();delete panel.dataset.page
+  }
+ }
+ mobileLayout.addEventListener('change',layout)
  function remember(){
   if(!target||!colors[target.region])return
   recent=[brush.hex,...recent.filter(c=>c!==brush.hex)].slice(0,10)
   store('recent',recent);swatches()
  }
  function swatches(){
-  panel.querySelectorAll('.pSwatches').forEach((row,i)=>{
+  [savedColors,recentColors].forEach((row,i)=>{
    row.replaceChildren()
    for(const hex of i?recent:palette){
-    const b=document.createElement('button');b.style.background=hex;b.title=hex;b.setAttribute('aria-label',hex)
+    const b=document.createElement('button');b.style.background=hex;b.title=hex;b.classList.toggle('current',hex===brush.hex);b.setAttribute('aria-label',hex)
     b.onclick=()=>{setHex(hex);apply();remember()};row.append(b)
    }
    row.style.display=row.childElementCount?'grid':'block';if(!row.childElementCount)row.textContent=i?'Your last colors will appear here.':'Save a color to start a palette.'
@@ -56,6 +112,9 @@
   update();apply(false)
  }
  function update(){
+  dock.style.setProperty('--brushColor',brush.hex)
+  for(const b of dock.querySelectorAll('.pSwatches button'))b.classList.toggle('current',b.title===brush.hex)
+  tabs[1].textContent=brush.finish===4&&innerWidth<370?'Finish':['Finish','Glossy','Metallic','Matte','Translucent'][brush.finish]
   hue.value=h;field.style.backgroundColor='hsl('+h+' 100% 50%)'
   field.firstChild.style.left=s*100+'%';field.firstChild.style.top=(1-v)*100+'%'
   input.value=rgb?brush.hex.slice(1).match(/../g).map(c=>parseInt(c,16)).join(', '):brush.hex.toUpperCase()
@@ -144,6 +203,7 @@
  document.addEventListener('pointerdown',e=>{if(!menuBox.contains(e.target)&&!select.contains(e.target))hideMenu()})
  window.addEventListener('resize',()=>hideMenu())
  panel.addEventListener('scroll',()=>hideMenu())
+ layout()
  let stamping=false
  function brushMode(on){
   stamping=on;act('brush').setAttribute('aria-pressed',on)
@@ -158,6 +218,7 @@
   setSheet(false);isolated=false;show()
   document.body.classList.add('painting');panel.hidden=false
   document.querySelector('aside').inert=true
+  if(mobileLayout.matches)page('quick',false)
   button.setAttribute('aria-pressed','true');regions();swatches()
  }
  function close(){
