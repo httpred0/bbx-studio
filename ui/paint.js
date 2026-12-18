@@ -8,7 +8,7 @@
  panel.innerHTML=`
  <div class="pRow"><h2>Paint Studio</h2><button data-do="brush" aria-pressed="false" title="Paint directly on tap">Brush</button><button data-do="done">Done</button></div>
  <div class="pRow"><button id="surfacePicker" aria-haspopup="menu" aria-controls="surfaceMenu" aria-expanded="false"><span>Select a surface</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><button data-do="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2"/></svg></button><button data-do="redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2"/></svg></button></div>
- <small role="status">Hold to select a surface � Drag to rotate</small>
+ <small role="status">Hold to select a surface · Drag to rotate</small>
  <div class="pColor"><div class="pField"><i></i></div><input aria-label="Hue" type="range" min="0" max="360"></div>
  <div class="pRow pValues"><input type="color" aria-label="Choose color"><input aria-label="HEX" maxlength="7" spellcheck="false"><button data-do="format">RGB</button><button data-do="drop" aria-label="Eyedropper" title="Eyedropper"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 6l3-3a3 3 0 0 1 4 4l-3 3m-7-5 8 8M13 7 4 16l-1 5 5-1 9-9"/></svg></button><button data-do="apply">Apply</button></div>
  <div class="pRow pFinishes">${['Glossy','Metallic','Matte','Translucent'].map((v,i)=>'<button data-finish="'+(i+1)+'">'+v+'</button>').join('')}</div>
@@ -83,7 +83,7 @@
  }
  function choose(part){
   target=part;setSurface(part)
-  status.textContent=part?'Adjust the color or apply your current paint.':'Hold to select a surface � Drag to rotate'
+  status.textContent=part?'Adjust the color or apply your current paint.':'Hold to select a surface · Drag to rotate'
   if(colors[part?.region]){brush={...colors[part.region]};setHex(brush.hex)}
   focus=part?.region;clearTimeout(flashTimer)
   flashTimer=setTimeout(()=>{focus=null;draw()},420)
@@ -148,7 +148,7 @@
  function brushMode(on){
   stamping=on;act('brush').setAttribute('aria-pressed',on)
   if(on){choose(null);status.textContent='Tap to paint · Drag to rotate'}
-  else status.textContent='Hold to select a surface � Drag to rotate'
+  else status.textContent='Hold to select a surface · Drag to rotate'
  }
  act('brush').onclick=()=>brushMode(!stamping)
  function open(){
@@ -158,7 +158,7 @@
   setSheet(false);isolated=false;show()
   document.body.classList.add('painting');panel.hidden=false
   document.querySelector('aside').inert=true
-  button.setAttribute('aria-pressed','true');regions();swatches();softEntry(panel)
+  button.setAttribute('aria-pressed','true');regions();swatches()
  }
  function close(){
   if(panel.hidden)return
@@ -166,11 +166,11 @@
   document.querySelector('aside').inert=false
   button.setAttribute('aria-pressed','false');show();draw()
  }
- button.onclick=()=>panel.hidden?open():close()
+ button.onclick=()=>panelOpen(false,false,false,!paintRequested)
 
  model.addEventListener('load',()=>{if(!panel.hidden)regions()})
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))close()})
- act('done').onclick=close
+
+ act('done').onclick=()=>panelOpen(false)
  act('apply').onclick=()=>{apply();remember()}
  act('favorite').onclick=()=>{
   palette=palette.includes(brush.hex)?palette.filter(x=>x!==brush.hex):[brush.hex,...palette]
@@ -247,7 +247,7 @@
    press.selected=true
    if(stamping)brushMode(false)
    choose(part);tag.className='selected'
-   status.textContent=nameOf(part.key)+' selected � Adjust color or finish'
+   status.textContent=nameOf(part.key)+' selected · Adjust color or finish'
   },420)
  }
  function release(e){
@@ -257,10 +257,10 @@
   if(Math.hypot(e.clientX-x,e.clientY-y)>7)return cancelPress()
   if(!selected&&stamping){
    target=part;apply();remember()
-   target=null;setSurface(null);update();status.textContent='Painted � Tap another surface'
+   target=null;setSurface(null);update();status.textContent='Painted · Tap another surface'
    return cancelPress()
   }
-  if(!selected){tag.className='';status.textContent='Hold to select a surface � Drag to rotate'}
+  if(!selected){tag.className='';status.textContent='Hold to select a surface · Drag to rotate'}
   hideTimer=setTimeout(cancelPress,selected?650:900)
  }
  model.addEventListener('pointermove',e=>{
@@ -277,7 +277,7 @@
  window.addEventListener('resize',cancelPress)
  function load(data={}){colors={...data};past=[];future=[];target=focus=gesture=null;signature=combo.join();draw()}
  return {get active(){return !panel.hidden},get changed(){return !!Object.keys(colors).length},get colors(){return colors},get focus(){return hovered||focus},
-  close,load,sync(){
+  panel,open,close,load,sync(){
    if(signature!==combo.join())load(Object.fromEntries(Object.entries(colors).filter(([key])=>combo.includes(key.split(':')[0]))))
   },press:startPress,release,cancelPress
  }

@@ -39,12 +39,14 @@ function persist(next){
 }
 const panelSwitch=collection.parentElement
 const libraryButton=document.getElementById('browseBeys')
-let panelAnimation
-async function panelOpen(on,fromSwitch=false,startBuild=false){
- window.paintStudio?.close()
+let panelAnimation,paintRequested=false
+async function panelOpen(on,fromSwitch=false,startBuild=false,paint=false){
+ const studio=window.paintStudio
+ const wasPainting=!!studio?.active
+ paintRequested=paint
  const aside=savedPanel.parentElement
- const visible=!mobileLayout.matches||document.body.classList.contains('browsing')
- const changed=aside.classList.contains('collectionOpen')!==on
+ const visible=wasPainting||!mobileLayout.matches||document.body.classList.contains('browsing')
+ const changed=wasPainting!==paint||aside.classList.contains('collectionOpen')!==on
  if(!changed&&!panelAnimation&&!fromSwitch)return
  closeParts()
  panelAnimation?.cancel()
@@ -52,18 +54,24 @@ async function panelOpen(on,fromSwitch=false,startBuild=false){
  panelSwitch.dataset.view=on?'collection':'library'
  collection.setAttribute('aria-pressed',String(on))
  libraryButton.setAttribute('aria-pressed',String(!on))
- if(on||fromSwitch){
+ if(!wasPainting&&!paint&&(on||fromSwitch)){
   document.body.classList.remove('expanded')
   setSheet(true)
- }else if(mobileLayout.matches)setSheet(false)
- const animate=visible&&!motion.matches&&(fromSwitch||!mobileLayout.matches)
+ }else if(!wasPainting&&mobileLayout.matches)setSheet(false)
+ const animate=!motion.matches&&changed&&(fromSwitch||!mobileLayout.matches||paint||wasPainting)
  const offset=mobileLayout.matches?'0 42px':'65% 0'
  const center={translate:'0 0',opacity:1}
  const edge={translate:offset,opacity:0}
- if(animate&&changed){
-  panelAnimation=aside.animate([center,edge],{duration:195,easing:'cubic-bezier(.45,0,.8,.45)',fill:'forwards'})
+ if(animate&&visible){
+  const outgoing=wasPainting?studio.panel:aside
+  panelAnimation=outgoing.animate([center,edge],{duration:195,easing:'cubic-bezier(.45,0,.8,.45)',fill:'forwards'})
   try{await panelAnimation.finished}catch{return}
   panelAnimation.cancel()
+  panelAnimation=null
+ }
+ if(wasPainting&&!paint){
+  studio.close()
+  if(on||fromSwitch)setSheet(true)
  }
  document.body.classList.toggle('choosingBuild',on)
  if(on)redrawCollection()
@@ -83,8 +91,10 @@ async function panelOpen(on,fromSwitch=false,startBuild=false){
    requestAnimationFrame(reveal)
   }
  }
- if(animate&&changed){
-  panelAnimation=aside.animate([edge,center],{duration:340,easing:'cubic-bezier(.16,.85,.25,1)'})
+ if(paint&&!wasPainting)studio.open()
+ if(animate&&(paint||!mobileLayout.matches||on||fromSwitch)){
+  const incoming=paint?studio.panel:aside
+  panelAnimation=incoming.animate([edge,center],{duration:340,easing:'cubic-bezier(.16,.85,.25,1)'})
   try{await panelAnimation.finished}catch{return}
   panelAnimation=null
  }
