@@ -249,7 +249,8 @@ const isPart=()=>group==='parts'
 function show(){
  const selected=get(combo,category.value)
  const single=isolated&&isPart()&&selected
- const changed=combo.join()!=initial[2].join()
+ window.paintStudio?.sync()
+ const changed=combo.join()!=initial[2].join()||!!window.paintStudio?.changed
  explodeBtn.disabled=!!single||combo.length<2
  if(explodeBtn.disabled){spread=0;explodeBtn.setAttribute('aria-pressed','false')}
  const previous=id;id=(single?[selected]:combo).map(k=>'E:'+k).join('~')
@@ -351,7 +352,7 @@ function menu(){
   const family=bladeLines[base(a[0])]||'CX'
   if(!inLine(family)||(chosenTypes.size&&!chosenTypes.has(bitType(a))))continue
   const products=physicalMode?(data.products[s[1]]||[]).map(retail.brand):[]
-  rows.push([title(a),family+' · '+spec(a)+' · '+(products.join(' / ')||bitType(a)),s[1],()=>{search.blur();setSheet(false);editing=null;initial=s;combo=a.slice();isolated=false;show()},[...a.map(nameOf),...products,...products.map(product=>data.aliases?.[product.split(' ').pop()]||'')].join(' '),a])
+  rows.push([title(a),family+' · '+spec(a)+' · '+(products.join(' / ')||bitType(a)),s[1],()=>{search.blur();setSheet(false);window.paintStudio?.load();editing=null;initial=s;combo=a.slice();isolated=false;show();draw()},[...a.map(nameOf),...products,...products.map(product=>data.aliases?.[product.split(' ').pop()]||'')].join(' '),a])
  }
  if(!part&&physicalMode)for(const photo of data.photos){
   const kind=bitTypes.get(photo.bit)||''
@@ -380,7 +381,7 @@ document.getElementById('back').onclick=()=>switchTab('Game')
 category.onchange=()=>{line='All';search.value='';isolated=false;menu()}
 search.oninput=menu
 search.onkeydown=e=>{if(e.key==='Enter')list.querySelector('button')?.click()}
-restore.onclick=()=>{editing=null;combo=initial[2].slice();isolated=false;show()}
+restore.onclick=()=>{window.paintStudio?.load();editing=null;combo=initial[2].slice();isolated=false;show();draw()}
 solo.onclick=()=>{isolated=!isolated;show()}
 
 model.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))}

@@ -13,7 +13,7 @@ const webRenderer=(()=>{
  const fragment=`#version 300 es
  precision highp float;
  precision highp int;
-in vec3 n; in vec2 u; out vec4 frag; uniform vec3 tint,capTint; uniform bool isEvo,daylight; uniform sampler2D tex; uniform int mode; uniform float opacity,light,clarity;
+in vec3 n; in vec2 u; out vec4 frag; uniform vec3 tint,capTint; uniform bool isEvo,daylight; uniform sampler2D tex; uniform vec3 pigment; uniform int finish; uniform float pickCode,highlight; uniform int mode; uniform float opacity,light,clarity;
 void main(){vec3 N=normalize(n);vec4 t=texture(tex,mode==2?vec2(-N.x,N.y)*.48+.5:u);
 // G3497 uses the same UV artwork as the red Bison, with a brown head and orange rim.
 if(mode==3){
@@ -105,6 +105,24 @@ if(opacity<1.){
  float target=opacity<=.32?min(.38,alpha+.16):1.;
  alpha=mix(alpha,max(alpha,target),clarity);
 }
+if(pickCode>0.){frag=vec4(pickCode/255.,0.,0.,1.);return;}
+if(finish>0){
+ float rim=pow(1.-abs(N.z),3.);
+ float diffuse=.55+.41*l+.17*soft;
+ float gloss=pow(l,32.)+.45*pow(soft,25.);
+ vec3 coat=pigment*diffuse;
+ if(finish==1)coat+=.28*gloss+.06*rim;
+ if(finish==2){
+  vec3 r=reflect(vec3(0.,0.,1.),N);
+  float stripe=smoothstep(.54,.96,abs(dot(r,normalize(vec3(.2,.93,.3)))));
+  coat=pigment*(.52+.49*l+.52*stripe)+.24*pow(stripe,5.)+.22*rim+.22*gloss;
+ }
+ if(finish==4)coat+=.34*gloss+.14*rim;
+ if(mode==1||mode>=3)coat*=.12+.88*dot(t.rgb,vec3(.3,.59,.11));
+ lit=coat*light;
+ alpha=opacity*((mode==1||mode>=3)?t.a:1.);
+}
+lit=mix(lit,vec3(.62,.88,1.),highlight);
 frag=vec4(lit,min(alpha,1.));}
  `
  function device(canvas){
@@ -121,7 +139,7 @@ frag=vec4(lit,min(alpha,1.));}
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
   gl.useProgram(program)
   const u={}
-  for(const key of 'rot move scale isEvo daylight light clarity mode opacity tint capTint'.split(' '))u[key]=gl.getUniformLocation(program,key)
+  for(const key of 'rot move scale isEvo daylight light clarity mode opacity tint capTint pigment finish pickCode highlight'.split(' '))u[key]=gl.getUniformLocation(program,key)
   gl.uniform1i(u.isEvo,1)
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND)
   gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
@@ -162,11 +180,11 @@ frag=vec4(lit,min(alpha,1.));}
      const [nodes,parts]=catalog[key],g=group(key)
      const offset=keys.length===1||g==='BT'?0:mounts[sockets[g]]??mounts.Ratchet_Null??0
      for(const [name,value] of Object.entries(nodes))mounts[name]=value+offset
-     const layer={offset,points:[]};layers.push(layer)
+     let slot=0;const layer={offset,points:[]};layers.push(layer)
      let seat=-Infinity
      for(const [m,t,tint,mode,opacity,cap,queue] of parts){
       const mesh=await files.get(m),{tex}=await files.get(t)
-      draws.push({mesh,tex,tint,mode,opacity,cap,queue,layer})
+      draws.push({key,slot,region:key+":"+slot++,mesh,tex,tint,mode,opacity,cap,queue,layer})
       const p=mesh.data
       layer.points.push(p)
       for(let i=0;i<p.length;i+=8){
@@ -185,7 +203,7 @@ frag=vec4(lit,min(alpha,1.));}
     return {layers,draws:draws.sort((a,b)=>a.queue-b.queue),size:Math.sqrt(size2),dispose}
    }catch(e){dispose();throw e}
   }
-  function paint({layers,draws,size},x,y,z,day,light,clarity,spread=0,spin=0){
+  function paint({layers,draws,size},x,y,z,day,light,clarity,spread=0,spin=0,colors={},pick=false,focus=null){
    const a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y)
    gl.uniformMatrix3fv(u.rot,false,[c,b*d,-a*d,0,a,b,d,-b*c,a*c])
    let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity,previous
@@ -206,7 +224,14 @@ frag=vec4(lit,min(alpha,1.));}
    gl.uniform1f(u.scale,.87*z/Math.max(size,spread?Math.max(right-left,top-bottom)/2:0))
    gl.uniform1i(u.daylight,day);gl.uniform1f(u.light,light);gl.uniform1f(u.clarity,clarity)
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-   for(const transparent of [false,true])for(const {mesh,tex,tint,mode,opacity,cap,layer} of draws){
+   for(const transparent of [false,true])for(const [index,part] of draws.entries()){
+    const {mesh,tex,tint,mode,cap,layer,region}=part
+    const custom=colors[region]
+    const opacity=custom?custom.alpha:part.opacity
+    gl.uniform1f(u.pickCode,pick?index+1:0)
+    gl.uniform1f(u.highlight,focus===region ? .24 : 0)
+    gl.uniform1i(u.finish,custom?.finish||0)
+    if(custom)gl.uniform3fv(u.pigment,custom.hex.slice(1).match(/../g).map(h=>parseInt(h,16)/255))
     if((opacity<1)!==transparent)continue
     gl.uniform3f(u.move,-(left+right)/2,a*layer.offset+layer.shift-(top+bottom)/2,b*layer.offset)
     gl.uniform3fv(u.tint,tint);gl.uniform3fv(u.capTint,cap);gl.uniform1i(u.mode,mode);gl.uniform1f(u.opacity,opacity)
@@ -218,7 +243,37 @@ frag=vec4(lit,min(alpha,1.));}
     gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_INT,0);gl.depthFunc(gl.LESS)
    }
   }
-  return {assemble,paint}
+  // Keep an unblended ID map for the current pose. Hover never repaints the visible canvas.
+  let hitBuffer,hitPose
+  const pixel=new Uint8Array(4)
+  function pick(args,event){
+   const bounds=canvas.getBoundingClientRect()
+   const ix=Math.floor((event.clientX-bounds.left)*canvas.width/bounds.width)
+   const iy=canvas.height-1-Math.floor((event.clientY-bounds.top)*canvas.height/bounds.height)
+   if(ix<0||iy<0||ix>=canvas.width||iy>=canvas.height)return null
+   if(!hitBuffer){
+    hitBuffer=gl.createFramebuffer()
+    gl.bindFramebuffer(gl.FRAMEBUFFER,hitBuffer)
+    for(const [attachment,format] of [[gl.COLOR_ATTACHMENT0,gl.RGBA8],[gl.DEPTH_ATTACHMENT,gl.DEPTH_COMPONENT16]]){
+     const buffer=gl.createRenderbuffer()
+     gl.bindRenderbuffer(gl.RENDERBUFFER,buffer)
+     gl.renderbufferStorage(gl.RENDERBUFFER,format,canvas.width,canvas.height)
+     gl.framebufferRenderbuffer(gl.FRAMEBUFFER,attachment,gl.RENDERBUFFER,buffer)
+    }
+    gl.bindRenderbuffer(gl.RENDERBUFFER,null)
+   }
+   gl.bindFramebuffer(gl.FRAMEBUFFER,hitBuffer)
+   try{
+    if(!hitPose||args.some((value,i)=>value!==hitPose[i])){
+     gl.disable(gl.BLEND);gl.disable(gl.DITHER)
+     paint(...args,true)
+     hitPose=args
+    }
+    gl.readPixels(ix,iy,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+   }finally{gl.enable(gl.BLEND);gl.enable(gl.DITHER);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+   return args[0].draws[pixel[0]-1]
+  }
+  return {assemble,paint,pick}
  }
  const small=document.createElement('canvas')
  small.width=small.height=152
@@ -231,7 +286,7 @@ frag=vec4(lit,min(alpha,1.));}
     preview??=device(small)
     const part=await preview.assemble(key)
     try{
-     preview.paint(part,key.includes('~')?-.97:-.76,.28,1.06,+params.get('day'),1.15,0)
+     preview.paint(part,key.includes('~')?-.97:-.76,.28,1.06,+params.get('day'),1.15,0,0,0,JSON.parse(params.get("paint")||"{}"))
      previews.set(url,small.toDataURL('image/webp',.92))
      if(previews.size>320)previews.delete(previews.keys().next().value)
     }finally{part.dispose()}
@@ -239,6 +294,9 @@ frag=vec4(lit,min(alpha,1.));}
    if(el.dataset.url===url)el.src=previews.get(url)
    else if(!el.hasAttribute('src'))return thumbnail(el)
   }catch(e){console.error(e);el.dispatchEvent(new Event('error'))}
+ }
+ function view(){
+  return [scene,x,y+spinAngle,z,document.documentElement.dataset.theme==='light',brightness.value/100,clarity.value/100,spread*spread*(3-2*spread),Math.min(1,speed*2),window.paintStudio?.colors||{}]
  }
  function schedule(){
   if(frame)return
@@ -256,7 +314,7 @@ frag=vec4(lit,min(alpha,1.));}
      note.textContent='Drag to rotate   ·   Scroll to zoom'
     }
     if(!scene||shown!==key)return
-    main.paint(scene,x,y+spinAngle,z,document.documentElement.dataset.theme==='light',brightness.value/100,clarity.value/100,spread*spread*(3-2*spread),Math.min(1,speed*2))
+    main.paint(...view(),false,window.paintStudio?.focus)
     fitDial(model,model.dataset.combo!==key,model.dataset.combo!==key)
     if(model.dataset.combo!==key){
      model.dataset.combo=key
@@ -272,5 +330,5 @@ frag=vec4(lit,min(alpha,1.));}
    }
   })
  }
- return {schedule,thumbnail}
+ return {schedule,thumbnail,manifest,pick:e=>shown===id&&scene?main.pick(view(),e):null,regions:()=>shown===id&&scene?scene.draws:[]}
 })()

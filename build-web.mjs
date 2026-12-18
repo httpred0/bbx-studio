@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import {mkdir,copyFile,readFile,writeFile,cp,access} from 'node:fs/promises'
 
 const original=process.argv.includes('--original')
@@ -19,7 +20,7 @@ for(const [key,[,draws]] of Object.entries(parts)){
 }
 await Promise.all([...files].map(name=>access('assets/'+name)))
 await mkdir(output+'/ui',{recursive:true})
-for(const file of ['studio.css','studio.js','catalog.js','controls.js','webgl.js','x-tower.png']){
+for(const file of ['studio.css','paint.css','paint.js','transfer.js','studio.js','catalog.js','controls.js','webgl.js','x-tower.png']){
   await copyFile('ui/'+file,output+'/ui/'+file)
 }
 await cp('ui/bladers',output+'/ui/bladers',{recursive:true})
@@ -173,5 +174,11 @@ const html=(await readFile('index.html','utf8'))
   .replace(/<script type="application\/json" id="localPortraits">.*?<\/script>/,'')
   .replace(/<img id="model"[^>]*>/,'<canvas id="model" src="webgl" width="960" height="960" aria-label="3D Beyblade"></canvas>')
   .replace('<script src="/ui/studio.js">','<script src="/ui/retail.js"></script><script src="/ui/webgl.js"></script><script src="/ui/studio.js">')
-await writeFile(output+'/index.html',html.replace(/(src="\/ui\/(?:catalog|retail|webgl)\.js)"/g,'$1?v=physical7"'))
+const page=original?html:html.replace('<body>','<link rel="stylesheet" href="/ui/paint.css"><body>').replace('</body>','<script src="/ui/paint.js"></script><script src="/ui/transfer.js"></script></body>')
+const versioned=new Map()
+for(const [,path] of page.matchAll(/(?:src|href)="(\/ui\/[^"]+\.(?:js|css))"/g)){
+ const hash=createHash('sha256').update(await readFile(output+path)).digest('hex').slice(0,12)
+ versioned.set(path,path+'?v='+hash)
+}
+await writeFile(output+'/index.html',page.replace(/((?:src|href)=")(\/ui\/[^"]+\.(?:js|css))"/g,(_,attr,path)=>attr+versioned.get(path)+'"'))
 console.log('Ready:',Object.keys(parts).length,'parts and variants,',files.size,'shared assets')

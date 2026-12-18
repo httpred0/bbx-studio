@@ -21,7 +21,7 @@ function pump(){
   break
  }
 }
-function thumb(pieces,immediate=false){
+function thumb(pieces,immediate=false,paint=null){
  const el=new Image()
  el.alt=''
  let tries=0
@@ -38,14 +38,17 @@ function thumb(pieces,immediate=false){
   },400*2**tries)
  }
  el.dataset.url='/preview?fit=3&day='+(document.documentElement.dataset.theme==='light'?1:0)+'&id='+encodeURIComponent(pieces.map(k=>'E:'+k).join('~'))
+ if(paint)el.dataset.url+="&paint="+encodeURIComponent(JSON.stringify(paint))
  if(immediate)loadThumb(el)
  else observer.observe(el)
  return el
 }
 function renderLoadout(selected){
  const dock=document.getElementById('loadout')
- if(dock.dataset.combo!==combo.join()){
-  dock.dataset.combo=combo.join()
+ const paint=window.paintStudio?.colors
+ const signature=combo.join()+JSON.stringify(paint||{})
+ if(dock.dataset.combo!==signature){
+  dock.dataset.combo=signature
   dock.replaceChildren();softEntry(dock)
   for(const k of combo){
    const b=document.createElement('button')
@@ -54,7 +57,7 @@ function renderLoadout(selected){
    const small=document.createElement('small'),label=document.createElement('b')
    small.textContent=types[type(k)]
    label.textContent=nameOf(k)
-   b.append(thumb([k],true),small,label)
+   b.append(thumb([k],true,paint),small,label)
    b.onclick=()=>{
     const active=b.classList.contains('on')
     panelOpen(false)
@@ -190,7 +193,8 @@ for(const btn of [explodeBtn,spinBtn])btn.onclick=()=>{
  if(btn===explodeBtn&&pressed(btn))camera(-.24,y,Math.min(z,1))
  if(!actionFrame){actionTime=performance.now();actionFrame=requestAnimationFrame(advanceActions)}
 }
-document.getElementById('exportPNG').onclick=async()=>{
+document.getElementById('exportPNG').onclick=exportImage
+async function exportImage(){
  const filename=titleId.textContent+' '+spec(combo)+'.png'
  try{
   const response=typeof webRenderer==='undefined'?await fetch(viewURL(true)):new Response(await new Promise(resolve=>model.toBlob(resolve)))
@@ -247,11 +251,16 @@ model.onpointerdown=e=>{
  cancelAnimationFrame(camFrame);zoomTarget=0
  model.setPointerCapture(e.pointerId);touches.set(e.pointerId,e)
  tapStart=touches.size===1?e:null
+ if(window.paintStudio?.active)paintStudio.press(tapStart)
  if(touches.size===2){pinchStart=Math.max(1,fingerDistance());pinchZoom=z}
 }
 model.onpointermove=e=>{
  const prev=touches.get(e.pointerId)
  if(!prev)return
+ if(window.paintStudio?.active&&tapStart){
+  if(Math.hypot(e.clientX-tapStart.clientX,e.clientY-tapStart.clientY)<=7)return
+  tapStart=null;paintStudio.cancelPress()
+ }
  touches.set(e.pointerId,e)
  if(touches.size===2)z=Math.max(.4,Math.min(4,pinchZoom*fingerDistance()/pinchStart))
  else if(touches.size===1){
@@ -263,7 +272,8 @@ model.onpointermove=e=>{
 }
 model.onpointerup=e=>{
  touches.delete(e.pointerId)
- if(tapStart&&e.timeStamp-tapStart.timeStamp<260){
+ if(window.paintStudio?.active)paintStudio.release(e)
+ else if(tapStart&&e.timeStamp-tapStart.timeStamp<260){
   if(prevTap&&e.timeStamp-prevTap<310){prevTap=0;reset()}
   else prevTap=e.timeStamp
  }
@@ -271,7 +281,7 @@ model.onpointerup=e=>{
  tapStart=null
 }
 model.onlostpointercapture=model.onpointercancel=e=>{
- if(touches.delete(e.pointerId)&&!touches.size)endDrag()
+ if(touches.delete(e.pointerId)){window.paintStudio?.cancelPress();tapStart=null;if(!touches.size)endDrag()}
 }
 
 let dialGoal=0,dialAngle=0,dialRAF=0,dialLast=0,dialTimer
