@@ -1,4 +1,4 @@
-.paintDock,.paintHint{display:none}
+.paintDock,.paintHint,#paintHandle{display:none}
 #paintPanel{grid-area:panel;z-index:7;min-height:0;overflow:auto;padding:20px 17px;display:flex;flex-direction:column;gap:15px;border-radius:27px;background:var(--surface);box-shadow:var(--raised);scrollbar-width:thin}
 .painting aside{visibility:hidden;pointer-events:none}
 .painting #model{cursor:crosshair}
@@ -34,13 +34,13 @@
  body.painting:has(#paintPanel[data-page=color]){--paintH:clamp(240px,33dvh,272px)}
  body.painting:has(#paintPanel[data-page=finish]){--paintH:202px}
  body.painting:has(#paintPanel[data-page=more]){--paintH:249px}
- body.painting #scene{left:-12px;right:-12px;bottom:calc(var(--paintH) + 36px);top:clamp(64px,12dvh,108px)}
+ body.painting #scene{left:-12px;right:-12px;bottom:calc(var(--paintH) + 52px);top:clamp(64px,12dvh,108px)}
  body.painting .caption{top:8px}
  body.painting .caption h1{font-size:clamp(22px,6vw,30px)}
- body.painting .paintHint{display:block;position:absolute;bottom:calc(var(--paintH) + 10px);width:100%;text-align:center;color:var(--muted);font-size:13px;pointer-events:none;transition:bottom .52s var(--ease)}
- #paintPanel{position:fixed;inset:auto 8px max(8px,env(safe-area-inset-bottom));height:var(--paintH);padding:12px;transition:height .42s var(--ease);border-radius:24px;overscroll-behavior:contain}
+ body.painting .paintHint{display:block;position:absolute;bottom:calc(var(--paintH) + 26px);width:100%;text-align:center;color:var(--muted);font-size:13px;pointer-events:none;transition:bottom .52s var(--ease)}
+ #paintPanel{position:fixed;inset:auto 8px max(8px,env(safe-area-inset-bottom));height:calc(var(--paintH) + 16px);padding:28px 12px 12px;overflow:hidden;transition:height .42s var(--ease);border-radius:24px;overscroll-behavior:contain}
  #paintPanel>:not(.paintDock){display:none}
- #paintPanel .paintDock{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%}
+ #paintPanel .paintDock{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:calc(var(--paintH) - 24px)}
  .dockHead,.dockTools,.dockPage{display:flex;align-items:center;gap:6px}
  .dockPage{flex:1;min-height:0;flex-direction:column;justify-content:center;align-items:stretch}
  #paintPanel .paintDock button{height:40px;border-radius:15px}
@@ -134,3 +134,18 @@
 #partTag.selected b{color:var(--paint)}
 @keyframes holdSurface{to{transform:scaleX(1)}}
 @keyframes tagIn{from{opacity:0;translate:0 4px}}
+
+@media(max-width:800px) and (orientation:portrait),(max-width:599px){
+ #paintPanel #paintHandle{display:flex;align-items:center;justify-content:center;position:absolute;inset:0 0 auto;width:100%;height:28px;touch-action:none;user-select:none;background:transparent;cursor:grab;transition:height .28s var(--ease)}
+ #paintHandle:before{content:'';width:44px;height:4px;border-radius:4px;background:var(--muted);opacity:.62;transition:width .25s,opacity .25s}
+ #paintHandle:active:before{width:62px;opacity:1}
+ #paintPanel.dragging{transition:none}
+ #paintPanel.folded:not(.dragging){height:46px}
+ #paintPanel.folded:not(.dragging) #paintHandle{height:46px}
+ #paintPanel.folded:not(.dragging) .paintDock{opacity:0;visibility:hidden}
+ #paintPanel .paintDock{transition:opacity .18s ease}
+ body.painting:has(#paintPanel.folded) #scene{top:clamp(80px,12dvh,112px);bottom:58px}
+ body.painting:has(#paintPanel.folded) .paintHint{opacity:0}
+ @media(max-height:700px){body.painting:has(#paintPanel.folded) #scene{top:0}}
+ @media(prefers-reduced-motion:reduce){#paintPanel,#paintPanel #paintHandle{transition:none}}
+}

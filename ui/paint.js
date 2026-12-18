@@ -39,7 +39,45 @@
    <button data-tab="finish">Finish</button>
    <button data-tab="more" aria-label="More paint options"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button>
   </div>`
- panel.append(dock)
+ const handle=document.createElement('button')
+ handle.id='paintHandle';handle.type='button'
+ dock.id='paintTools'
+ handle.setAttribute('aria-controls',dock.id)
+ panel.append(handle,dock)
+ let drag=null,collapsed=false
+ function fold(next){
+  drag=null
+  collapsed=next
+  panel.classList.remove('dragging')
+  panel.style.removeProperty('height')
+  panel.classList.toggle('folded',next)
+  dock.inert=next
+  handle.setAttribute('aria-expanded',String(!next))
+  handle.setAttribute('aria-label',next?'Expand Paint Studio':'Collapse Paint Studio')
+ }
+ handle.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  hideMenu();cancelPress()
+  handle.setPointerCapture(e.pointerId)
+  const height=panel.getBoundingClientRect().height
+  drag={id:e.pointerId,y:e.clientY,height,max:dock.offsetHeight+40,moved:false}
+  panel.style.height=height+'px'
+  panel.classList.add('dragging')
+ }
+ handle.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return
+  const dy=e.clientY-drag.y
+  if(Math.abs(dy)>5)drag.moved=true
+  panel.style.height=Math.min(drag.max,Math.max(46,drag.height-dy))+'px'
+ }
+ handle.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return
+  const dy=e.clientY-drag.y
+  fold(!drag.moved?!collapsed:Math.abs(dy)>32?dy>0:collapsed)
+ }
+ handle.onlostpointercapture=handle.onpointercancel=()=>{if(drag)fold(collapsed)}
+ handle.onclick=e=>{if(!e.detail)fold(!collapsed)}
+ fold(false)
  const pages=[...dock.querySelectorAll('.dockPage')]
  const tabs=[...dock.querySelectorAll('[data-tab]')]
  const [savedColors,recentColors]=panel.querySelectorAll('.pSwatches')
@@ -67,6 +105,7 @@
  }
  for(const tab of tabs)tab.onclick=()=>page(tab.dataset.tab===panel.dataset.page?'quick':tab.dataset.tab)
  function layout(){
+  fold(false)
   if(mobileLayout.matches&&!positions.size){
    for(const [parent,...nodes] of [...controls,[pages[3].firstChild,act('favorite')],[hint,status]]){
     for(const node of nodes){
@@ -218,6 +257,7 @@
   setSheet(false);isolated=false;show()
   document.body.classList.add('painting');panel.hidden=false
   document.querySelector('aside').inert=true
+  fold(false)
   if(mobileLayout.matches)page('quick',false)
   button.setAttribute('aria-pressed','true');regions();swatches()
  }
@@ -325,7 +365,7 @@
   hideTimer=setTimeout(cancelPress,selected?650:900)
  }
  model.addEventListener('pointermove',e=>{
-  if(panel.hidden||touches.size||e.pointerType==='touch'||e.buttons)return
+  if(panel.hidden||collapsed||touches.size||e.pointerType==='touch'||e.buttons)return
   cancelAnimationFrame(hoverFrame)
   hoverFrame=requestAnimationFrame(()=>{if(!panel.hidden&&!touches.size){
    tag.className='';preview(webRenderer.pick(e),e)
@@ -337,7 +377,7 @@
  window.addEventListener('blur',cancelPress)
  window.addEventListener('resize',cancelPress)
  function load(data={}){colors={...data};past=[];future=[];target=focus=gesture=null;signature=combo.join();draw()}
- return {get active(){return !panel.hidden},get changed(){return !!Object.keys(colors).length},get colors(){return colors},get focus(){return hovered||focus},
+ return {get active(){return !panel.hidden&&!collapsed},get changed(){return !!Object.keys(colors).length},get colors(){return colors},get focus(){return hovered||focus},
   panel,open,close,load,sync(){
    if(signature!==combo.join())load(Object.fromEntries(Object.entries(colors).filter(([key])=>combo.includes(key.split(':')[0]))))
   },press:startPress,release,cancelPress
