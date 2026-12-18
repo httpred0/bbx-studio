@@ -48,6 +48,7 @@
   }
  },
  "LC_Perseus_real_Gold": {
+  "decal": "PrizeGold",
   "source": "SR-EVE-958772-00",
   "view": "assembly",
   "swatch": "d99b19",
@@ -176,6 +177,7 @@
   }
  },
  "LC_Ragna_real_Gold": {
+  "decal": "PrizeGold",
   "source": "SR-EVE-088899-00",
   "view": "assembly",
   "swatch": "f6c127",
@@ -256,6 +258,7 @@
   }
  },
  "OB_F_real_Gold": {
+  "decal": "PrizeGold",
   "source": "SR-EVE-088899-00",
   "view": "assembly",
   "swatch": "ffc026",

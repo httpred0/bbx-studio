@@ -382,7 +382,8 @@
  },
  {
   "products": [
-   "TT CX-14"
+   "TT CX-14",
+   "Hasbro G4563"
   ],
   "parts": [
    "LC_Knight_real_Grey",
@@ -2261,7 +2262,8 @@
  },
  {
   "products": [
-   "TT CX-07"
+   "TT CX-07",
+   "Hasbro G2350"
   ],
   "parts": [
    "LC_Pegasus_real_Green",
@@ -2282,7 +2284,8 @@
  },
  {
   "products": [
-   "TT CX-11"
+   "TT CX-11",
+   "Hasbro G3028"
   ],
   "parts": [
    "LC_Emperor_real_Black",
@@ -2293,7 +2296,8 @@
  },
  {
   "products": [
-   "TT CX-11"
+   "TT CX-11",
+   "Hasbro G3028"
   ],
   "parts": [
    "BD_62_real_Blue",
@@ -2324,7 +2328,8 @@
  },
  {
   "products": [
-   "TT CX-11"
+   "TT CX-11",
+   "Hasbro G3028"
   ],
   "parts": [
    "BD_48_real_Green",
@@ -2547,6 +2552,71 @@
   "parts": [
    "BD_72_real_Orange",
    "BT_FB_real_Brown"
+  ]
+ },
+ {
+  "products": [
+   "TT G1 2nd Prize (May 2026 - )"
+  ],
+  "parts": [
+   "BD_67_real_Silver",
+   "RA_450_real_Silver",
+   "BT_FF_real_Silver"
+  ]
+ },
+ {
+  "products": [
+   "TT G1 3rd Prize (May 2026 - )"
+  ],
+  "parts": [
+   "BD_67_real_Bronze",
+   "RA_450_real_Bronze",
+   "BT_FF_real_Bronze"
+  ]
+ },
+ {
+  "products": [
+   "TT G3 Prize Combo · Gold"
+  ],
+  "parts": [
+   "BD_04_real_Gold",
+   "RA_380_real_Gold",
+   "BT_N_real_Gold"
+  ]
+ },
+ {
+  "products": [
+   "TT G3 Prize Combo · Gold"
+  ],
+  "parts": [
+   "BD_07_real_Gold",
+   "RA_570_real_Gold",
+   "BT_DB_real_Gold"
+  ]
+ },
+ {
+  "products": [
+   "TT G3 Prize Combo · Gold"
+  ],
+  "parts": [
+   "LC_Perseus_real_Gold",
+   "MB_Dark_real_Gold",
+   "AB_B_real_Gold",
+   "RA_680_real_Gold",
+   "BT_W_real_Gold"
+  ]
+ },
+ {
+  "products": [
+   "TT G3 Prize Combo · Gold"
+  ],
+  "parts": [
+   "LC_Ragna_real_Gold",
+   "MtB_Rage_real_Gold",
+   "OB_F_real_Gold",
+   "AB_E_real_Gold",
+   "RA_455_real_Gold",
+   "BT_Y_real_Gold"
   ]
  }
 ]

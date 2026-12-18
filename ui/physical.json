@@ -1353,7 +1353,8 @@
  },
  "MtB_Fortress": {
   "Metal": [
-   "TT CX-14"
+   "TT CX-14",
+   "Hasbro G4563"
   ]
  },
  "MtB_Rage": {
@@ -1636,7 +1637,7 @@
   "Green": [
    "TT CX-07",
    "TT CX-00 (Evangelion)",
-   "Hasbro CX-07"
+   "Hasbro G2350"
   ],
   "Gold": [
    "TT Tokyo Toy Show 2025"
@@ -2577,6 +2578,12 @@
   ],
   "Gold": [
    "TT G1 1st Prize (May 2026 - )"
+  ],
+  "Silver": [
+   "TT G1 2nd Prize (May 2026 - )"
+  ],
+  "Bronze": [
+   "TT G1 3rd Prize (May 2026 - )"
   ]
  },
  "RA_170": {
@@ -3722,6 +3729,12 @@
   ],
   "Gold": [
    "TT G1 1st Prize (May 2026 - )"
+  ],
+  "Silver": [
+   "TT G1 2nd Prize (May 2026 - )"
+  ],
+  "Bronze": [
+   "TT G1 3rd Prize (May 2026 - )"
   ]
  },
  "BT_Nr": {

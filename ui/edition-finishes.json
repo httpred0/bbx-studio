@@ -1022,5 +1022,150 @@
   },
   "swatch": "f39837",
   "model": "BT_V_00_0"
+ },
+ {
+  "product": "TT G1 1st Prize (May 2026 - )",
+  "blade": "BD_67",
+  "key": "RA_450_real_Gold",
+  "model": "RA_450_00_0",
+  "swatch": "dda416",
+  "slots": {
+   "3": "dda416",
+   "0": "edb840"
+  },
+  "estimated": true
+ },
+ {
+  "product": "TT G1 1st Prize (May 2026 - )",
+  "blade": "BD_67",
+  "key": "BT_FF_real_Gold",
+  "model": "BT_FF_00_0",
+  "swatch": "dda416",
+  "slots": {
+   "1": "dda416",
+   "0": "edb840"
+  },
+  "estimated": true
+ },
+ {
+  "product": "TT G1 2nd Prize (May 2026 - )",
+  "blade": "BD_67",
+  "key": "RA_450_real_Silver",
+  "model": "RA_450_00_0",
+  "swatch": "b5b7bc",
+  "slots": {
+   "3": "b5b7bc",
+   "0": "919398"
+  },
+  "estimated": true
+ },
+ {
+  "product": "TT G1 2nd Prize (May 2026 - )",
+  "blade": "BD_67",
+  "key": "BT_FF_real_Silver",
+  "model": "BT_FF_00_0",
+  "swatch": "b5b7bc",
+  "slots": {
+   "1": "b5b7bc",
+   "0": "919398"
+  },
+  "estimated": true
+ },
+ {
+  "product": "TT G1 3rd Prize (May 2026 - )",
+  "blade": "BD_67",
+  "key": "RA_450_real_Bronze",
+  "model": "RA_450_00_0",
+  "swatch": "b77450",
+  "slots": {
+   "3": "b77450",
+   "0": "99593a"
+  },
+  "estimated": true
+ },
+ {
+  "product": "TT G1 3rd Prize (May 2026 - )",
+  "blade": "BD_67",
+  "key": "BT_FF_real_Bronze",
+  "model": "BT_FF_00_0",
+  "swatch": "b77450",
+  "slots": {
+   "1": "b77450",
+   "0": "99593a"
+  },
+  "estimated": true
+ },
+ {
+  "product": "TT G1 1st Prize (Dec 2023 - May 2025)",
+  "blade": "BD_01",
+  "key": "RA_360_real_Gold",
+  "model": "RA_360_00_0",
+  "swatch": "dda416",
+  "slots": {
+   "5": "dda416",
+   "0": "edb840"
+  },
+  "estimated": true
+ },
+ {
+  "product": "TT G1 1st Prize (Dec 2023 - May 2025)",
+  "blade": "BD_01",
+  "key": "BT_F_real_Gold",
+  "model": "BT_F_00_0",
+  "swatch": "dda416",
+  "slots": {
+   "1": "dda416",
+   "0": "edb840"
+  },
+  "estimated": true
+ },
+ {
+  "product": "TT G1 2nd Prize (Dec 2023 - May 2025)",
+  "blade": "BD_01",
+  "key": "RA_360_real_Silver",
+  "model": "RA_360_00_0",
+  "swatch": "b5b7bc",
+  "slots": {
+   "5": "b5b7bc",
+   "0": "919398"
+  },
+  "estimated": true,
+  "variant": "Silver G1"
+ },
+ {
+  "product": "TT G1 2nd Prize (Dec 2023 - May 2025)",
+  "blade": "BD_01",
+  "key": "BT_F_real_Silver",
+  "model": "BT_F_00_0",
+  "swatch": "b5b7bc",
+  "slots": {
+   "1": "b5b7bc",
+   "0": "919398"
+  },
+  "estimated": true
+ },
+ {
+  "product": "TT G1 3rd Prize (Dec 2023 - May 2025)",
+  "blade": "BD_01",
+  "key": "RA_360_real_Bronze",
+  "model": "RA_360_00_0",
+  "swatch": "b77450",
+  "slots": {
+   "5": "b77450",
+   "0": "99593a"
+  },
+  "estimated": true
+ },
+ {
+  "product": "TT G1 3rd Prize (Dec 2023 - May 2025)",
+  "blade": "BD_01",
+  "key": "BT_F_real_Bronze",
+  "model": "BT_F_00_0",
+  "swatch": "b77450",
+  "slots": {
+   "1": "b77450",
+   "0": "99593a"
+  },
+  "estimated": true
  }
 ]
