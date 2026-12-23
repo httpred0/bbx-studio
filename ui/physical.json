@@ -208,7 +208,8 @@
  },
  "LC_Hornet": {
   "Yellow": [
-   "TT App (June 2026 -  )"
+   "TT App (June 2026 -  )",
+   "Hasbro G3084"
   ],
   "Orange": [
    "Hasbro G1682"
@@ -330,7 +331,8 @@
    "TT BX-07",
    "TT July 2024 Corocoro",
    "TT BX-00 (25th Anniversary Set)",
-   "Hasbro F9580, D4730"
+   "Hasbro F9580, D4730",
+   "Hasbro G1844"
   ],
   "Black": [
    "TT BX-14-3",
@@ -338,7 +340,8 @@
   ],
   "Grey": [
    "TT BX-17",
-   "Hasbro G0197, G1688"
+   "Hasbro G0197, G1688",
+   "Hasbro G1688"
   ],
   "Bronze": [
    "TT G1 3rd Prize (Dec 2023 - May 2025)"
@@ -561,7 +564,8 @@
  "BD_21": {
   "Magenta": [
    "TT BX-21",
-   "Hasbro G0196, G1687"
+   "Hasbro G0196, G1687",
+   "Hasbro G1687"
   ],
   "Blue": [
    "TT BX-31-3"
@@ -585,7 +589,8 @@
  "BD_23": {
   "Red": [
    "TT BX-23",
-   "Hasbro F9324 / G2951"
+   "Hasbro F9324 / G2951",
+   "Hasbro G2951"
   ],
   "Blue": [
    "TT BX-35-5",
@@ -618,7 +623,8 @@
  "BD_26": {
   "Teal": [
    "TT BX-26",
-   "Hasbro G0283, G3393"
+   "Hasbro G0283, G3393",
+   "Hasbro G3393"
   ],
   "Red": [
    "TT BX-35-3"
@@ -633,7 +639,8 @@
  "BD_27": {
   "Gold": [
    "TT BX-27-1 (Prize)",
-   "Hasbro G1530, G3393"
+   "Hasbro G1530, G3393",
+   "Hasbro G3393"
   ],
   "Black": [
    "TT BX-27-2"
@@ -669,7 +676,8 @@
    "TT Choose Booster, Violet"
   ],
   "Yellow": [
-   "Hasbro G1751 / G3611"
+   "Hasbro G1751 / G3611",
+   "Hasbro G3611"
   ]
  },
  "BD_06": {
@@ -744,7 +752,9 @@
  "BD_08": {
   "White": [
    "TT BX-33",
-   "Hasbro G1686"
+   "Hasbro G1686",
+   "Hasbro G3084",
+   "Hasbro G4706"
   ],
   "Red": [
    "TT UX-18-6",
@@ -754,7 +764,8 @@
  "BD_22": {
   "Blue": [
    "TT BX-34",
-   "Hasbro G1491 / G2951"
+   "Hasbro G1491 / G2951",
+   "Hasbro G2951"
   ],
   "Black": [
    "TT Tokyo Toy Show 2024"
@@ -796,7 +807,8 @@
  "BD_11": {
   "Black": [
    "TT UX-06",
-   "Hasbro G1685"
+   "Hasbro G1685",
+   "Hasbro G3084"
   ],
   "White": [
    "TT CX-05-4",
@@ -853,7 +865,8 @@
  "BD_25": {
   "Black": [
    "TT UX-08",
-   "Hasbro G1674"
+   "Hasbro G1674",
+   "Hasbro G3084"
   ],
   "Purple": [
    "TT UX-21"
@@ -981,17 +994,20 @@
  },
  "BD_42": {
   "White": [
-   "TT BX-00 (25th Anniversary Set)/BX-00"
+   "TT BX-00 (25th Anniversary Set)/BX-00",
+   "Hasbro G1844"
   ]
  },
  "BD_43": {
   "Blue": [
-   "TT BX-00 (25th Anniversary Set)/BX-00"
+   "TT BX-00 (25th Anniversary Set)/BX-00",
+   "Hasbro G1844"
   ]
  },
  "BD_44": {
   "Blue": [
-   "TT BX-00 (25th Anniversary Set)"
+   "TT BX-00 (25th Anniversary Set)",
+   "Hasbro G1844"
   ]
  },
  "MB_Brave": {
@@ -1314,7 +1330,8 @@
    "Hasbro G3028"
   ],
   "Orange": [
-   "Hasbro G1686"
+   "Hasbro G1686",
+   "Hasbro G3084"
   ]
  },
  "BD_65": {
@@ -1441,7 +1458,8 @@
  "MB_Fort": {
   "Yellow": [
    "TT App (June 2026 -  )",
-   "Hasbro G1682"
+   "Hasbro G1682",
+   "Hasbro G3084"
   ]
  },
  "MB_Wriggle": {
@@ -1552,7 +1570,8 @@
    "TT App (Aug 9 2025 - )"
   ],
   "Pearl": [
-   "TT App (June 2026 -  )"
+   "TT App (June 2026 -  )",
+   "Hasbro G3084"
   ],
   "Blue": [
    "Hasbro G1682",
@@ -1758,7 +1777,8 @@
    "Hasbro F9580, D4730",
    "Hasbro G0352",
    "Hasbro G0199",
-   "Hasbro G1692"
+   "Hasbro G1692",
+   "Hasbro G1844"
   ],
   "Purple": [
    "TT BX-14-1 (Prize)",
@@ -1775,7 +1795,8 @@
   "Red": [
    "TT BX-17",
    "TT BX-00 (Xcalibur)",
-   "Hasbro G0197, G1688"
+   "Hasbro G0197, G1688",
+   "Hasbro G1688"
   ],
   "Yellow": [
    "TT BX-21",
@@ -1796,7 +1817,9 @@
   "White": [
    "TT BXA-01 Sushiro Collab (Feb 14 2024)",
    "TT BX-33",
-   "Hasbro G1686"
+   "Hasbro G1686",
+   "Hasbro G3084",
+   "Hasbro G4706"
   ],
   "Green": [
    "TT BX-31-2 (Prize)",
@@ -1847,7 +1870,8 @@
   "White": [
    "TT BX-20",
    "TT BX-00 (25th Anniversary Set)/BX-00",
-   "Hasbro F9588"
+   "Hasbro F9588",
+   "Hasbro G1844"
   ],
   "Pink": [
    "TT Beyblade XONE (Video Game)"
@@ -1969,7 +1993,8 @@
    "TT Beyblade Bar then App (TBD)",
    "TT UX-08",
    "Hasbro G0195",
-   "Hasbro G1674"
+   "Hasbro G1674",
+   "Hasbro G3084"
   ],
   "Grey": [
    "TT BXG-30",
@@ -1992,7 +2017,8 @@
   ],
   "Red": [
    "TT BX-21",
-   "Hasbro G0196, G1687"
+   "Hasbro G0196, G1687",
+   "Hasbro G1687"
   ],
   "Blue": [
    "TT BX-24-4"
@@ -2002,7 +2028,8 @@
    "TT BX-00 (B4 Store Exclusive)",
    "TT CX-11",
    "Hasbro G0283, G3393",
-   "Hasbro G3028"
+   "Hasbro G3028",
+   "Hasbro G3393"
   ],
   "Gold": [
    "TT App (Jan 22 2024 - June 18 2024)"
@@ -2057,7 +2084,8 @@
  "RA_960": {
   "Red": [
    "TT BX-23",
-   "Hasbro F9324 / G2951"
+   "Hasbro F9324 / G2951",
+   "Hasbro G2951"
   ],
   "Black": [
    "TT UX-05-2",
@@ -2089,7 +2117,8 @@
  "RA_980": {
   "Gold": [
    "TT BX-27-1 (Prize)",
-   "Hasbro G1530, G3393"
+   "Hasbro G1530, G3393",
+   "Hasbro G3393"
   ],
   "Blue": [
    "TT BX-31-3"
@@ -2120,7 +2149,8 @@
    "TT Choose Booster, Cyan",
    "Hasbro G1536",
    "Hasbro G1691",
-   "Hasbro G3797"
+   "Hasbro G3797",
+   "TT UX-04"
   ],
   "Black": [
    "TT BX-31-5",
@@ -2166,7 +2196,8 @@
   "Blue": [
    "TT App (July 30 2024 - July31 2025)",
    "TT Bey Kick-Off Set FC Barcelona Ver",
-   "TT BX-00 (25th Anniversary Set)/BX-00"
+   "TT BX-00 (25th Anniversary Set)/BX-00",
+   "Hasbro G1844"
   ],
   "Gold": [
    "TT UX-00 (White Dran Deck)"
@@ -2189,7 +2220,8 @@
    "TT BX-39-2",
    "Hasbro G1537",
    "Hasbro G1751 / G3611",
-   "Hasbro G2732"
+   "Hasbro G2732",
+   "Hasbro G3611"
   ],
   "Gold": [
    "TT G3 2nd Prize (June 2024 - April 2025)"
@@ -2244,7 +2276,8 @@
    "Hasbro G1690"
   ],
   "Pink": [
-   "Hasbro G1686"
+   "Hasbro G1686",
+   "Hasbro G3084"
   ]
  },
  "RA_180": {
@@ -2270,7 +2303,9 @@
   "Blue": [
    "TT BX-34",
    "TT BX-00 (25th Anniversary Set)",
-   "Hasbro G1491 / G2951"
+   "Hasbro G1491 / G2951",
+   "Hasbro G1844",
+   "Hasbro G2951"
   ],
   "Silver": [
    "TT UX-07"
@@ -2316,7 +2351,8 @@
  "RA_760": {
   "Black": [
    "TT UX-06",
-   "Hasbro G1685"
+   "Hasbro G1685",
+   "Hasbro G3084"
   ],
   "Green": [
    "TT BX-00 (Draciel Shield)",
@@ -2329,7 +2365,8 @@
    "TT BX-48-3"
   ],
   "Orange": [
-   "TT App (Jun 2026 - )"
+   "TT App (Jun 2026 - )",
+   "Hasbro G3084"
   ],
   "Yellow": [
    "Hasbro G1682"
@@ -2707,7 +2744,8 @@
    "TT BX-00 (LDrago)",
    "TT BXG-30",
    "Hasbro F9580, D4730",
-   "Hasbro G0288"
+   "Hasbro G0288",
+   "Hasbro G1844"
   ],
   "Black": [
    "TT BX-16-2",
@@ -2717,7 +2755,8 @@
    "TT BX-17",
    "TT BXG-37",
    "Hasbro G0197, G1688",
-   "Hasbro G0352"
+   "Hasbro G0352",
+   "Hasbro G1688"
   ],
   "Green": [
    "TT BX-20",
@@ -2780,7 +2819,8 @@
   "Yellow": [
    "TT BX-24-2 (Prize)",
    "TT App (June 2026 - )",
-   "Hasbro G1543"
+   "Hasbro G1543",
+   "Hasbro G3084"
   ],
   "Black": [
    "TT Beyblade Bar then App (TBD)",
@@ -3008,7 +3048,8 @@
    "TT BX-31-3",
    "TT CX-05-3",
    "Hasbro G1686",
-   "Hasbro G2755"
+   "Hasbro G2755",
+   "Hasbro G3084"
   ],
   "Yellow": [
    "TT BX-39-2",
@@ -3076,7 +3117,8 @@
  "BT_HT": {
   "Magenta": [
    "TT BX-21",
-   "Hasbro G0196, G1687"
+   "Hasbro G0196, G1687",
+   "Hasbro G1687"
   ],
   "Black": [
    "TT BX-27-2",
@@ -3092,7 +3134,9 @@
  "BT_GF": {
   "Dark Purple": [
    "TT BX-23",
-   "Hasbro F9588 / G2951"
+   "Hasbro F9588 / G2951",
+   "Hasbro F9324",
+   "Hasbro G2951"
   ],
   "Red": [
    "TT BX-00 (B4 Store Exclusive)",
@@ -3157,7 +3201,8 @@
    "TT BX-26",
    "TT Bbld Promotion",
    "Hasbro G0283, G3393",
-   "Hasbro G2733"
+   "Hasbro G2733",
+   "Hasbro G3393"
   ],
   "Gold": [
    "TT UX-05-3"
@@ -3177,12 +3222,14 @@
  "BT_GN": {
   "Teal": [
    "TT BX-27-1 (Prize)",
-   "Hasbro G1530, G3393"
+   "Hasbro G1530, G3393",
+   "Hasbro G3393"
   ],
   "Green": [
    "TT UX-06",
    "Hasbro G1685",
-   "Hasbro G3392"
+   "Hasbro G3392",
+   "Hasbro G3084"
   ],
   "White": [
    "TT BX-00 (Rock Leone)",
@@ -3267,7 +3314,9 @@
   "Yellow": [
    "TT UX-03",
    "TT UX-04",
-   "TT Oct 2024 Corocoro Mail-in"
+   "TT Oct 2024 Corocoro Mail-in",
+   "Hasbro G1751",
+   "Hasbro G3611"
   ],
   "Gold": [
    "TT G3 3rd Prize (June 2024 - April 2025)",
@@ -3321,7 +3370,9 @@
  "BT_U": {
   "Magenta": [
    "TT BX-33",
-   "Hasbro G1686"
+   "Hasbro G1686",
+   "Hasbro G3084",
+   "Hasbro G4706"
   ],
   "Gold": [
    "TT CX-06-3"
@@ -3337,7 +3388,8 @@
  "BT_C": {
   "Blue": [
    "TT BX-34",
-   "Hasbro G1491 / G2951"
+   "Hasbro G1491 / G2951",
+   "Hasbro G2951"
   ],
   "Black": [
    "TT Tokyo Toy Show 2024",
@@ -3405,7 +3457,8 @@
  "BT_FB": {
   "Yellow": [
    "TT UX-08",
-   "Hasbro G1674"
+   "Hasbro G1674",
+   "Hasbro G3084"
   ],
   "Blue": [
    "TT CX-11",
@@ -3470,13 +3523,16 @@
    "Hasbro G3195"
   ],
   "White": [
-   "TT BX-00 (25th Anniversary Set)/BX-00"
+   "TT BX-00 (25th Anniversary Set)/BX-00",
+   "Hasbro G1844"
   ],
   "Blue": [
-   "TT BX-00 (25th Anniversary Set)/BX-00"
+   "TT BX-00 (25th Anniversary Set)/BX-00",
+   "Hasbro G1844"
   ],
   "Black": [
-   "TT BX-00 (25th Anniversary Set)"
+   "TT BX-00 (25th Anniversary Set)",
+   "Hasbro G1844"
   ]
  },
  "BT_LR": {

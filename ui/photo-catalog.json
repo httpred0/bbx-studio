@@ -805,7 +805,10 @@
     "Sieg Superion"
    ]
   ],
-  "family": "BX"
+  "family": "BX",
+  "otherProducts": [
+   "G2745"
+  ]
  },
  {
   "key": "CX19-01",
@@ -834,7 +837,10 @@
    ]
   ],
   "family": "CX",
-  "variant": "Green"
+  "variant": "Green",
+  "otherProducts": [
+   "G4565"
+  ]
  },
  {
   "key": "CX19-02",
@@ -893,5 +899,889 @@
   ],
   "family": "CX",
   "variant": "Red"
+ },
+ {
+  "key": "CX20-01",
+  "name": "Phoenix Force WH",
+  "brand": "Takara Tomy",
+  "family": "CX",
+  "product": "CX-20 Customize Set C",
+  "ratchet": "M-65",
+  "bit": "MT",
+  "parts": [
+   [
+    "Lock Chip",
+    "Phoenix · Clear"
+   ],
+   [
+    "Metal Blade",
+    "Force · Metallic Red"
+   ],
+   [
+    "Over Blade",
+    "W · Pearl"
+   ],
+   [
+    "Assist Blade",
+    "H · Blue"
+   ]
+  ],
+  "link": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/cx20.html"
+ },
+ {
+  "key": "BX55-077602-01",
+  "name": "Horus Shatter",
+  "brand": "Takara Tomy",
+  "product": "BX-55 Random Booster Vol.12",
+  "ratchet": "3-85",
+  "bit": "MO",
+  "parts": [
+   [
+    "Blade",
+    "Horus Shatter"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-077602-01.html",
+  "family": "BX"
+ },
+ {
+  "key": "BX55-077602-02",
+  "name": "Horus Shatter",
+  "brand": "Takara Tomy",
+  "product": "BX-55 Random Booster Vol.12",
+  "ratchet": "1-60",
+  "bit": "BS",
+  "parts": [
+   [
+    "Blade",
+    "Horus Shatter"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-077602-02.html",
+  "family": "BX"
+ },
+ {
+  "key": "BX55-077602-03",
+  "name": "Leon Fang T",
+  "brand": "Takara Tomy",
+  "product": "BX-55 Random Booster Vol.12",
+  "ratchet": "9-65",
+  "bit": "HT",
+  "parts": [
+   [
+    "Lock Chip",
+    "Leon"
+   ],
+   [
+    "Main Blade",
+    "Fang"
+   ],
+   [
+    "Assist Blade",
+    "T"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-077602-03.html",
+  "family": "CX"
+ },
+ {
+  "key": "BX55-077602-04",
+  "name": "Fox Blast R",
+  "brand": "Takara Tomy",
+  "product": "BX-55 Random Booster Vol.12",
+  "ratchet": "6-70",
+  "bit": "A",
+  "parts": [
+   [
+    "Lock Chip",
+    "Fox"
+   ],
+   [
+    "Main Blade",
+    "Blast"
+   ],
+   [
+    "Assist Blade",
+    "R"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-077602-04.html",
+  "family": "CX"
+ },
+ {
+  "key": "BX55-077602-05",
+  "name": "Tricera Press",
+  "brand": "Takara Tomy",
+  "product": "BX-55 Random Booster Vol.12",
+  "ratchet": "4-60",
+  "bit": "DS",
+  "parts": [
+   [
+    "Blade",
+    "Tricera Press"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-077602-05.html",
+  "family": "BX"
+ },
+ {
+  "key": "BX55-077602-06",
+  "name": "Clock Mirage",
+  "brand": "Takara Tomy",
+  "product": "BX-55 Random Booster Vol.12",
+  "ratchet": "4-55",
+  "bit": "MO",
+  "parts": [
+   [
+    "Blade",
+    "Clock Mirage"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-077602-06.html",
+  "family": "UX"
+ },
+ {
+  "key": "F9588-02",
+  "name": "Tusk Mammoth",
+  "brand": "Hasbro",
+  "product": "F9588 Xtreme Battle Set",
+  "ratchet": "3-60",
+  "bit": "T",
+  "parts": [
+   [
+    "Blade",
+    "Tusk Mammoth"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-F9588-02.html",
+  "family": "BX"
+ },
+ {
+  "key": "G0190-01",
+  "name": "Knife Shinobi",
+  "brand": "Hasbro",
+  "product": "G0190 Knife Shinobi and Keel Shark Dual Pack",
+  "ratchet": "4-80",
+  "bit": "HN",
+  "parts": [
+   [
+    "Blade",
+    "Knife Shinobi"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G0190-01.html",
+  "family": "BX",
+  "otherProducts": [
+   "G1542"
+  ]
+ },
+ {
+  "key": "G4706-01",
+  "name": "Wolf Hunt F",
+  "brand": "Hasbro",
+  "product": "G4706 Lightning Hunters Multipack",
+  "ratchet": "0-60",
+  "bit": "DB",
+  "parts": [
+   [
+    "Lock Chip",
+    "Wolf"
+   ],
+   [
+    "Main Blade",
+    "Hunt"
+   ],
+   [
+    "Assist Blade",
+    "F"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G4706-01.html",
+  "family": "CX"
+ },
+ {
+  "key": "G4706-02",
+  "name": "Shelter Drake",
+  "brand": "Hasbro",
+  "product": "G4706 Lightning Hunters Multipack",
+  "ratchet": "7-80",
+  "bit": "GP",
+  "parts": [
+   [
+    "Blade",
+    "Shelter Drake"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G4706-02.html",
+  "family": "BX"
+ },
+ {
+  "key": "G1898-01",
+  "name": "T. Rex",
+  "brand": "Hasbro",
+  "product": "G1898 T. Rex and Mosasaurus Multipack Set",
+  "ratchet": "1-80",
+  "bit": "GB",
+  "parts": [
+   [
+    "Blade",
+    "T. Rex"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G1898-01.html",
+  "family": "BX",
+  "also": "BXG-40-01"
+ },
+ {
+  "key": "G1898-02",
+  "name": "Mosasaurus",
+  "brand": "Hasbro",
+  "product": "G1898 T. Rex and Mosasaurus Multipack Set",
+  "ratchet": "9-60",
+  "bit": "U",
+  "parts": [
+   [
+    "Blade",
+    "Mosasaurus"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G1898-02.html",
+  "family": "BX",
+  "also": "BXG-40-02"
+ },
+ {
+  "key": "G1940-01",
+  "name": "Cutter Shinobi",
+  "brand": "Hasbro",
+  "product": "G1940 Sneak Attack Battle Set",
+  "ratchet": "",
+  "bit": "LF",
+  "parts": [
+   [
+    "Blade",
+    "Cutter Shinobi"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G1940-01.html",
+  "family": "BX"
+ },
+ {
+  "key": "G1940-02",
+  "name": "Rampart Aegis",
+  "brand": "Hasbro",
+  "product": "G1940 Sneak Attack Battle Set",
+  "ratchet": "",
+  "bit": "GB",
+  "parts": [
+   [
+    "Blade",
+    "Rampart Aegis"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G1940-02.html",
+  "family": "BX"
+ },
+ {
+  "key": "UX22-073741-00",
+  "name": "Vanish Lucifer",
+  "brand": "Takara Tomy",
+  "product": "UX-22 Vanish Lucifer WW",
+  "ratchet": "",
+  "bit": "WW",
+  "parts": [
+   [
+    "Blade",
+    "Vanish Lucifer"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-073741-00.html",
+  "family": "UX"
+ },
+ {
+  "key": "G3084-06",
+  "name": "Kraken Wriggle S",
+  "brand": "Hasbro",
+  "product": "G3084 Rival Rumble Pack",
+  "ratchet": "3-85",
+  "bit": "O",
+  "parts": [
+   [
+    "Lock Chip",
+    "Kraken"
+   ],
+   [
+    "Main Blade",
+    "Wriggle"
+   ],
+   [
+    "Assist Blade",
+    "S"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G3084-06.html",
+  "family": "CX"
+ },
+ {
+  "key": "G2758-02",
+  "name": "Viper Tail",
+  "brand": "Hasbro",
+  "product": "G2758 Spear Scorpio and Tail Viper Dual Pack",
+  "ratchet": "3-85",
+  "bit": "LO",
+  "parts": [
+   [
+    "Blade",
+    "Viper Tail"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G2758-02.html",
+  "family": "BX"
+ },
+ {
+  "key": "G3745-01",
+  "name": "Cutter Shinobi",
+  "brand": "Hasbro",
+  "product": "G3745 Infinity Rail Battle Set",
+  "ratchet": "",
+  "bit": "GF",
+  "parts": [
+   [
+    "Blade",
+    "Cutter Shinobi"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G3745-01.html",
+  "family": "BX"
+ },
+ {
+  "key": "G3745-02",
+  "name": "Rampart Aegis",
+  "brand": "Hasbro",
+  "product": "G3745 Infinity Rail Battle Set",
+  "ratchet": "",
+  "bit": "B",
+  "parts": [
+   [
+    "Blade",
+    "Rampart Aegis"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G3745-02.html",
+  "family": "BX"
+ },
+ {
+  "key": "G4570",
+  "name": "Seize Jaguar",
+  "brand": "Hasbro",
+  "product": "G4570 Seize Jaguar HN",
+  "ratchet": "",
+  "bit": "HN",
+  "parts": [
+   [
+    "Blade",
+    "Seize Jaguar"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G4570.html",
+  "family": "BX"
+ },
+ {
+  "key": "G0199-02",
+  "name": "Unicorn Sting",
+  "brand": "Hasbro",
+  "product": "G0199 Bite Croc and Sting Unicorn Dual Pack",
+  "ratchet": "4-60",
+  "bit": "P",
+  "parts": [
+   [
+    "Blade",
+    "Unicorn Sting"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G0199-02.html",
+  "family": "BX"
+ },
+ {
+  "key": "G2755-02",
+  "name": "Ghost Circle",
+  "brand": "Hasbro",
+  "product": "G2755 Circle Ghost and Hack Viking Dual Pack",
+  "ratchet": "4-60",
+  "bit": "LR",
+  "parts": [
+   [
+    "Blade",
+    "Ghost Circle"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G2755-02.html",
+  "family": "UX"
+ },
+ {
+  "key": "G2759-02",
+  "name": "Leon Crest",
+  "brand": "Hasbro",
+  "product": "G2759 Clamp Crab and Crest Leon Dual Pack",
+  "ratchet": "4-55",
+  "bit": "A",
+  "parts": [
+   [
+    "Blade",
+    "Leon Crest"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G2759-02.html",
+  "family": "UX"
+ },
+ {
+  "key": "G2762-02",
+  "name": "Vice Tiger",
+  "brand": "Hasbro",
+  "product": "G2762 Coil Orochi and Pearl Tiger Dual Pack",
+  "ratchet": "3-85",
+  "bit": "WB",
+  "parts": [
+   [
+    "Blade",
+    "Vice Tiger"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G2762-02.html",
+  "family": "BX"
+ },
+ {
+  "key": "G2763-02",
+  "name": "Dran Dagger",
+  "brand": "Hasbro",
+  "product": "G2763 Brace Triceratops and Dagger Dran Dual Pack",
+  "ratchet": "7-55",
+  "bit": "K",
+  "parts": [
+   [
+    "Blade",
+    "Dran Dagger"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/HB-G2763-02.html",
+  "family": "BX"
+ },
+ {
+  "key": "CX00-056102-00",
+  "name": "Valkyrie Volt S",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Valkyrie Volt S 4-70V Gunmetal Ver.",
+  "ratchet": "4-70",
+  "bit": "V",
+  "parts": [
+   [
+    "Lock Chip",
+    "Valkyrie Gunmetal Ver."
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-056102-00.html",
+  "family": "CX",
+  "variant": "Gunmetal"
+ },
+ {
+  "key": "CX00-056225-00",
+  "name": "Kid Hunt K",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Kid Hunt K 4-70TK Metallic Coat: White",
+  "ratchet": "4-70",
+  "bit": "TK",
+  "parts": [
+   [
+    "Lock Chip",
+    "Kid"
+   ],
+   [
+    "Main Blade",
+    "Hunt Metallic Coat: White"
+   ],
+   [
+    "Assist Blade",
+    "K"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-056225-00.html",
+  "family": "CX",
+  "variant": "White"
+ },
+ {
+  "key": "CX00-077398-00",
+  "name": "Drake Brave G",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Drake Brave G 4-70I Metallic Coat: Blue",
+  "ratchet": "4-70",
+  "bit": "I",
+  "parts": [
+   [
+    "Lock Chip",
+    "Drake"
+   ],
+   [
+    "Main Blade",
+    "Courage Metallic Coat: Blue"
+   ],
+   [
+    "Assist Blade",
+    "G"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-077398-00.html",
+  "family": "CX",
+  "variant": "Blue"
+ },
+ {
+  "key": "CX00-080572-00",
+  "name": "Dran Brave S",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Courage Dran S 6-60V Metallic Coat: Black",
+  "ratchet": "6-60",
+  "bit": "V",
+  "parts": [
+   [
+    "Lock Chip",
+    "Dran"
+   ],
+   [
+    "Main Blade",
+    "Courage Metallic Coat: Black"
+   ],
+   [
+    "Assist Blade",
+    "S"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-080572-00.html",
+  "family": "CX",
+  "variant": "Black"
+ },
+ {
+  "key": "CX00-080640-00",
+  "name": "Tiga Rage FT",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Tiga Rage FT 3-60T",
+  "ratchet": "3-60",
+  "bit": "T",
+  "parts": [
+   [
+    "Lock Chip",
+    "Tiga"
+   ],
+   [
+    "Metal Blade",
+    "Rage"
+   ],
+   [
+    "Over Blade",
+    "F"
+   ],
+   [
+    "Assist Blade",
+    "T"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-080640-00.html",
+  "family": "CX",
+  "variant": "Blue"
+ },
+ {
+  "key": "CX00-080640-02",
+  "name": "Tiga Rage FT",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Tiga Rage FT 3-60T",
+  "ratchet": "3-60",
+  "bit": "T",
+  "parts": [
+   [
+    "Lock Chip",
+    "Tiga"
+   ],
+   [
+    "Metal Blade",
+    "Rage"
+   ],
+   [
+    "Over Blade",
+    "F"
+   ],
+   [
+    "Assist Blade",
+    "T"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-080640-02.html",
+  "family": "CX",
+  "variant": "Silver"
+ },
+ {
+  "key": "CX00-080640-03",
+  "name": "Tiga Rage FT",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Tiga Rage FT 3-60T",
+  "ratchet": "3-60",
+  "bit": "T",
+  "parts": [
+   [
+    "Lock Chip",
+    "Tiga"
+   ],
+   [
+    "Metal Blade",
+    "Rage"
+   ],
+   [
+    "Over Blade",
+    "F"
+   ],
+   [
+    "Assist Blade",
+    "T"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-080640-03.html",
+  "family": "CX",
+  "variant": "Red"
+ },
+ {
+  "key": "BX00-080657-00",
+  "name": "Dran Sword",
+  "brand": "Takara Tomy",
+  "product": "BX-00 Sword Dran 3-60F Version 2.0",
+  "ratchet": "3-60",
+  "bit": "F",
+  "parts": [
+   [
+    "Blade",
+    "Dran Sword"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-080657-00.html",
+  "family": "BX",
+  "variant": "Version 2.0"
+ },
+ {
+  "key": "CX00-085683-01",
+  "name": "EVA Arc B",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Evangelion Deck Set",
+  "ratchet": "0-70",
+  "bit": "E",
+  "parts": [
+   [
+    "Lock Chip",
+    "EVA EVA-00 Ver."
+   ],
+   [
+    "Main Blade",
+    "Arc Metallic Coat: Orange EVA-00 Ver."
+   ],
+   [
+    "Assist Blade",
+    "B"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-085683-01.html",
+  "family": "CX",
+  "variant": "EVA-00"
+ },
+ {
+  "key": "CX00-085683-02",
+  "name": "EVA Brave A",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Evangelion Deck Set",
+  "ratchet": "1-70",
+  "bit": "V",
+  "parts": [
+   [
+    "Lock Chip",
+    "EVA EVA-01 Ver."
+   ],
+   [
+    "Main Blade",
+    "Courage Metallic Coat: Violet EVA-01 Ver."
+   ],
+   [
+    "Assist Blade",
+    "A"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-085683-02.html",
+  "family": "CX",
+  "variant": "EVA-01"
+ },
+ {
+  "key": "CX00-085683-03",
+  "name": "EVA Brush T",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Evangelion Deck Set",
+  "ratchet": "2-70",
+  "bit": "A",
+  "parts": [
+   [
+    "Lock Chip",
+    "EVA EVA-02 Ver."
+   ],
+   [
+    "Main Blade",
+    "Brush Metallic Coat: Red EVA-02 Ver."
+   ],
+   [
+    "Assist Blade",
+    "T"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-085683-03.html",
+  "family": "CX",
+  "variant": "EVA-02"
+ },
+ {
+  "key": "BX00-085706-00",
+  "name": "Shark Edge",
+  "brand": "Takara Tomy",
+  "product": "BX-00 Keel Shark 2-60GP Metallic Coat: Black",
+  "ratchet": "2-60",
+  "bit": "GP",
+  "parts": [
+   [
+    "Blade",
+    "Shark Edge"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-085706-00.html",
+  "family": "BX",
+  "variant": "Fishing Spirits"
+ },
+ {
+  "key": "BX00-939979-00",
+  "name": "Hells Chain",
+  "brand": "Takara Tomy",
+  "product": "BX-00 Chain Incendio 5-60HT Metallic Coat: Black",
+  "ratchet": "5-60",
+  "bit": "HT",
+  "parts": [
+   [
+    "Blade",
+    "Hells Chain"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-939979-00.html",
+  "family": "BX",
+  "variant": "Black"
+ },
+ {
+  "key": "UX00-941460-00",
+  "name": "Dran Buster",
+  "brand": "Takara Tomy",
+  "product": "UX-00 Buster Dran 1-60A Metallic Coat: Red",
+  "ratchet": "1-60",
+  "bit": "A",
+  "parts": [
+   [
+    "Blade",
+    "Dran Buster"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-941460-00.html",
+  "family": "UX",
+  "variant": "Red Coat"
+ },
+ {
+  "key": "BX00-946816-04",
+  "name": "Dran Sword",
+  "brand": "Takara Tomy",
+  "product": "BX-00 Beyblade 25th Anniversary Set",
+  "ratchet": "3-60",
+  "bit": "F",
+  "parts": [
+   [
+    "Blade",
+    "Dran Sword"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-946816-04.html",
+  "family": "BX",
+  "variant": "Holo"
+ },
+ {
+  "key": "UX00-957799-01",
+  "name": "Dran Buster",
+  "brand": "Takara Tomy",
+  "product": "UX-00 Buster Dran 1-60A Color Choice Booster",
+  "ratchet": "1-60",
+  "bit": "A",
+  "parts": [
+   [
+    "Blade",
+    "Dran Buster"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-957799-01.html",
+  "family": "UX",
+  "variant": "Cyan"
+ },
+ {
+  "key": "UX00-957799-02",
+  "name": "Dran Buster",
+  "brand": "Takara Tomy",
+  "product": "UX-00 Buster Dran 1-60A Color Choice Booster",
+  "ratchet": "1-60",
+  "bit": "A",
+  "parts": [
+   [
+    "Blade",
+    "Dran Buster"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-957799-02.html",
+  "family": "UX",
+  "variant": "Black Coat"
+ },
+ {
+  "key": "UX00-957799-03",
+  "name": "Dran Buster",
+  "brand": "Takara Tomy",
+  "product": "UX-00 Buster Dran 1-60A Color Choice Booster",
+  "ratchet": "1-60",
+  "bit": "A",
+  "parts": [
+   [
+    "Blade",
+    "Dran Buster"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-957799-03.html",
+  "family": "UX",
+  "variant": "Violet"
+ },
+ {
+  "key": "CX00-990012-00",
+  "name": "Bahamut Blitz B K",
+  "brand": "Takara Tomy",
+  "product": "CX-00 Blitz Bahamut BK 1-50I Metallic Coat: Black",
+  "ratchet": "1-50",
+  "bit": "I",
+  "parts": [
+   [
+    "Lock Chip",
+    "Bahamut"
+   ],
+   [
+    "Metal Blade",
+    "Blitz Metallic Coat: Black"
+   ],
+   [
+    "Over Blade",
+    "B"
+   ],
+   [
+    "Assist Blade",
+    "K"
+   ]
+  ],
+  "link": "https://beyblade.phstudy.org/p/en-US/Series/SR-PRD-990012-00.html",
+  "family": "CX",
+  "variant": "Black"
  }
 ]

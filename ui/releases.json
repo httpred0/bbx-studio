@@ -516,7 +516,8 @@
    "TT BX-01",
    "TT BX-22",
    "TT BX-07",
-   "Hasbro F9580"
+   "Hasbro F9580",
+   "Hasbro G1844"
   ],
   "parts": [
    "BD_01_real_Blue",
@@ -526,7 +527,8 @@
  },
  {
   "products": [
-   "TT BX-14-3"
+   "TT BX-14-3",
+   "Hasbro G1543"
   ],
   "parts": [
    "BD_01_real_Black",
@@ -886,7 +888,8 @@
  },
  {
   "products": [
-   "TT BX-16-1 (Prize)"
+   "TT BX-16-1 (Prize)",
+   "Hasbro G0197"
   ],
   "parts": [
    "BD_16_real_Orange",
@@ -906,7 +909,8 @@
  },
  {
   "products": [
-   "TT BX-16-3"
+   "TT BX-16-3",
+   "Hasbro G0282"
   ],
   "parts": [
    "BD_16_real_Yellow",
@@ -1008,7 +1012,9 @@
  },
  {
   "products": [
-   "TT BX-23"
+   "TT BX-23",
+   "Hasbro F9324",
+   "Hasbro G2951"
   ],
   "parts": [
    "BD_23_real_Red",
@@ -1049,7 +1055,8 @@
  },
  {
   "products": [
-   "TT BX-24-1 (Prize)"
+   "TT BX-24-1 (Prize)",
+   "Hasbro G0282"
   ],
   "parts": [
    "BD_24_real_Green",
@@ -1059,7 +1066,8 @@
  },
  {
   "products": [
-   "TT BX-24-2 (Prize)"
+   "TT BX-24-2 (Prize)",
+   "Hasbro G1543"
   ],
   "parts": [
    "BD_24_real_Yellow",
@@ -1080,7 +1088,8 @@
  {
   "products": [
    "TT BX-26",
-   "Hasbro G0283"
+   "Hasbro G0283",
+   "Hasbro G3393"
   ],
   "parts": [
    "BD_26_real_Teal",
@@ -1101,7 +1110,8 @@
  {
   "products": [
    "TT BX-27-1 (Prize)",
-   "Hasbro G1530"
+   "Hasbro G1530",
+   "Hasbro G3393"
   ],
   "parts": [
    "BD_27_real_Gold",
@@ -1131,7 +1141,8 @@
  },
  {
   "products": [
-   "TT UX-01"
+   "TT UX-01",
+   "TT UX-04"
   ],
   "parts": [
    "BD_05_real_Blue",
@@ -1212,7 +1223,9 @@
  },
  {
   "products": [
-   "TT UX-03"
+   "TT UX-03",
+   "Hasbro G1537",
+   "TT UX-04"
   ],
   "parts": [
    "BD_07_real_Yellow",
@@ -1243,7 +1256,8 @@
  },
  {
   "products": [
-   "TT BX-31-1 (Prize)"
+   "TT BX-31-1 (Prize)",
+   "Hasbro G1542"
   ],
   "parts": [
    "BD_18_real_Red",
@@ -1314,7 +1328,10 @@
  },
  {
   "products": [
-   "TT BX-33"
+   "TT BX-33",
+   "Hasbro G1686",
+   "Hasbro G3084",
+   "Hasbro G4706"
   ],
   "parts": [
    "BD_08_real_White",
@@ -1335,7 +1352,8 @@
  {
   "products": [
    "TT BX-34",
-   "Hasbro G1491 / G2951"
+   "Hasbro G1491 / G2951",
+   "Hasbro G2951"
   ],
   "parts": [
    "BD_22_real_Blue",
@@ -1426,7 +1444,9 @@
  },
  {
   "products": [
-   "TT UX-06"
+   "TT UX-06",
+   "Hasbro G1685",
+   "Hasbro G3084"
   ],
   "parts": [
    "BD_11_real_Black",
@@ -1530,7 +1550,8 @@
  {
   "products": [
    "TT UX-08",
-   "Hasbro G1674"
+   "Hasbro G1674",
+   "Hasbro G3084"
   ],
   "parts": [
    "BD_25_real_Black",
@@ -1622,7 +1643,8 @@
  },
  {
   "products": [
-   "TT UX-11"
+   "TT UX-11",
+   "Hasbro G0842"
   ],
   "parts": [
    "BD_46_real_Red",
@@ -1642,7 +1664,8 @@
  },
  {
   "products": [
-   "TT UX-12-1 (Prize)"
+   "TT UX-12-1 (Prize)",
+   "Hasbro G1687"
   ],
   "parts": [
    "BD_47_real_Magenta",
@@ -1767,7 +1790,8 @@
  },
  {
   "products": [
-   "TT UX-14"
+   "TT UX-14",
+   "Hasbro G2758"
   ],
   "parts": [
    "BD_51_real_Yellow",
@@ -1848,7 +1872,8 @@
  },
  {
   "products": [
-   "TT BX-45"
+   "TT BX-45",
+   "Hasbro G2754"
   ],
   "parts": [
    "BD_53_real_Purple",
@@ -2060,7 +2085,8 @@
  },
  {
   "products": [
-   "TT BX-08"
+   "TT BX-08",
+   "Hasbro G0196"
   ],
   "parts": [
    "BD_03_real_Green",
@@ -2080,7 +2106,9 @@
  },
  {
   "products": [
-   "TT BX-17"
+   "TT BX-17",
+   "Hasbro G0197",
+   "Hasbro G1688"
   ],
   "parts": [
    "BD_01_real_Grey",
@@ -2100,7 +2128,8 @@
  },
  {
   "products": [
-   "TT BX-20"
+   "TT BX-20",
+   "Hasbro G0190"
   ],
   "parts": [
    "BD_14_real_Green",
@@ -2110,7 +2139,8 @@
  },
  {
   "products": [
-   "TT BX-20"
+   "TT BX-20",
+   "Hasbro G0198"
   ],
   "parts": [
    "BD_04_real_Purple",
@@ -2120,7 +2150,8 @@
  },
  {
   "products": [
-   "TT BX-20"
+   "TT BX-20",
+   "Hasbro F9588"
   ],
   "parts": [
    "BD_20_real_Blue",
@@ -2140,7 +2171,9 @@
  },
  {
   "products": [
-   "TT BX-21"
+   "TT BX-21",
+   "Hasbro G0196",
+   "Hasbro G1687"
   ],
   "parts": [
    "BD_21_real_Magenta",
@@ -2150,7 +2183,8 @@
  },
  {
   "products": [
-   "TT UX-07"
+   "TT UX-07",
+   "Hasbro G1685"
   ],
   "parts": [
    "BD_27_real_Blue",
@@ -2170,7 +2204,8 @@
  },
  {
   "products": [
-   "TT UX-07"
+   "TT UX-07",
+   "Hasbro G3393"
   ],
   "parts": [
    "BD_10_real_Red",
@@ -2232,7 +2267,8 @@
  },
  {
   "products": [
-   "TT BX-00 (25th Anniversary Set)/BX-00"
+   "TT BX-00 (25th Anniversary Set)/BX-00",
+   "Hasbro G1844"
   ],
   "parts": [
    "BD_42_real_White",
@@ -2242,7 +2278,8 @@
  },
  {
   "products": [
-   "TT UX-10"
+   "TT UX-10",
+   "Hasbro G3195"
   ],
   "parts": [
    "BD_17_real_Green",
@@ -2369,7 +2406,8 @@
  },
  {
   "products": [
-   "TT BX-00 (25th Anniversary Set)/BX-00"
+   "TT BX-00 (25th Anniversary Set)/BX-00",
+   "Hasbro G1844"
   ],
   "parts": [
    "BD_43_real_Blue",
@@ -2379,7 +2417,8 @@
  },
  {
   "products": [
-   "TT BX-00 (25th Anniversary Set)"
+   "TT BX-00 (25th Anniversary Set)",
+   "Hasbro G1844"
   ],
   "parts": [
    "BD_44_real_Blue",
@@ -2389,7 +2428,8 @@
  },
  {
   "products": [
-   "TT App (June 2026 -  )"
+   "TT App (June 2026 -  )",
+   "Hasbro G3084"
   ],
   "parts": [
    "LC_Hornet_real_Yellow",
@@ -2617,6 +2657,102 @@
    "AB_E_real_Gold",
    "RA_455_real_Gold",
    "BT_Y_real_Gold"
+  ]
+ },
+ {
+  "products": [
+   "TT CX-20"
+  ],
+  "parts": [
+   "BD_54_real_Orange",
+   "RA_170_real_White",
+   "BT_LR_real_Yellow"
+  ]
+ },
+ {
+  "products": [
+   "TT CX-20"
+  ],
+  "parts": [
+   "BD_07_real_Blue",
+   "RA_880_real_Blue",
+   "BT_HN_real_Purple"
+  ]
+ },
+ {
+  "parts": [
+   "BD_61_real_Green",
+   "RA_385_real_Teal",
+   "BT_N_real_Yellow"
+  ],
+  "products": [
+   "Hasbro G0842"
+  ]
+ },
+ {
+  "parts": [
+   "BD_62_real_Orange",
+   "RA_470_real_Pink",
+   "BT_O_real_Blue"
+  ],
+  "products": [
+   "Hasbro G1686",
+   "Hasbro G3084"
+  ]
+ },
+ {
+  "parts": [
+   "BD_60_real_Blue",
+   "RA_270_real_Clear",
+   "BT_N_real_White"
+  ],
+  "products": [
+   "Hasbro G1688"
+  ]
+ },
+ {
+  "parts": [
+   "BD_09_real_Yellow",
+   "RA_385_real_Gold",
+   "BT_S_real_Red"
+  ],
+  "products": [
+   "Hasbro G2754"
+  ]
+ },
+ {
+  "parts": [
+   "LC_Dran_real_Orange",
+   "MB_Brave_real_Red",
+   "AB_S_real_Orange",
+   "RA_660_real_Red",
+   "BT_V_real_Orange"
+  ],
+  "products": [
+   "TT CX-04"
+  ]
+ },
+ {
+  "parts": [
+   "LC_Perseus_real_Blue",
+   "MB_Dark_real_White",
+   "AB_B_real_SparklingClear",
+   "RA_680_real_Blue",
+   "BT_W_real_White"
+  ],
+  "products": [
+   "TT CX-04"
+  ]
+ },
+ {
+  "parts": [
+   "BD_05_real_Yellow",
+   "RA_570_real_Yellow",
+   "BT_DB_real_Yellow"
+  ],
+  "products": [
+   "Hasbro G1751",
+   "Hasbro G3611"
   ]
  }
 ]

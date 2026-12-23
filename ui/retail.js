@@ -42,7 +42,7 @@ const retail=(()=>{
   return [nodes,draws.map((draw,index)=>{
    if(draw[3]===1&&profile.decal){
     const printed=draw.slice()
-    printed[3]=({G3497:3,DranzerBlack:4,DranzerRed:5,DranzerTeal:6,NavyWing:7,BlueScythe:8,PrizeBronze:9,PrizeSilver:10,PrizeGold:11})[profile.decal]??1
+    printed[3]=({G3497:3,DranzerBlack:4,DranzerRed:5,DranzerTeal:6,NavyWing:7,BlueScythe:8,PrizeBronze:9,PrizeSilver:10,PrizeGold:11,WizardCX20:12,SharkCX20:13})[profile.decal]??1
     return printed
    }
    const hex=profile.slots[index]
@@ -66,13 +66,26 @@ const retail=(()=>{
    if(!donor)continue
    const source=models[stockDonors[id]]
    const profile=finishProfiles[id]
-   if(profile?.slots)models[id]=fromPhoto(models[profile.model]||donor,profile)
+   if(profile?.slots){
+    const model=models[profile.model]||donor
+    // A print variant can share the mesh while using different shell colors.
+    const print=models[profile.printModel]?.[1].find(draw=>draw[3]===1)
+    models[id]=fromPhoto(print?[model[0],model[1].map(d=>d[3]===1?[d[0],print[1],...d.slice(2)]:d)]:model,profile)
+   }
    else if(id==='BD_33_real_Blue'){
     const [nodes,draws]=source
     models[id]=[nodes,draws.map(d=>d[3]===2&&d[4]===1
      ?[d[0],d[1],[.027,.025,.27],d[3],d[4],[.18,.21,.76],d[6]]:d)]
    }else if(id==='BD_01_real_BlackCoat')models[id]=recolor(models.BD_01_01_1,item)
    else models[id]=source||recolor(donor,item)
+   const edition=editionPrints[id]
+   if(edition){
+    const [nodes,draws]=models[id]
+    const texture=edition.model?models[edition.model][1].find(d=>d[3]===1)[1]:'/ui/part-photos/'+edition.photo
+    const printLayers=edition.centerSlot!=null?[draws[edition.centerSlot]]:draws.filter(d=>d[3]===1||d[3]>=3)
+    if(printLayers.length!==1)throw Error('Ambiguous print '+id)
+    models[id]=[nodes,draws.map(d=>d===printLayers[0]?[d[0],texture,...d.slice(2,3),edition.centerSlot!=null?d[3]:1,...d.slice(4)]:d)]
+   }
   }
   return models
  }
@@ -118,15 +131,91 @@ const retail=(()=>{
   a.href=url;a.target='_blank';a.rel='noopener'
   dialog.append(a)
  }
+ function sku(code){return code.match(/^(?:[BCU]X-\d{2}|[FG]\d{4})/)?.[0]}
+ function keywords(product){
+  const code=sku(product.replace(/^(Hasbro|Takara Tomy) /,''))
+  return [data.packages[code]?.[0],data.aliases[code],''].join(' ')
+ }
+ function product(parent,maker,code,context=[],full=false){
+  const key=sku(code),info=data.packages[key]
+  const card=element('article','')
+  card.className='productCard'
+  const head=element('section',''),logo=new Image()
+  logo.src='/ui/brands/'+(maker==='Hasbro'?'hasbro.png':'tt.svg')
+  logo.alt=maker;logo.loading='lazy'
+  const text=element('section','')
+  text.append(element('small',maker+(key?'  ·  '+code:'')),element('b',info?.[0]||code))
+  head.append(logo,text);card.append(head)
+  if(full&&key==='CX-20'){
+   const box=new Image()
+   box.src='/ui/brands/cx20.jpg';box.alt='CX-20 Customize Set C packaging';box.className='packShot'
+   card.append(box)
+  }
+  const list=full?info?.[3]||[]:context
+  if(list.length){
+   const box=element('section','')
+   box.className='packContents'
+   if(full&&list.length>1)box.append(element('small',/Random Booster/i.test(info[0])?'Possible pulls · One per pack':'In the box'))
+   for(const line of list)box.append(element('span',line))
+   card.append(box)
+  }
+  const links=element('nav','')
+  if(info)link(links,info[2]?'Official product':'Product reference',info[2]||'https://beyblade.phstudy.org/p/en-US/Series/'+info[1]+'.html')
+  const terms=['Beyblade X',maker,key||code,info?.[0]||context[0]].filter(Boolean).join(' ')
+  link(links,'Search stores','https://www.google.com/search?tbm=shop&q='+encodeURIComponent(terms))
+  if(!full&&info?.[3].length>1){
+   const see=element('button','View set')
+   see.onclick=()=>directory(key)
+   links.prepend(see)
+  }
+  card.append(links);parent.append(card)
+ }
+ function directory(start=''){
+  const dialog=details('Products','Search by Bey, product code or manufacturer.')
+  dialog.classList.add('directory')
+  const stickers=element('button','Stickers')
+  stickers.className='openStickers'
+  stickers.onclick=()=>{dialog.close();window.stickers.open(true)}
+  dialog.append(stickers)
+  const input=element('input',''),results=element('section','')
+  input.type='search';input.placeholder='Search products';input.value=start
+  input.setAttribute('aria-label','Search products')
+  const makerOf=code=>/^[FG]/.test(code)?'Hasbro':'Takara Tomy'
+  const records=Object.entries(data.packages).map(([code,[name,,,items]])=>{
+   const combos=sets.filter(s=>data.products[s[1]].some(p=>sku(p.replace(/^(TT|Hasbro) /,''))===code))
+   const terms=[code,makerOf(code),name,...items,...combos.map(s=>retail.entries.get(s[2][0])?.color),code==='CX-20'?'Yellow':'',...combos.map(s=>title(s[2])+' '+spec(s[2])),data.aliases[code]]
+   return [code,norm(terms.join(' '))]
+  })
+  const selected=new Set((data.products[initial[1]]||[]).map(p=>sku(p.replace(/^(TT|Hasbro) /,''))))
+  records.sort(([a],[b])=>Number(selected.has(b))-Number(selected.has(a)))
+  function filter(){
+   const words=input.value.split(/\s+/).map(norm)
+   results.replaceChildren()
+   for(const [code,label] of records)if(words.every(w=>label.includes(w)))product(results,makerOf(code),code,[],true)
+   if(!results.childElementCount)results.append(element('p','No matching products in this catalog.'))
+   results.scrollTop=0
+  }
+  input.oninput=filter;dialog.append(input,results);filter()
+ }
+ function directoryButton(part){
+  let b=document.getElementById('productBrowser')
+  if(!b){
+   b=element('button','Products');b.id='productBrowser'
+   b.onclick=()=>directory(search.value.trim())
+   document.getElementById('typeToggle').before(b)
+  }
+  b.hidden=part
+ }
  function photo(item){
   const dialog=details(item.name+(item.variant?' · '+item.variant:''),item.ratchet+item.bit+' · '+item.family+' · Photo only')
   dialog.append(picture(item))
 
-  field(dialog,item.brand,item.product)
+  product(dialog,item.brand,sku(item.product)||item.product,[item.name+' '+item.ratchet+item.bit])
+  for(const code of item.otherProducts||[])product(dialog,'Hasbro',code,[item.name+' '+item.ratchet+item.bit])
   if(item.also)field(dialog,'Takara Tomy',item.also+' · Double Starter')
   for(const [kind,name] of item.parts)field(dialog,kind,name)
   field(dialog,'Ratchet',item.ratchet||'Integrated')
-  field(dialog,'Bit',names['BT_'+item.bit]||({LP:'Low Point',LC:'Low Cyclone'}[item.bit]||item.bit))
+  field(dialog,'Bit',names['BT_'+item.bit]||({MO:'Metal Orb',MT:'Metal Taper',LP:'Low Point',LC:'Low Cyclone'}[item.bit]||item.bit))
   link(dialog,'Product & photo',item.link)
  }
  function sources(label,id){
@@ -152,17 +241,17 @@ const retail=(()=>{
      if(!sets.find(s=>s[1]===release)?.[2].includes(id))continue
      for(const product of products)if(product.startsWith(prefix))codes.add(product.slice(prefix.length))
     }
-    const desc=Array.from(codes,code=>{
+    for(const code of codes){
      const combos=sets.filter(s=>s[2].includes(id)&&data.products[s[1]]?.includes(prefix+code))
      const namesForCode=combos.map(s=>title(s[2])+' '+spec(s[2]))
      const pack=data.photos.find(p=>p.product.startsWith(code+' '))
-     return pack?pack.product:[code,data.aliases?.[code],...namesForCode].filter(Boolean).join(' · ')
-    })
-    field(dialog,maker,desc.join('\n')||'No confirmed release')
+     product(dialog,maker,code,namesForCode.length?namesForCode:pack?[pack.product]:[])
+    }
+    if(!codes.size)dialog.append(element('p',maker+' · No confirmed release for this color'))
    }
    if(profile?.source)link(dialog,'View reference','https://beyblade.phstudy.org/p/en-US/'+profile.source+'.html')
    link(dialog,'Color chart','https://docs.google.com/spreadsheets/d/1WThlEwh0r5HhnjixXQ7TmN_4BRToVweYaiiFVT1UaKY/edit')
   }
  }
- return {entries,attach,brand,sources,picture,photo}
+ return {details,entries,attach,brand,sources,picture,photo,keywords,directoryButton}
 })()

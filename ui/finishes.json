@@ -2,10 +2,11 @@
  "LC_Dran_real_Orange": {
   "source": "SR-PRD-939634-01",
   "view": "part",
-  "swatch": "f6761b",
+  "swatch": "ff691f",
   "slots": {
-   "1": "f6761b"
-  }
+   "1": "ff611a"
+  },
+  "printModel": "LC_Dran_01_0"
  },
  "LC_Dran_real_Bronze": {
   "source": "SR-EVE-982524-03",
@@ -42,10 +43,11 @@
  "LC_Perseus_real_Blue": {
   "source": "SR-PRD-939634-02",
   "view": "part",
-  "swatch": "0874bf",
+  "swatch": "107bc4",
   "slots": {
-   "1": "0874bf"
-  }
+   "1": "107bc4"
+  },
+  "printModel": "LC_Perseus_01_0"
  },
  "LC_Perseus_real_Gold": {
   "decal": "PrizeGold",
@@ -443,13 +445,14 @@
   }
  },
  "BD_09_real_Yellow": {
-  "source": "SR-PRD-914570-02",
+  "source": "HB-G2754-02",
   "view": "part",
-  "swatch": "f6b926",
+  "swatch": "dfa333",
   "slots": {
-   "1": "b7d5d7",
-   "3": "e9ab14"
-  }
+   "1": "e5b559",
+   "3": "eab148"
+  },
+  "printModel": "BD_09_01_0"
  },
  "BD_37_real_Yellow": {
   "source": "HB-G0286",
@@ -667,19 +670,22 @@
   "view": "part",
   "swatch": "ef7015",
   "slots": {
-   "1": "ef7015",
-   "3": "ef7015"
-  }
+   "1": "211f21",
+   "3": "f78725"
+  },
+  "decal": "SharkCX20",
+  "printModel": "BD_54_02_1"
  },
  "BD_55_real_Red": {},
  "BD_60_real_Blue": {
   "source": "HB-G1688-01",
   "view": "part",
-  "swatch": "1e6197",
+  "swatch": "17499b",
   "slots": {
-   "0": "1e6197",
-   "3": "1e6197"
-  }
+   "0": "1643b1",
+   "3": "e4ee24"
+  },
+  "printModel": "BD_60_02_3"
  },
  "BD_59_real_Black": {
   "source": "SR-PRD-067900-00",
@@ -703,11 +709,12 @@
  "BD_62_real_Orange": {
   "source": "HB-G1686-02",
   "view": "part",
-  "swatch": "f5711b",
+  "swatch": "ff691f",
   "slots": {
-   "1": "f5711b",
-   "3": "f5711b"
-  }
+   "1": "ff611a",
+   "3": "11bacc"
+  },
+  "printModel": "BD_62_02_0"
  },
  "MtB_Blitz_real_Black": {
   "source": "SR-PRD-990012-00",
@@ -3819,5 +3826,48 @@
    "0": "252525",
    "1": "252525"
   }
+ },
+ "BD_07_real_Blue": {
+  "decal": "WizardCX20",
+  "model": "BD_07_00_0",
+  "source": "SR-PRD-077596-03",
+  "view": "part",
+  "swatch": "1485bd",
+  "slots": {
+   "0": "1485bd",
+   "1": "bfa5ea",
+   "3": "bfa5ea"
+  }
+ },
+ "RA_880_real_Blue": {
+  "source": "SR-PRD-077596-03",
+  "view": "part",
+  "swatch": "514889",
+  "core": "c9ccdc",
+  "slots": {
+   "1": "514889",
+   "5": "c9ccdc"
+  }
+ },
+ "BD_05_real_Yellow": {
+  "source": "HB-G1751",
+  "view": "part",
+  "swatch": "ffca0b",
+  "slots": {
+   "1": "fdb819",
+   "4": "156ed8"
+  },
+  "printModel": "BD_05_02_2"
+ },
+ "BD_30_real_Black": {
+  "source": "SR-PRD-939566-05",
+  "view": "part",
+  "swatch": "1d1c1c",
+  "slots": {
+   "3": "161618",
+   "4": "17171a"
+  },
+  "printModel": "BD_30_01_0",
+  "model": "BD_30_01_0"
  }
 }

@@ -1,0 +1,235 @@
+{
+ "BD_14_real_Purple": {
+  "source": "SR-PRD-912965-01",
+  "model": "BD_14_02_0"
+ },
+ "LC_Dran_real_Black": {
+  "source": "SR-PRD-993872-00",
+  "model": "LC_Dran_03_4"
+ },
+ "LC_Fox_real_Black": {
+  "source": "SR-PRD-956969-02",
+  "model": "LC_Fox_01_0"
+ },
+ "LC_Fox_real_Gold": {
+  "source": "SR-PRD-956969-03",
+  "model": "LC_Fox_01_1"
+ },
+ "LC_Cerberus_real_Lavender": {
+  "source": "SR-PRD-956983-03",
+  "model": "LC_Cerberus_01_0"
+ },
+ "LC_Brachio_real_Gold": {
+  "source": "SR-PRD-096177-02",
+  "model": "LC_Brachio_01_0"
+ },
+ "LC_Brachio_real_Black": {
+  "source": "SR-PRD-096177-03",
+  "model": "LC_Brachio_01_1"
+ },
+ "BD_26_real_Red": {
+  "source": "SR-PRD-914570-03",
+  "photo": "BL-PRD-914570-03.png",
+  "diameter": 150
+ },
+ "BD_18_real_Pink": {
+  "source": "SR-PRD-096146-05",
+  "model": "BD_18_02_2"
+ },
+ "BD_46_real_Mint": {
+  "source": "SR-PRD-084174-03",
+  "model": "BD_46_02_2"
+ },
+ "BD_59_real_Black": {
+  "source": "SR-PRD-067900-00",
+  "photo": "BL-PRD-067900-00.png",
+  "diameter": 150
+ },
+ "BD_29_real_Blue": {
+  "source": "SR-PRD-946847-00",
+  "photo": "BL-PRD-946847-00.png",
+  "diameter": 184
+ },
+ "LC_Pegasus_real_Green": {
+  "source": "SR-PRD-956976-00",
+  "photo": "BL-PRD-956976-00.png",
+  "diameter": 148
+ },
+ "BD_63_real_Gold": {
+  "source": "SR-PRD-097167-01",
+  "photo": "BL-PRD-097167-01.png",
+  "diameter": 159
+ },
+ "BD_67_real_Gold": {
+  "source": "SR-EVE-077428-01",
+  "photo": "BL-EVE-077428-01.png",
+  "diameter": 148
+ },
+ "BD_69_real_Blue": {
+  "source": "SR-PRD-065159-00",
+  "photo": "BL-PRD-065159-00.png",
+  "diameter": 148
+ },
+ "BD_72_real_Teal": {
+  "source": "SR-PRD-065180-00",
+  "photo": "BL-PRD-065180-00.png",
+  "diameter": 158
+ },
+ "LC_Wizard_real_Pink": {
+  "source": "SR-PRD-930907-00",
+  "photo": "BL-PRD-930907-00.png",
+  "diameter": 140
+ },
+ "LC_Hells_real_Blue": {
+  "source": "SR-PRD-939627-03",
+  "photo": "BL-PRD-939627-03.png",
+  "diameter": 148
+ },
+ "LC_Cerberus_real_Yellow": {
+  "source": "SR-PRD-084174-05",
+  "photo": "BL-PRD-084174-05.png",
+  "diameter": 158
+ },
+ "LC_Sol_real_White": {
+  "source": "SR-PRD-097167-04",
+  "photo": "BL-PRD-097167-04.png",
+  "diameter": 152
+ },
+ "LC_Leon_real_Black": {
+  "source": "HB-G2748",
+  "photo": "HB-G2748-BLADE.png",
+  "diameter": 144
+ },
+ "LC_Wolf_real_Black": {
+  "source": "SR-PRD-084174-06",
+  "photo": "BL-PRD-084174-06.png",
+  "diameter": 149
+ },
+ "LC_Unicorn_real_Pink": {
+  "source": "SR-PRD-096146-02",
+  "photo": "BL-PRD-096146-02.png",
+  "diameter": 163
+ },
+ "BD_01_real_Red": {
+  "source": "SR-PRD-939672-00",
+  "photo": "BL-PRD-939672-00.png",
+  "diameter": 160
+ },
+ "BD_02_real_Blue": {
+  "source": "SR-PRD-932970-00",
+  "photo": "BL-PRD-932970-00.png",
+  "diameter": 146
+ },
+ "BD_20_real_Purple": {
+  "source": "SR-PRD-097167-05",
+  "photo": "BL-PRD-097167-05.png",
+  "diameter": 163
+ },
+ "BD_23_real_Black": {
+  "source": "SR-PRD-982128-00",
+  "photo": "BL-PRD-982128-00.png",
+  "diameter": 156
+ },
+ "BD_05_real_BarcelonaBlue": {
+  "source": "SR-PRD-952312-00",
+  "photo": "BL-PRD-952312-00.png",
+  "diameter": 148
+ },
+ "BD_05_real_Black": {
+  "source": "SR-PRD-956983-04",
+  "photo": "BL-PRD-956983-04.png",
+  "diameter": 137
+ },
+ "BD_06_real_BarcelonaRed": {
+  "source": "SR-PRD-952329-00",
+  "photo": "BL-PRD-952329-00.png",
+  "diameter": 149
+ },
+ "BD_06_real_Yellow": {
+  "source": "SR-PRD-096146-04",
+  "photo": "BL-PRD-096146-04.png",
+  "diameter": 156
+ },
+ "BD_18_real_Green": {
+  "source": "SR-PRD-914532-02",
+  "photo": "BL-PRD-914532-02.png",
+  "diameter": 146
+ },
+ "BD_10_real_Black": {
+  "source": "SR-PRD-939627-05",
+  "photo": "BL-PRD-939627-05.png",
+  "diameter": 151
+ },
+ "BD_38_real_Green": {
+  "source": "SR-PRD-096146-06",
+  "photo": "BL-PRD-096146-06.png",
+  "diameter": 152
+ },
+ "BD_31_real_Red": {
+  "source": "SR-PRD-096146-03",
+  "photo": "BL-PRD-096146-03.png",
+  "diameter": 155
+ },
+ "BD_31_real_Navy": {
+  "source": "SR-PRD-085515-00",
+  "photo": "BL-PRD-085515-00.png",
+  "diameter": 154
+ },
+ "BD_57_real_Red": {
+  "source": "HB-G0188",
+  "photo": "HB-G0188-BLADE.png",
+  "diameter": 153
+ },
+ "BD_55_real_Blue": {
+  "source": "HB-G0284",
+  "photo": "HB-G0284-BLADE.png",
+  "diameter": 151
+ },
+ "LC_Hells_real_Yellow": {
+  "source": "SR-PRD-982432-03",
+  "photo": "BL-PRD-982432-03.png",
+  "diameter": 156
+ },
+ "BD_70_real_Black": {
+  "source": "SR-PRD-084174-02",
+  "photo": "BL-PRD-084174-02.png",
+  "diameter": 149
+ },
+ "BD_01_real_BlackCoat": {
+  "source": "SR-PRD-090960-00",
+  "photo": "BL-PRD-090960-00.png",
+  "diameter": 157
+ },
+ "BD_20_real_Black": {
+  "source": "SR-PRD-946830-00",
+  "photo": "BL-PRD-946830-00.png",
+  "diameter": 137
+ },
+ "BD_39_real_Orange": {
+  "source": "HB-G0195",
+  "photo": "HB-G0195-BLADE.png",
+  "diameter": 156
+ },
+ "BD_72_real_Orange": {
+  "source": "HB-G3497",
+  "photo": "HB-G3497-BLADE.png",
+  "diameter": 151
+ },
+ "BD_60_real_Blue": {
+  "source": "HB-G1688-01",
+  "photo": "HB-G1688-01-BLADE.png",
+  "diameter": 155
+ },
+ "BD_05_real_Yellow": {
+  "source": "HB-G1751",
+  "photo": "HB-G1751-BLADE.png",
+  "diameter": 135
+ },
+ "BD_44_real_Blue": {
+  "source": "SR-PRD-946816-03",
+  "photo": "BL-PRD-946816-03.png",
+  "diameter": 92,
+  "centerSlot": 3,
+  "radius": 0.038
+ }
+}

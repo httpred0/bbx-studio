@@ -5,7 +5,7 @@
  const label=parts=>title(parts)+' '+spec(parts)
  const activeBuild=()=>snapshot(builds.find(b=>b.uid===editing)?.name||label(combo))
  function describe(b){
-  const lines=[b.name,label(b.parts),Object.keys(b.paint||{}).length?'Paint Studio':'Physical Colors']
+  const lines=[b.name,label(b.parts),...Object.entries(b.stickers||{}).map(([zone,v])=>zone+' sticker · '+v.name),Object.keys(b.paint||{}).length?'Paint Studio':'Physical Colors']
   for(const k of b.parts){
    const part=retail.entries.get(k)
    const core=finishProfiles[k]?.core
@@ -18,7 +18,7 @@
   return lines.join('\n')
  }
  function encode(items){
-  const records=items.map(({name,source,parts,paint,light,opacity,view})=>({name,source,parts,paint:paint||{},light,opacity,view}))
+  const records=items.map(({name,source,parts,stickers,paint,light,opacity,view})=>({name,source,parts,stickers,paint:paint||{},light,opacity,view}))
   return ['BBX Studio · '+items.length+' combo'+(items.length===1?'':'s'),
    ...items.map(describe),'Keep the data below to restore these combos in Collection → Import.',marker,JSON.stringify(records)].join('\n\n')
  }
@@ -82,9 +82,9 @@
    colors[region]={hex:hex.toLowerCase(),finish,alpha}
   }
   const stock=sets.find(s=>s[1]===source)||sets.find(s=>s[2][0]===parts[0])||sets[0]
-  return {uid:crypto.randomUUID(),name:name.trim(),source:stock[1],parts,paint:colors,view,light:String(+light),opacity:String(+opacity)}
+  return {uid:crypto.randomUUID(),name:name.trim(),source:stock[1],parts,stickers:window.stickers.validate(raw.stickers,parts),paint:colors,view,light:String(+light),opacity:String(+opacity)}
  }
- const fingerprint=b=>JSON.stringify([b.name,b.parts,Object.entries(b.paint||{}).sort().map(([k,v])=>[k,v.hex.toLowerCase(),v.finish,v.alpha]),b.view,+b.light,+b.opacity])
+ const fingerprint=b=>JSON.stringify([b.name,b.parts,b.stickers||{},Object.entries(b.paint||{}).sort().map(([k,v])=>[k,v.hex.toLowerCase(),v.finish,v.alpha]),b.view,+b.light,+b.opacity])
  async function review(text){
   try{
    check(text.length<=maxBytes&&text.includes(marker))

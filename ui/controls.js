@@ -102,7 +102,7 @@ async function panelOpen(on,fromSwitch=false,startBuild=false,paint=false){
 function openBuild(b){
  cancelAnimationFrame(camFrame);zoomTarget=0
  initial=sets.find(s=>s[1]===b.source)||sets[0];combo=b.parts.slice()
- window.paintStudio?.load(b.paint)
+ window.stickers?.load(b.stickers);window.paintStudio?.load(b.paint)
  editing=b.uid;isolated=false;group='Game';line='All';search.value=''
  brightness.value=b.light;clarity.value=b.opacity
  spinAngle=speed=0;spinBtn.setAttribute('aria-pressed','false');showSpeed(false)
@@ -128,7 +128,7 @@ function redrawCollection(){
   const label=document.createElement('b'),info=document.createElement('small')
   row.className='savedBey';row.setAttribute('role','group');row.setAttribute('aria-label',b.name)
   label.textContent=b.name;info.textContent=[bitType(b.parts),spec(b.parts)].filter(Boolean).join(' · ')
-  open.append(thumb(b.parts,true,b.paint),label,info);open.onclick=()=>openBuild(b)
+  open.append(thumb(b.parts,true,b.paint,b.stickers),label,info);open.onclick=()=>openBuild(b)
   del.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>'
   del.title='Delete '+b.name;del.setAttribute('aria-label',del.title)
   del.onclick=()=>{
@@ -160,7 +160,7 @@ function dismiss(){
 cancelSave.onclick=dismiss
 saveDialog.oncancel=e=>{e.preventDefault();dismiss()}
 function snapshot(name){
- return {name,paint:window.paintStudio?.colors,source:initial[1],parts:combo.slice(),light:brightness.value,opacity:clarity.value,view:[x,y+spinAngle,z]}
+ return {name,stickers:window.stickers?.value,paint:window.paintStudio?.colors,source:initial[1],parts:combo.slice(),light:brightness.value,opacity:clarity.value,view:[x,y+spinAngle,z]}
 }
 function commit(){
  if(!buildName.value.trim()){buildName.value='';buildName.reportValidity();return}

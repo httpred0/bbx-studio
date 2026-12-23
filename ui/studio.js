@@ -21,7 +21,7 @@ function pump(){
   break
  }
 }
-function thumb(pieces,immediate=false,paint=null){
+function thumb(pieces,immediate=false,paint=null,stickers=null){
  const el=new Image()
  el.alt=''
  let tries=0
@@ -38,6 +38,7 @@ function thumb(pieces,immediate=false,paint=null){
   },400*2**tries)
  }
  el.dataset.url='/preview?fit=3&day='+(document.documentElement.dataset.theme==='light'?1:0)+'&id='+encodeURIComponent(pieces.map(k=>'E:'+k).join('~'))
+ if(stickers&&Object.keys(stickers).length)el.dataset.url+="&stickers="+encodeURIComponent(JSON.stringify(stickers))
  if(paint)el.dataset.url+="&paint="+encodeURIComponent(JSON.stringify(paint))
  if(immediate)loadThumb(el)
  else observer.observe(el)
@@ -46,7 +47,7 @@ function thumb(pieces,immediate=false,paint=null){
 function renderLoadout(selected){
  const dock=document.getElementById('loadout')
  const paint=window.paintStudio?.colors
- const signature=combo.join()+JSON.stringify(paint||{})
+ const signature=combo.join()+JSON.stringify(paint||{})+(window.stickers?.revision??0)
  if(dock.dataset.combo!==signature){
   dock.dataset.combo=signature
   dock.replaceChildren();softEntry(dock)
@@ -68,6 +69,7 @@ function renderLoadout(selected){
    }
    dock.append(b)
   }
+  if(window.stickers)dock.append(stickers.card())
  }
  for(const b of dock.children)b.classList.toggle('on',isPart()&&selected===b.dataset.code)
 }

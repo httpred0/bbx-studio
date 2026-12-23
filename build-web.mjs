@@ -34,7 +34,11 @@ const data=original?archive:{names:archive.names,ids:[],sets:[]}
 const colorKey=(key,color)=>key+'_real_'+color.replaceAll(/[- ]/g,'')
 if(!original){
   data.names.RA_880='8-80'
-  colors.RA_880={White:colors['5/8-80'].White}
+  colors.RA_880=colors['5/8-80']
+  data.packages=JSON.parse(await readFile('ui/products.json','utf8'))
+  await cp('ui/stickers',output+'/ui/stickers',{recursive:true})
+  await copyFile('ui/stickers.js',output+'/ui/stickers.js')
+  await cp('ui/brands',output+'/ui/brands',{recursive:true})
   await writeFile(output+'/assets/parts.json',JSON.stringify(parts))
   for(const part of Object.keys(data.names)){
     for(const color of Object.keys(colors[part]))data.ids.push(colorKey(part,color))
@@ -163,18 +167,34 @@ for(const [id,profile] of Object.entries(finishes)){
   const prefix=id.split('_real_')[0]
   if(profile.model&&!profile.model.startsWith(prefix+'_'))throw Error('Wrong model '+id)
   const donor=profile.model||(parts[prefix+'_00_0']?prefix+'_00_0':Object.keys(parts).find(k=>k.startsWith(prefix+'_')))
+  if(profile.printModel&&(!profile.printModel.startsWith(prefix+'_')||
+      parts[profile.printModel]?.[1].filter(d=>d[3]===1&&d[1]).length!==1||
+      parts[donor][1].filter(d=>d[3]===1).length!==1))throw Error('Invalid print source '+id)
   for(const [slot,hex] of Object.entries(profile.slots||{})){
     const draw=parts[donor]?.[1][slot]
     if(!draw||draw[3]===1||!/^#[0-9a-f]{6}$/i.test('#'+hex))throw Error('Invalid finish '+id+' / '+slot)
   }
 }
-await writeFile(output+'/ui/retail.js','const finishProfiles='+JSON.stringify(finishes)+';const stockDonors='+JSON.stringify(donors)+';const physicalColors='+JSON.stringify(colors)+';\n'+await readFile('ui/retail.js','utf8'))
+const prints=original?{}:JSON.parse(await readFile('ui/prints.json','utf8'))
+for(const [key,print] of Object.entries(prints)){
+  const base=key.split('_real_')[0]
+  if(!data.ids.includes(key)||!print.source)throw Error('Unknown print '+key)
+  if(print.model){
+    if(!print.model.startsWith(base+'_')||parts[print.model]?.[1].filter(d=>d[3]===1).length!==1)
+      throw Error('Incompatible print '+key)
+  }else{
+    if(!/^[A-Za-z0-9-]+[.]png$/.test(print.photo)||!(print.diameter>0&&print.diameter<=512))
+      throw Error('Invalid print crop '+key)
+    await access('ui/part-photos/'+print.photo)
+  }
+}
+await writeFile(output+'/ui/retail.js','const editionPrints='+JSON.stringify(prints)+';const finishProfiles='+JSON.stringify(finishes)+';const stockDonors='+JSON.stringify(donors)+';const physicalColors='+JSON.stringify(colors)+';\n'+await readFile('ui/retail.js','utf8'))
 const html=(await readFile('index.html','utf8'))
   .replace(/<style id="localTower">.*?<\/style>/,'')
   .replace(/<script type="application\/json" id="localPortraits">.*?<\/script>/,'')
   .replace(/<img id="model"[^>]*>/,'<canvas id="model" src="webgl" width="960" height="960" aria-label="3D Beyblade"></canvas>')
   .replace('<script src="/ui/studio.js">','<script src="/ui/retail.js"></script><script src="/ui/webgl.js"></script><script src="/ui/studio.js">')
-const page=original?html:html.replace('<body>','<link rel="stylesheet" href="/ui/paint.css"><body>').replace('</body>','<script src="/ui/paint.js"></script><script src="/ui/transfer.js"></script></body>')
+const page=original?html:html.replace('<body>','<link rel="stylesheet" href="/ui/paint.css"><body>').replace('</body>','<script src="/ui/paint.js"></script><script src="/ui/stickers.js"></script><script src="/ui/transfer.js"></script></body>')
 const versioned=new Map()
 for(const [,path] of page.matchAll(/(?:src|href)="(\/ui\/[^"]+\.(?:js|css))"/g)){
  const hash=createHash('sha256').update(await readFile(output+path)).digest('hex').slice(0,12)

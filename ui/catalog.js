@@ -249,8 +249,8 @@ const isPart=()=>group==='parts'
 function show(){
  const selected=get(combo,category.value)
  const single=isolated&&isPart()&&selected
- window.paintStudio?.sync()
- const changed=combo.join()!=initial[2].join()||!!window.paintStudio?.changed
+ window.paintStudio?.sync();window.stickers?.sync()
+ const changed=combo.join()!=initial[2].join()||!!window.paintStudio?.changed||!!window.stickers?.changed
  explodeBtn.disabled=!!single||combo.length<2
  if(explodeBtn.disabled){spread=0;explodeBtn.setAttribute('aria-pressed','false')}
  const previous=id;id=(single?[selected]:combo).map(k=>'E:'+k).join('~')
@@ -329,6 +329,7 @@ function menu(){
  const heading=document.querySelector('.partHeading h2')
  if(heading.textContent!==(part?types[category.value]:'Library')){heading.textContent=part?types[category.value]:'Library';softEntry(heading)}
  search.placeholder=part?'Search parts':'Search Beyblades'
+ if(physicalMode)retail.directoryButton(part)
  markLine()
  picker.hidden=!part
  picker.setAttribute('aria-label','Part type, '+types[category.value])
@@ -352,14 +353,14 @@ function menu(){
   const family=bladeLines[base(a[0])]||'CX'
   if(!inLine(family)||(chosenTypes.size&&!chosenTypes.has(bitType(a))))continue
   const products=physicalMode?(data.products[s[1]]||[]).map(retail.brand):[]
-  rows.push([title(a),family+' · '+spec(a)+' · '+(products.join(' / ')||bitType(a)),s[1],()=>{search.blur();setSheet(false);window.paintStudio?.load();editing=null;initial=s;combo=a.slice();isolated=false;show();draw()},[...a.map(nameOf),...products,...products.map(product=>data.aliases?.[product.split(' ').pop()]||'')].join(' '),a])
+  rows.push([title(a),family+' · '+spec(a)+' · '+(products.join(' / ')||bitType(a)),s[1],()=>{search.blur();setSheet(false);window.stickers?.load();window.paintStudio?.load();editing=null;initial=s;combo=a.slice();isolated=false;show();draw()},[...a.map(nameOf),...products,...products.map(retail.keywords),physicalMode?retail.entries.get(a[0])?.color:'',a[0]==='BD_54_real_Orange'?'Yellow':''].join(' '),a])
  }
  if(!part&&physicalMode)for(const photo of data.photos){
   const kind=bitTypes.get(photo.bit)||''
   if(!inLine(photo.family)||(chosenTypes.size&&!chosenTypes.has(kind)))continue
   const label=photo.name+(photo.variant?' · '+photo.variant:'')
   const sub=[photo.ratchet+photo.bit,photo.brand,photo.product.split(' ')[0],'Photo'].join(' · ')
-  rows.push([label,sub,photo.key,()=>retail.photo(photo),[photo.product,photo.also,photo.also?'Takara Tomy':'',kind,photo.family,...photo.parts.flat()].join(' '),[],photo])
+  rows.push([label,sub,photo.key,()=>retail.photo(photo),[photo.product,...(photo.otherProducts||[]),photo.also,photo.also?'Takara Tomy':'',kind,photo.family,...photo.parts.flat()].join(' '),[],photo])
  }
  const words=search.value.trim().split(/\s+/).map(norm).filter(Boolean)
  rows=rows.filter(([label,sub,key,,details,pieces])=>{
@@ -381,7 +382,7 @@ document.getElementById('back').onclick=()=>switchTab('Game')
 category.onchange=()=>{line='All';search.value='';isolated=false;menu()}
 search.oninput=menu
 search.onkeydown=e=>{if(e.key==='Enter')list.querySelector('button')?.click()}
-restore.onclick=()=>{window.paintStudio?.load();editing=null;combo=initial[2].slice();isolated=false;show();draw()}
+restore.onclick=()=>{window.stickers?.load();window.paintStudio?.load();editing=null;combo=initial[2].slice();isolated=false;show();draw()}
 solo.onclick=()=>{isolated=!isolated;show()}
 
 model.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))}

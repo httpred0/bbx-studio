@@ -8,13 +8,14 @@ const webRenderer=(()=>{
  layout(location=1) in vec3 nor;
  layout(location=2) in vec2 uv;
  uniform mat3 rot;uniform vec3 move;uniform float scale;
- out vec3 n;out vec2 u;
- void main(){vec3 p=rot*pos+move;gl_Position=vec4(-p.x,p.y,p.z*.15,1./scale);n=rot*nor;u=uv;}`
+ out vec3 n;out vec2 u;out vec3 surface;
+ void main(){vec3 p=rot*pos+move;gl_Position=vec4(-p.x,p.y,p.z*.15,1./scale);n=rot*nor;u=uv;surface=vec3(-pos.x,pos.z,nor.y);}`
  const fragment=`#version 300 es
  precision highp float;
  precision highp int;
-in vec3 n; in vec2 u; out vec4 frag; uniform vec3 tint,capTint; uniform bool isEvo,daylight; uniform sampler2D tex; uniform vec3 pigment; uniform int finish; uniform float pickCode,highlight; uniform int mode; uniform float opacity,light,clarity;
-void main(){vec3 N=normalize(n);vec4 t=texture(tex,mode==2?vec2(-N.x,N.y)*.48+.5:u);
+in vec3 surface;uniform sampler2D art;uniform bool hasArt;uniform float artRadius,printScale;in vec3 n; in vec2 u; out vec4 frag; uniform vec3 tint,capTint; uniform bool isEvo,daylight; uniform sampler2D tex; uniform vec3 pigment; uniform int finish; uniform float pickCode,highlight; uniform int mode; uniform float opacity,light,clarity;
+void main(){vec3 N=normalize(n);vec2 printUV=printScale>0.?vec2(surface.x,-surface.y)*printScale+.5:u;
+vec4 t=texture(tex,mode==2?vec2(-N.x,N.y)*.48+.5:printUV);
 // G3497 uses the same UV artwork as the red Bison, with a brown head and orange rim.
 if(mode==3){
  vec3 ink=t.rgb;
@@ -37,6 +38,16 @@ if(mode==8 && t.r>t.b+.09)t.rgb=vec3(.21,.43,.71)*t.r;
 if(mode>=9 && mode<=11){
  vec3 metal=mode==9?vec3(.69,.45,.30):mode==10?vec3(.78,.78,.81):vec3(.98,.77,.19);
  t.rgb=metal*max(max(t.r,t.g),t.b);
+}
+// The CX-20 print uses cool cyan and lavender ink on the original artwork.
+if(mode==12 && t.r>t.b+.12){
+ vec3 ink=mix(vec3(.73,.61,.91),vec3(.49,.91,.95),smoothstep(.45,.92,t.g));
+ t.rgb=ink*max(t.r,t.g);
+}
+// The gold Shark Scale print has an amber band and a copper snout.
+if(mode==13){
+ if(t.r>.6 && t.g>.6 && t.b<.38)t.rgb*=vec3(1.,.65,.58);
+ else if(t.r>.8 && t.g>.8 && t.b>.8 && t.g-t.r<.04)t.rgb*=vec3(1.,.82,.54);
 }
 float alpha=opacity*((mode==1||mode>=3)?t.a:1.0); if(alpha<=0.)discard;
 float l=max(dot(N,normalize(vec3(.4,.7,-.55))),0.);
@@ -122,6 +133,17 @@ if(finish>0){
  lit=coat*light;
  alpha=opacity*((mode==1||mode>=3)?t.a:1.);
 }
+// Raised emblems share a mesh with the shell. Limit ink to the badge.
+if(printScale>0. && mode==0 && length(surface.xy)<artRadius){
+ lit=t.rgb*(.88+.18*l+.08*soft);
+ alpha=1.;
+}
+if(hasArt && artRadius>0. && surface.z>.12){
+ vec2 coord=surface.xy/(2.*artRadius)+.5;
+ vec4 ink=texture(art,coord);
+ if(all(greaterThanEqual(coord,vec2(0.)))&&all(lessThanEqual(coord,vec2(1.))))
+  lit=mix(lit,ink.rgb*(.84+.25*l),ink.a);
+}
 lit=mix(lit,vec3(.62,.88,1.),highlight);
 frag=vec4(lit,min(alpha,1.));}
  `
@@ -139,12 +161,33 @@ frag=vec4(lit,min(alpha,1.));}
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
   gl.useProgram(program)
   const u={}
-  for(const key of 'rot move scale isEvo daylight light clarity mode opacity tint capTint pigment finish pickCode highlight'.split(' '))u[key]=gl.getUniformLocation(program,key)
+  for(const key of 'art hasArt artRadius printScale rot move scale isEvo daylight light clarity mode opacity tint capTint pigment finish pickCode highlight'.split(' '))u[key]=gl.getUniformLocation(program,key)
   gl.uniform1i(u.isEvo,1)
+  gl.uniform1i(u.art,1)
+  const sheets={}
+  function prepare(value={}){
+   for(const zone of ['chip','blade']){
+    const src=value[zone]?.src,old=sheets[zone]
+    if(old?.src===src)continue
+    if(old?.tex)gl.deleteTexture(old.tex)
+    const entry=sheets[zone]={src}
+    if(!src)continue
+    const img=new Image()
+    img.src=src
+    entry.ready=img.decode().then(()=>{
+     if(sheets[zone]!==entry)return
+     entry.tex=gl.createTexture()
+     gl.bindTexture(gl.TEXTURE_2D,entry.tex)
+     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
+     gl.generateMipmap(gl.TEXTURE_2D)
+     if(canvas===model)schedule()
+    }).catch(()=>{})
+   }
+  }
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND)
   gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
   async function asset(name){
-   const response=name&&await fetch('/assets/'+name)
+   const response=name&&await fetch(name.startsWith('/ui/part-photos/')?name:'/assets/'+name)
    if(name&&!response.ok)throw Error(name)
    if(name?.endsWith('.bin')){
     const buf=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
@@ -187,6 +230,10 @@ frag=vec4(lit,min(alpha,1.));}
       draws.push({key,slot,region:key+":"+slot++,mesh,tex,tint,mode,opacity,cap,queue,layer})
       const p=mesh.data
       layer.points.push(p)
+      let radius=0
+      for(let i=0;i<p.length;i+=8)radius=Math.max(radius,p[i]**2+p[i+2]**2)
+      mesh.radius=Math.sqrt(radius)
+      layer.radius=Math.max(layer.radius||0,mesh.radius)
       for(let i=0;i<p.length;i+=8){
        const h=p[i+1]+offset,r=p[i]**2+p[i+2]**2
        low=Math.min(low,h);high=Math.max(high,h);r2=Math.max(r2,r)
@@ -235,6 +282,16 @@ frag=vec4(lit,min(alpha,1.));}
     if((opacity<1)!==transparent)continue
     gl.uniform3f(u.move,-(left+right)/2,a*layer.offset+layer.shift-(top+bottom)/2,b*layer.offset)
     gl.uniform3fv(u.tint,tint);gl.uniform3fv(u.capTint,cap);gl.uniform1i(u.mode,mode);gl.uniform1f(u.opacity,opacity)
+    const centerSlot=editionPrints[part.key]?.centerSlot
+    const chip=centerSlot!=null?part.slot===centerSlot:(mode===1||mode>=3)&&/^(BD|LC)_/.test(part.key)
+    // Project the physical print in model space, independent of the camera.
+    const diameter=chip&&editionPrints[part.key]?.diameter
+    const badgeRadius=editionPrints[part.key]?.radius||mesh.radius
+    gl.uniform1f(u.printScale,diameter?diameter/(1024*badgeRadius):0)
+    const overlay=chip?sheets.chip:/^(BD|MB|MtB|OB)_/.test(part.key)&&opacity>.32?sheets.blade:null
+    gl.uniform1i(u.hasArt,overlay?.tex?1:0)
+    gl.uniform1f(u.artRadius,overlay?.tex?(chip?badgeRadius:layer.radius):chip&&centerSlot!=null?badgeRadius:0)
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,overlay?.tex||tex);gl.activeTexture(gl.TEXTURE0)
     gl.bindTexture(gl.TEXTURE_2D,tex);gl.bindVertexArray(mesh.vao)
     if(transparent){
      gl.colorMask(false,false,false,false);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_INT,0)
@@ -275,7 +332,7 @@ frag=vec4(lit,min(alpha,1.));}
    }finally{gl.enable(gl.BLEND);gl.enable(gl.DITHER);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
    return args[0].draws[pixel[0]-1]
   }
-  return {assemble,paint,pick}
+  return {assemble,paint,pick,prepare,ready:()=>Promise.all(Object.values(sheets).map(v=>v.ready))}
  }
  const small=document.createElement('canvas')
  small.width=small.height=152
@@ -288,6 +345,8 @@ frag=vec4(lit,min(alpha,1.));}
     preview??=device(small)
     const part=await preview.assemble(key)
     try{
+     preview.prepare(JSON.parse(params.get('stickers')||'{}'))
+     if(params.has('stickers'))await preview.ready()
      preview.paint(part,key.includes('~')?-.97:-.76,.28,1.06,+params.get('day'),1.15,0,0,0,JSON.parse(params.get("paint")||"{}"))
      previews.set(url,small.toDataURL('image/webp',.92))
      if(previews.size>320)previews.delete(previews.keys().next().value)
@@ -316,6 +375,7 @@ frag=vec4(lit,min(alpha,1.));}
      note.textContent='Drag to rotate   ·   Scroll to zoom'
     }
     if(!scene||shown!==key)return
+    main.prepare(window.stickers?.value)
     main.paint(...view(),false,window.paintStudio?.focus)
     fitDial(model,model.dataset.combo!==key,model.dataset.combo!==key)
     if(model.dataset.combo!==key){
