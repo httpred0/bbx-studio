@@ -33,6 +33,12 @@ const donors={}
 const data=original?archive:{names:archive.names,ids:[],sets:[]}
 const colorKey=(key,color)=>key+'_real_'+color.replaceAll(/[- ]/g,'')
 if(!original){
+  // Standard CX chip shells. Artwork and color are keyed by the release.
+  for(const [name,shell] of Object.entries({AFC:'Dran',NFC:'Dran',EVA:'Dran',Kid:'Fox',Tiga:'Dran'})){
+    data.names['LC_'+name]=name
+    parts['LC_'+name+'_00_0']=parts['LC_'+shell+'_00_0']
+  }
+  data.editionNames={BD_55_real_Red:'Spinosaurus',BD_39_real_Blue:'Quetzalcoatlus'}
   data.names.RA_880='8-80'
   colors.RA_880=colors['5/8-80']
   data.packages=JSON.parse(await readFile('ui/products.json','utf8'))
@@ -121,7 +127,7 @@ if(!original){
         combo[index]=variant.key
       }
     }
-    if(seen.size!==Object.keys(profiles).length)throw Error('Unmapped '+file)
+    if(seen.size!==Object.keys(profiles).length)throw Error('Unmapped '+file+': '+Object.keys(profiles).filter(k=>!seen.has(k)))
   }
 }
 if(!original){
@@ -148,6 +154,8 @@ if(!original){
     }
     finishes[target]={...finish,view:data.partPhotos[target]?'part':'assembly'}
   }
+  const {audit}=await import('./audit-catalog.mjs')
+  await audit(data,colors,colorKey,output)
   const unique=(values,label)=>{
     if(new Set(values).size!==values.length)throw Error('Duplicate '+label)
   }
@@ -179,8 +187,11 @@ const prints=original?{}:JSON.parse(await readFile('ui/prints.json','utf8'))
 for(const [key,print] of Object.entries(prints)){
   const base=key.split('_real_')[0]
   if(!data.ids.includes(key)||!print.source)throw Error('Unknown print '+key)
-  if(print.model){
-    if(!print.model.startsWith(base+'_')||parts[print.model]?.[1].filter(d=>d[3]===1).length!==1)
+  if(print.badge==='victory'){
+    if(base!=='BD_44'||parts.BD_44_00_0[1][print.centerSlot]?.[3]!==0)throw Error('Invalid badge surface')
+  }else if(print.model){
+    if(!print.model.startsWith(base+'_')||!parts[print.model]?.[1].filter(d=>d[3]===1)[print.layer??0]?.[1]||
+      Object.entries(print.inks||{}).flat().some(c=>!/^[a-f0-9]{6}$/i.test(c)))
       throw Error('Incompatible print '+key)
   }else{
     if(!/^[A-Za-z0-9-]+[.]png$/.test(print.photo)||!(print.diameter>0&&print.diameter<=512))

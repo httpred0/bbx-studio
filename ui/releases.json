@@ -226,9 +226,9 @@
    "TT BX-50-5"
   ],
   "parts": [
-   "LC_Cerberus_real_Yellow",
+   "LC_Wolf_real_Black",
    "MB_Flame_real_Yellow",
-   "AB_B_real_Pink",
+   "AB_D_real_Yellow",
    "RA_965_real_Yellow",
    "BT_L_real_Yellow"
   ]
@@ -322,9 +322,9 @@
    "TT BX-50-6"
   ],
   "parts": [
-   "LC_Wolf_real_Black",
+   "LC_Cerberus_real_Yellow",
    "MB_Reaper_real_Magenta",
-   "AB_D_real_Yellow",
+   "AB_B_real_Pink",
    "RA_080_real_Black",
    "BT_WB_real_Pink"
   ]
@@ -585,16 +585,6 @@
    "BD_02_real_Red",
    "RA_460_real_Red",
    "BT_T_real_Red"
-  ]
- },
- {
-  "products": [
-   "Hasbro G0285"
-  ],
-  "parts": [
-   "BD_02_real_Yellow",
-   "RA_380_real_Orange",
-   "BT_B_real_Orange"
   ]
  },
  {
@@ -1831,7 +1821,8 @@
  },
  {
   "products": [
-   "TT BX-44"
+   "TT BX-44",
+   "Hasbro G2763"
   ],
   "parts": [
    "BD_52_real_Green",
@@ -2075,12 +2066,13 @@
  },
  {
   "products": [
-   "TT BX-08"
+   "TT BX-08",
+   "Hasbro G0285"
   ],
   "parts": [
    "BD_02_real_Yellow",
-   "RA_480_real_Magenta",
-   "BT_T_real_Magenta"
+   "RA_380_real_Orange",
+   "BT_B_real_Orange"
   ]
  },
  {
@@ -2100,8 +2092,8 @@
   ],
   "parts": [
    "BD_04_real_Red",
-   "RA_380_real_Orange",
-   "BT_B_real_Orange"
+   "RA_480_real_Magenta",
+   "BT_T_real_Magenta"
   ]
  },
  {
@@ -2376,7 +2368,8 @@
  },
  {
   "products": [
-   "TT Dec 2025 Corocoro mail-in"
+   "TT Dec 2025 Corocoro mail-in",
+   "Hasbro G2762"
   ],
   "parts": [
    "BD_65_real_Purple",
@@ -2753,6 +2746,417 @@
   "products": [
    "Hasbro G1751",
    "Hasbro G3611"
+  ]
+ },
+ {
+  "products": [
+   "TT BX-55-03"
+  ],
+  "parts": [
+   "LC_Leon_real_Charcoal",
+   "MB_Fang_real_Bronze",
+   "AB_T_real_Graphite",
+   "RA_965_real_Smoke",
+   "BT_HT_real_Amber"
+  ]
+ },
+ {
+  "products": [
+   "TT BX-55-04"
+  ],
+  "parts": [
+   "LC_Fox_real_Ice",
+   "MB_Blast_real_Sapphire",
+   "AB_R_real_Cobalt",
+   "RA_670_real_Sapphire",
+   "BT_A_real_Ice"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G4706"
+  ],
+  "parts": [
+   "LC_Wolf_real_Mint",
+   "MB_Hunt_real_Onyx",
+   "AB_F_real_Mint",
+   "RA_060_real_Smoke",
+   "BT_DB_real_Snow"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G4706"
+  ],
+  "parts": [
+   "BD_50_real_Charcoal",
+   "RA_780_real_Crimson",
+   "BT_GP_real_Vermilion"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G3084"
+  ],
+  "parts": [
+   "LC_Kraken_real_Lime",
+   "MB_Wriggle_real_Aqua",
+   "AB_S_real_Rose",
+   "RA_385_real_Rose",
+   "BT_O_real_Rose"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G2758"
+  ],
+  "parts": [
+   "BD_16_real_Pink",
+   "RA_385_real_Pink",
+   "BT_LO_real_Pink"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G0199"
+  ],
+  "parts": [
+   "BD_26_real_Yellow",
+   "RA_460_real_Lavender",
+   "BT_P_real_Blue"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G2755"
+  ],
+  "parts": [
+   "BD_47_real_Green",
+   "RA_460_real_Yellow",
+   "BT_LR_real_Green"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G2759"
+  ],
+  "parts": [
+   "BD_11_real_White",
+   "RA_455_real_Orange",
+   "BT_A_real_White"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G2762"
+  ],
+  "parts": [
+   "BD_08_real_Red",
+   "RA_385_real_Orange",
+   "BT_WB_real_Red"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G2763"
+  ],
+  "parts": [
+   "BD_20_real_Purple",
+   "RA_755_real_Purple",
+   "BT_K_real_Pink"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-65"
+  ],
+  "parts": [
+   "LC_Valkyrie_real_Gunmetal",
+   "MB_Volt_real_Gunmetal",
+   "AB_S_real_Crimson",
+   "RA_470_real_Crimson",
+   "BT_V_real_Crimson"
+  ]
+ },
+ {
+  "products": [
+   "TT BXH-23-01"
+  ],
+  "parts": [
+   "LC_Drake_real_Blue",
+   "MB_Brave_real_Navy",
+   "AB_G_real_Red",
+   "RA_470_real_Violet",
+   "BT_I_real_Violet"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-51"
+  ],
+  "parts": [
+   "LC_Dran_real_Graphite",
+   "MB_Brave_real_BlackCoat",
+   "AB_S_real_Graphite",
+   "RA_660_real_Amber",
+   "BT_V_real_Amber"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-49"
+  ],
+  "parts": [
+   "BD_01_real_Azure",
+   "RA_360_real_Ocean",
+   "BT_F_real_Azure"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-55"
+  ],
+  "parts": [
+   "BD_14_real_Obsidian",
+   "RA_260_real_Amber",
+   "BT_GP_real_Ember"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-08"
+  ],
+  "parts": [
+   "BD_21_real_Obsidian",
+   "RA_560_real_Lime",
+   "BT_HT_real_Lime"
+  ]
+ },
+ {
+  "products": [
+   "TT BXC-03"
+  ],
+  "parts": [
+   "BD_05_real_Ruby",
+   "RA_160_real_Rose",
+   "BT_A_real_Rose"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-12-04"
+  ],
+  "parts": [
+   "BD_01_real_Holo",
+   "RA_360_real_Holo",
+   "BT_F_real_Holo"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-31-01"
+  ],
+  "parts": [
+   "BD_05_real_Cyan",
+   "RA_160_real_CyanChoice",
+   "BT_A_real_CyanChoice"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-31-02"
+  ],
+  "parts": [
+   "BD_05_real_Obsidian",
+   "RA_160_real_ObsidianChoice",
+   "BT_A_real_ObsidianChoice"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-31-03"
+  ],
+  "parts": [
+   "BD_05_real_Violet",
+   "RA_160_real_VioletChoice",
+   "BT_A_real_VioletChoice"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-64"
+  ],
+  "parts": [
+   "LC_Bahamut_real_Amber",
+   "MtB_Blitz_real_Onyx",
+   "OB_B_real_Snow",
+   "AB_K_real_Amber",
+   "RA_150_real_Amber",
+   "BT_I_real_Amber"
+  ]
+ },
+ {
+  "products": [
+   "TT BX-55-05"
+  ],
+  "parts": [
+   "BD_52_real_Lime",
+   "RA_460_real_Smoke",
+   "BT_DS_real_Lime"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro F9588"
+  ],
+  "parts": [
+   "BD_45_real_Magenta",
+   "RA_360_real_Pink",
+   "BT_T_real_Magenta"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G0190",
+   "Hasbro G1542"
+  ],
+  "parts": [
+   "BD_29_real_Purple",
+   "RA_480_real_Yellow",
+   "BT_HN_real_Blue"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G3607"
+  ],
+  "parts": [
+   "LC_AFC_real_Black",
+   "MB_Brave_real_Crimson",
+   "AB_S_real_Magenta",
+   "RA_670_real_White",
+   "BT_H_real_Red"
+  ]
+ },
+ {
+  "products": [
+   "Hasbro G3607"
+  ],
+  "parts": [
+   "LC_NFC_real_White",
+   "MB_Arc_real_Navy",
+   "AB_R_real_Blue",
+   "RA_960_real_Grey",
+   "BT_LO_real_Black"
+  ]
+ },
+ {
+  "products": [
+   "TT BXC-21"
+  ],
+  "parts": [
+   "LC_Kid_real_White",
+   "MB_Hunt_real_White",
+   "AB_K_real_Indigo",
+   "RA_470_real_WhiteKid",
+   "BT_TK_real_PinkKid"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-70-01"
+  ],
+  "parts": [
+   "LC_Tiga_real_Red",
+   "MtB_Rage_real_Metal",
+   "OB_F_real_Blue",
+   "AB_T_real_Silver",
+   "RA_360_real_Silver",
+   "BT_T_real_Grey"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-70-02"
+  ],
+  "parts": [
+   "LC_Tiga_real_Silver",
+   "MtB_Rage_real_Metal",
+   "OB_F_real_Blue",
+   "AB_T_real_NavyTiga",
+   "RA_360_real_Silver",
+   "BT_T_real_Grey"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-70-03"
+  ],
+  "parts": [
+   "LC_Tiga_real_Red",
+   "MtB_Rage_real_Metal",
+   "OB_F_real_Red",
+   "AB_T_real_Silver",
+   "RA_360_real_Silver",
+   "BT_T_real_Grey"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-57"
+  ],
+  "parts": [
+   "LC_EVA_real_White",
+   "MB_Arc_real_Orange",
+   "AB_B_real_White",
+   "RA_070_real_Gold",
+   "BT_E_real_Yellow"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-57"
+  ],
+  "parts": [
+   "LC_EVA_real_Green",
+   "MB_Brave_real_Purple",
+   "AB_A_real_Green",
+   "RA_170_real_Purple",
+   "BT_V_real_Purple"
+  ]
+ },
+ {
+  "products": [
+   "TT BXG-57"
+  ],
+  "parts": [
+   "LC_EVA_real_Gold",
+   "MB_Brush_real_Red",
+   "AB_T_real_Gold",
+   "RA_270_real_White",
+   "BT_A_real_RedEVA"
+  ]
+ },
+ {
+  "parts": [
+   "BD_55_real_Red",
+   "RA_385_real_Brown",
+   "BT_A_real_Purple"
+  ],
+  "products": [
+   "Hasbro G1899",
+   "TT BXG-41"
+  ]
+ },
+ {
+  "parts": [
+   "BD_39_real_Blue",
+   "RA_455_real_Clear",
+   "BT_D_real_Orange"
+  ],
+  "products": [
+   "Hasbro G1899",
+   "TT BXG-41"
   ]
  }
 ]

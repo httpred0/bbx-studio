@@ -1010,3 +1010,14 @@ dialog.sheetGallery[open]{width:min(580px,96vw)}
 .sheetDetail h2{padding-right:22px}
 .sheetDetail .sheetArt img{height:auto;max-height:45dvh}
 .sheetDetail .sheetArt b{display:block;background:var(--ink);color:var(--bg);padding:12px;font-size:13px}
+#savedList .savedBey{grid-template-columns:minmax(0,1fr) 25px auto;user-select:none}
+#savedList .savedBey>button.deckGrip{width:25px;cursor:grab;touch-action:none;color:var(--muted);display:grid;place-items:center}
+#savedList .savedBey>button.deckGrip:hover{background:var(--wash);color:var(--ink)}
+#savedList .savedBey.dragSource{opacity:.25}
+#savedList .savedBey.dragCopy{position:fixed;pointer-events:none;z-index:100;opacity:.96;box-shadow:var(--raised);transform:scale(1.02)}
+#savedList .savedBey.insertBefore{box-shadow:0 -3px var(--paint)}
+#savedList .savedBey.insertAfter{box-shadow:0 3px var(--paint)}
+.deckTitle{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 5px 18px}
+.deckTitle:before,.deckTitle:after{content:"";flex:1;height:1px;background:var(--stroke)}
+.deckTitle input{field-sizing:content;min-width:60px;max-width:80%;background:transparent;color:var(--muted);font:600 12px var(--hd);border:0;text-align:center;padding:6px;border-radius:8px}
+.deckTitle input:is(:hover,:focus){color:var(--ink);background:var(--wash)}

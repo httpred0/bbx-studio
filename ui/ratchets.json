@@ -314,17 +314,6 @@
   "swatch": "d91832",
   "core": "f1eff3"
  },
- "Hasbro G0285": {
-  "key": "RA_380_real_Orange",
-  "source": "HB-G0285",
-  "model": "RA_380_01_1",
-  "slots": {
-   "5": "ff951a",
-   "4": "ffd429"
-  },
-  "swatch": "ff951a",
-  "core": "ffd429"
- },
  "TT BX-14-4": {
   "key": "RA_480_real_Green",
   "source": "SR-PRD-912965-04",

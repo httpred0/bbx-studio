@@ -190,7 +190,7 @@ const {names,sets}=data
 ids=data.ids
 const types={BD:'Blade',LC:'Lock Chip',MB:'Main Blade',AB:'Assist Blade',MtB:'Metal Blade',OB:'Over Blade',RA:'Ratchet',BT:'Bit'}
 const base=k=>k.split('_').slice(0,-2).join('_'), type=k=>k.split('_')[0],short=k=>base(k).split('_')[1]
-const nameOf=k=>names[base(k)],norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+const nameOf=k=>data.editionNames?.[k]||names[base(k)],norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
 const variantsOf=k=>ids.filter(i=>base(i)===base(k))
 const get=(a,t)=>a.find(i=>type(i)===t)
 const title=a=>a.map(k=>['BD','LC','MB','MtB'].includes(type(k))?nameOf(k):'').filter(Boolean).join(' ')
@@ -346,21 +346,22 @@ function menu(){
    if(filters.size&&!filters.has(value))continue
    if(category.value==='RA'&&ratchetNumbers.size&&!ratchetNumbers.has(names[key].split('-')[0]))continue
    const target=all.find(i=>norm(i)===q)||[...combo,...initial[2]].find(i=>base(i)===key)||all[0]
-   rows.push([names[key],short(target)+' · '+all.length+(physicalMode?' colors':' variants'),key,()=>{search.blur();category.value=type(target);swap(target)},all.map(k=>physicalMode?k+' '+retail.entries.get(k).releases.join(' '):k).join(' '),[target]])
+   rows.push([names[key],short(target)+' · '+all.length+(physicalMode?' color':' variant')+(all.length===1?'':'s'),key,()=>{search.blur();category.value=type(target);swap(target)},[...all.map(k=>physicalMode?k+' '+retail.entries.get(k).releases.join(' '):k),
+    ...(physicalMode&&category.value==='BD'?sets.filter(s=>base(s[2][0])===key).flatMap(s=>[...(data.regionalNames[title(s[2])]||[]),...data.products[s[1]].map(product=>retail.keywords(product,s[2]))]):[])].join(' '),[target]])
   }
  }else for(const s of sets){
   const a=s[2]
   const family=bladeLines[base(a[0])]||'CX'
   if(!inLine(family)||(chosenTypes.size&&!chosenTypes.has(bitType(a))))continue
   const products=physicalMode?(data.products[s[1]]||[]).map(retail.brand):[]
-  rows.push([title(a),family+' · '+spec(a)+' · '+(products.join(' / ')||bitType(a)),s[1],()=>{search.blur();setSheet(false);window.stickers?.load();window.paintStudio?.load();editing=null;initial=s;combo=a.slice();isolated=false;show();draw()},[...a.map(nameOf),...products,...products.map(retail.keywords),physicalMode?retail.entries.get(a[0])?.color:'',a[0]==='BD_54_real_Orange'?'Yellow':''].join(' '),a])
+  rows.push([title(a),family+' · '+spec(a)+' · '+(products.join(' / ')||bitType(a)),s[1],()=>{search.blur();setSheet(false);window.stickers?.load();window.paintStudio?.load();editing=null;initial=s;combo=a.slice();isolated=false;show();draw()},[...(data.regionalNames?.[title(a)]||[]),...a.map(nameOf),names[base(a[0])],...products,...products.map(product=>retail.keywords(product,a)),physicalMode?retail.entries.get(a[0])?.color:'',a[0]==='BD_54_real_Orange'?'Yellow':''].join(' '),a])
  }
  if(!part&&physicalMode)for(const photo of data.photos){
   const kind=bitTypes.get(photo.bit)||''
   if(!inLine(photo.family)||(chosenTypes.size&&!chosenTypes.has(kind)))continue
   const label=photo.name+(photo.variant?' · '+photo.variant:'')
   const sub=[photo.ratchet+photo.bit,photo.brand,photo.product.split(' ')[0],'Photo'].join(' · ')
-  rows.push([label,sub,photo.key,()=>retail.photo(photo),[photo.product,...(photo.otherProducts||[]),photo.also,photo.also?'Takara Tomy':'',kind,photo.family,...photo.parts.flat()].join(' '),[],photo])
+  rows.push([label,sub,photo.key,()=>retail.photo(photo),[...Object.entries(data.regionalNames||{}).filter(([n,list])=>n===photo.name||list.includes(photo.name)).flatMap(([n,list])=>[n,...list]),photo.product,...(photo.otherProducts||[]),photo.also,photo.also?'Takara Tomy':'',kind,photo.family,...photo.parts.flat()].join(' '),[],photo])
  }
  const words=search.value.trim().split(/\s+/).map(norm).filter(Boolean)
  rows=rows.filter(([label,sub,key,,details,pieces])=>{

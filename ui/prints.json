@@ -29,8 +29,13 @@
  },
  "BD_26_real_Red": {
   "source": "SR-PRD-914570-03",
-  "photo": "BL-PRD-914570-03.png",
-  "diameter": 150
+  "model": "BD_26_01_0",
+  "inks": {
+   "e7141d": "d81a47",
+   "e31e23": "be1037",
+   "ef7b1a": "ff7422",
+   "f4d933": "fff0ac"
+  }
  },
  "BD_18_real_Pink": {
   "source": "SR-PRD-096146-05",
@@ -42,194 +47,573 @@
  },
  "BD_59_real_Black": {
   "source": "SR-PRD-067900-00",
-  "photo": "BL-PRD-067900-00.png",
-  "diameter": 150
+  "model": "BD_59_02_2",
+  "inks": {
+   "1a0b07": "14253b",
+   "e5c019": "ef9a32",
+   "f7b201": "328ecc",
+   "9298ad": "676a87"
+  }
  },
  "BD_29_real_Blue": {
   "source": "SR-PRD-946847-00",
-  "photo": "BL-PRD-946847-00.png",
-  "diameter": 184
+  "model": "BD_29_00_0",
+  "inks": {
+   "30bcec": "728fb5"
+  }
  },
  "LC_Pegasus_real_Green": {
   "source": "SR-PRD-956976-00",
-  "photo": "BL-PRD-956976-00.png",
-  "diameter": 148
+  "model": "LC_Pegasus_00_0",
+  "inks": {
+   "b4d200": "427adc",
+   "84cccd": "93c235"
+  }
  },
  "BD_63_real_Gold": {
   "source": "SR-PRD-097167-01",
-  "photo": "BL-PRD-097167-01.png",
-  "diameter": 159
+  "model": "BD_63_00_0",
+  "inks": {
+   "f5ad1f": "ffbc23",
+   "001555": "12203d",
+   "80cff4": "ffffff"
+  }
  },
  "BD_67_real_Gold": {
   "source": "SR-EVE-077428-01",
-  "photo": "BL-EVE-077428-01.png",
-  "diameter": 148
+  "model": "BD_67_03_0",
+  "inks": {
+   "ffe101": "e7c259",
+   "c9b101": "bd9031"
+  }
  },
  "BD_69_real_Blue": {
   "source": "SR-PRD-065159-00",
-  "photo": "BL-PRD-065159-00.png",
-  "diameter": 148
+  "model": "BD_69_03_0",
+  "inks": {
+   "157fc6": "519ee6",
+   "61c6eb": "b0e7fc"
+  }
  },
  "BD_72_real_Teal": {
   "source": "SR-PRD-065180-00",
-  "photo": "BL-PRD-065180-00.png",
-  "diameter": 158
+  "model": "BD_72_02_3",
+  "inks": {
+   "7a4294": "494782",
+   "6a2b89": "292b50",
+   "412757": "28223c",
+   "b689ba": "9593ca",
+   "83328f": "047579"
+  }
  },
  "LC_Wizard_real_Pink": {
   "source": "SR-PRD-930907-00",
-  "photo": "BL-PRD-930907-00.png",
-  "diameter": 140
+  "model": "LC_Wizard_03_0",
+  "inks": {
+   "787878": "4b4d56",
+   "e60050": "e82752"
+  }
  },
  "LC_Hells_real_Blue": {
   "source": "SR-PRD-939627-03",
-  "photo": "BL-PRD-939627-03.png",
-  "diameter": 148
+  "model": "LC_Hells_01_1",
+  "inks": {
+   "272f28": "11194f",
+   "5f6668": "433485",
+   "6eb92c": "6ab948",
+   "fef100": "c2f18b"
+  }
  },
  "LC_Cerberus_real_Yellow": {
-  "source": "SR-PRD-084174-05",
-  "photo": "BL-PRD-084174-05.png",
-  "diameter": 158
+  "source": "SR-PRD-084174-06",
+  "model": "LC_Cerberus_01_0"
  },
  "LC_Sol_real_White": {
   "source": "SR-PRD-097167-04",
-  "photo": "BL-PRD-097167-04.png",
-  "diameter": 152
+  "model": "LC_Sol_02_1",
+  "inks": {
+   "781485": "f3eddf",
+   "ba84b8": "fff8f1",
+   "009b62": "d09b2a",
+   "a53d90": "ffffff",
+   "980711": "ba0060",
+   "d9e584": "ffa82a"
+  }
  },
  "LC_Leon_real_Black": {
   "source": "HB-G2748",
-  "photo": "HB-G2748-BLADE.png",
-  "diameter": 144
+  "photo": "HB-G2748-LOCKCHIP.png",
+  "diameter": 512,
+  "crop": [
+   231,
+   235,
+   321
+  ],
+  "inks": {}
  },
  "LC_Wolf_real_Black": {
-  "source": "SR-PRD-084174-06",
-  "photo": "BL-PRD-084174-06.png",
-  "diameter": 149
+  "source": "SR-PRD-084174-05",
+  "model": "LC_Wolf_00_0"
  },
  "LC_Unicorn_real_Pink": {
   "source": "SR-PRD-096146-02",
-  "photo": "BL-PRD-096146-02.png",
-  "diameter": 163
+  "model": "LC_Unicorn_02_3",
+  "inks": {
+   "999999": "e7ded9",
+   "ca3e8f": "fa0a69",
+   "7f1f59": "9d1050"
+  }
  },
  "BD_01_real_Red": {
   "source": "SR-PRD-939672-00",
-  "photo": "BL-PRD-939672-00.png",
-  "diameter": 160
+  "model": "BD_01_01_2",
+  "inks": {
+   "e71a10": "c52725",
+   "e70013": "b71614",
+   "910000": "6d1012"
+  }
  },
  "BD_02_real_Blue": {
   "source": "SR-PRD-932970-00",
-  "photo": "BL-PRD-932970-00.png",
-  "diameter": 146
+  "model": "BD_02_03_1",
+  "inks": {
+   "0599d2": "145598",
+   "ffe900": "f6a839"
+  },
+  "layer": 2
  },
  "BD_20_real_Purple": {
   "source": "SR-PRD-097167-05",
-  "photo": "BL-PRD-097167-05.png",
-  "diameter": 163
+  "model": "BD_20_02_0",
+  "inks": {
+   "6dc8e2": "c27aba",
+   "b9e3f9": "e6b6dc",
+   "20b8d7": "0068bd",
+   "8d8ec4": "4485db",
+   "5657a4": "1653b3",
+   "1a3e79": "123067"
+  }
  },
  "BD_23_real_Black": {
   "source": "SR-PRD-982128-00",
-  "photo": "BL-PRD-982128-00.png",
-  "diameter": 156
+  "model": "BD_23_01_0",
+  "inks": {
+   "0067b6": "061a37",
+   "bee5f3": "f27920",
+   "4fc0e0": "b82215"
+  }
  },
  "BD_05_real_BarcelonaBlue": {
   "source": "SR-PRD-952312-00",
-  "photo": "BL-PRD-952312-00.png",
-  "diameter": 148
+  "model": "BD_05_00_0",
+  "crest": true,
+  "diameter": 512,
+  "inks": {}
  },
  "BD_05_real_Black": {
   "source": "SR-PRD-956983-04",
-  "photo": "BL-PRD-956983-04.png",
-  "diameter": 137
+  "model": "BD_05_01_1",
+  "inks": {
+   "9d9d9d": "a6a29f",
+   "c7c7c7": "9e9790",
+   "013c95": "094769",
+   "90d2e0": "64cce7"
+  }
  },
  "BD_06_real_BarcelonaRed": {
   "source": "SR-PRD-952329-00",
-  "photo": "BL-PRD-952329-00.png",
-  "diameter": 149
+  "model": "BD_06_00_0",
+  "crest": true,
+  "diameter": 512,
+  "inks": {}
  },
  "BD_06_real_Yellow": {
   "source": "SR-PRD-096146-04",
-  "photo": "BL-PRD-096146-04.png",
-  "diameter": 156
+  "model": "BD_06_02_1",
+  "inks": {
+   "c3d600": "0066c1",
+   "abcd07": "0057b5",
+   "77b444": "074697",
+   "d9e158": "4c98fb",
+   "deead6": "fffcd4"
+  }
  },
  "BD_18_real_Green": {
   "source": "SR-PRD-914532-02",
-  "photo": "BL-PRD-914532-02.png",
-  "diameter": 146
+  "model": "BD_18_01_0",
+  "inks": {
+   "5e9b32": "81be22",
+   "7fbe25": "a1ce27",
+   "447f37": "3d8516",
+   "329fd5": "a9cf20"
+  }
  },
  "BD_10_real_Black": {
   "source": "SR-PRD-939627-05",
-  "photo": "BL-PRD-939627-05.png",
-  "diameter": 151
+  "model": "BD_10_01_0",
+  "inks": {
+   "5d6165": "25232b",
+   "cc2331": "a9002d",
+   "e60054": "e43347"
+  }
  },
  "BD_38_real_Green": {
   "source": "SR-PRD-096146-06",
-  "photo": "BL-PRD-096146-06.png",
-  "diameter": 152
+  "model": "BD_38_02_2",
+  "inks": {
+   "c3d600": "86ddf2",
+   "009b62": "009457",
+   "77b444": "40be63",
+   "fef100": "b8f0ff",
+   "ffd900": "671997"
+  }
  },
  "BD_31_real_Red": {
   "source": "SR-PRD-096146-03",
-  "photo": "BL-PRD-096146-03.png",
-  "diameter": 155
+  "model": "BD_31_02_0",
+  "inks": {
+   "f39800": "ec1714",
+   "df6710": "900300",
+   "e7141b": "b00004",
+   "f6a21f": "ff3621",
+   "6e767d": "ff9300",
+   "cbcfd4": "ffc300",
+   "fef0a1": "f8520e"
+  }
  },
  "BD_31_real_Navy": {
   "source": "SR-PRD-085515-00",
-  "photo": "BL-PRD-085515-00.png",
-  "diameter": 154
+  "model": "BD_31_02_1",
+  "inks": {
+   "00a1ea": "183878",
+   "015183": "0d1b45",
+   "6e767d": "918575",
+   "cbcfd4": "f6f0d5",
+   "0075c2": "283f77",
+   "f7ea31": "5171bb",
+   "ea6100": "325594"
+  }
  },
  "BD_57_real_Red": {
   "source": "HB-G0188",
-  "photo": "HB-G0188-BLADE.png",
-  "diameter": 153
+  "model": "BD_57_02_2",
+  "inks": {
+   "ffe900": "ce342e",
+   "df591d": "792024",
+   "718ac4": "14c4e6",
+   "fff896": "ef9966",
+   "fcd68c": "e88451"
+  }
  },
  "BD_55_real_Blue": {
   "source": "HB-G0284",
-  "photo": "HB-G0284-BLADE.png",
-  "diameter": 151
+  "model": "BD_55_02_0",
+  "inks": {
+   "00a1e8": "184d98",
+   "005090": "0c1a49",
+   "015183": "172355",
+   "934898": "f5a227",
+   "898989": "976025"
+  }
  },
  "LC_Hells_real_Yellow": {
   "source": "SR-PRD-982432-03",
-  "photo": "BL-PRD-982432-03.png",
-  "diameter": 156
+  "model": "LC_Hells_01_1",
+  "inks": {
+   "6eb92c": "21bf25",
+   "fef100": "fdff00"
+  }
  },
  "BD_70_real_Black": {
   "source": "SR-PRD-084174-02",
-  "photo": "BL-PRD-084174-02.png",
-  "diameter": 149
+  "model": "BD_70_02_0",
+  "inks": {
+   "e70013": "632435",
+   "791e1f": "979291",
+   "fff338": "dd8332"
+  }
  },
  "BD_01_real_BlackCoat": {
   "source": "SR-PRD-090960-00",
-  "photo": "BL-PRD-090960-00.png",
-  "diameter": 157
+  "model": "BD_01_01_1",
+  "inks": {
+   "a0a0a0": "5a5551",
+   "c9c9c9": "736965",
+   "898989": "5c5959",
+   "298fc9": "ce4225"
+  }
  },
  "BD_20_real_Black": {
   "source": "SR-PRD-946830-00",
-  "photo": "BL-PRD-946830-00.png",
-  "diameter": 137
+  "model": "BD_20_04_0",
+  "inks": {
+   "454545": "172739",
+   "393939": "122335",
+   "6d6d6d": "465c65",
+   "2db4e8": "fe6312",
+   "1f98b3": "f33516"
+  }
  },
  "BD_39_real_Orange": {
   "source": "HB-G0195",
-  "photo": "HB-G0195-BLADE.png",
-  "diameter": 156
+  "model": "BD_39_02_0",
+  "inks": {
+   "dd1f1b": "eb3415",
+   "e70013": "ed5025",
+   "92001a": "166bac",
+   "7d0000": "063e86",
+   "910000": "0357aa"
+  }
  },
  "BD_72_real_Orange": {
   "source": "HB-G3497",
-  "photo": "HB-G3497-BLADE.png",
-  "diameter": 151
+  "model": "BD_72_02_0",
+  "inks": {
+   "d51617": "d37818",
+   "8d2929": "6c4723",
+   "5d1919": "27160d",
+   "cb9b8b": "a87b43",
+   "a56d23": "97100e",
+   "2460a0": "908986",
+   "68c7d7": "ece8df",
+   "3d79bd": "b90608"
+  }
  },
  "BD_60_real_Blue": {
   "source": "HB-G1688-01",
-  "photo": "HB-G1688-01-BLADE.png",
-  "diameter": 155
+  "model": "BD_60_02_3",
+  "inks": {
+   "999999": "908990",
+   "aea4aa": "e83b66",
+   "686868": "3b303c",
+   "333031": "272234"
+  }
  },
  "BD_05_real_Yellow": {
   "source": "HB-G1751",
-  "photo": "HB-G1751-BLADE.png",
-  "diameter": 135
+  "model": "BD_05_03_2",
+  "inks": {
+   "accf56": "f7ae00",
+   "a3cae6": "ed229c",
+   "c21b31": "0049bd",
+   "d31477": "024abe",
+   "ce689d": "237cfd"
+  }
  },
  "BD_44_real_Blue": {
   "source": "SR-PRD-946816-03",
-  "photo": "BL-PRD-946816-03.png",
-  "diameter": 92,
+  "badge": "victory",
   "centerSlot": 3,
-  "radius": 0.038
+  "radius": 0.038,
+  "diameter": 512
+ },
+ "LC_Leon_real_Charcoal": {
+  "source": "SR-PRD-077602-03",
+  "model": "LC_Leon_04_1",
+  "inks": {
+   "e83531": "f5ad22",
+   "d92816": "dd9623",
+   "fff580": "ffde82"
+  }
+ },
+ "LC_Fox_real_Ice": {
+  "source": "SR-PRD-077602-04",
+  "model": "LC_Fox_02_3"
+ },
+ "LC_Wolf_real_Mint": {
+  "source": "HB-G4706-01",
+  "model": "LC_Wolf_00_0"
+ },
+ "BD_50_real_Charcoal": {
+  "source": "HB-G4706-02",
+  "model": "BD_50_00_0"
+ },
+ "LC_Kraken_real_Lime": {
+  "source": "HB-G3084-06",
+  "model": "LC_Kraken_02_2"
+ },
+ "LC_Valkyrie_real_Gunmetal": {
+  "source": "SR-PRD-056102-00",
+  "model": "LC_Valkyrie_03_0"
+ },
+ "LC_Drake_real_Blue": {
+  "source": "SR-PRD-077398-00",
+  "model": "LC_Drake_00_0"
+ },
+ "LC_Dran_real_Graphite": {
+  "source": "SR-PRD-080572-00",
+  "model": "LC_Dran_03_0"
+ },
+ "BD_01_real_Azure": {
+  "source": "SR-PRD-080657-00",
+  "model": "BD_01_00_0"
+ },
+ "BD_14_real_Obsidian": {
+  "source": "SR-PRD-085706-00",
+  "model": "BD_14_03_0"
+ },
+ "BD_21_real_Obsidian": {
+  "source": "SR-PRD-939979-00",
+  "model": "BD_21_03_0"
+ },
+ "BD_05_real_Ruby": {
+  "source": "SR-PRD-941460-00",
+  "model": "BD_05_03_0"
+ },
+ "BD_01_real_Holo": {
+  "source": "SR-PRD-946816-04",
+  "model": "BD_01_00_0"
+ },
+ "BD_05_real_Cyan": {
+  "source": "SR-PRD-957799-01",
+  "model": "BD_05_03_4"
+ },
+ "BD_05_real_Obsidian": {
+  "source": "SR-PRD-957799-02",
+  "model": "BD_05_04_0"
+ },
+ "BD_05_real_Violet": {
+  "source": "SR-PRD-957799-03",
+  "model": "BD_05_04_1"
+ },
+ "LC_Bahamut_real_Amber": {
+  "source": "SR-PRD-990012-00",
+  "model": "LC_Bahamut_03_0"
+ },
+ "BD_52_real_Lime": {
+  "source": "SR-PRD-077602-05",
+  "model": "BD_52_04_1",
+  "inks": {
+   "e3c122": "bdd933",
+   "eedc25": "d4ec24"
+  }
+ },
+ "BD_45_real_Magenta": {
+  "source": "HB-F9588-02",
+  "model": "BD_45_02_1",
+  "inks": {
+   "ffe900": "ef8b30",
+   "f4d500": "db6323",
+   "fcd68c": "ffdbb7"
+  }
+ },
+ "BD_29_real_Purple": {
+  "source": "HB-G0190-01",
+  "model": "BD_29_02_4",
+  "inks": {
+   "701d76": "686297",
+   "652467": "78569f",
+   "127757": "1e48bf"
+  }
+ },
+ "LC_AFC_real_Black": {
+  "source": "HB-G3607-01",
+  "photo": "HB-G3607-01-LOCKCHIP.png",
+  "diameter": 512,
+  "crop": [
+   230,
+   231,
+   328
+  ],
+  "inks": {}
+ },
+ "LC_NFC_real_White": {
+  "source": "HB-G3607-02",
+  "photo": "HB-G3607-02-LOCKCHIP.png",
+  "diameter": 512,
+  "crop": [
+   229,
+   234,
+   328
+  ],
+  "inks": {}
+ },
+ "LC_Kid_real_White": {
+  "source": "SR-PRD-056225-00",
+  "photo": "LC-PRD-056225-00.png",
+  "diameter": 512,
+  "crop": [
+   276,
+   277,
+   320
+  ],
+  "inks": {}
+ },
+ "LC_Tiga_real_Red": {
+  "source": "SR-PRD-080640-03",
+  "photo": "BL-PRD-080640-03.png",
+  "diameter": 512,
+  "crop": [
+   254,
+   257,
+   167
+  ],
+  "inks": {}
+ },
+ "LC_Tiga_real_Silver": {
+  "source": "SR-PRD-080640-02",
+  "photo": "BL-PRD-080640-02.png",
+  "diameter": 512,
+  "crop": [
+   260,
+   255,
+   167
+  ],
+  "inks": {}
+ },
+ "LC_EVA_real_White": {
+  "source": "SR-PRD-085683-01",
+  "photo": "LC-PRD-085683-01.png",
+  "diameter": 512,
+  "crop": [
+   229,
+   230,
+   331
+  ],
+  "inks": {}
+ },
+ "LC_EVA_real_Green": {
+  "source": "SR-PRD-085683-02",
+  "photo": "LC-PRD-085683-02.png",
+  "diameter": 512,
+  "crop": [
+   228,
+   228,
+   329
+  ],
+  "inks": {}
+ },
+ "LC_EVA_real_Gold": {
+  "source": "SR-PRD-085683-03",
+  "photo": "LC-PRD-085683-03.png",
+  "diameter": 512,
+  "crop": [
+   283,
+   276,
+   331
+  ],
+  "inks": {}
+ },
+ "BD_55_real_Red": {
+  "source": "SR-PRD-989002-01",
+  "photo": "BL-PRD-989002-01.png",
+  "diameter": 512,
+  "crop": [
+   268,
+   260,
+   161
+  ],
+  "inks": {}
+ },
+ "BD_39_real_Blue": {
+  "source": "SR-PRD-989002-02",
+  "photo": "BL-PRD-989002-02.png",
+  "diameter": 512,
+  "crop": [
+   263,
+   258,
+   161
+  ],
+  "inks": {}
  }
 }

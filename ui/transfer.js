@@ -18,9 +18,9 @@
   return lines.join('\n')
  }
  function encode(items){
-  const records=items.map(({name,source,parts,stickers,paint,light,opacity,view})=>({name,source,parts,stickers,paint:paint||{},light,opacity,view}))
+  const records=items.map(({name,source,parts,deck,stickers,paint,light,opacity,view})=>({name,source,parts,deck,stickers,paint:paint||{},light,opacity,view}))
   return ['BBX Studio · '+items.length+' combo'+(items.length===1?'':'s'),
-   ...items.map(describe),'Keep the data below to restore these combos in Collection → Import.',marker,JSON.stringify(records)].join('\n\n')
+   ...items.map((b,i)=>(items===builds&&i%3===0?(b.deck||(i?'Deck '+(1+i/3):'Deck'))+'\n':'')+describe(b)),'Keep the data below to restore these combos in Collection → Import.',marker,JSON.stringify(records)].join('\n\n')
  }
  function download(items,name){
   const file=new Blob([encode(items)],{type:'text/plain;charset=utf-8'})
@@ -82,7 +82,7 @@
    colors[region]={hex:hex.toLowerCase(),finish,alpha}
   }
   const stock=sets.find(s=>s[1]===source)||sets.find(s=>s[2][0]===parts[0])||sets[0]
-  return {uid:crypto.randomUUID(),name:name.trim(),source:stock[1],parts,stickers:window.stickers.validate(raw.stickers,parts),paint:colors,view,light:String(+light),opacity:String(+opacity)}
+  return {uid:crypto.randomUUID(),deck:typeof raw.deck==='string'?raw.deck.trim().slice(0,44):undefined,name:name.trim(),source:stock[1],parts,stickers:window.stickers.validate(raw.stickers,parts),paint:colors,view,light:String(+light),opacity:String(+opacity)}
  }
  const fingerprint=b=>JSON.stringify([b.name,b.parts,b.stickers||{},Object.entries(b.paint||{}).sort().map(([k,v])=>[k,v.hex.toLowerCase(),v.finish,v.alpha]),b.view,+b.light,+b.opacity])
  async function review(text){
@@ -103,8 +103,8 @@
    }
    const skipped=records.length-incoming.length
    display('Import combos','Your saved combos will be kept.'+(skipped?' Duplicates skipped: '+skipped+'.':''),[preview,choice('Add to Collection',incoming.length+' new '+(incoming.length===1?'combo':'combos'),()=>{
-    if(!persist([...incoming,...builds]))return flash('Storage unavailable. Nothing imported.')
-    savedList.scrollTop=0;flash('Added to Collection')
+    if(!persist([...builds,...incoming],[...builds,...incoming].map(b=>b.deck)))return flash('Storage unavailable. Nothing imported.')
+    savedList.scrollTop=savedList.scrollHeight;flash('Added to Collection')
    })])
   }catch{display('Unable to import','Use a complete BBX Studio TXT export with supported parts. Your collection has not changed.',[action('Try again',openImport)])}
  }

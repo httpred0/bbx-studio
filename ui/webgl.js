@@ -186,9 +186,79 @@ frag=vec4(lit,min(alpha,1.));}
   }
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND)
   gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
-  async function asset(name){
-   const response=name&&await fetch(name.startsWith('/ui/part-photos/')?name:'/assets/'+name)
-   if(name&&!response.ok)throw Error(name)
+  // Match inks on the original UV sheet once, before mipmapping, so the
+  // outline, lettering and anti-aliased edges stay sharp at every zoom.
+  // Club releases share a flat badge, independent of the underlying blade.
+  function printSheet(bitmap,{inks,crop,crest},logo){
+   const canvas=document.createElement('canvas')
+   canvas.width=bitmap.width;canvas.height=bitmap.height
+   const ctx=canvas.getContext('2d',{willReadFrequently:true})
+   if(crest){
+    canvas.width=canvas.height=512
+    ctx.translate(256,256)
+    ctx.fillStyle='#1e1a58';ctx.fillRect(-256,-256,512,512)
+    ctx.fillStyle='#17161f';ctx.fillRect(-256,-256,512,65)
+    ctx.fillStyle='#a72141';ctx.fillRect(-256,-20,170,275)
+    ctx.fillStyle='#38329a';ctx.beginPath();ctx.arc(0,0,201,0,2*Math.PI);ctx.fill()
+    ctx.lineWidth=6;ctx.strokeStyle='#f8ece0';ctx.stroke()
+    ctx.save()
+    for(let i=-18;i<=18;i++){
+     ctx.save();ctx.rotate(i*.031)
+     ctx.fillStyle='#ffffff';ctx.fillRect(-1.5,-238,3,27);ctx.restore()
+    }
+    ctx.restore()
+    ctx.font='bold 27px Arial';ctx.fillStyle='white';ctx.textAlign='center'
+    Array.from('BEYBLADE X').forEach((ch,i)=>{
+     ctx.save();ctx.rotate(-1.57-i*.096);ctx.fillText(ch,0,-211);ctx.restore()
+    })
+    ctx.drawImage(logo,-165,-165,330,330)
+    return canvas
+   }
+   if(crop){
+    const [x,y,width]=crop
+    ctx.filter='contrast(115%) saturate(108%)'
+    ctx.drawImage(bitmap,x-width/2,y-width/2,width,width,0,0,canvas.width,canvas.height)
+    return canvas
+   }
+   ctx.drawImage(bitmap,0,0)
+   const frame=ctx.getImageData(0,0,canvas.width,canvas.height),p=frame.data
+   const rgb=hex=>hex.match(/../g).map(h=>parseInt(h,16))
+   const palette=Object.entries(inks).map(([from,to])=>[...rgb(from),...rgb(to)])
+   for(let i=0;i<p.length;i+=4){
+    if(!p[i+3])continue
+    const r=p[i],g=p[i+1],b=p[i+2]
+    let best=4900,match
+    for(const ink of palette){
+     const dist=(r-ink[0])**2+(g-ink[1])**2+(b-ink[2])**2
+     if(dist<best){best=dist;match=ink}
+    }
+    if(!match)continue
+    const weight=Math.min(1,(4900-best)/3600)
+    for(let c=0;c<3;c++)p[i+c]+=weight*(match[c+3]-match[c])
+   }
+   ctx.putImageData(frame,0,0)
+   return canvas
+  }
+  // Metallic V on the raised disc of the 25th anniversary Victory Valkyrie.
+  function victoryBadge(){
+   const canvas=document.createElement('canvas')
+   canvas.width=canvas.height=512
+   const ctx=canvas.getContext('2d')
+   ctx.fillStyle='#27304a';ctx.fillRect(0,0,512,512)
+   ctx.strokeStyle='#868ca2';ctx.lineWidth=8;ctx.beginPath()
+   ctx.arc(256,256,235,0,2*Math.PI);ctx.stroke()
+   const bevel=ctx.createLinearGradient(80,100,340,360)
+   for(const [t,c] of [[0,'#dbe2f5'],[.32,'#464f68'],[.56,'#afbbca'],[.8,'#33405c'],[1,'#ccd3df']])bevel.addColorStop(t,c)
+   ctx.fillStyle=bevel;ctx.strokeStyle='#b9bed0';ctx.lineWidth=4
+   const v=new Path2D('M106 141 L206 200 L256 289 L311 197 L406 141 L256 449 Z')
+   ctx.fill(v);ctx.stroke(v)
+   ctx.fillStyle='#151f3c';ctx.fill(new Path2D('M170 210 L256 319 L342 210 L256 427 Z'))
+   return canvas
+  }
+  async function asset(file){
+   const [name,variant]=file?file.split('#'):[]
+   const response=name&&name!=='badge'&&await fetch(name.startsWith('/ui/part-photos/')?name:'/assets/'+name)
+   if(response&&!response.ok)throw Error(name)
    if(name?.endsWith('.bin')){
     const buf=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
     const count=new DataView(buf).getUint32(0,true)
@@ -202,10 +272,16 @@ frag=vec4(lit,min(alpha,1.));}
     }
     return {vao,data,count:indices.length,dispose(){gl.deleteVertexArray(vao);gl.deleteBuffer(v);gl.deleteBuffer(i)}}
    }
-   const img=name&&await createImageBitmap(await response.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'})
+   const img=response&&await createImageBitmap(await response.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'})
+   let logo
+   const sheet=variant?.startsWith('finish:')?Object.values(finishProfiles).find(f=>f.source===variant.slice(7)&&f.inks):editionPrints[variant]
+   if(sheet?.crest){
+    logo=new Image();logo.src='/ui/brands/barcelona.svg';await logo.decode()
+   }
    const tex=gl.createTexture()
    gl.bindTexture(gl.TEXTURE_2D,tex)
-   if(img){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);img.close()}
+   if(name==='badge')gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,victoryBadge())
+   else if(img){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,variant?printSheet(img,sheet,logo):img);img.close()}
    else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]))
    gl.generateMipmap(gl.TEXTURE_2D)
    return {tex,dispose(){gl.deleteTexture(tex)}}

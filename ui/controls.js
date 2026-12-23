@@ -33,7 +33,8 @@ function flash(message){
  clearTimeout(timer);toast.textContent=message;toast.hidden=false;softEntry(toast)
  timer=setTimeout(()=>{toast.animate([{opacity:1},{opacity:0}],{duration:200}).onfinish=()=>toast.hidden=true},2300)
 }
-function persist(next){
+function persist(next,titles=builds.map(b=>b.deck)){
+ next=next.map((b,i)=>({...b,deck:i%3?undefined:titles[i]||undefined}))
  try{localStorage.setItem(storageKey,JSON.stringify(next))}catch{return false}
  builds=next;redrawCollection();return true
 }
@@ -112,6 +113,99 @@ function openBuild(b){
 const collectionPrompt=document.createElement('strong')
 collectionPrompt.className='collectionPrompt'
 document.querySelector('.caption').append(collectionPrompt)
+function deckTitle(start){
+ const heading=document.createElement('h3'),input=document.createElement('input')
+ heading.className='deckTitle'
+ const label=start?'Deck '+(1+start/3):'Deck'
+ input.value=builds[start].deck||label
+ input.maxLength=44;input.setAttribute('aria-label','Rename '+label)
+ input.onfocus=()=>input.select()
+ input.onkeydown=e=>{
+  e.stopPropagation()
+  if(e.key==='Escape')input.value=builds[start].deck||label
+  if(e.key==='Escape'||e.key==='Enter')input.blur()
+ }
+ input.onblur=()=>{
+  const title=input.value.trim()||label
+  input.value=title
+  if(title===(builds[start].deck||label))return
+  const next=builds.slice()
+  next[start]={...next[start],deck:title===label?undefined:title}
+  // Keep focus and pointer targets stable while committing a rename.
+  try{localStorage.setItem(storageKey,JSON.stringify(next));builds=next}
+  catch{input.value=builds[start].deck||label;flash('Storage unavailable')}
+ }
+ heading.append(input);savedList.append(heading)
+}
+function reorder(from,to){
+ if(from===to||to<0||to>=builds.length)return
+ const next=builds.slice(),scroll=savedList.scrollTop
+ next.splice(to,0,...next.splice(from,1))
+ if(!persist(next))return flash('Storage unavailable')
+ savedList.scrollTop=scroll
+ const row=savedList.querySelectorAll('.savedBey')[to]
+ row.animate([{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:230,easing:'ease-out'})
+ return row
+}
+function bindOrder(row,open,index){
+ const handle=document.createElement('button')
+ handle.className='deckGrip'
+ handle.title='Drag to move · Arrow keys to reorder'
+ handle.setAttribute('aria-label','Move '+builds[index].name)
+ handle.innerHTML='<svg width="14" height="20" viewBox="0 0 14 20" fill="currentColor">'+[5,10,15].map(y=>'<circle cx="4" cy="'+y+'" r="1.25"/><circle cx="10" cy="'+y+'" r="1.25"/>').join('')+'</svg>'
+ row.insertBefore(handle,row.lastChild)
+ handle.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault();e.stopPropagation()
+  reorder(index,index+(e.key==='ArrowUp'?-1:1))?.querySelector('.deckGrip').focus()
+ }
+ row.ondragstart=e=>e.preventDefault()
+ row.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||(!handle.contains(e.target)&&(!open.contains(e.target)||e.pointerType==='touch')))return
+  const start=e.clientY,rect=row.getBoundingClientRect(),bounds=savedList.getBoundingClientRect()
+  const rows=[...savedList.querySelectorAll('.savedBey')]
+  let y=start,to=index,ghost,frame,origin
+  function position(){
+   if(!row.isConnected)return stop()
+   const dy=y>bounds.bottom-36?9:y<bounds.top+36?-9:0
+   savedList.scrollTop+=dy
+   ghost.style.top=rect.top+y-start-origin.top+'px'
+   const mid=y
+   let target=index
+   rows.forEach((r,i)=>{
+    const box=r.getBoundingClientRect(),center=box.top+box.height/2
+    if(i>index&&mid>center)target=i
+    if(i<index&&mid<center)target=Math.min(target,i)
+   })
+   if(target!==to){
+    rows[to].classList.remove('insertBefore','insertAfter')
+    to=target
+    if(to!==index)rows[to].classList.add(to<index?'insertBefore':'insertAfter')
+   }
+   frame=requestAnimationFrame(position)
+  }
+  row.onpointermove=ev=>{
+   if(ev.pointerId!==e.pointerId)return
+   y=ev.clientY
+   if(!ghost&&Math.abs(y-start)>5){
+    row.setPointerCapture(e.pointerId)
+    ghost=row.cloneNode(true)
+    ghost.classList.add('dragCopy');ghost.inert=true
+    Object.assign(ghost.style,{width:rect.width+'px',top:'0px',left:'0px'})
+    savedList.append(ghost);origin=ghost.getBoundingClientRect()
+    ghost.style.left=rect.left-origin.left+'px';row.classList.add('dragSource');position()
+   }
+  }
+  function stop(ev){
+   row.onpointermove=row.onpointerup=row.onpointercancel=row.onlostpointercapture=null
+   if(!ghost)return
+   cancelAnimationFrame(frame);ghost.remove();row.classList.remove('dragSource')
+   rows[to].classList.remove('insertBefore','insertAfter')
+   if(ev?.type==='pointerup')reorder(index,to)
+  }
+  row.onpointerup=row.onpointercancel=row.onlostpointercapture=stop
+ }
+}
 function redrawCollection(){
  collectionPrompt.textContent=builds.length?'Choose a saved combo':'Choose a Bey to get started'
  total.textContent=builds.length?' ('+builds.length+')':''
@@ -123,7 +217,7 @@ function redrawCollection(){
   blank.querySelector('button').onclick=()=>panelOpen(false,true,true)
   savedList.append(blank)
  }
- for(const b of builds){
+ for(const [index,b] of builds.entries()){
   const row=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button')
   const label=document.createElement('b'),info=document.createElement('small')
   row.className='savedBey';row.setAttribute('role','group');row.setAttribute('aria-label',b.name)
@@ -141,6 +235,8 @@ function redrawCollection(){
    flash('Combo removed')
   }
   row.append(open,del);savedList.append(row)
+  bindOrder(row,open,index)
+  if(index%3===2||index===builds.length-1)deckTitle(index-index%3)
  }
 }
 collection.onclick=()=>panelOpen(true,true)
@@ -166,7 +262,7 @@ function commit(){
  if(!buildName.value.trim()){buildName.value='';buildName.reportValidity();return}
  const uid=crypto.randomUUID()
  const b={uid,...snapshot(buildName.value.trim())}
- if(!persist([b,...builds])){summary.textContent='Unable to save. Enable browser storage.';return}
+ if(!persist([...builds,b])){summary.textContent='Unable to save. Enable browser storage.';return}
  editing=uid;dismiss();show();flash('Saved to My Collection')
 }
 saveForm.onsubmit=e=>{e.preventDefault();commit()}

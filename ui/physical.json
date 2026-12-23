@@ -20,6 +20,9 @@
   ],
   "Gold": [
    "TT G1 1st Prize (May 2025 - )"
+  ],
+  "Graphite": [
+   "TT BXG-51"
   ]
  },
  "LC_Wizard": {
@@ -71,6 +74,9 @@
   ],
   "Gold": [
    "TT CX-06-3"
+  ],
+  "Ice": [
+   "TT BX-55-04"
   ]
  },
  "LC_Pegasus": {
@@ -94,7 +100,7 @@
    "TT CX-08-3"
   ],
   "Yellow": [
-   "TT BX-50-5"
+   "TT BX-50-6"
   ]
  },
  "LC_Whale": {
@@ -105,6 +111,9 @@
  "LC_Valkyrie": {
   "Gold": [
    "TT App (July 2025 - )"
+  ],
+  "Gunmetal": [
+   "TT BXG-65"
   ]
  },
  "LC_Sol": {
@@ -121,6 +130,9 @@
   ],
   "Black": [
    "Hasbro G2748"
+  ],
+  "Charcoal": [
+   "TT BX-55-03"
   ]
  },
  "LC_Wolf": {
@@ -128,7 +140,10 @@
    "TT CX-10"
   ],
   "Black": [
-   "TT BX-50-6"
+   "TT BX-50-5"
+  ],
+  "Mint": [
+   "Hasbro G4706"
   ]
  },
  "LC_Emperor": {
@@ -155,6 +170,9 @@
   ],
   "Gold": [
    "TT CX-00 (GrandPrix)"
+  ],
+  "Amber": [
+   "TT BXG-64"
   ]
  },
  "LC_Knight": {
@@ -195,7 +213,8 @@
  },
  "LC_Drake": {
   "Blue": [
-   "TT App (June 2026 - )"
+   "TT App (June 2026 - )",
+   "TT BXH-23-01"
   ]
  },
  "LC_Bucks": {
@@ -221,6 +240,9 @@
   ],
   "Green": [
    "Hasbro G1683"
+  ],
+  "Lime": [
+   "Hasbro G3084"
   ]
  },
  "1/EVA": {
@@ -264,6 +286,9 @@
   ],
   "White": [
    "TT CX-00 (GrandPrix)"
+  ],
+  "Snow": [
+   "TT BXG-64"
   ]
  },
  "OB_G": {
@@ -281,10 +306,13 @@
    "TT G3 1st Prize"
   ],
   "Blue": [
-   "TT CX-00 (Ultraman)"
+   "TT CX-00 (Ultraman)",
+   "TT BXG-70-01",
+   "TT BXG-70-02"
   ],
   "Red": [
-   "TT CX-00 (Ultraman)"
+   "TT CX-00 (Ultraman)",
+   "TT BXG-70-03"
   ]
  },
  "OB_P": {
@@ -361,6 +389,12 @@
   ],
   "Black Coat": [
    "TT J League Collab"
+  ],
+  "Azure": [
+   "TT BXG-49"
+  ],
+  "Holo": [
+   "TT BXG-12-04"
   ]
  },
  "BD_02": {
@@ -481,6 +515,9 @@
    "TT BX-31-5",
    "TT 6000 Lottery",
    "Hasbro G1534"
+  ],
+  "Obsidian": [
+   "TT BXG-55"
   ]
  },
  "BD_33": {
@@ -572,6 +609,9 @@
   ],
   "Black": [
    "TT App (May 16 2024 - )"
+  ],
+  "Obsidian": [
+   "TT BXG-08"
   ]
  },
  "BD_30": {
@@ -678,6 +718,18 @@
   "Yellow": [
    "Hasbro G1751 / G3611",
    "Hasbro G3611"
+  ],
+  "Ruby": [
+   "TT BXC-03"
+  ],
+  "Cyan": [
+   "TT BXG-31-01"
+  ],
+  "Obsidian": [
+   "TT BXG-31-02"
+  ],
+  "Violet": [
+   "TT BXG-31-03"
   ]
  },
  "BD_06": {
@@ -911,6 +963,9 @@
   ],
   "Orange": [
    "Hasbro G0195"
+  ],
+  "Blue": [
+   "Hasbro G1899"
   ]
  },
  "BD_29": {
@@ -990,6 +1045,9 @@
   ],
   "Green": [
    "TT BX-39-3"
+  ],
+  "Charcoal": [
+   "Hasbro G4706"
   ]
  },
  "BD_42": {
@@ -1037,7 +1095,17 @@
    "TT UX-18-4"
   ],
   "Purple": [
-   "TT CX-00 (Evangelion)"
+   "TT CX-00 (Evangelion)",
+   "TT BXG-57"
+  ],
+  "Navy": [
+   "TT BXH-23-01"
+  ],
+  "Black Coat": [
+   "TT BXG-51"
+  ],
+  "Crimson": [
+   "Hasbro G3607"
   ]
  },
  "MB_Arc": {
@@ -1053,7 +1121,11 @@
    "TT App (Aug 9 2025 - )"
   ],
   "Orange": [
-   "TT CX-00 (Evangelion)"
+   "TT CX-00 (Evangelion)",
+   "TT BXG-57"
+  ],
+  "Navy": [
+   "Hasbro G3607"
   ]
  },
  "MB_Dark": {
@@ -1170,12 +1242,17 @@
    "TT UX-18-3"
   ],
   "Red": [
-   "TT CX-00 (Evangelion)"
+   "TT CX-00 (Evangelion)",
+   "TT BXG-57"
   ]
  },
  "BD_52": {
   "Green": [
-   "TT BX-44"
+   "TT BX-44",
+   "Hasbro G2763"
+  ],
+  "Lime": [
+   "TT BX-55-05"
   ]
  },
  "MB_Blast": {
@@ -1185,6 +1262,9 @@
   ],
   "Red": [
    "TT Tokyo Toy Show 2025"
+  ],
+  "Sapphire": [
+   "TT BX-55-04"
   ]
  },
  "MB_Flame": {
@@ -1202,6 +1282,9 @@
  "MB_Volt": {
   "White": [
    "TT App (July 2025 - )"
+  ],
+  "Gunmetal": [
+   "TT BXG-65"
   ]
  },
  "BD_58": {
@@ -1311,11 +1394,20 @@
   ],
   "Yellow": [
    "Hasbro G2748"
+  ],
+  "Bronze": [
+   "TT BX-55-03"
   ]
  },
  "MB_Hunt": {
   "Black": [
    "TT CX-10"
+  ],
+  "Onyx": [
+   "Hasbro G4706"
+  ],
+  "White": [
+   "TT BXC-21"
   ]
  },
  "MB_Might": {
@@ -1336,7 +1428,8 @@
  },
  "BD_65": {
   "Purple": [
-   "TT Dec 2025 Corocoro mail-in"
+   "TT Dec 2025 Corocoro mail-in",
+   "Hasbro G2762"
   ]
  },
  "BD_64": {
@@ -1366,6 +1459,9 @@
   ],
   "Black": [
    "TT CX-00 (GrandPrix)"
+  ],
+  "Onyx": [
+   "TT BXG-64"
   ]
  },
  "MtB_Fortress": {
@@ -1378,7 +1474,10 @@
   "Metal": [
    "TT CX-15",
    "TT CX-00 (Ultraman)",
-   "Hasbro G4562"
+   "Hasbro G4562",
+   "TT BXG-70-01",
+   "TT BXG-70-02",
+   "TT BXG-70-03"
   ],
   "Gold": [
    "TT G3 1st Prize"
@@ -1468,6 +1567,9 @@
   ],
   "Blue": [
    "Hasbro G1683"
+  ],
+  "Aqua": [
+   "Hasbro G3084"
   ]
  },
  "3/Tread": {
@@ -1559,6 +1661,15 @@
   ],
   "Magenta": [
    "Hasbro G3607"
+  ],
+  "Rose": [
+   "Hasbro G3084"
+  ],
+  "Crimson": [
+   "TT BXG-65"
+  ],
+  "Graphite": [
+   "TT BXG-51"
   ]
  },
  "AB_R": {
@@ -1576,6 +1687,9 @@
   "Blue": [
    "Hasbro G1682",
    "Hasbro G3607"
+  ],
+  "Cobalt": [
+   "TT BX-55-04"
   ]
  },
  "AB_B": {
@@ -1590,13 +1704,14 @@
    "TT G3 1st Prize (April 2025 - )"
   ],
   "Pink": [
-   "TT BX-50-5"
+   "TT BX-50-6"
   ],
   "Blue": [
    "TT App (June 2026 -  )"
   ],
   "White": [
-   "TT CX-00 (Evangelion)"
+   "TT CX-00 (Evangelion)",
+   "TT BXG-57"
   ],
   "Purple": [
    "Hasbro G1684"
@@ -1613,16 +1728,25 @@
    "TT Beyblade X EvoBattle (game)"
   ],
   "Gold": [
-   "TT CX-00 (Evangelion)"
+   "TT CX-00 (Evangelion)",
+   "TT BXG-57"
   ],
   "Silver": [
-   "TT CX-00 (Ultraman)"
+   "TT CX-00 (Ultraman)",
+   "TT BXG-70-01",
+   "TT BXG-70-03"
   ],
   "Pink": [
    "Hasbro G1678"
   ],
   "Black": [
    "Hasbro G2748"
+  ],
+  "Graphite": [
+   "TT BX-55-03"
+  ],
+  "NavyTiga": [
+   "TT BXG-70-02"
   ]
  },
  "AB_C": {
@@ -1656,7 +1780,8 @@
   "Green": [
    "TT CX-07",
    "TT CX-00 (Evangelion)",
-   "Hasbro G2350"
+   "Hasbro G2350",
+   "TT BXG-57"
   ],
   "Gold": [
    "TT Tokyo Toy Show 2025"
@@ -1694,12 +1819,15 @@
    "TT CX-09"
   ],
   "Yellow": [
-   "TT BX-50-6"
+   "TT BX-50-5"
   ]
  },
  "AB_F": {
   "Blue": [
    "TT CX-10"
+  ],
+  "Mint": [
+   "Hasbro G4706"
   ]
  },
  "AB_H": {
@@ -1726,6 +1854,12 @@
   ],
   "Gold": [
    "TT CX-00 (GrandPrix)"
+  ],
+  "Amber": [
+   "TT BXG-64"
+  ],
+  "Indigo": [
+   "TT BXC-21"
   ]
  },
  "AB_V": {
@@ -1754,7 +1888,8 @@
  },
  "AB_G": {
   "Red": [
-   "TT App (June 2026 -  )"
+   "TT App (June 2026 -  )",
+   "TT BXH-23-01"
   ]
  },
  "4/Quell": {
@@ -1809,7 +1944,10 @@
   ],
   "Silver": [
    "TT G1 2nd Prize (Dec 2023 - May 2025)",
-   "TT CX-00 (Ultraman)"
+   "TT CX-00 (Ultraman)",
+   "TT BXG-70-01",
+   "TT BXG-70-02",
+   "TT BXG-70-03"
   ],
   "Gold": [
    "TT G1 1st Prize (Dec 2023 - May 2025)"
@@ -1834,6 +1972,12 @@
   "Pink": [
    "TT CX-17-5",
    "Hasbro F9588"
+  ],
+  "Ocean": [
+   "TT BXG-49"
+  ],
+  "Holo": [
+   "TT BXG-12-04"
   ]
  },
  "RA_460": {
@@ -1890,6 +2034,9 @@
   ],
   "Lavender": [
    "Hasbro G0199"
+  ],
+  "Smoke": [
+   "TT BX-55-05"
   ]
  },
  "RA_480": {
@@ -2049,6 +2196,9 @@
   ],
   "Navy": [
    "TT B4 Store Exclusive"
+  ],
+  "Lime": [
+   "TT BXG-08"
   ]
  },
  "RA_580": {
@@ -2181,6 +2331,18 @@
   ],
   "White": [
    "TT J League Collab"
+  ],
+  "Rose": [
+   "TT BXC-03"
+  ],
+  "Cyan Choice": [
+   "TT BXG-31-01"
+  ],
+  "Obsidian Choice": [
+   "TT BXG-31-02"
+  ],
+  "Violet Choice": [
+   "TT BXG-31-03"
   ]
  },
  "RA_370": {
@@ -2278,6 +2440,15 @@
   "Pink": [
    "Hasbro G1686",
    "Hasbro G3084"
+  ],
+  "Crimson": [
+   "TT BXG-65"
+  ],
+  "Violet": [
+   "TT BXH-23-01"
+  ],
+  "WhiteKid": [
+   "TT BXC-21"
   ]
  },
  "RA_180": {
@@ -2329,6 +2500,9 @@
   ],
   "Purple": [
    "Hasbro G1684"
+  ],
+  "Amber": [
+   "TT BXG-55"
   ]
  },
  "RA_280": {
@@ -2406,7 +2580,8 @@
    "TT BX-00 (Spriggan)"
   ],
   "White": [
-   "TT CX-00 (Evangelion)"
+   "TT CX-00 (Evangelion)",
+   "TT BXG-57"
   ],
   "Clear": [
    "Hasbro G1688"
@@ -2453,6 +2628,9 @@
   ],
   "Orange": [
    "Hasbro G2762"
+  ],
+  "Rose": [
+   "Hasbro G3084"
   ]
  },
  "RA_770": {
@@ -2496,6 +2674,9 @@
   ],
   "Green": [
    "TT CX-17-6"
+  ],
+  "Crimson": [
+   "Hasbro G4706"
   ]
  },
  "RA_660": {
@@ -2524,6 +2705,9 @@
   "Blue": [
    "TT BX-50-2 (Prize)",
    "Hasbro G3064"
+  ],
+  "Amber": [
+   "TT BXG-51"
   ]
  },
  "RA_455": {
@@ -2584,7 +2768,8 @@
    "TT UX-00 (App/B4 Exclusive)"
   ],
   "Gold": [
-   "TT CX-00 (Evangelion)"
+   "TT CX-00 (Evangelion)",
+   "TT BXG-57"
   ],
   "Pearl": [
    "TT BX-54",
@@ -2594,6 +2779,7 @@
  "RA_M85": {
   "Green": [
    "TT BX-44",
+   "Hasbro G2763",
    "Hasbro G2763"
   ],
   "Purple": [
@@ -2628,7 +2814,8 @@
    "TT UX-15"
   ],
   "Purple": [
-   "TT CX-00 (Evangelion)"
+   "TT CX-00 (Evangelion)",
+   "TT BXG-57"
   ],
   "White": [
    "TT CX-20"
@@ -2641,6 +2828,9 @@
   ],
   "White": [
    "Hasbro G3607"
+  ],
+  "Sapphire": [
+   "TT BX-55-04"
   ]
  },
  "RA_965": {
@@ -2665,11 +2855,17 @@
    "Hasbro G3195",
    "Hasbro G2759",
    "Hasbro G4567"
+  ],
+  "Smoke": [
+   "TT BX-55-03"
   ]
  },
  "RA_060": {
   "White": [
    "TT CX-10"
+  ],
+  "Smoke": [
+   "Hasbro G4706"
   ]
  },
  "RA_755": {
@@ -2701,6 +2897,9 @@
   ],
   "White": [
    "TT CX-00 (GrandPrix)"
+  ],
+  "Amber": [
+   "TT BXG-64"
   ]
  },
  "RA_870": {
@@ -2790,6 +2989,12 @@
   ],
   "Yellow": [
    "TT BX-48-1"
+  ],
+  "Azure": [
+   "TT BXG-49"
+  ],
+  "Holo": [
+   "TT BXG-12-04"
   ]
  },
  "BT_T": {
@@ -2834,7 +3039,10 @@
    "Hasbro G0188"
   ],
   "Grey": [
-   "TT CX-00 (Ultraman)"
+   "TT CX-00 (Ultraman)",
+   "TT BXG-70-01",
+   "TT BXG-70-02",
+   "TT BXG-70-03"
   ],
   "Green": [
    "Hasbro F9585",
@@ -3067,6 +3275,9 @@
   ],
   "Off-White": [
    "Hasbro G3061"
+  ],
+  "Rose": [
+   "Hasbro G3084"
   ]
  },
  "BT_S": {
@@ -3129,6 +3340,12 @@
   ],
   "Orange": [
    "Hasbro G1691"
+  ],
+  "Amber": [
+   "TT BX-55-03"
+  ],
+  "Lime": [
+   "TT BXG-08"
   ]
  },
  "BT_GF": {
@@ -3217,6 +3434,12 @@
   ],
   "Grey": [
    "Hasbro G1692"
+  ],
+  "Vermilion": [
+   "Hasbro G4706"
+  ],
+  "Ember": [
+   "TT BXG-55"
   ]
  },
  "BT_GN": {
@@ -3287,6 +3510,24 @@
   ],
   "Purple": [
    "Hasbro G1899"
+  ],
+  "Ice": [
+   "TT BX-55-04"
+  ],
+  "Rose": [
+   "TT BXC-03"
+  ],
+  "Cyan Choice": [
+   "TT BXG-31-01"
+  ],
+  "Obsidian Choice": [
+   "TT BXG-31-02"
+  ],
+  "Violet Choice": [
+   "TT BXG-31-03"
+  ],
+  "RedEVA": [
+   "TT BXG-57"
   ]
  },
  "BT_H": {
@@ -3333,6 +3574,9 @@
   ],
   "Teal": [
    "TT DMM Lottery 2026 Last Chance Prize"
+  ],
+  "Snow": [
+   "Hasbro G4706"
   ]
  },
  "BT_Q": {
@@ -3442,7 +3686,8 @@
   ],
   "Yellow": [
    "TT UX-12-4",
-   "TT CX-00 (Evangelion)"
+   "TT CX-00 (Evangelion)",
+   "TT BXG-57"
   ],
   "Pink": [
    "TT Beypark (Dec 23-27 2024), App (March 27 2025 - )"
@@ -3511,6 +3756,7 @@
   ],
   "Green": [
    "TT BX-44",
+   "Hasbro G2763",
    "Hasbro G2763"
   ],
   "Navy": [
@@ -3582,7 +3828,14 @@
    "TT CX-00 (GrandPrix)"
   ],
   "Purple": [
-   "TT CX-00 (Evangelion)"
+   "TT CX-00 (Evangelion)",
+   "TT BXG-57"
+  ],
+  "Crimson": [
+   "TT BXG-65"
+  ],
+  "Amber": [
+   "TT BXG-51"
   ]
  },
  "BT_LO": {
@@ -3721,6 +3974,9 @@
  "BT_TK": {
   "Magenta": [
    "TT CX-09"
+  ],
+  "PinkKid": [
+   "TT BXC-21"
   ]
  },
  "BT_Op": {
@@ -3755,6 +4011,12 @@
   ],
   "Indigo": [
    "Hasbro G4572"
+  ],
+  "Violet": [
+   "TT BXH-23-01"
+  ],
+  "Amber": [
+   "TT BXG-64"
   ]
  },
  "BT_Y": {
@@ -3812,6 +4074,9 @@
   ],
   "Black": [
    "TT BX-50-4"
+  ],
+  "Lime": [
+   "TT BX-55-05"
   ]
  },
  "6/Low Cyclone": {
@@ -3864,9 +4129,6 @@
  "3/Talon Ptera": {
   "Orange": [
    "Hasbro G0195"
-  ],
-  "Blue": [
-   "Hasbro G1899"
   ]
  },
  "3/Yell Kong": {
@@ -4035,11 +4297,6 @@
    "Hasbro G3064"
   ]
  },
- "3/Coil Orochi": {
-  "Purple": [
-   "Hasbro G2762"
-  ]
- },
  "3/Glare Cyclops": {
   "Pink": [
    "Hasbro G4569"
@@ -4059,6 +4316,41 @@
   "Yellow": [
    "Hasbro G1537",
    "Hasbro G1751 / G3611"
+  ]
+ },
+ "LC_AFC": {
+  "Black": [
+   "Hasbro G3607"
+  ]
+ },
+ "LC_NFC": {
+  "White": [
+   "Hasbro G3607"
+  ]
+ },
+ "LC_Kid": {
+  "White": [
+   "TT BXC-21"
+  ]
+ },
+ "LC_Tiga": {
+  "Red": [
+   "TT BXG-70-01",
+   "TT BXG-70-03"
+  ],
+  "Silver": [
+   "TT BXG-70-02"
+  ]
+ },
+ "LC_EVA": {
+  "White": [
+   "TT BXG-57"
+  ],
+  "Green": [
+   "TT BXG-57"
+  ],
+  "Gold": [
+   "TT BXG-57"
   ]
  }
 }
