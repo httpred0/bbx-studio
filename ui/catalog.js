@@ -299,6 +299,7 @@ function show(){
   if(physicalMode&&k===selected)requestAnimationFrame(()=>{if(b.isConnected)b.scrollIntoView({block:"nearest",inline:"nearest"})})
  }
  for(const b of list.children)b.classList.toggle('on',isPart()?!!selected&&b.dataset.k===base(selected):!editing&&!changed&&b.dataset.k===initial[1])
+ window.deckView?.sync()
  fitHeading()
  if(previous!==id){softEntry(document.querySelector('.caption'));if(x!==undefined)draw()}
 }

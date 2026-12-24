@@ -20,7 +20,13 @@
  function encode(items){
   const records=items.map(({name,source,parts,deck,stickers,paint,light,opacity,view})=>({name,source,parts,deck,stickers,paint:paint||{},light,opacity,view}))
   return ['BBX Studio · '+items.length+' combo'+(items.length===1?'':'s'),
-   ...items.map((b,i)=>(items===builds&&i%3===0?(b.deck||(i?'Deck '+(1+i/3):'Deck'))+'\n':'')+describe(b)),'Keep the data below to restore these combos in Collection → Import.',marker,JSON.stringify(records)].join('\n\n')
+   ...items.map((b,i)=>((items===builds||b.deck)&&i%3===0?(b.deck||(i?'Deck '+(1+i/3):'Deck'))+'\n':'')+describe(b)),'Keep the data below to restore these combos in Collection → Import.',marker,JSON.stringify(records)].join('\n\n')
+ }
+ window.exportDeck=(start,name)=>{
+  const trio=builds.slice(start,start+3)
+  if(trio.length!==3)return
+  trio[0]={...trio[0],deck:name}
+  download(trio,'BBX Studio - '+name)
  }
  function download(items,name){
   const file=new Blob([encode(items)],{type:'text/plain;charset=utf-8'})
@@ -125,6 +131,11 @@
  const backup=action('Export collection',()=>download(builds,'BBX Studio Collection'))
  tools.append(action('Import',openImport),backup)
  savedList.after(tools)
- const refresh=()=>backup.disabled=!builds.length
+ const refresh=()=>{
+  backup.hidden=!builds.length
+  const empty=savedList.querySelector('.empty')
+  if(empty&&!empty.querySelector('.emptyImport')){const button=action('Import',openImport);button.className='emptyImport';empty.append(button)}
+  tools.hidden=!!empty
+ }
  new MutationObserver(refresh).observe(savedList,{childList:true});refresh()
 })()

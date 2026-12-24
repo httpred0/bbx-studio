@@ -468,5 +468,5 @@ frag=vec4(lit,min(alpha,1.));}
    }
   })
  }
- return {schedule,thumbnail,manifest,pick:e=>shown===id&&scene?main.pick(view(),e):null,regions:()=>shown===id&&scene?scene.draws:[]}
+ return {device,schedule,thumbnail,manifest,pick:e=>shown===id&&scene?main.pick(view(),e):null,regions:()=>shown===id&&scene?scene.draws:[]}
 })()

@@ -43,6 +43,7 @@ if(!original){
   colors.RA_880=colors['5/8-80']
   data.packages=JSON.parse(await readFile('ui/products.json','utf8'))
   await cp('ui/stickers',output+'/ui/stickers',{recursive:true})
+  await copyFile('ui/deck.js',output+'/ui/deck.js')
   await copyFile('ui/stickers.js',output+'/ui/stickers.js')
   await cp('ui/brands',output+'/ui/brands',{recursive:true})
   await writeFile(output+'/assets/parts.json',JSON.stringify(parts))
@@ -205,7 +206,7 @@ const html=(await readFile('index.html','utf8'))
   .replace(/<script type="application\/json" id="localPortraits">.*?<\/script>/,'')
   .replace(/<img id="model"[^>]*>/,'<canvas id="model" src="webgl" width="960" height="960" aria-label="3D Beyblade"></canvas>')
   .replace('<script src="/ui/studio.js">','<script src="/ui/retail.js"></script><script src="/ui/webgl.js"></script><script src="/ui/studio.js">')
-const page=original?html:html.replace('<body>','<link rel="stylesheet" href="/ui/paint.css"><body>').replace('</body>','<script src="/ui/paint.js"></script><script src="/ui/stickers.js"></script><script src="/ui/transfer.js"></script></body>')
+const page=original?html:html.replace('<body>','<link rel="stylesheet" href="/ui/paint.css"><body>').replace('</body>','<script src="/ui/paint.js"></script><script src="/ui/stickers.js"></script><script src="/ui/transfer.js"></script><script src="/ui/deck.js"></script></body>')
 const versioned=new Map()
 for(const [,path] of page.matchAll(/(?:src|href)="(\/ui\/[^"]+\.(?:js|css))"/g)){
  const hash=createHash('sha256').update(await readFile(output+path)).digest('hex').slice(0,12)

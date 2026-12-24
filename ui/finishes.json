@@ -4834,5 +4834,28 @@
    "1": "7e369e"
   },
   "swatch": "7e369e"
+ },
+ "RA_160_real_LDragoBlue": {
+  "source": "SR-PRD-930358-00",
+  "model": "RA_160_00_0",
+  "view": "part",
+  "swatch": "4265b2",
+  "slots": {
+   "0": "33559c",
+   "1": "4265b2",
+   "2": "3c60ac",
+   "3": "38579d",
+   "4": "3c60ac"
+  }
+ },
+ "BT_F_real_LDragoBlue": {
+  "source": "SR-PRD-930358-00",
+  "model": "BT_F_00_0",
+  "view": "part",
+  "swatch": "395cad",
+  "slots": {
+   "0": "3555a0",
+   "1": "395cad"
+  }
  }
 }

@@ -63,7 +63,7 @@ function renderLoadout(selected){
     const active=b.classList.contains('on')
     panelOpen(false)
     setSheet(true)
-    if(active){switchTab('Game');return}
+    if(active&&!window.deckView?.active){switchTab('Game');return}
     category.value=type(k)
     group='parts';isolated=false;search.value='';menu()
    }
@@ -391,7 +391,7 @@ function mobileTools(open){
 }
 toolsToggle.onclick=()=>mobileTools(!document.body.classList.contains('cameraOpen'))
 function closeMobileSheet(){
- if(!document.getElementById('savedPanel').hidden||collection.getAttribute('aria-pressed')==='true')panelOpen(false)
+ if(!document.getElementById('savedPanel').hidden)panelOpen(false)
  else setSheet(false)
 }
 document.getElementById('browseBeys').onclick=()=>{

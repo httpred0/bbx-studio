@@ -41,7 +41,13 @@ function persist(next,titles=builds.map(b=>b.deck)){
 const panelSwitch=collection.parentElement
 const libraryButton=document.getElementById('browseBeys')
 let panelAnimation,paintRequested=false
-async function panelOpen(on,fromSwitch=false,startBuild=false,paint=false){
+async function panelOpen(on,fromSwitch=false,startBuild=false,paint=false,enterDeck=false){
+ if(window.deckView?.active&&fromSwitch)return deckView.leave(on)
+ // The parts panel is shared by Library and the Collection deck editor.
+ const inCollection=on||enterDeck||!!window.deckView?.active
+ panelSwitch.dataset.view=inCollection?'collection':'library'
+ collection.setAttribute('aria-pressed',String(inCollection))
+ libraryButton.setAttribute('aria-pressed',String(!inCollection))
  const studio=window.paintStudio
  const wasPainting=!!studio?.active
  paintRequested=paint
@@ -52,9 +58,6 @@ async function panelOpen(on,fromSwitch=false,startBuild=false,paint=false){
  closeParts()
  panelAnimation?.cancel()
  panelAnimation=null
- panelSwitch.dataset.view=on?'collection':'library'
- collection.setAttribute('aria-pressed',String(on))
- libraryButton.setAttribute('aria-pressed',String(!on))
  if(!wasPainting&&!paint&&(on||fromSwitch)){
   document.body.classList.remove('expanded')
   setSheet(true)
@@ -135,7 +138,20 @@ function deckTitle(start){
   try{localStorage.setItem(storageKey,JSON.stringify(next));builds=next}
   catch{input.value=builds[start].deck||label;flash('Storage unavailable')}
  }
- heading.append(input);savedList.append(heading)
+ heading.append(input)
+ if(window.deckView&&builds.length-start>=3){
+  function iconButton(cls,title,shape,click){
+   const button=document.createElement('button')
+   button.type='button';button.className=cls
+   button.title=title;button.setAttribute('aria-label',title)
+   button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24">'+shape+'</svg>'
+   button.onclick=click
+   return button
+  }
+  heading.prepend(iconButton('openDeck','View deck in 3D','<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.25"/>',()=>deckView.open(start,input.value)))
+  heading.append(iconButton('exportDeck','Export deck as TXT','<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',()=>window.exportDeck(start,input.value)))
+ }
+ savedList.append(heading)
 }
 function reorder(from,to){
  if(from===to||to<0||to>=builds.length)return

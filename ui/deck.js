@@ -1,0 +1,162 @@
+window.deckView=(()=>{
+ const board=document.createElement('section')
+ board.id='deckBoard';board.hidden=true
+ board.innerHTML='<div class="deckBar"><button class="deckBack" aria-label="Back to Collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Collection</span></button><input maxlength="44" aria-label="Deck name" title="Rename deck" autocomplete="off"><button class="deckSave">Save deck</button></div><div class="deckGrid"></div><div class="deckHint"><span>Drag to rotate</span><button class="deckSpin" aria-pressed="false">Spin</button></div>'
+ document.querySelector('main').append(board)
+ const grid=board.querySelector('.deckGrid')
+ let draft,prior,index,baseline
+ const heading=board.querySelector('.deckBar input')
+ heading.onfocus=()=>heading.select()
+ heading.onkeydown=e=>{
+  if(!['Enter','Escape'].includes(e.key))return
+  e.stopPropagation()
+  if(e.key==='Escape')heading.value=heading.defaultValue
+  heading.blur()
+ }
+ heading.onblur=()=>heading.value=heading.value.trim()||heading.defaultValue
+ const spin=board.querySelector('.deckSpin')
+ function copyIcon(target,source){
+  const icon=source.querySelector('svg').cloneNode(true)
+  icon.removeAttribute('id');icon.setAttribute('aria-hidden','true')
+  target.prepend(icon)
+ }
+ copyIcon(board.querySelector('.deckSave'),saveBuild)
+ copyIcon(spin,spinBtn)
+ let spinning=false,frame,lastTime
+ function stop(){
+  spinning=false;cancelAnimationFrame(frame)
+  spin.setAttribute('aria-pressed','false');spin.lastChild.textContent='Spin'
+ }
+ function tick(now){
+  if(!spinning||!draft)return
+  const dt=Math.min(50,now-lastTime)/1000
+  lastTime=now
+  cards[index].turn(dt*Number(rateInput.value)*Math.PI/30)
+  frame=requestAnimationFrame(tick)
+ }
+ spin.onclick=()=>{
+  if(spinning)return stop()
+  spinning=true;lastTime=performance.now()
+  spin.lastChild.textContent='Stop';spin.setAttribute('aria-pressed','true')
+  frame=requestAnimationFrame(tick)
+ }
+ function ring(cls){
+  const layer=document.createElement('span')
+  layer.className=cls;layer.setAttribute('aria-hidden','true')
+  layer.append(dialElement.querySelector('svg').cloneNode(true))
+  return layer
+ }
+ const cards=Array.from({length:3},(_,i)=>{
+  const el=document.createElement('button')
+  el.innerHTML='<canvas width="512" height="512"></canvas><b></b><small></small>'
+  el.setAttribute('aria-pressed','false')
+  grid.append(el)
+  const canvas=el.firstElementChild
+  const stage=document.createElement('span'),dial=ring('deckRing')
+  stage.className='deckStage'
+  canvas.replaceWith(stage)
+  if(i===1)stage.append(ring('deckBackdrop'))
+  stage.append(dial,canvas)
+  let angle=0
+  function turn(delta){
+   ry+=delta;angle+=delta*16;dial.style.rotate=angle+'deg';paint()
+  }
+  let gpu,scene,key,version=0,rx,ry,drag
+  function paint(){
+   if(scene&&draft){
+    const b=draft[i]
+    gpu.paint(scene,rx,ry,1.08,document.documentElement.dataset.theme==='light',b.light/100,b.opacity/100,0,spinning&&index===i?1:0,b.paint||{})
+   }
+  }
+  function reset(){
+   angle=0;dial.style.rotate="0deg";drag=null
+   version++;scene?.dispose();scene=key=null;rx=-.65;ry=.24
+  }
+  async function render(){
+   const b=draft[i],next=b.parts.map(k=>'E:'+k).join('~')
+   el.querySelector('b').textContent=b.name
+   el.querySelector('small').textContent=title(b.parts)+' '+spec(b.parts)
+   el.title=b.name+' · '+el.querySelector('small').textContent
+   if(key===next)return
+   key=next
+   const token=++version
+   canvas.style.opacity=.3
+   try{
+    gpu??=webRenderer.device(canvas)
+    gpu.prepare(b.stickers)
+    const loaded=await gpu.assemble(next)
+    await gpu.ready()
+    if(version!==token){loaded.dispose();return}
+    scene?.dispose();scene=loaded;paint();canvas.style.opacity=1
+   }catch(err){
+    if(version===token){key=null;el.querySelector('small').textContent='Unable to load · Retry';console.error(err)}
+   }
+  }
+  el.onclick=()=>{if(index!==i)select(i);else render()}
+  canvas.onpointerdown=e=>{
+   if(e.button!==0||index!==i)return
+   stop()
+   canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]
+  }
+  canvas.onpointermove=e=>{
+   if(!drag||index!==i)return
+   const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+   ry+=dx*.014;rx+=dy*.014;angle+=dx*.43+dy*.22;dial.style.rotate=angle+"deg"
+   drag=[e.clientX,e.clientY];paint()
+  }
+  canvas.onlostpointercapture=()=>drag=null
+  return {el,reset,render,paint,turn}
+ })
+ new MutationObserver(()=>{if(draft)cards.forEach(c=>c.paint())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
+ function select(i){
+  stop()
+  index=i
+  const b=draft[i]
+  initial=sets.find(s=>s[1]===b.source)||sets[0]
+  combo=b.parts.slice();editing=b.uid;isolated=false
+  window.stickers.load(b.stickers);window.paintStudio.load(b.paint)
+  group='parts';line='All';search.value=''
+  if(!get(combo,category.value))category.value=type(combo[0])
+  cards.forEach((c,n)=>c.el.setAttribute('aria-pressed',String(i===n)))
+  menu()
+ }
+ function sync(){
+  if(!draft)return
+  const b=draft[index]
+  b.parts=combo.slice();b.paint=structuredClone(window.paintStudio.colors);b.stickers=structuredClone(window.stickers.value)
+  cards[index].render()
+ }
+ async function open(start,name){
+  if(draft)return
+  const items=builds.slice(start,start+3)
+  if(items.length!==3)return
+  prior={initial,editing,combo:combo.slice(),paint:window.paintStudio.colors,stickers:window.stickers.value,category:category.value}
+  await panelOpen(false,false,false,false,true)
+  if(savedPanel.parentElement.classList.contains("collectionOpen"))return
+  setSheet(false)
+  draft=structuredClone(items);baseline=JSON.stringify(items.map(b=>b.parts))
+  heading.defaultValue=name;heading.value=name
+  board.hidden=false;document.body.classList.add('deckMode')
+  cards.forEach(c=>c.reset())
+  category.value=type(items[0].parts[0]);select(0)
+  cards.slice(1).forEach(c=>c.render());softEntry(board)
+ }
+ function finish(save,toCollection=true){
+  if(!draft)return
+  if(save){
+   draft[0].deck=heading.value.trim()||heading.defaultValue
+   const next=builds.map(b=>draft.find(d=>d.uid===b.uid)||b)
+   if(!persist(next,next.map(b=>b.deck)))return flash('Storage unavailable')
+  }else if((heading.value!==heading.defaultValue||baseline!==JSON.stringify(draft.map(b=>b.parts)))&&!confirm('Discard deck changes?'))return
+  const current=save?draft.find(b=>b.uid===prior.editing):null
+  stop();draft=null;cards.forEach(c=>c.reset())
+  board.hidden=true;document.body.classList.remove('deckMode')
+  initial=prior.initial;editing=prior.editing;combo=current?.parts.slice()||prior.combo
+  window.stickers.load(current?current.stickers:prior.stickers);window.paintStudio.load(current?current.paint:prior.paint)
+  category.value=prior.category;switchTab('Game');panelOpen(toCollection,true)
+  if(save)flash('Deck saved')
+ }
+ board.querySelector('button').onclick=()=>finish(false)
+ board.querySelector('.deckBar button:last-child').onclick=()=>finish(true)
+ return {open,sync,leave:on=>finish(false,on),get active(){return !!draft}}
+})()
