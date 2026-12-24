@@ -239,3 +239,50 @@
  .deckBar .deckBack span{display:inline}
  .deckBar .deckBack,.deckBar .deckSave{min-width:94px;padding:0 7px;gap:5px}
 }
+
+/* Keep the trio and its part picker above the mobile library. */
+@media(max-width:800px) and (orientation:portrait),(max-width:599px){
+ body.deckMode.browsing:not(.expanded){
+  --trio:clamp(124px,min(41vw,21dvh),204px);
+  --partStrip:62px;
+  --deckTop:calc(var(--top) + env(safe-area-inset-top,0px));
+  --sheet:calc(100dvh - var(--deckTop) - var(--trio) - var(--partStrip));
+ }
+ body.deckMode.browsing main{visibility:visible;overflow:visible}
+ body.deckMode.browsing #deckBoard{position:fixed;inset:var(--deckTop) 8px auto;height:var(--trio);justify-content:center}
+ body.deckMode.browsing .deckGrid button{padding:0;gap:4px}
+ body.deckMode.browsing .deckStage{max-width:calc(var(--trio) - 30px)}
+ body.deckMode.browsing .deckGrid b{margin:0;font-size:12px;line-height:16px}
+ body.deckMode.browsing #loadout{
+  position:fixed;inset:calc(var(--deckTop) + var(--trio)) 0 auto;
+  visibility:visible;pointer-events:auto;transform:none;translate:none;opacity:1;
+  margin:0;width:100%!important;height:var(--partStrip);padding:5px 10px 9px;
+  flex-wrap:nowrap;gap:5px;align-items:center;overflow-x:auto;justify-content:safe center
+ }
+ body.deckMode.browsing #loadout button[data-code]{
+  display:flex;flex:1 0 84px;align-items:center;justify-content:center;
+  height:44px;min-height:44px;padding:4px;gap:4px;border-radius:13px;
+  box-shadow:none;background:var(--wash);color:var(--muted)
+ }
+ body.deckMode.browsing #loadout button[data-code].on{background:color-mix(in srgb,var(--paint) 18%,var(--wash));color:var(--ink)}
+ body.deckMode.browsing #loadout button[data-code] img{width:24px;height:24px}
+ body.deckMode.browsing #loadout button[data-code] small{font-size:11px;color:inherit;white-space:nowrap}
+ body.deckMode.browsing #loadout button[data-code] b{display:none}
+ body.deckMode.browsing #loadout:has(button[data-code]:nth-child(4)) button[data-code]{
+  flex:1 1 0;min-width:0;flex-direction:column;height:50px;gap:1px;padding:2px
+ }
+ body.deckMode.browsing #loadout:has(button[data-code]:nth-child(4)) button[data-code] small{
+  font-size:0;line-height:13px
+ }
+ body.deckMode.browsing #loadout:has(button[data-code]:nth-child(4)) small:after{
+  content:attr(data-short);font-size:10px
+ }
+ body.deckMode.browsing #browseBeys{visibility:visible;pointer-events:auto}
+ body.deckMode.browsing aside{gap:7px}
+ body.deckMode.browsing #sheetHandle{height:22px}
+ body.deckMode.browsing #variants{max-height:76px}
+ body.deckMode.browsing:has(#search:focus){--deckTop:env(safe-area-inset-top,0px);--trio:min(29dvh,128px);--partStrip:0px}
+ body.deckMode.browsing:has(#search:focus) :is(header,#loadout){display:none!important}
+ body.deckMode.browsing:has(#search:focus) aside{height:calc(var(--visibleDeckHeight,100dvh) - var(--trio) - var(--deckTop));bottom:auto;top:calc(var(--trio) + var(--deckTop))}
+ body.deckMode.browsing:has(#search:focus) aside footer{display:none}
+}

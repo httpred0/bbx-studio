@@ -120,8 +120,18 @@ window.deckView=(()=>{
   cards.forEach((c,n)=>c.el.setAttribute('aria-pressed',String(i===n)))
   menu()
  }
+ function fitKeyboard(){
+  if(draft&&mobileLayout.matches&&window.visualViewport)
+   document.body.style.setProperty('--visibleDeckHeight',visualViewport.height+'px')
+ }
+ window.visualViewport?.addEventListener('resize',fitKeyboard)
+ search.addEventListener('focus',fitKeyboard)
  function sync(){
   if(!draft)return
+  if(mobileLayout.matches&&document.body.classList.contains('browsing')){
+   const dock=document.getElementById('loadout'),active=dock.querySelector('.on')
+   if(active)dock.scrollTo({left:active.offsetLeft-(dock.clientWidth-active.offsetWidth)/2,behavior:motion.matches?'instant':'smooth'})
+  }
   const b=draft[index]
   b.parts=combo.slice();b.paint=structuredClone(window.paintStudio.colors);b.stickers=structuredClone(window.stickers.value)
   cards[index].render()

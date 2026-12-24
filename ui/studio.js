@@ -57,6 +57,7 @@ function renderLoadout(selected){
    b.title='Change '+types[type(k)]+' · '+nameOf(k)
    const small=document.createElement('small'),label=document.createElement('b')
    small.textContent=types[type(k)]
+   small.dataset.short=({LC:'Chip',MB:'Main',MtB:'Metal',OB:'Over',AB:'Assist'})[type(k)]||small.textContent
    label.textContent=nameOf(k)
    b.append(thumb([k],true,paint),small,label)
    b.onclick=()=>{
