@@ -391,10 +391,10 @@ header .panelSwitch:has(#inventoryTab){margin-left:auto}
 .invWelcome svg{width:42px;height:42px;stroke:var(--muted);stroke-width:1.25;fill:none;margin-bottom:8px}
 .invWelcome b{font-size:18px;letter-spacing:-.04em}
 .invWelcome p,#inventoryDialog p{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 10px;max-width:260px}
-.invWelcome button,.invMore,.invActions button,#addInventory{border-radius:18px;min-height:40px;padding:8px 14px;background:var(--wash);color:var(--ink);font-size:13px;font-weight:600;transition:opacity .25s,background .25s}
+.invWelcome button,.invMore,.invActions button,#productBrowser,#addInventory{border-radius:18px;min-height:40px;padding:8px 14px;background:var(--wash);color:var(--ink);font-size:13px;font-weight:600;transition:opacity .25s,background .25s}
 .invWelcome button{width:195px}
 .invWelcome button:first-of-type,.invActions button:last-child{background:var(--ink);color:var(--bg)}
-#addInventory:not([hidden]){display:flex;gap:7px;align-items:center;justify-content:center}
+:is(#productBrowser,#addInventory):not([hidden]){display:flex;height:40px;box-sizing:border-box;line-height:1;gap:7px;align-items:center;justify-content:center}
 #addInventory:before{content:'+';font-size:18px;font-weight:400}
 #inventoryDialog{max-height:88dvh;overflow:auto;padding:22px}
 #inventoryDialog h2{font-size:19px;letter-spacing:-.04em;margin:0 25px 18px 0}
@@ -466,8 +466,8 @@ dialog.comboActions button,.productSheet.packPicker section button,.productSheet
  body.painting .paintHint{bottom:calc(var(--paintH) + 30px + env(safe-area-inset-bottom))}
 }
 
-#workActions{display:flex;align-items:center;gap:2px;margin-left:10px;margin-right:auto}
-#workActions button{display:grid;place-items:center;width:34px;height:34px;color:var(--ink);border-radius:50%;transition:background .2s,opacity .22s}
+#workActions{position:absolute;inset:calc(100% + 12px) 0 auto;display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:var(--surface);box-shadow:var(--raised);border-radius:50%}
+#workActions button{display:flex;align-items:center;justify-content:center;gap:1px;width:100%;height:100%;color:var(--ink);border-radius:50%;transition:background .2s,opacity .22s}
 #workActions button:hover{background:var(--wash)}
 #workActions button:disabled,.workRow:disabled{opacity:.32}
 .deckMode #workActions,.painting #workActions,#moreTools{display:none}
@@ -580,3 +580,28 @@ dialog.productSheet :is(.reportHead,.reportPart,.workRow) img,dialog.packPicker 
 dialog.deckReport .reportHead img{width:62px;height:62px}
 dialog.deckReport button.colorToggle{margin:16px 0 0;text-align:center}
 dialog.deckReport .reportHead b{font-size:16px}
+
+.packAlternatives{margin:14px 0;font-size:13px}
+.packAlternatives summary{padding:12px 0;font-weight:600;cursor:pointer}
+.massEditor label{display:grid;grid-template-columns:42px 1fr 82px;align-items:center;gap:10px;padding:6px 0;font-size:13px}
+.productSheet .massEditor img{width:42px;height:42px;padding:0;background:none;margin:0}
+.massEditor small{display:block}
+.massEditor input{width:100%;font-size:16px;background:var(--wash);border:0;color:var(--ink);padding:10px 6px;border-radius:10px}
+.productSheet .massEditor button.workRow,.deckReport button.workRow{background:var(--wash);justify-content:center;margin-top:14px}
+
+@media(max-width:400px){
+ :is(#productBrowser,#addInventory):not([hidden]){padding-inline:9px;font-size:12px}
+}
+
+@media(max-width:800px) and (orientation:portrait),(max-width:599px){
+ body:not(.expanded) aside{box-sizing:border-box;min-width:0;width:100%;max-width:100vw}
+ body dialog.workMenu .workRow[aria-pressed]::after{display:none}
+}
+
+@media(min-width:600px) and (max-height:540px){
+ #workActions{inset:auto calc(100% + 10px) 0 auto;width:100%}
+}
+@media(max-width:800px) and (orientation:portrait),(max-width:599px){
+ html,body{overflow-x:clip;max-width:100vw}
+ body dialog[open]:is(#saveDialog,#inventoryDialog,.productSheet,.transferDialog){width:100vw;max-width:100vw;max-height:min(92dvh,calc(100svh - 16px),calc(var(--available,100dvh) - 12px))}
+}

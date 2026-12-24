@@ -142,8 +142,19 @@ window.deckView=(()=>{
  analyze.onclick=()=>{
   const parts=draft.map(b=>b.parts),usage=new Map(),issues=[],counts=new Map()
   const slots=inventory.availability(parts)
+  const measuredKey='bbx.weights.1'
+  let measured={}
+  try{measured=JSON.parse(localStorage.getItem(measuredKey)||'{}')||{}}catch{}
+  const grams=k=>measured[k]??data.weights[base(k)]
+  const notices=[]
+  for(const [i,b] of draft.entries()){
+   const name=title(b.parts)
+   if(Object.keys(b.stickers||{}).length)notices.push(name+' · Check sticker origin and placement. Unofficial stickers are not allowed.')
+   if(Object.keys(b.paint||{}).length)notices.push(name+' · Check physical paint against event rules. The preview alone cannot establish legality.')
+   if(b.parts.some(k=>!retail.entries.get(k).releases.some(r=>r.startsWith('TT '))&&!sets.some(s=>s[2].includes(k)&&data.products[s[1]]?.some(r=>r.startsWith('TT ')))))notices.push(name+' · Confirm regional eligibility with your organizer.')
+  }
   const tracked=ids.some(k=>inventory.count(k)>0)
-  const d=retail.details('Deck analysis',heading.value+' · 3on3')
+  const d=retail.details('Deck analysis',heading.value+' · Takara Tomy 3on3 · Mar 2026')
   d.classList.add('deckReport')
   function item(parent,tag,cls,text){
    const el=document.createElement(tag);el.className=cls
@@ -167,7 +178,7 @@ window.deckView=(()=>{
   for(const [i,group] of parts.entries()){
    const kind=bitType(group)||'Unknown'
    counts.set(kind,(counts.get(kind)||0)+1)
-   const keys=group.map(base),weights=keys.map(k=>data.weights[k])
+   const keys=group.map(base),weights=group.map(grams)
    const integrated=keys.filter(k=>['BD_68','BD_69','BD_71','BD_72','BT_Tr','BT_Op'].includes(k)).length
    if(integrated>1||group.some(k=>type(k)==='RA')!==(integrated===0)||!/^(BD|LC,(MB|MtB,OB),AB),(RA,)?BT$/.test(group.map(type).join(',')))issues.push(title(group)+' · Check the ratchet and integrated parts')
    const card=item(grid,'article','reportBey')
@@ -175,10 +186,10 @@ window.deckView=(()=>{
    head.append(thumb(group,true,draft[i].paint,draft[i].stickers))
    const info=item(head,'section','')
    item(info,'b','',title(group)+' '+spec(group))
-   const mass=weights.every(Number.isFinite)?'≈ '+weights.reduce((x,y)=>x+y,0).toFixed(1)+' g':'Weight unavailable'
+   const mass=weights.every(Number.isFinite)?(group.every(k=>measured[k])?'':'≈ ')+weights.reduce((x,y)=>x+y,0).toFixed(2)+' g':weights.filter(w=>!w).length+' weights needed'
    item(info,'small','',kind+' · '+mass)
    for(const slot of slots.filter(s=>s.i===i)){
-    const k=slot.k,variant=retail.entries.get(k),weight=data.weights[base(k)]
+    const k=slot.k,variant=retail.entries.get(k),weight=grams(k)
     const row=item(card,'button','reportPart')
     row.append(thumb([k],true))
     const details=item(row,'section','')
@@ -186,7 +197,7 @@ window.deckView=(()=>{
     item(details,'b','',nameOf(k))
     item(details,'small','',variant.color)
     const right=item(row,'section','reportState')
-    item(right,'span','',weight?weight.toFixed(2)+' g':'—')
+    item(right,'span','',weight?(measured[k]?'':'≈ ')+weight.toFixed(2)+' g':'Unknown')
     if(usage.get(base(k))?.length>1)item(right,'strong','conflict','Repeated')
     if(tracked){
      const status=item(right,'small','',slot.spare?'Other color':slot.state==='exact'?'Owned':'Missing')
@@ -206,10 +217,39 @@ window.deckView=(()=>{
   fact('Inventory',tracked?(exact+other)+' / '+slots.length+' usable':'Not set up')
   fact('Types',[...counts].map(([k,v])=>v+' '+k).join(' · '))
   for(const issue of issues)item(warnings,'section','conflict',issue)
+  if(notices.length){
+   const more=item(warnings,'details','packAlternatives')
+   item(more,'summary','',notices.length+' manual checks')
+   for(const n of notices)item(more,'p','',n)
+  }
   if(other)item(warnings,'section','',other+' usable in another color')
-  item(d,'p','reportNote','Select a part to see its products. Weights are estimates. Checks cover repeated parts and integrated ratchets only.')
+  const edit=item(d,'button','workRow','Enter measured weights')
+  edit.onclick=()=>{
+   const dialog=retail.details('Measured weights','Grams per color variant. Leave blank to use the reference weight. Saved on this device.')
+   const form=item(dialog,'form','massEditor')
+   const fields=new Map()
+   for(const k of new Set(parts.flat())){
+    const label=item(form,'label','')
+    label.append(thumb([k],true))
+    const text=item(label,'section','')
+    item(text,'b','',nameOf(k));item(text,'small','',retail.entries.get(k).color)
+    const input=item(label,'input','')
+    input.inputMode='decimal';input.type='number';input.min='0.01';input.max='150';input.step='0.01'
+    input.placeholder=data.weights[base(k)]?.toFixed(2)||'g';input.value=measured[k]??''
+    fields.set(k,input)
+   }
+   item(form,'button','workRow','Save weights')
+   form.onsubmit=e=>{
+    e.preventDefault()
+    const next={...measured}
+    for(const [k,input] of fields)if(input.value)next[k]=Number(input.value);else delete next[k]
+    try{localStorage.setItem(measuredKey,JSON.stringify(next))}catch{return item(form,'p','','Unable to save weights')}
+    dialog.close();d.close();analyze.click()
+   }
+  }
+  item(d,'p','reportNote','Select a part for products. ≈ indicates a reference estimate. Checks cover repeated parts and integrated ratchets. Event approval requires physical inspection.')
   const line=(tag,text)=>item(d,tag,'',text)
-  for(const [label,url] of [['3on3 rules','https://beyblade.takaratomy.co.jp/beyblade-x/_image/regulation.pdf'],['Weight references','https://beybase.com/beyblade-part-weights-database/']]){
+  for(const [label,url] of [['3on3 rules','https://beyblade.takaratomy.co.jp/beyblade-x/_image/regulation.pdf'],['BeyBase','https://beybase.com/beyblade-part-weights-database/'],['Blader Hub','https://bldr.jpzl.dev/parts?kind=blade'],['Beyblade Wiki','https://beybladewiki.com/toys/parts/x']]){
    const link=line('a',label+' ↗');link.href=url;link.target='_blank';link.style.marginRight='14px'
   }
   const toggle=line('button',board.classList.contains('allColors')?'Dim other Beys':'Show all colors')

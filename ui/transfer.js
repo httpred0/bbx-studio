@@ -60,6 +60,7 @@
  function writeBackup(full){
   const obj={format:'BBX Studio 1',inventory:JSON.parse(localStorage.getItem(invKey)||'{}')}
   if(full){
+   obj.weights=JSON.parse(localStorage.getItem('bbx.weights.1')||'{}')
    obj.collection=builds
    obj.preferences=Object.fromEntries(prefs.map(k=>[k,localStorage.getItem(k)]))
   }
@@ -80,6 +81,11 @@
    if(full){
     const catalog=await webRenderer.manifest
     next.set('bbx.workspace.1',null)
+    if(obj.weights){
+     check(typeof obj.weights==='object'&&!Array.isArray(obj.weights))
+     for(const [k,g] of Object.entries(obj.weights))check(retail.entries.has(k)&&Number.isFinite(g)&&g>0&&g<=150)
+     next.set('bbx.weights.1',JSON.stringify(obj.weights))
+    }
     check(Array.isArray(obj.collection))
     next.set(storageKey,JSON.stringify(obj.collection.map(b=>parseBuild(b,catalog))))
     for(const k of prefs){

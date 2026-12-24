@@ -78,7 +78,11 @@ function renderLoadout(selected){
 const ease='cubic-bezier(.34,.02,.16,1)'
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 function softEntry(el){
- if(!motion.matches)el.animate([{opacity:.22,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:390,easing:ease})
+ if(motion.matches)return
+ const searching=el===document.getElementById('list')&&document.activeElement===search
+ if(searching)return
+ el.getAnimations().filter(a=>a.id==='softEntry').forEach(a=>a.cancel())
+ el.animate([{opacity:.58,translate:'0 4px'},{opacity:1,translate:'0 0'}],{duration:255,easing:ease,id:'softEntry'})
 }
 let shown='',camFrame,zoomTarget=0
 const dialElement=document.querySelector('.dial')

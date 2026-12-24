@@ -9,17 +9,13 @@ window.workspace=(()=>{
  const same=(a,b)=>a.source===b.source&&a.parts.join()===b.parts.join()&&matches(a.paint,b.paint)&&matches(a.stickers,b.stickers)&&a.editing===b.editing
  let state=current(),past=[],future=[],recent=[],saved='Ready',timer,context,preview,hoverTimer,restoring=false
  const bar=el('div');bar.id='workActions'
- const undo=btn('Undo',()=>jump(past,future)),redo=btn('Redo',()=>jump(future,past))
- const more=btn('Tools',tools),mobile=btn('More',tools)
- for(const [b,path] of [[undo,'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v1'],[redo,'M15 5l6 6-6 6m6-6H10a6 6 0 0 0-6 6v1'],[more,'M5 12h.1M12 12h.1M19 12h.1']]){
-  b.setAttribute('aria-label',b.title)
-  b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(b===more?3:1.7)+'"><path d="'+path+'"/></svg>'
- }
- bar.append(undo,redo,more);document.querySelector('header .logo').after(bar)
+ const more=btn('Bey tools',tools),mobile=btn('More',tools)
+ more.setAttribute('aria-label','Bey tools')
+ more.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>'
+ more.append(el('span','Tools'));bar.append(more);document.querySelector('.viewerActions').append(bar)
  mobile.id='moreTools';mobile.replaceChildren(more.firstChild.cloneNode(true),el('span','More'))
  mobile.firstChild.innerHTML='<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></g>'
  document.querySelector('.viewerActions').append(mobile)
- function buttons(){undo.disabled=!past.length;redo.disabled=!future.length}
  function persistDraft(){
   clearTimeout(timer)
   try{
@@ -29,7 +25,7 @@ window.workspace=(()=>{
   }catch{saved='Draft not saved · Check browser storage';flash(saved)}
  }
  function track(){
-  buttons();saved='Saving draft…';clearTimeout(timer);timer=setTimeout(persistDraft,350)
+  saved='Saving draft…';clearTimeout(timer);timer=setTimeout(persistDraft,350)
  }
  function record(){
   if(restoring||deckView.active)return
@@ -59,7 +55,6 @@ window.workspace=(()=>{
   if(!from.length)return
   to.push(state);apply(from.pop());track()
  }
- buttons()
  window.addEventListener('pagehide',()=>{if(saved==='Saving draft…')persistDraft()})
  try{
   const raw=JSON.parse(localStorage.getItem(key))
@@ -89,8 +84,10 @@ window.workspace=(()=>{
  function tools(){
   const d=retail.details('Bey tools',saved==='Ready'?text(current()):saved);d.classList.add('workMenu')
   const pair=el('section');pair.className='workPair'
+  if(past.length||future.length){
+   pair.append(row(d,'Undo',()=>jump(past,future),!past.length),row(d,'Redo',()=>jump(future,past),!future.length));d.append(pair)
+  }
   if(mobileLayout.matches){
-   pair.append(row(d,'Undo',()=>undo.click(),undo.disabled),row(d,'Redo',()=>redo.click(),redo.disabled));d.append(pair)
    row(d,pressed(explodeBtn)?'Assemble Bey':'Explode parts',()=>explodeBtn.click(),explodeBtn.disabled)
   }
   row(d,'Compare Beys',compare)
@@ -105,6 +102,20 @@ window.workspace=(()=>{
   row(d,'Add to Inventory',()=>inventory.choose(combo))
   if(mobileLayout.matches)row(d,'Export',()=>document.getElementById('exportPNG').click()).classList.add('groupStart')
   row(d,'Backup & restore',backupMenu)
+  if(mobileLayout.matches&&navigator.vibrate)d.append(haptics())
+ }
+ // Each bit represents a distinct required slot in one combo (at most six).
+ function minimumPacks(candidates,needed){
+  const plans=new Map([[0,[]]])
+  for(const [release,keys] of candidates){
+   const mask=needed.reduce((m,k,i)=>keys.has(k)?m|(1<<i):m,0)
+   for(const [old,plan] of [...plans]){
+    const next=mask|old
+    if(!plans.has(next)||plans.get(next).length>plan.length+1)plans.set(next,[...plan,release])
+   }
+  }
+  const coverage=n=>n.toString(2).split('1').length-1
+  return [...plans].sort(([a,x],[b,y])=>coverage(b)-coverage(a)||x.length-y.length)[0]
  }
  function shopping(){
   const slots=inventory.availability([combo])
@@ -133,8 +144,35 @@ window.workspace=(()=>{
      packs.get(r).add(k)
     }
    }
-   results.append(el('small','Most matches first. Check pack contents and availability before buying.'))
-   const sorted=[...packs].sort((a,b)=>b[1].size-a[1].size)
+   const guaranteed=new Map(),random=new Set()
+   for(const [release,keys] of packs){
+    const code=release.replace(/^(TT|Hasbro) /,''),sku=retail.sku(code),pack=data.packages[sku]
+    if(/random|booster select|lottery|prize|raffle/i.test((pack?.[0]||'')+' '+code)){
+     random.add(release);continue
+    }
+    if(!pack||!sku||!/^([BCU]X-\d{2}|[FG]\d{4})$/.test(code))continue
+    const stock=sets.filter(s=>data.products[s[1]]?.includes(release))
+    if(!stock.length||stock.length>1&&!/deck set|battle set|dual pack|double pack|2.pack|3.pack/i.test(pack[0]))continue
+    const verified=new Set([...keys].filter(k=>stock.some(s=>s[2].some(x=>any?base(x)===base(k):x===k))))
+    if(verified.size)guaranteed.set(release,verified)
+   }
+   const [mask,plan]=minimumPacks(guaranteed,needed)
+   const gaps=needed.filter((k,i)=>!(mask&(1<<i)))
+   const heading=el('b',!plan.length?'No fixed pack match':(gaps.length?'Partial match':'Fewest fixed packs')+' · '+plan.length)
+   results.append(heading)
+   for(const r of plan){
+    const detail=[...guaranteed.get(r)].map(k=>nameOf(k)+(any?'':' · '+retail.entries.get(k).color))
+    retail.product(results,r.startsWith('TT ')?'Takara Tomy':'Hasbro',r.replace(/^(TT|Hasbro) /,''),detail)
+   }
+   if(gaps.length)results.append(el('p','Still needed: '+gaps.map(nameOf).join(', ')))
+   results.append(el('small','Based on mapped stock combos. Random packs and prizes are excluded. Check contents before buying.'))
+   const sorted=[...packs].filter(([r])=>!plan.includes(r)).sort((a,b)=>Number(random.has(a[0]))-Number(random.has(b[0]))||b[1].size-a[1].size)
+   if(sorted.length){
+    const alternatives=el('details'),label=el('summary','Other matches ('+sorted.length+')')
+    alternatives.className='packAlternatives';alternatives.append(label);results.append(alternatives)
+    fillAlternatives(alternatives)
+   }
+   function fillAlternatives(results){
    let limit=0
    const more=btn('Show more products',appendMatches)
    more.className='workRow'
@@ -144,12 +182,13 @@ window.workspace=(()=>{
     limit+=batch.length
     for(const [r,keys] of batch){
     const code=r.replace(/^(TT|Hasbro) /,''),name=data.packages[retail.sku(code)]?.[0]||''
-    const note=/random|booster select/i.test(name+' '+code)?'Random contents · Not guaranteed':''
+    const note=random.has(r)?'Random pack or prize · Not guaranteed':'Verify this edition'
     retail.product(results,r.startsWith('TT ')?'Takara Tomy':'Hasbro',code,[[...keys].map(nameOf).join(' + '),note].filter(Boolean))
     }
     if(limit<sorted.length)results.append(more)
    }
    appendMatches()
+   }
   }
   render()
  }
@@ -222,12 +261,29 @@ window.workspace=(()=>{
   load(panes[0],a);select(pool.find(b=>b.parts.join()!==combo.join())||a)
   field.oninput=searchOptions;searchOptions()
  }
+ let lastPulse=0
+ function haptics(){
+  const supported=typeof navigator.vibrate==='function'
+  const button=btn('',()=>{
+   try{localStorage.setItem('bbx.haptic',button.getAttribute('aria-pressed')==='true'?'off':'on')}catch{return flash('Storage unavailable')}
+   refresh()
+   if(button.getAttribute('aria-pressed')==='true'&&!navigator.vibrate(18))button.textContent='Vibration blocked by device'
+  })
+  function refresh(){
+   const enabled=supported&&localStorage.getItem('bbx.haptic')!=='off'
+   button.textContent=supported?'Touch feedback · '+(enabled?'On':'Off'):'Vibration unavailable'
+   button.setAttribute('aria-pressed',String(enabled));button.disabled=!supported
+  }
+  button.className='workRow';refresh();return button
+ }
  let lastTouch=false
  document.addEventListener('pointerdown',e=>lastTouch=e.pointerType==='touch',true)
  document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b||b.disabled)return
-  if(lastTouch&&!motion.matches&&navigator.vibrate&&b.closest('#loadout,#variants,.viewerActions,.workMenu,.invList'))navigator.vibrate(7)
+  if(lastTouch&&!motion.matches&&navigator.vibrate&&performance.now()-lastPulse>90&&b.closest('#loadout,#variants,.viewerActions,.invList,.deckGrid,.pSwatches,.invActions')){
+   try{if(localStorage.getItem('bbx.haptic')!=='off'){lastPulse=performance.now();navigator.vibrate(8)}}catch{}
+  }
  },true)
  document.addEventListener('pointerover',e=>{
   const b=e.target.closest('button')
