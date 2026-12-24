@@ -41,8 +41,11 @@ if(!original){
   data.editionNames={BD_55_real_Red:'Spinosaurus',BD_39_real_Blue:'Quetzalcoatlus'}
   data.names.RA_880='8-80'
   colors.RA_880=colors['5/8-80']
+  data.weights=JSON.parse(await readFile('ui/weights.json','utf8'))
   data.packages=JSON.parse(await readFile('ui/products.json','utf8'))
   await cp('ui/stickers',output+'/ui/stickers',{recursive:true})
+  await copyFile('ui/workspace.js',output+'/ui/workspace.js')
+  await copyFile('ui/inventory.js',output+'/ui/inventory.js')
   await copyFile('ui/deck.js',output+'/ui/deck.js')
   await copyFile('ui/stickers.js',output+'/ui/stickers.js')
   await cp('ui/brands',output+'/ui/brands',{recursive:true})
@@ -206,7 +209,9 @@ const html=(await readFile('index.html','utf8'))
   .replace(/<script type="application\/json" id="localPortraits">.*?<\/script>/,'')
   .replace(/<img id="model"[^>]*>/,'<canvas id="model" src="webgl" width="960" height="960" aria-label="3D Beyblade"></canvas>')
   .replace('<script src="/ui/studio.js">','<script src="/ui/retail.js"></script><script src="/ui/webgl.js"></script><script src="/ui/studio.js">')
-const page=original?html:html.replace('<body>','<link rel="stylesheet" href="/ui/paint.css"><body>').replace('</body>','<script src="/ui/paint.js"></script><script src="/ui/stickers.js"></script><script src="/ui/transfer.js"></script><script src="/ui/deck.js"></script></body>')
+const brandIcon=html.match(/<div class="logo">(<svg.*?<\/svg>)/)?.[1]
+const icon=brandIcon?'<link rel="icon" href="data:image/svg+xml,'+encodeURIComponent(brandIcon.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll('currentColor','#83959f'))+'">':''
+const page=original?html:html.replace('<title>',icon+'<title>').replace('<body>','<link rel="stylesheet" href="/ui/paint.css"><body>').replace('</body>','<script src="/ui/paint.js"></script><script src="/ui/stickers.js"></script><script src="/ui/transfer.js"></script><script src="/ui/deck.js"></script><script src="/ui/inventory.js"></script><script src="/ui/workspace.js"></script></body>')
 const versioned=new Map()
 for(const [,path] of page.matchAll(/(?:src|href)="(\/ui\/[^"]+\.(?:js|css))"/g)){
  const hash=createHash('sha256').update(await readFile(output+path)).digest('hex').slice(0,12)

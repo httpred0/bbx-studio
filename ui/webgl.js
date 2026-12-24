@@ -439,15 +439,18 @@ frag=vec4(lit,min(alpha,1.));}
   if(frame)return
   frame=requestAnimationFrame(async()=>{
    frame=0
-   const key=id
+   const key=window.workspace?.preview||id
    try{
     main??=device(model)
     if(requested!==key){
      requested=key
      const next=await main.assemble(key)
-     if(key!==id||key!==requested){next.dispose();if(requested===key)requested=null;return}
+     if(key!==(window.workspace?.preview||id)||key!==requested){next.dispose();if(requested===key)requested=null;return}
      scene?.dispose();scene=next;shown=key
-     model.animate([{opacity:.3,scale:.96},{opacity:1,scale:1}],{duration:320,easing:'ease-out'})
+     if(!motion.matches&&!window.workspace?.preview){
+      model.getAnimations().filter(a=>a.id==='modelEntry').forEach(a=>a.cancel())
+      model.animate([{opacity:.85,scale:.992},{opacity:1,scale:1}],{id:'modelEntry',duration:215,easing:'ease-out'})
+     }
      note.textContent='Drag to rotate   ·   Scroll to zoom'
     }
     if(!scene||shown!==key)return
@@ -464,7 +467,9 @@ frag=vec4(lit,min(alpha,1.));}
     if(id!==key)return
     requested=null
     console.error(e);note.textContent=e.message.includes('Enable WebGL')?e.message:'Unable to load model. Please reload.'
-    model.dispatchEvent(new Event('error'))
+    const retry=document.createElement('button')
+    retry.textContent='Retry';retry.onclick=()=>{note.textContent='Loading model…';schedule()}
+    note.append(' ',retry);model.dispatchEvent(new Event('error'))
    }
   })
  }

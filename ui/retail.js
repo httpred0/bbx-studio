@@ -104,6 +104,11 @@ const retail=(()=>{
   el.textContent=text
   return el
  }
+ function finishStatus(id){
+   const profile=finishProfiles[id]
+   return stockDonors[id]&&!profile?.slots?'Model finish':profile?.reconstructed?'Reconstructed model':profile?.slots&&!profile.estimated?
+     (profile.view==='assembly'?'Assembly reference':'Photo reference'):'Estimated finish'
+ }
  function details(title,subtitle){
   const dialog=document.createElement('dialog')
   dialog.className='productSheet'
@@ -205,14 +210,34 @@ const retail=(()=>{
   report.href='/catalog-audit.csv';report.download='BBX-Studio-catalog.csv'
   input.oninput=filter;dialog.append(input,results,report);filter()
  }
- function directoryButton(part){
-  let b=document.getElementById('productBrowser')
-  if(!b){
-   b=element('button','Products');b.id='productBrowser'
-   b.onclick=()=>directory(search.value.trim())
-   document.getElementById('typeToggle').before(b)
+ function comboProducts(){
+  let button=document.getElementById('productBrowser')
+  if(!button){
+   button=element('button','Products')
+   button.id='productBrowser'
+   restore.before(button)
   }
-  b.hidden=part
+  const stock=!isPart()&&!window.paintStudio?.changed&&!window.stickers?.changed&&sets.find(s=>s[2].join()===combo.join())
+  button.hidden=!stock
+  if(!stock)return
+  const label=title(combo)+' '+spec(combo)
+  button.title='Products containing '+label
+  button.onclick=()=>{
+   const dialog=details(label,'Products · '+entries.get(stock[2][0]).color)
+   dialog.append(thumb(stock[2],true))
+   for(const release of new Set(data.products[stock[1]])){
+    const maker=release.startsWith('TT ')?'Takara Tomy':'Hasbro'
+    product(dialog,maker,release.replace(/^(TT|Hasbro) /,''),[label])
+   }
+   for(const k of stock[2]){
+    const row=element('div','')
+    row.append(element('b',nameOf(k)),element('small',entries.get(k).color+' · '+finishStatus(k)))
+    dialog.append(row)
+   }
+   const report=element('a','Catalog audit (CSV)')
+   report.href='/catalog-audit.csv';report.download='BBX-Studio-catalog.csv'
+   dialog.append(report)
+  }
  }
  function photo(item){
   const dialog=details(item.name+(item.variant?' · '+item.variant:''),item.ratchet+item.bit+' · '+item.family+' · Photo only')
@@ -229,13 +254,16 @@ const retail=(()=>{
  function sources(label,id){
   const item=entries.get(id)
   label.textContent='Colors · '+item.color
-  const button=element('button','Products')
-  button.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.3"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.1-1.5 2.2M12 16.4v.1"/></svg>')
+  const button=element('button','')
+  button.append(element('span','Products'))
+  button.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.3"/><path d="M9.4 9.6a2.6 2.6 0 1 1 4 2.2Q12 12.6 12 13.5"/><circle cx="12" cy="17.1" r="1.5" fill="currentColor" stroke="none"/></svg>')
   label.append(button)
-  button.onclick=()=>{
+  button.onclick=()=>partDetails(id)
+ }
+ function partDetails(id){
+   const item=entries.get(id)
    const profile=finishProfiles[id]
-   const status=stockDonors[id]&&!profile?.slots?'Model finish':profile?.reconstructed?'Reconstructed model':profile?.slots&&!profile.estimated?
-     (profile.view==='assembly'?'Assembly reference':'Photo reference'):'Estimated finish'
+   const status=finishStatus(id)
    const dialog=details(nameOf(id),types[type(id)]+' · '+item.color+' · '+status)
    const photoFile=data.partPhotos?.[id]
    const preview=photoFile?new Image():thumb([id],true)
@@ -259,7 +287,6 @@ const retail=(()=>{
    }
    if(profile?.source)link(dialog,'View reference','https://beyblade.phstudy.org/p/en-US/'+profile.source+'.html')
    link(dialog,'Color chart','https://docs.google.com/spreadsheets/d/1WThlEwh0r5HhnjixXQ7TmN_4BRToVweYaiiFVT1UaKY/edit')
-  }
  }
- return {details,entries,attach,brand,sources,picture,photo,keywords,directoryButton}
+ return {partDetails,product,sku,details,entries,attach,brand,sources,picture,photo,keywords,comboProducts}
 })()

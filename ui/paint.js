@@ -45,7 +45,8 @@
  handle.setAttribute('aria-controls',dock.id)
  panel.append(handle,dock)
  let drag=null,collapsed=false
- function fold(next){
+ function fold(next,tall=false){
+  panel.classList.toggle("tall",tall)
   drag=null
   collapsed=next
   panel.classList.remove('dragging')
@@ -60,7 +61,7 @@
   hideMenu();cancelPress()
   handle.setPointerCapture(e.pointerId)
   const height=panel.getBoundingClientRect().height
-  drag={id:e.pointerId,y:e.clientY,height,max:dock.offsetHeight+40,moved:false}
+  drag={id:e.pointerId,y:e.clientY,height,max:Math.max(dock.offsetHeight+40,innerHeight*.49),moved:false}
   panel.style.height=height+'px'
   panel.classList.add('dragging')
  }
@@ -73,7 +74,11 @@
  handle.onpointerup=e=>{
   if(drag?.id!==e.pointerId)return
   const dy=e.clientY-drag.y
-  fold(!drag.moved?!collapsed:Math.abs(dy)>32?dy>0:collapsed)
+  const tall=panel.classList.contains('tall')
+  if(!drag.moved)fold(!collapsed)
+  else if(Math.abs(dy)<24)fold(collapsed,tall)
+  else if(dy>0)fold(!tall)
+  else{if(!collapsed)page('color');fold(false,!collapsed)}
  }
  handle.onlostpointercapture=handle.onpointercancel=()=>{if(drag)fold(collapsed)}
  handle.onclick=e=>{if(!e.detail)fold(!collapsed)}
@@ -95,6 +100,7 @@
  document.querySelector('main').append(hint)
  function page(key,animate=true){
   hideMenu()
+  if(key!=='color')panel.classList.remove('tall')
   panel.dataset.page=key
   for(const el of pages){
    el.hidden=el.dataset.page!==key
@@ -169,7 +175,7 @@
  function begin(){gesture=colors}
  function end(){
   if(gesture&&gesture!==colors){const next=colors;colors=gesture;checkpoint();colors=next;remember();update()}
-  gesture=null
+  gesture=null;window.workspace?.record()
  }
  function apply(single=true){
   if(stamping&&!target){status.textContent='Tap to paint · Drag to rotate';return}
@@ -177,7 +183,7 @@
   if(single)checkpoint()
   colors={...colors,[target.region]:{...brush}}
   focus=null;status.textContent='Painted · Select another surface or drag to rotate.'
-  draw();update()
+  draw();update();if(single)window.workspace?.record()
  }
  function choose(part){
   target=part;setSurface(part)
@@ -277,7 +283,7 @@
   palette=palette.includes(brush.hex)?palette.filter(x=>x!==brush.hex):[brush.hex,...palette]
   store('palette',palette);swatches()
  }
- function change(next){colors=next;choose(target);focus=null;draw();if(stamping)brushMode(true)}
+ function change(next){colors=next;choose(target);focus=null;draw();window.workspace?.record();if(stamping)brushMode(true)}
  act('undo').onclick=()=>{future.push(colors);change(past.pop())}
  act('redo').onclick=()=>{past.push(colors);change(future.pop())}
  act('restore').onclick=()=>{checkpoint();const next={...colors};delete next[target.region];change(next)}

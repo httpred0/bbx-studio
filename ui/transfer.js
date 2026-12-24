@@ -55,6 +55,65 @@
   const small=document.createElement('small');small.textContent=hint;button.append(small)
   return button
  }
+ const invKey='bbx.inventory.v1'
+ const prefs=['bbxTheme','bbx.spin.rpm','bbx.paint.palette','bbx.paint.recent']
+ function writeBackup(full){
+  const obj={format:'BBX Studio 1',inventory:JSON.parse(localStorage.getItem(invKey)||'{}')}
+  if(full){
+   obj.collection=builds
+   obj.preferences=Object.fromEntries(prefs.map(k=>[k,localStorage.getItem(k)]))
+  }
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}))
+  a.download=(full?'BBX-Studio-':'BBX-Inventory-')+new Date().toISOString().slice(0,10)+'.json'
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }
+ async function restore(file){
+  if(!file)return
+  try{
+   check(file.size<25000000)
+   const obj=JSON.parse(await file.text()),inv=obj.inventory
+   check(obj.format==='BBX Studio 1'&&inv&&typeof inv==='object'&&!Array.isArray(inv))
+   const full='collection' in obj
+   const next=new Map([[invKey,JSON.stringify(inv)]])
+   for(const [k,n] of Object.entries(inv))check(retail.entries.has(k)&&Number.isSafeInteger(n)&&n>0)
+   if(full){
+    const catalog=await webRenderer.manifest
+    next.set('bbx.workspace.1',null)
+    check(Array.isArray(obj.collection))
+    next.set(storageKey,JSON.stringify(obj.collection.map(b=>parseBuild(b,catalog))))
+    for(const k of prefs){
+     const val=obj.preferences[k]
+     if(val!==null){
+      check(typeof val==='string')
+      if(k.startsWith('bbx.paint.'))check(JSON.parse(val).every(c=>/^#[a-f0-9]{6}$/i.test(c)))
+      else if(k==='bbxTheme')check(['light','dark'].includes(val))
+      else check(Number.isFinite(+val)&&+val>=0&&+val<=18000)
+     }
+     next.set(k,val)
+    }
+   }
+   const scope=full?'collection, decks, preferences and inventory':'inventory'
+   display('Replace '+(full?'Studio data':'inventory')+'?',(full?obj.collection.length+(obj.collection.length===1?' combo · ':' combos · '):'')+Object.keys(inv).length+' variants. This replaces your '+scope+' and reloads the page. Unsaved edits will be lost.',[
+    choice('Cancel','Keep current data',()=>{}),choice('Replace and reload',file.name,()=>{
+     const old=new Map([...next.keys()].map(k=>[k,localStorage.getItem(k)]))
+     const write=([k,v])=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v)
+     try{for(const pair of next)write(pair)}
+     catch{for(const k of next.keys())localStorage.removeItem(k);for(const pair of old)write(pair);return flash('Storage full. Restore cancelled.')}
+     location.reload()
+    })])
+  }catch{display('Unsupported backup','Choose a valid BBX Studio JSON file. Nothing changed.',[choice('Back','Backup & restore',backupMenu)])}
+ }
+ function backupMenu(){
+  const input=document.createElement('input');input.type='file';input.accept='.json';input.hidden=true
+  input.onchange=()=>restore(input.files[0])
+  display('Backup & restore','Only saved changes are included.',[input,
+   choice('Back up Studio','Combos, decks, paint, stickers, preferences and inventory',()=>writeBackup(true)),
+   choice('Export inventory','Physical parts and quantities only',()=>writeBackup(false)),
+   action('Restore from JSON',()=>input.click())])
+ }
+ window.readDraft=parseBuild
+ window.backupMenu=backupMenu
  const trigger=document.getElementById('exportPNG')
  trigger.title='Export combo, collection or PNG'
  trigger.onclick=()=>{
@@ -65,6 +124,7 @@
     catch{download([b],b.name);flash('Clipboard unavailable. Downloaded TXT instead.')}
    })]
   if(builds.length)options.push(choice('Collection · TXT',builds.length+' saved '+(builds.length===1?'combo':'combos'),()=>download(builds,'BBX Studio Collection')))
+  options.push(choice('Backup & restore','Studio or inventory · JSON',backupMenu))
   options.push(choice('Image · PNG','Current view with a transparent background',exportImage))
   display('Export',b.name,options)
  }

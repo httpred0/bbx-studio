@@ -136,6 +136,85 @@ window.deckView=(()=>{
   b.parts=combo.slice();b.paint=structuredClone(window.paintStudio.colors);b.stickers=structuredClone(window.stickers.value)
   cards[index].render()
  }
+ const analyze=document.createElement('button')
+ analyze.className='deckSpin';analyze.textContent='Analyze'
+ spin.after(analyze)
+ analyze.onclick=()=>{
+  const parts=draft.map(b=>b.parts),usage=new Map(),issues=[],counts=new Map()
+  const slots=inventory.availability(parts)
+  const tracked=ids.some(k=>inventory.count(k)>0)
+  const d=retail.details('Deck analysis',heading.value+' · 3on3')
+  d.classList.add('deckReport')
+  function item(parent,tag,cls,text){
+   const el=document.createElement(tag);el.className=cls
+   if(text!=null)el.textContent=text
+   parent.append(el);return el
+  }
+  const summary=item(d,'section','reportFacts')
+  const warnings=item(d,'section','reportWarnings')
+  const grid=item(d,'section','reportGrid')
+  for(const [i,group] of parts.entries()){
+   for(const k of group){
+    if(type(k)==='LC'&&!/valkyrie|emperor/i.test(base(k)))continue
+    if(!usage.has(base(k)))usage.set(base(k),[])
+    usage.get(base(k)).push(i)
+   }
+  }
+  for(const [key,which] of usage)if(which.length>1){
+   const k=parts[which[0]].find(x=>base(x)===key)
+   issues.push('Repeated '+types[type(k)]+' · '+nameOf(k)+' in '+which.map(n=>title(parts[n])).join(' and '))
+  }
+  for(const [i,group] of parts.entries()){
+   const kind=bitType(group)||'Unknown'
+   counts.set(kind,(counts.get(kind)||0)+1)
+   const keys=group.map(base),weights=keys.map(k=>data.weights[k])
+   const integrated=keys.filter(k=>['BD_68','BD_69','BD_71','BD_72','BT_Tr','BT_Op'].includes(k)).length
+   if(integrated>1||group.some(k=>type(k)==='RA')!==(integrated===0)||!/^(BD|LC,(MB|MtB,OB),AB),(RA,)?BT$/.test(group.map(type).join(',')))issues.push(title(group)+' · Check the ratchet and integrated parts')
+   const card=item(grid,'article','reportBey')
+   const head=item(card,'section','reportHead')
+   head.append(thumb(group,true,draft[i].paint,draft[i].stickers))
+   const info=item(head,'section','')
+   item(info,'b','',title(group)+' '+spec(group))
+   const mass=weights.every(Number.isFinite)?'≈ '+weights.reduce((x,y)=>x+y,0).toFixed(1)+' g':'Weight unavailable'
+   item(info,'small','',kind+' · '+mass)
+   for(const slot of slots.filter(s=>s.i===i)){
+    const k=slot.k,variant=retail.entries.get(k),weight=data.weights[base(k)]
+    const row=item(card,'button','reportPart')
+    row.append(thumb([k],true))
+    const details=item(row,'section','')
+    item(details,'small','',types[type(k)])
+    item(details,'b','',nameOf(k))
+    item(details,'small','',variant.color)
+    const right=item(row,'section','reportState')
+    item(right,'span','',weight?weight.toFixed(2)+' g':'—')
+    if(usage.get(base(k))?.length>1)item(right,'strong','conflict','Repeated')
+    if(tracked){
+     const status=item(right,'small','',slot.spare?'Other color':slot.state==='exact'?'Owned':'Missing')
+     status.dataset.stock=slot.state
+     if(slot.spare)status.title='Available in '+retail.entries.get(slot.spare).color
+    }
+    row.title='View products · '+types[type(k)]+' · '+nameOf(k)+' · '+variant.color
+    row.onclick=()=>retail.partDetails(k)
+   }
+  }
+  function fact(label,value){
+   const block=item(summary,'section','')
+   item(block,'small','',label);item(block,'b','',value)
+  }
+  fact('Parts check',issues.length?issues.length+' conflict'+(issues.length===1?'':'s'):'No conflicts')
+  const exact=slots.filter(s=>s.state==='exact').length,other=slots.filter(s=>s.spare).length
+  fact('Inventory',tracked?(exact+other)+' / '+slots.length+' usable':'Not set up')
+  fact('Types',[...counts].map(([k,v])=>v+' '+k).join(' · '))
+  for(const issue of issues)item(warnings,'section','conflict',issue)
+  if(other)item(warnings,'section','',other+' usable in another color')
+  item(d,'p','reportNote','Select a part to see its products. Weights are estimates. Checks cover repeated parts and integrated ratchets only.')
+  const line=(tag,text)=>item(d,tag,'',text)
+  for(const [label,url] of [['3on3 rules','https://beyblade.takaratomy.co.jp/beyblade-x/_image/regulation.pdf'],['Weight references','https://beybase.com/beyblade-part-weights-database/']]){
+   const link=line('a',label+' ↗');link.href=url;link.target='_blank';link.style.marginRight='14px'
+  }
+  const toggle=line('button',board.classList.contains('allColors')?'Dim other Beys':'Show all colors')
+  toggle.className='colorToggle';toggle.onclick=()=>{board.classList.toggle('allColors');d.close()}
+ }
  async function open(start,name){
   if(draft)return
   const items=builds.slice(start,start+3)
@@ -144,6 +223,7 @@ window.deckView=(()=>{
   await panelOpen(false,false,false,false,true)
   if(savedPanel.parentElement.classList.contains("collectionOpen"))return
   setSheet(false)
+  tipOnce('rename','Select the deck name to rename it.')
   draft=structuredClone(items);baseline=JSON.stringify(items.map(b=>b.parts))
   heading.defaultValue=name;heading.value=name
   board.hidden=false;document.body.classList.add('deckMode')
@@ -151,13 +231,22 @@ window.deckView=(()=>{
   category.value=type(items[0].parts[0]);select(0)
   cards.slice(1).forEach(c=>c.render());softEntry(board)
  }
- function finish(save,toCollection=true){
+ function finish(save,toCollection=true,discard=false){
   if(!draft)return
   if(save){
    draft[0].deck=heading.value.trim()||heading.defaultValue
    const next=builds.map(b=>draft.find(d=>d.uid===b.uid)||b)
    if(!persist(next,next.map(b=>b.deck)))return flash('Storage unavailable')
-  }else if((heading.value!==heading.defaultValue||baseline!==JSON.stringify(draft.map(b=>b.parts)))&&!confirm('Discard deck changes?'))return
+  }else if(!discard&&(heading.value!==heading.defaultValue||baseline!==JSON.stringify(draft.map(b=>b.parts)))){
+   const box=retail.details('Discard deck changes?','Your saved deck will stay unchanged.')
+   for(const label of ['Keep editing','Discard changes']){
+    const action=document.createElement('button')
+    action.className='workRow';action.textContent=label
+    action.onclick=()=>{box.close();if(label==='Discard changes')finish(false,toCollection,true)}
+    box.append(action)
+   }
+   return
+  }
   const current=save?draft.find(b=>b.uid===prior.editing):null
   stop();draft=null;cards.forEach(c=>c.reset())
   board.hidden=true;document.body.classList.remove('deckMode')
@@ -168,5 +257,5 @@ window.deckView=(()=>{
  }
  board.querySelector('button').onclick=()=>finish(false)
  board.querySelector('.deckBar button:last-child').onclick=()=>finish(true)
- return {open,sync,leave:on=>finish(false,on),get active(){return !!draft}}
+ return {open,sync,get parts(){return draft?.map(b=>b.parts)},get index(){return index},leave:on=>finish(false,on),get active(){return !!draft}}
 })()

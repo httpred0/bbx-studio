@@ -44,16 +44,20 @@ let panelAnimation,paintRequested=false
 async function panelOpen(on,fromSwitch=false,startBuild=false,paint=false,enterDeck=false){
  if(window.deckView?.active&&fromSwitch)return deckView.leave(on)
  // The parts panel is shared by Library and the Collection deck editor.
+ const inventory=on==='inventory'
+ on=on===true
+ const overlay=inventory||on
  const inCollection=on||enterDeck||!!window.deckView?.active
- panelSwitch.dataset.view=inCollection?'collection':'library'
+ window.inventory?.nav(inventory)
+ panelSwitch.dataset.view=inventory?'inventory':inCollection?'collection':'library'
  collection.setAttribute('aria-pressed',String(inCollection))
- libraryButton.setAttribute('aria-pressed',String(!inCollection))
+ libraryButton.setAttribute('aria-pressed',String(!inCollection&&!inventory))
  const studio=window.paintStudio
  const wasPainting=!!studio?.active
  paintRequested=paint
  const aside=savedPanel.parentElement
  const visible=wasPainting||!mobileLayout.matches||document.body.classList.contains('browsing')
- const changed=wasPainting!==paint||aside.classList.contains('collectionOpen')!==on
+ const changed=wasPainting!==paint||aside.classList.contains('collectionOpen')!==overlay||savedPanel.classList.contains('inventoryOpen')!==inventory
  if(!changed&&!panelAnimation&&!fromSwitch)return
  closeParts()
  panelAnimation?.cancel()
@@ -79,12 +83,13 @@ async function panelOpen(on,fromSwitch=false,startBuild=false,paint=false,enterD
  }
  document.body.classList.toggle('choosingBuild',on)
  if(on)redrawCollection()
- savedPanel.hidden=!on
+ savedPanel.hidden=!overlay
+ window.inventory?.display(inventory)
  for(const child of aside.children){
-  if(child.id!=='sheetHandle')child.inert=child===savedPanel?!on:on
+  if(child.id!=='sheetHandle')child.inert=child===savedPanel?!overlay:overlay
  }
- aside.classList.toggle('collectionOpen',on)
- if(!on&&fromSwitch){
+ aside.classList.toggle('collectionOpen',overlay)
+ if(!overlay&&fromSwitch){
   if(startBuild){
    line='All'
    partFilters.get('BD')?.clear()
@@ -95,7 +100,8 @@ async function panelOpen(on,fromSwitch=false,startBuild=false,paint=false,enterD
    requestAnimationFrame(reveal)
   }
  }
- if(paint&&!wasPainting)studio.open()
+ if(paint&&!wasPainting){studio.open();if(!mobileLayout.matches)tipOnce('paint','Hold a surface on the Bey to select it.')}
+ if(on)tipOnce(builds.length?'order':'import',builds.length?'Drag the grip to reorder. Every three Beys form a deck.':'Use Import to bring in a saved combo from another device.')
  if(animate&&(paint||!mobileLayout.matches||on||fromSwitch)){
   const incoming=paint?studio.panel:aside
   panelAnimation=incoming.animate([edge,center],{duration:340,easing:'cubic-bezier(.16,.85,.25,1)'})
@@ -239,17 +245,9 @@ function redrawCollection(){
   row.className='savedBey';row.setAttribute('role','group');row.setAttribute('aria-label',b.name)
   label.textContent=b.name;info.textContent=[bitType(b.parts),spec(b.parts)].filter(Boolean).join(' · ')
   open.append(thumb(b.parts,true,b.paint,b.stickers),label,info);open.onclick=()=>openBuild(b)
-  del.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>'
-  del.title='Delete '+b.name;del.setAttribute('aria-label',del.title)
-  del.onclick=()=>{
-   if(del.dataset.confirm!=='true'){
-    del.dataset.confirm='true';del.textContent='Delete?';del.setAttribute('aria-label','Confirm delete '+b.name);softEntry(del)
-    setTimeout(()=>{if(del.isConnected)redrawCollection()},3500);return
-   }
-   if(!persist(builds.filter(i=>i.uid!==b.uid)))return flash('Storage unavailable')
-   if(editing===b.uid){editing=null;show()}
-   flash('Combo removed')
-  }
+  del.textContent='•••'
+  del.setAttribute('aria-label','Manage '+b.name)
+  del.onclick=()=>manageCombo(b,index,open,label)
   row.append(open,del);savedList.append(row)
   bindOrder(row,open,index)
   if(index%3===2||index===builds.length-1)deckTitle(index-index%3)
@@ -257,13 +255,13 @@ function redrawCollection(){
 }
 collection.onclick=()=>panelOpen(true,true)
 closeCollection.onclick=()=>panelOpen(false)
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!saveDialog.open)panelOpen(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))panelOpen(false)})
 saveBuild.onclick=()=>{
  const prior=builds.find(b=>b.uid===editing)
- buildName.value=(prior?.name||title(combo)+' '+spec(combo))+(prior?' copy':' Custom')
+ buildName.value=prior?.name||title(combo)+' '+spec(combo)+' Custom'
  summary.textContent=combo.map(nameOf).join(' / ')
  commitSave.textContent='Save'
- saveDialog.querySelector('h2').textContent='Save custom combo'
+ saveDialog.querySelector('h2').textContent=prior?'Update combo':'Save custom combo'
  saveDialog.showModal();buildName.select()
 }
 function dismiss(){
@@ -276,12 +274,70 @@ function snapshot(name){
 }
 function commit(){
  if(!buildName.value.trim()){buildName.value='';buildName.reportValidity();return}
- const uid=crypto.randomUUID()
+ const prior=builds.find(b=>b.uid===editing)
+ const uid=prior?.uid||crypto.randomUUID()
  const b={uid,...snapshot(buildName.value.trim())}
- if(!persist([...builds,b])){summary.textContent='Unable to save. Enable browser storage.';return}
- editing=uid;dismiss();show();flash('Saved to My Collection')
+ if(!persist(prior?builds.map(old=>old.uid===uid?b:old):[...builds,b])){summary.textContent='Unable to save. Enable browser storage.';return}
+ editing=uid;dismiss();show();flash(prior?'Combo updated':'Saved to Collection')
 }
 saveForm.onsubmit=e=>{e.preventDefault();commit()}
 
 total.textContent=builds.length?' ('+builds.length+')':''
 menu();reset();requestAnimationFrame(reveal)
+
+function manageCombo(b,index,open,label){
+ const d=document.createElement('dialog')
+ d.className='productSheet comboActions'
+ const h=document.createElement('h2');h.textContent=b.name;d.append(h)
+ const add=(text,fn)=>{
+  const btn=document.createElement('button');btn.textContent=text
+  btn.onclick=()=>{d.close();fn()};d.append(btn)
+ }
+ add('Rename',()=>{
+  const field=document.createElement('input')
+  field.value=b.name;field.maxLength=buildName.maxLength>0?buildName.maxLength:100
+  field.setAttribute('aria-label','Combo name')
+  field.onclick=e=>e.stopPropagation()
+  field.onkeydown=e=>{
+   e.stopPropagation()
+   if(['Enter','Escape'].includes(e.key)){e.preventDefault();if(e.key==='Escape')field.value=b.name;field.blur()}
+  }
+  field.onblur=()=>{
+   const name=field.value.trim()
+   field.replaceWith(label)
+   if(name&&name!==b.name&&!persist(builds.map(x=>x.uid===b.uid?{...x,name}:x)))flash('Storage unavailable')
+  }
+  label.replaceWith(field);field.focus();field.select()
+ })
+ add('Duplicate',()=>{
+  const copy={...b,uid:crypto.randomUUID(),name:b.name.slice(0,174)+' copy',deck:undefined}
+  if(!persist([...builds,copy]))return flash('Storage unavailable')
+  savedList.scrollTop=savedList.scrollHeight;flash('Copy added to Collection')
+ })
+ add('Delete',()=>{
+  const titles=builds.map(x=>x.deck)
+  if(!persist(builds.filter(x=>x.uid!==b.uid)))return flash('Storage unavailable')
+  const wasEditing=editing===b.uid
+  if(wasEditing){editing=null;show()}
+  document.querySelector('.undoNotice')?.remove()
+  const notice=document.createElement('div'),undo=document.createElement('button')
+  notice.className='undoNotice';notice.setAttribute('role','status');undo.textContent='Undo'
+  notice.append('Combo removed',undo);document.body.append(notice);softEntry(notice)
+  undo.onclick=()=>{
+   const next=builds.slice();next.splice(index,0,b)
+   if(!persist(next,next.map((_,i)=>builds[i]?.deck??titles[i])))return flash('Storage unavailable')
+   if(wasEditing&&!editing&&combo.join()===b.parts.join()){editing=b.uid;show()}
+   notice.remove()
+  }
+  setTimeout(()=>notice.remove(),8000)
+ })
+ add('Cancel',()=>{})
+ d.onclose=()=>d.remove();document.body.append(d);d.showModal();softEntry(d)
+}
+function tipOnce(key,message){
+ try{
+  if(localStorage.getItem('bbx.tip.'+key))return
+  localStorage.setItem('bbx.tip.'+key,'1')
+  flash(message)
+ }catch{}
+}

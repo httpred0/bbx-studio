@@ -50,7 +50,7 @@ function renderLoadout(selected){
  const signature=combo.join()+JSON.stringify(paint||{})+(window.stickers?.revision??0)
  if(dock.dataset.combo!==signature){
   dock.dataset.combo=signature
-  dock.replaceChildren();softEntry(dock)
+  dock.replaceChildren()
   for(const k of combo){
    const b=document.createElement('button')
    b.dataset.code=k
@@ -65,6 +65,7 @@ function renderLoadout(selected){
     panelOpen(false)
     setSheet(true)
     if(active&&!window.deckView?.active){switchTab('Game');return}
+    if(!isPart())window.workspace?.remember()
     category.value=type(k)
     group='parts';isolated=false;search.value='';menu()
    }
@@ -216,6 +217,8 @@ const mobileLayout=matchMedia('(max-width:800px) and (orientation:portrait), (ma
 const handleSheet=document.getElementById('sheetHandle')
 function setSheet(raised){
  const on=raised&&mobileLayout.matches
+ if(!on)document.body.classList.remove('sheetTall','sheetMini')
+ else document.body.classList.remove('sheetMini')
  if(on){
   mobileTools(false)
   if(document.body.classList.contains('expanded'))document.getElementById('focusMode').click()
@@ -231,18 +234,50 @@ function setSheet(raised){
 }
 mobileLayout.addEventListener('change',()=>setSheet(false))
 let sheetOrigin=null,swiped=false
+const sheetClasses=document.body.classList
+function sheetSnap(level){
+ sheetClasses.toggle('sheetTall',level===2)
+ sheetClasses.toggle('sheetMini',level===0)
+ handleSheet.setAttribute('aria-label',level?'Collapse panel':'Expand panel')
+ handleSheet.setAttribute('aria-expanded',String(level>0))
+}
 handleSheet.onclick=e=>{
- if(!swiped||!e.detail)closeMobileSheet()
+ if(!swiped||!e.detail){
+  if(sheetClasses.contains('sheetMini'))sheetSnap(1)
+  else closeMobileSheet()
+ }
  swiped=false
 }
 handleSheet.onpointerdown=e=>{
+ if(!e.isPrimary)return
  sheetOrigin=e.clientY;swiped=false;handleSheet.setPointerCapture(e.pointerId)
 }
-handleSheet.onpointerup=e=>{
- const delta=e.clientY-sheetOrigin
- if(Math.abs(delta)>12){swiped=true;if(delta>0)closeMobileSheet()}
- sheetOrigin=null
+const movingPanel=handleSheet.closest('aside')
+function stopSheetDrag(){
+ movingPanel.style.removeProperty('transition')
+ movingPanel.style.removeProperty('height')
 }
+handleSheet.onpointermove=e=>{
+ if(sheetOrigin===null||!e.isPrimary||sheetClasses.contains('deckMode'))return
+ const dy=e.clientY-sheetOrigin
+ if(Math.abs(dy)<4&&!movingPanel.style.height)return
+ if(!movingPanel.style.height)movingPanel.dataset.start=movingPanel.offsetHeight
+ movingPanel.style.transition='none'
+ movingPanel.style.height=Math.max(46,Math.min(innerHeight*.88,movingPanel.dataset.start-dy))+'px'
+}
+handleSheet.onpointerup=e=>{
+ stopSheetDrag()
+ if(sheetOrigin===null)return
+ const delta=e.clientY-sheetOrigin
+ sheetOrigin=null
+ if(Math.abs(delta)<14)return
+ swiped=true
+ document.activeElement?.blur()
+ const level=sheetClasses.contains('sheetMini')?0:sheetClasses.contains('sheetTall')?2:1
+ if(!level&&delta>0)closeMobileSheet()
+ else sheetSnap(Math.min(2,Math.max(0,level-Math.sign(delta))))
+}
+handleSheet.onpointercancel=()=>{sheetOrigin=null;stopSheetDrag()}
 document.getElementById('search').addEventListener('focus',()=>{if(mobileLayout.matches)setSheet(true)})
 const touches=new Map()
 let pinchStart=0,pinchZoom=1,tapStart=null,prevTap=0
@@ -372,7 +407,7 @@ function openRate(open){
 }
 function showSpeed(on){
  spinBtn.title=on?'Stop spin':'Start spin'
- if(on){mobileTools(false);rateBox.hidden=false;softEntry(rateBox)}
+ if(on){tipOnce("speed","Select the RPM value to adjust spin speed.");mobileTools(false);rateBox.hidden=false;softEntry(rateBox)}
  openRate(on)
  if(!on)rateBox.hidden=true
 }
