@@ -113,7 +113,7 @@ function filterPanel(open){
 }
 typeToggle.onclick=()=>filterPanel(typeOptions.hidden)
 const partFilters=new Map(),ratchetNumbers=new Set()
-let filterScope=null,variantGroup=''
+let filterScope=null,variantGroup='',groupScroll=0
 const libraryOptions=new Set(),partOptions=new Set()
 
 function configureFilters(scope){
@@ -349,9 +349,6 @@ function menu(){
  const part=isPart(),q=norm(search.value)
  seriesBar.hidden=part
  const filters=configureFilters(part?category.value:'library')
- document.getElementById('back').hidden=!part
- const heading=document.querySelector('.partHeading h2')
- if(heading.textContent!==(part?types[category.value]:'Library')){heading.textContent=part?types[category.value]:'Library';softEntry(heading)}
  search.placeholder=part?'Search parts':'Search Beyblades'
  markLine()
  picker.hidden=!part
@@ -411,19 +408,22 @@ function menu(){
   }
   if(groups.get(variantGroup)?.length>1){
    rows=groups.get(variantGroup)
-   const back=document.createElement('button')
-   back.className='allVariants';back.textContent='← All results'
-   back.onclick=()=>{variantGroup='';menu()};list.append(back)
   }else{
    variantGroup=''
    rows=[...groups].map(([name,items])=>{
     if(items.length===1)return items[0]
     const r=(items.find(a=>a[2]===initial[1])||items.find(a=>!a[6])||items[0]).slice()
-    r[0]=name;r[1]=items.length+' variants';r[3]=()=>{variantGroup=name;menu()}
+    r[0]=name;r[1]=items.length+' variants';r[3]=()=>{groupScroll=list.scrollTop;variantGroup=name;menu()}
     return r
    })
   }
  }
+ const back=document.getElementById('back')
+ back.hidden=!part&&!variantGroup
+ back.title='Back to Library';back.setAttribute('aria-label',back.title)
+ const heading=document.querySelector('.partHeading h2')
+ const headingText=part?types[category.value]:variantGroup?'Variants':'Library'
+ if(heading.textContent!==headingText){heading.textContent=headingText;softEntry(heading)}
  for(const [label,sub,key,click,_,pieces,photo] of rows){
   let b=document.createElement('button'),info=document.createElement('span')
   if(!part&&sub.endsWith(' variants'))b.dataset.group='true'
@@ -440,17 +440,24 @@ function menu(){
   clear.onclick=()=>{search.value='';line='All';document.getElementById('clearTypes').click()}
   list.append(clear)
  }
- list.scrollTop=0;show();reveal()
+ if(part)window.workspace?.recentParts()
+ list.scrollTop=0;show();if(!list.querySelector(".recentStrip"))reveal()
 }
 function switchTab(t){
  if(t==='Game'&&isPart()&&window.workspace?.back())return
  variantGroup='';group=t;if(t==='parts'){category.value=line==='CX'?'LC':'BD'}search.value='';isolated=false;menu()}
-document.getElementById('back').onclick=()=>switchTab('Game')
+document.getElementById('back').onclick=()=>{
+ if(isPart()||!variantGroup)return switchTab('Game')
+ const opened=variantGroup
+ variantGroup='';menu();list.scrollTop=groupScroll
+ const original=[...list.children].find(b=>b.dataset.group&&b.querySelector('b')?.textContent===opened)
+ original?.focus({preventScroll:true})
+}
 category.onchange=()=>{line='All';search.value='';isolated=false;menu()}
 search.oninput=()=>{cancelAnimationFrame(searchFrame);searchFrame=requestAnimationFrame(menu)}
 let searchFrame
 search.addEventListener('input',()=>variantGroup='',true)
-search.onkeydown=e=>{if(e.key==='Enter')list.querySelector('button:not(.allVariants)')?.click()}
+search.onkeydown=e=>{if(e.key==='Enter')list.querySelector('button')?.click()}
 restore.onclick=()=>{window.stickers?.load();window.paintStudio?.load();editing=null;combo=initial[2].slice();isolated=false;show();draw()}
 solo.onclick=()=>{isolated=!isolated;show()}
 

@@ -8,11 +8,11 @@ window.workspace=(()=>{
  const matches=(x,y)=>x===y||JSON.stringify(x)===JSON.stringify(y)
  const same=(a,b)=>a.source===b.source&&a.parts.join()===b.parts.join()&&matches(a.paint,b.paint)&&matches(a.stickers,b.stickers)&&a.editing===b.editing
  let state=current(),past=[],future=[],recent=[],saved='Ready',timer,context,preview,hoverTimer,restoring=false
- const bar=el('div');bar.id='workActions'
- const more=btn('Bey tools',tools),mobile=btn('More',tools)
- more.setAttribute('aria-label','Bey tools')
+ const bar=document.querySelector('.viewerActions')
+ const more=btn('Bey tools',tools),mobile=btn('More',mobileMenu)
+ more.setAttribute('aria-label','Bey Tools')
  more.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>'
- more.append(el('span','Tools'));bar.append(more);document.querySelector('.viewerActions').append(bar)
+ more.append(el('span','Tools'));more.id='beyTools';bar.append(more)
  mobile.id='moreTools';mobile.replaceChildren(more.firstChild.cloneNode(true),el('span','More'))
  mobile.firstChild.innerHTML='<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></g>'
  document.querySelector('.viewerActions').append(mobile)
@@ -81,28 +81,111 @@ window.workspace=(()=>{
  function row(d,label,fn,disabled=false){
   const b=btn(label,()=>{d.close();fn()});b.className='workRow';b.disabled=disabled;d.append(b);return b
  }
+ const settings=btn('Settings',()=>{
+  const d=retail.details('Settings',saved==='Ready'?'BBX Studio':saved)
+  row(d,'Appearance',()=>theme.click()).textContent='Switch to '+(document.documentElement.dataset.theme==='dark'?'light':'dark')+' mode'
+  if(navigator.vibrate&&mobileLayout.matches)d.append(haptics())
+  row(d,'Data management',backupMenu)
+  if(localStorage.getItem(key))row(d,'Discard draft',()=>{
+   clearTimeout(timer);localStorage.removeItem(key);saved='Ready';location.reload()
+  })
+ })
+ settings.id='settingsEntry';panel.append(settings)
+ const history=btn('Edit history',()=>{
+  const d=retail.details('Edit history',saved)
+  const describe=b=>{
+   if(!b)return ''
+   const parts=b.parts.filter(k=>!state.parts.includes(k))
+   if(parts.length)return parts.length===1?types[type(parts[0])]+' · '+nameOf(parts[0]):text(b)
+   return matches(b.paint,state.paint)?'Sticker change':'Paint change'
+  }
+  row(d,'Undo  '+describe(past.at(-1)),()=>jump(past,future),!past.length)
+  row(d,'Redo  '+describe(future.at(-1)),()=>jump(future,past),!future.length)
+ })
+ panel.append(history)
+ adjustBtn.title='Settings and appearance';adjustBtn.setAttribute('aria-label',adjustBtn.title)
+ function mobileMenu(){
+  const d=retail.details('More',text(current()));d.classList.add('workMenu')
+  row(d,'Bey Tools',tools)
+  row(d,pressed(explodeBtn)?'Assemble Bey':'Explode parts',()=>explodeBtn.click(),explodeBtn.disabled)
+  row(d,'Export',()=>document.getElementById('exportPNG').click())
+  if(past.length||future.length)row(d,'Edit history',()=>history.click())
+  row(d,'Settings',()=>settings.click()).classList.add('groupStart')
+ }
+ function mass(parts){
+  let weights={}
+  try{weights=JSON.parse(localStorage.getItem('bbx.weights.1')||'{}')}catch{}
+  return parts.reduce((sum,k)=>sum+(weights[k]??data.weights[base(k)]),0)
+ }
+ function massLabel(parts){
+  const g=mass(parts)
+  return Number.isFinite(g)?'≈ '+g.toFixed(1)+' g':''
+ }
  function tools(){
-  const d=retail.details('Bey tools',saved==='Ready'?text(current()):saved);d.classList.add('workMenu')
-  const pair=el('section');pair.className='workPair'
-  if(past.length||future.length){
-   pair.append(row(d,'Undo',()=>jump(past,future),!past.length),row(d,'Redo',()=>jump(future,past),!future.length));d.append(pair)
+  const d=retail.details('Bey Tools',text(current()))
+  d.classList.add('toolsMenu')
+  d.setAttribute('aria-label','Bey Tools')
+  const head=el('section'),caption=el('section')
+  head.className='toolIdentity'
+  caption.append(el('small','Bey Tools'),el('b',text(current())))
+  head.append(thumb(combo,true,paintStudio.colors,stickers.value),caption)
+  d.querySelector('h2').replaceWith(head);d.querySelector('p').remove()
+  function add(name,hint,icon,action){
+   const button=row(d,name,action)
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+   svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true')
+   svg.innerHTML='<path d="'+icon+'"/>'
+   button.replaceChildren(svg,el('span',name),el('small',hint))
+   const arrow=svg.cloneNode(false)
+   arrow.innerHTML='<path d="m9 6 6 6-6 6"/>'
+   button.append(arrow)
   }
-  if(mobileLayout.matches){
-   row(d,pressed(explodeBtn)?'Assemble Bey':'Explode parts',()=>explodeBtn.click(),explodeBtn.disabled)
+  const slots=inventory.availability([combo])
+  const owned=slots.filter(s=>s.state!=='missing').length
+  add('Compare Beys','','M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4zM15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4z',compare)
+  add('Bey Analysis',massLabel(combo),'M3 18a10 10 0 1 1 18 0M12 15l5-6M11 15a1 1 0 1 0 2 0 1 1 0 1 0-2 0',()=>deckView.analyzeBey(current()))
+  add('Buildability',ids.some(k=>inventory.count(k)>0)?owned+' / '+slots.length:'Set up','M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',buildability)
+  if(!mobileLayout.matches){
+   const box=more.getBoundingClientRect()
+   d.style.setProperty('--tool-right',innerWidth-box.left+18+'px')
+   d.style.setProperty('--tool-bottom',Math.max(12,Math.min(innerHeight-d.offsetHeight-12,innerHeight-box.bottom))+'px')
   }
-  row(d,'Compare Beys',compare)
-  row(d,'Recent parts',()=>{
-   const box=retail.details('Recent parts','Select a color variant to use it on this Bey.')
-   for(const k of recent){
-    const b=row(box,nameOf(k)+' · '+retail.entries.get(k).color,()=>swap(k))
-    b.prepend(thumb([k],true))
-   }
-  },!recent.length)
-  row(d,'Shopping list',shopping).classList.add('groupStart')
+ }
+ function buildability(){
+  const slots=inventory.availability([combo]),missing=slots.filter(s=>s.state==='missing'),other=slots.filter(s=>s.spare)
+  const d=retail.details('Buildability',text(current()))
+  d.classList.add('deckReport','soloReport')
+  const card=el('article');card.className='reportBey';d.append(card)
+  const summary=el('section');summary.className='reportHead'
+  summary.append(thumb(combo,true,paintStudio.colors,stickers.value),el('b',!ids.some(k=>inventory.count(k))?'Inventory not set up':missing.length?missing.length+' of '+slots.length+' parts missing':other.length?'Buildable in other colors':'Ready to build'))
+  card.append(summary)
+  for(const slot of slots){
+   const k=slot.k,b=btn('View products for '+nameOf(k),()=>retail.partDetails(k))
+   b.className='reportPart'
+   const info=el('section'),right=el('section')
+   right.className='reportState'
+   info.append(el('small',types[type(k)]),el('b',nameOf(k)),el('small',retail.entries.get(k).color))
+   const status=el('small',slot.spare?'Other color':slot.state==='exact'?'Owned':'Missing')
+   status.dataset.stock=slot.state;right.append(status)
+   b.replaceChildren(thumb([k],true),info,right);card.append(b)
+  }
+  if(other.length)row(d,'Use owned colors',()=>{for(const slot of other)combo[combo.indexOf(slot.k)]=slot.spare;show();draw()})
+  if(other.length||missing.length)row(d,'Shopping list',shopping)
   row(d,'Add to Inventory',()=>inventory.choose(combo))
-  if(mobileLayout.matches)row(d,'Export',()=>document.getElementById('exportPNG').click()).classList.add('groupStart')
-  row(d,'Backup & restore',backupMenu)
-  if(mobileLayout.matches&&navigator.vibrate)d.append(haptics())
+ }
+ function recentParts(){
+  const keys=recent.filter(k=>type(k)===category.value&&(!partOptions.size||inventory.count(k))).slice(0,6)
+  if(!keys.length||search.value)return
+  const box=el('details');box.className='recentStrip';box.open=sessionStorage.getItem('bbx.recent.closed')!=='yes'
+  box.append(el('summary','Recent '+types[category.value].toLowerCase()+'s'))
+  const strip=el('section');box.append(strip)
+  for(const k of keys){
+   const name=nameOf(k)+' · '+retail.entries.get(k).color
+   const b=btn(name,()=>swap(k));b.setAttribute('aria-label',name)
+   b.replaceChildren(thumb([k],true),el('small',retail.entries.get(k).color));strip.append(b)
+  }
+  box.ontoggle=()=>{sessionStorage.setItem('bbx.recent.closed',box.open?'no':'yes')}
+  list.prepend(box)
  }
  // Each bit represents a distinct required slot in one combo (at most six).
  function minimumPacks(candidates,needed){
@@ -193,23 +276,30 @@ window.workspace=(()=>{
   render()
  }
  function compare(){
-  const a=current(),d=retail.details('Compare Beys','Drag either model to rotate both.')
+  let a=current(),d=retail.details('Compare Beys','Drag to rotate. Select a part to change it.')
   d.classList.add('compareSheet')
   const field=el('input'),options=el('section'),stage=el('section'),diff=el('section')
   field.type='search';field.placeholder='Find a Bey or saved combo';field.setAttribute('aria-label',field.placeholder)
   options.className='compareOptions';stage.className='compareStage';diff.className='compareDetails'
   d.append(stage,diff,field,options)
   const pool=[...builds,...sets.map(s=>({parts:s[2],source:s[1]}))]
-  let rx=-.58,ry=.24,drag,selected,only=true
+  let drag,selected,only=true,linked=true,active=0
+  const controls=el('section');controls.className='compareControls'
+  const link=btn('Linked',()=>{linked=!linked;link.textContent=linked?'Linked':'Independent'
+   if(linked){panes[1-active].camera={...panes[active].camera};panes.forEach(paint)}
+  })
+  const zoom=step=>{panes.forEach((w,i)=>{if(linked||i===active){w.camera.z=Math.max(.6,Math.min(2,w.camera.z+step));paint(w)}})}
+  controls.append(link,btn('−',()=>zoom(-.15)),btn('+',()=>zoom(.15)),btn('Swap sides',()=>{const old=a;a=selected;load(panes[0],a);select(old)}))
+  stage.after(controls)
   const panes=[0,1].map(()=>{
    const cell=el('section'),canvas=el('canvas'),label=el('b'),hint=el('small')
    canvas.width=canvas.height=512;cell.append(canvas,label,hint);stage.append(cell)
-   return {canvas,label,hint,version:0}
+   return {canvas,label,hint,version:0,camera:{rx:-.58,ry:.24,z:1}}
   })
   function paint(w){
    if(!w.scene)return
    const b=w.b
-   w.gpu.paint(w.scene,rx,ry,1,document.documentElement.dataset.theme==='light',(+b.light||100)/100,(+b.opacity||0)/100,0,0,b.paint||{})
+   w.gpu.paint(w.scene,w.camera.rx,w.camera.ry,w.camera.z,document.documentElement.dataset.theme==='light',(+b.light||100)/100,(+b.opacity||0)/100,0,0,b.paint||{})
   }
   async function load(w,b){
    const n=++w.version
@@ -222,26 +312,57 @@ window.workspace=(()=>{
     await w.gpu.ready()
     if(n!==w.version||!d.open){scene.dispose();return}
     w.scene?.dispose();w.scene=scene;w.b=b;paint(w);w.canvas.style.opacity='1'
-    w.hint.textContent=bitType(b.parts)+' · '+retail.entries.get(b.parts[0]).color
+    w.hint.textContent=[bitType(b.parts),massLabel(b.parts)].filter(Boolean).join(' · ')
    }catch{w.hint.textContent='Unable to load'}
   }
-  stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+  stage.onpointerdown=e=>{active=panes[1].canvas.parentElement.contains(e.target)?1:0;stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
   stage.onpointermove=e=>{
    if(!drag)return
-   ry+=(e.clientX-drag[0])*.012;rx+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];panes.forEach(paint)
+   panes.forEach((w,i)=>{if(linked||active===i){
+    w.camera.ry+=(e.clientX-drag[0])*.012;w.camera.rx+=(e.clientY-drag[1])*.012;paint(w)
+   }})
+   drag=[e.clientX,e.clientY]
   }
   stage.onlostpointercapture=()=>drag=null
   d.addEventListener('close',()=>panes.forEach(w=>{w.version++;w.scene?.dispose();w.canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()}))
+  function editPart(b,k){
+   const box=retail.details(types[type(k)],'Preview a change on this side only.')
+   const filter=el('input'),choices=el('section');box.classList.add('packPicker')
+   filter.type='search';filter.placeholder='Search parts and colors'
+   box.append(filter,choices)
+   const integrated=x=>['BD_68','BD_69','BD_71','BD_72','BT_Tr','BT_Op'].includes(base(x))
+   function render(){
+    choices.replaceChildren()
+    for(const v of ids){
+     if(type(v)!==type(k)||integrated(v)!==integrated(k))continue
+     const name=nameOf(v)+' · '+retail.entries.get(v).color
+     if(!norm(name).includes(norm(filter.value)))continue
+     const option=row(box,name,()=>{
+      const parts=b.parts.map(x=>x===k?v:x)
+      const next={...b,parts,name:text({parts}),paint:Object.fromEntries(Object.entries(b.paint||{}).filter(([key])=>parts.includes(key.split(':')[0]))),stickers:Object.fromEntries(Object.entries(b.stickers||{}).filter(([,s])=>parts.includes(s.key)))}
+      if(b===a){a=next;load(panes[0],a);differences()}else select(next)
+     })
+     choices.append(option)
+    }
+   }
+   filter.oninput=render;render()
+  }
   function differences(){
    diff.replaceChildren()
    const toggle=btn(only?'Show all parts':'Show differences only',()=>{only=!only;differences()})
+   const delta=mass(selected.parts)-mass(a.parts)
    toggle.className='workRow';diff.append(toggle)
+   if(Number.isFinite(delta))toggle.append(el('small','Δ '+(delta>0?'+':'')+delta.toFixed(2)+' g'))
    for(const t of new Set([...a.parts,...selected.parts].map(type))){
     const left=get(a.parts,t),right=get(selected.parts,t)
     if(left===right&&only)continue
     const r=el('section')
     r.append(el('small',types[t]))
-    for(const k of [left,right])r.append(el('span',k?nameOf(k)+' · '+retail.entries.get(k).color:'—'))
+    for(const [k,b] of [[left,a],[right,selected]]){
+     if(!k){r.append(el('span','—'));continue}
+     const action=btn(nameOf(k)+' · '+retail.entries.get(k).color,()=>editPart(b,k))
+     action.prepend(thumb([k],true));r.append(action)
+    }
     diff.append(r)
    }
    if(diff.childElementCount===1)diff.append(el('small','Same physical parts and colors'))
@@ -335,7 +456,7 @@ window.workspace=(()=>{
  document.addEventListener('close',e=>{
   if(e.target instanceof HTMLDialogElement)e.target.querySelector('.sheetGrip')?.remove()
  },true)
- return {record,hover,get preview(){return preview},
+ return {shopping,recentParts,record,hover,get preview(){return preview},
  remember(){context={q:search.value,top:list.scrollTop,variantGroup,line}},
  back(){
   if(!context||deckView.active)return false

@@ -86,7 +86,7 @@ window.inventory=(()=>{
  addMore.className='invMore'
  const actions=node('section','')
  actions.className='invTools'
- actions.append(addMore,action('Add by product',productPicker),action('Backup',window.backupMenu))
+ actions.append(addMore,action('Add by product',productPicker),action('Shopping list',()=>workspace.shopping()))
  summary.before(actions)
  function productPicker(){
   const d=retail.details('Add by product','Find a product, then confirm the combos you own.')
@@ -151,17 +151,31 @@ window.inventory=(()=>{
  const close=action('×',()=>modal.close())
  close.setAttribute('aria-label','Close');close.className='invClose'
  function choose(parts){
+  let quantity=1
   const chosen=parts.slice()
+  const stepper=node('section','');stepper.className='addQuantity'
+  const amount=node('output','1')
+  const less=action('−',()=>{quantity--;recount()}),more=action('+',()=>{quantity++;recount()})
+  less.setAttribute('aria-label','Decrease quantity');more.setAttribute('aria-label','Increase quantity')
+  stepper.append(node('span','Quantity'),less,amount,more)
   const heading=node('h2','Add to Inventory')
   const hero=node('div','');hero.className='invHero'
   hero.append(thumb(chosen,true),node('b',title(chosen)+' '+spec(chosen)))
   const list=node('div','');list.className='invItems'
   const confirm=action('Complete Bey',()=>{
    const selected=chosen.filter((_,i)=>checks[i].checked)
-   if(!selected.length||!commitCounts(selected,1))return
+   if(!selected.length||!commitCounts(selected,quantity))return
    modal.close()
    if(savedPanel.classList.contains('inventoryOpen'))change(1)
-   flash(selected.length+(selected.length===1?' part added':' parts added')+' to My Inventory')
+   const total=selected.length*quantity
+   document.querySelector('.undoNotice')?.remove()
+   const notice=node('div',total+(total===1?' part added':' parts added'))
+   notice.className='undoNotice';notice.setAttribute('role','status')
+   notice.append(action('Undo',()=>{
+    if(!commitCounts(selected,-quantity))return flash('Inventory changed. Check quantities.')
+    notice.remove();if(savedPanel.classList.contains('inventoryOpen'))render()
+   }))
+   document.body.append(notice);softEntry(notice);setTimeout(()=>notice.remove(),6500)
   })
   const checks=chosen.map(k=>{
    const row=document.createElement('label'),check=document.createElement('input')
@@ -172,7 +186,12 @@ window.inventory=(()=>{
    list.append(row);return check
   })
   function recount(){
-   const n=checks.filter(c=>c.checked).length
+   const n=checks.filter(c=>c.checked).length*quantity
+   amount.textContent=quantity;less.disabled=quantity===1;more.disabled=quantity===99
+   checks.forEach((c,i)=>{
+    const before=count(chosen[i])
+    c.previousElementSibling.textContent=before+' → '+(before+(c.checked?quantity:0))
+   })
    confirm.disabled=!n;confirm.textContent='Add '+n+(n===1?' part':' parts')
   }
   list.onchange=recount
@@ -181,11 +200,12 @@ window.inventory=(()=>{
    select.textContent=editing?'Cancel selection':'Select parts'
    for(const c of checks){c.hidden=!editing;c.checked=!editing}
    recount()
-   if(!editing)confirm.textContent='Complete Bey'
+
   })
   const controls=node('div','');controls.className='invActions'
   controls.append(select,confirm)
-  modal.replaceChildren(close,heading,hero,list,node('p','Adds one of each selected physical variant. Custom paint and stickers are excluded.'),controls)
+  recount()
+  modal.replaceChildren(close,heading,hero,stepper,list,node('p','Adds one of each selected physical variant. Custom paint and stickers are excluded.'),controls)
   if(savedPanel.classList.contains('inventoryOpen')){
    const browse=action('Choose another Bey',()=>{
     modal.close()

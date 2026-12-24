@@ -139,7 +139,9 @@ window.deckView=(()=>{
  const analyze=document.createElement('button')
  analyze.className='deckSpin';analyze.textContent='Analyze'
  spin.after(analyze)
- analyze.onclick=()=>{
+ analyze.onclick=()=>report(draft)
+ function report(draft){
+  const single=draft.length===1
   const parts=draft.map(b=>b.parts),usage=new Map(),issues=[],counts=new Map()
   const slots=inventory.availability(parts)
   const measuredKey='bbx.weights.1'
@@ -149,13 +151,13 @@ window.deckView=(()=>{
   const notices=[]
   for(const [i,b] of draft.entries()){
    const name=title(b.parts)
-   if(Object.keys(b.stickers||{}).length)notices.push(name+' · Check sticker origin and placement. Unofficial stickers are not allowed.')
+   if(b.stickers?.chip||b.stickers?.blade)notices.push(name+' · Check sticker origin and placement. Unofficial stickers are not allowed.')
    if(Object.keys(b.paint||{}).length)notices.push(name+' · Check physical paint against event rules. The preview alone cannot establish legality.')
    if(b.parts.some(k=>!retail.entries.get(k).releases.some(r=>r.startsWith('TT '))&&!sets.some(s=>s[2].includes(k)&&data.products[s[1]]?.some(r=>r.startsWith('TT ')))))notices.push(name+' · Confirm regional eligibility with your organizer.')
   }
   const tracked=ids.some(k=>inventory.count(k)>0)
-  const d=retail.details('Deck analysis',heading.value+' · Takara Tomy 3on3 · Mar 2026')
-  d.classList.add('deckReport')
+  const d=retail.details(single?'Bey Analysis':'Deck analysis',single?'Physical parts and fit':heading.value+' · Takara Tomy 3on3 · Mar 2026')
+  d.classList.add('deckReport');if(single)d.classList.add('soloReport')
   function item(parent,tag,cls,text){
    const el=document.createElement(tag);el.className=cls
    if(text!=null)el.textContent=text
@@ -215,7 +217,7 @@ window.deckView=(()=>{
   fact('Parts check',issues.length?issues.length+' conflict'+(issues.length===1?'':'s'):'No conflicts')
   const exact=slots.filter(s=>s.state==='exact').length,other=slots.filter(s=>s.spare).length
   fact('Inventory',tracked?(exact+other)+' / '+slots.length+' usable':'Not set up')
-  fact('Types',[...counts].map(([k,v])=>v+' '+k).join(' · '))
+  if(!single)fact('Types',[...counts].map(([k,v])=>v+' '+k).join(' · '))
   for(const issue of issues)item(warnings,'section','conflict',issue)
   if(notices.length){
    const more=item(warnings,'details','packAlternatives')
@@ -252,6 +254,7 @@ window.deckView=(()=>{
   for(const [label,url] of [['3on3 rules','https://beyblade.takaratomy.co.jp/beyblade-x/_image/regulation.pdf'],['BeyBase','https://beybase.com/beyblade-part-weights-database/'],['Blader Hub','https://bldr.jpzl.dev/parts?kind=blade'],['Beyblade Wiki','https://beybladewiki.com/toys/parts/x']]){
    const link=line('a',label+' ↗');link.href=url;link.target='_blank';link.style.marginRight='14px'
   }
+  if(single)return
   const toggle=line('button',board.classList.contains('allColors')?'Dim other Beys':'Show all colors')
   toggle.className='colorToggle';toggle.onclick=()=>{board.classList.toggle('allColors');d.close()}
  }
@@ -297,5 +300,5 @@ window.deckView=(()=>{
  }
  board.querySelector('button').onclick=()=>finish(false)
  board.querySelector('.deckBar button:last-child').onclick=()=>finish(true)
- return {open,sync,get parts(){return draft?.map(b=>b.parts)},get index(){return index},leave:on=>finish(false,on),get active(){return !!draft}}
+ return {analyzeBey:b=>report([b]),open,sync,get parts(){return draft?.map(b=>b.parts)},get index(){return index},leave:on=>finish(false,on),get active(){return !!draft}}
 })()

@@ -165,7 +165,9 @@ frag=vec4(lit,min(alpha,1.));}
   gl.uniform1i(u.isEvo,1)
   gl.uniform1i(u.art,1)
   const sheets={}
+  let bravePrint=false
   function prepare(value={}){
+   bravePrint=value?.brave?.key==='MB_Brave_real_Blue'
    for(const zone of ['chip','blade']){
     const src=value[zone]?.src,old=sheets[zone]
     if(old?.src===src)continue
@@ -303,7 +305,8 @@ frag=vec4(lit,min(alpha,1.));}
      let seat=-Infinity
      for(const [m,t,tint,mode,opacity,cap,queue] of parts){
       const mesh=await files.get(m),{tex}=await files.get(t)
-      draws.push({key,slot,region:key+":"+slot++,mesh,tex,tint,mode,opacity,cap,queue,layer})
+      const optionalBrave=key==='MB_Brave_real_Blue'&&t==='d4f102718d26ec048738d309.webp'
+      draws.push({optionalBrave,key,slot,region:key+":"+slot++,mesh,tex,tint,mode,opacity,cap,queue,layer})
       const p=mesh.data
       layer.points.push(p)
       let radius=0
@@ -348,6 +351,7 @@ frag=vec4(lit,min(alpha,1.));}
    gl.uniform1i(u.daylight,day);gl.uniform1f(u.light,light);gl.uniform1f(u.clarity,clarity)
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
    for(const transparent of [false,true])for(const [index,part] of draws.entries()){
+    if(part.optionalBrave&&!bravePrint)continue
     const {mesh,tex,tint,mode,cap,layer,region}=part
     const custom=colors[region]
     const opacity=custom?custom.alpha:part.opacity
@@ -473,5 +477,5 @@ frag=vec4(lit,min(alpha,1.));}
    }
   })
  }
- return {device,schedule,thumbnail,manifest,pick:e=>shown===id&&scene?main.pick(view(),e):null,regions:()=>shown===id&&scene?scene.draws:[]}
+ return {device,schedule,thumbnail,manifest,pick:e=>shown===id&&scene?main.pick(view(),e):null,regions:()=>shown===id&&scene?scene.draws.filter(p=>!p.optionalBrave||window.stickers?.value.brave):[]}
 })()

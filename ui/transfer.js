@@ -113,7 +113,7 @@
  function backupMenu(){
   const input=document.createElement('input');input.type='file';input.accept='.json';input.hidden=true
   input.onchange=()=>restore(input.files[0])
-  display('Backup & restore','Only saved changes are included.',[input,
+  display('Data management','Only saved changes are included.',[input,
    choice('Back up Studio','Combos, decks, paint, stickers, preferences and inventory',()=>writeBackup(true)),
    choice('Export inventory','Physical parts and quantities only',()=>writeBackup(false)),
    action('Restore from JSON',()=>input.click())])
@@ -130,7 +130,7 @@
     catch{download([b],b.name);flash('Clipboard unavailable. Downloaded TXT instead.')}
    })]
   if(builds.length)options.push(choice('Collection · TXT',builds.length+' saved '+(builds.length===1?'combo':'combos'),()=>download(builds,'BBX Studio Collection')))
-  options.push(choice('Backup & restore','Studio or inventory · JSON',backupMenu))
+
   options.push(choice('Image · PNG','Current view with a transparent background',exportImage))
   display('Export',b.name,options)
  }
