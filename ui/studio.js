@@ -624,7 +624,8 @@ for(const el of document.querySelectorAll('#scene,.caption,#loadout,#note'))dial
  animate(ring,[{opacity:0,transform:'scale(.78) rotate(-38deg)'},{opacity:1,transform:'none'}],800)
  animate(layer.querySelector('.introText'),[{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],450)
  function finish(quick=false){
-  if(closed)return
+  // A look that opens its intro by hand (data-manual) ends it itself, with a quick finish.
+  if(closed||(!quick&&layer.dataset.manual))return
   closed=true
   timers.forEach(clearTimeout)
   sections.forEach(el=>el.inert=false)
@@ -647,17 +648,22 @@ for(const el of document.querySelectorAll('#scene,.caption,#loadout,#note'))dial
  function cancel(e){if(e.key==='Escape')finish(true)}
  skip.onclick=()=>finish(true)
  document.addEventListener('keydown',cancel)
- ;['Sorting Ratchets','Matching Bits','Assembling your Bey'].forEach((text,i)=>later(()=>{
+ const boxIntro=document.documentElement.dataset.look==='box'
+ const messages=boxIntro?['Selecting Blades','Sorting Ratchets','Matching Bits','Applying Stickers','Assembling your Bey']:['Sorting Ratchets','Matching Bits','Assembling your Bey']
+ const step=boxIntro?490:630
+ const duration=(messages.length+1)*step+60
+ if(boxIntro)layer.dataset.openAt=performance.now()+duration
+ messages.forEach((text,i)=>later(()=>{
   label.animate([{opacity:1},{opacity:0,translate:'0 -4px'}],{duration:105}).onfinish=()=>{
    if(closed)return
    label.textContent=text
    label.animate([{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:210})
   }
- },(i+1)*630))
+ },(i+1)*step))
  model.addEventListener('load',()=>{ready=true;if(minTime)finish()},{once:true})
  model.addEventListener('error',()=>finish(true),{once:true})
- later(()=>{minTime=true;if(ready)finish()},2580)
- later(()=>finish(true),7000)
+ later(()=>{minTime=true;if(ready)finish()},duration)
+ later(()=>{if(!layer.dataset.manual&&!layer.dataset.waitForSound)finish(true)},7000)
 })()
 
 // Browser-rendered cursors keep the hotspot synchronized with pointer input.

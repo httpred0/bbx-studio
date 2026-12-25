@@ -1,6 +1,6 @@
-// EvoBattle interface effects. Offsets and lengths in 32 kHz mono frames.
+// EvoBattle interface effects and cardboard cut by Sadiquecat (CC0, https://freesound.org/people/Sadiquecat/sounds/815423/). Offsets and lengths in 32 kHz mono frames.
 ;(()=>{
- const clips={"cursor": [0, 2967], "color": [4247, 4000], "part": [9527, 4000], "back": [14807, 2000], "select": [18087, 24217], "slide": [43584, 13867], "out": [58731, 12750], "page": [72761, 11017], "save": [85058, 25017], "launch": [111355, 35117], "lock": [147752, 15134], "pop": [164166, 21200]}
+ const clips={"cursor": [0, 2967], "color": [4247, 4000], "part": [9527, 4000], "back": [14807, 2000], "select": [18087, 24217], "slide": [43584, 13867], "out": [58731, 12750], "page": [72761, 11017], "save": [85058, 25017], "launch": [111355, 35117], "lock": [147752, 15134], "pop": [164166, 21200], "carton": [186646, 20800]}
 
  // The language: one cue per intention, so that what happened can be told by ear. Each is a clip with its level, its
  // speed (pitch), how many seconds of it are kept (tails are cut) and whether it plays backwards. Levels follow three
@@ -31,12 +31,13 @@
   save:    ['save',.1],                 // saved: no other action shares it
   launch:  ['launch',.087],             // Spin
   stop:    ['out',.1,.5],               // ... and its run-down
-  tape:    ['part',.07,.8],             // the carton at the start: its tape is cut
-  flaps:   ['slide',.1,.72]             // ... and its flaps part
+  // The carton at the start: a knife through cardboard, nothing electronic. The clip is broad noise and lasts over half a
+  // second, so it sits at the medium tier of the other sounds (.25 was well above the loudest of them, .09 a little shy).
+  tape:    ['carton',.13,1]
  }
  const Audio=window.AudioContext||window.webkitAudioContext
  if(!Audio)return
- const url=new URL('interface.wav',document.currentScript.src)
+ const url=new URL('interface.wav?v=cut2',document.currentScript.src)
  let ctx,buffer,backwards,loading,lastHover=-Infinity,lastAction=-Infinity,lastMove=-Infinity,lastScroll=-Infinity,serial=0
  const voices=new Set()
  let actionId=0
@@ -114,7 +115,7 @@
   }else{lastAction=now;actionId++}
   const ticket=++serial
   function start(){
-   if(!enabled||(soft&&ticket!==serial)||!buffer||ctx.state!=='running'||document.hidden||performance.now()-now>(name==='tape'||name==='flaps'?420:240))return
+   if(!enabled||(soft&&ticket!==serial)||!buffer||ctx.state!=='running'||document.hidden||performance.now()-now>(name==='tape'?1200:240))return
    const [offset,length]=clips[clip],node=ctx.createBufferSource(),gain=ctx.createGain()
    // Clips are counted in frames of the 32 kHz file; the decoded buffer has the rate of the device.
    const from=offset/32000,kept=Math.min(length/32000,cut||Infinity),lasts=kept/rate,at=ctx.currentTime
@@ -141,21 +142,91 @@
  }
  window.bbxSound=play
  play.cues=cues;play.clips=clips;play.unlock=unlock
+ play.needsGesture=()=>enabled&&ctx?.state==='suspended'
  // How many sounds have started: lets a check tell that one played without listening.
  play.heard=0
  // The sound lab loads this file for its table and its player, and wants none of the page's own triggers.
  if(window.bbxSoundLab)return
  for(const event of ['pointerdown','pointerup','keydown'])document.addEventListener(event,unlock,{capture:true,passive:true})
  // The clips are also made ready as the page loads, so the carton at the start can sound wherever the browser lets a
- // page play before a first click or key. Where it does not, the carton opens in silence and sound begins with that click.
+ // page play before a first click or key. The lid checks needsGesture before opening.
  unlock()
- // The carton at the start: the tape is cut with a dry click, then the flaps part with a slide as long as their travel.
- // Browsers allow sound only after a first click or key, so a carton that opens by itself opens in silence.
- document.addEventListener('bbx:unbox',e=>{
-  play('tape')
-  if(e.detail?.fast)play('flaps',['slide',.1,1.1])
-  else setTimeout(()=>play('flaps'),170)
- })
+ document.addEventListener('bbx:unbox',()=>{play('tape');music('hall')})
+
+ // ---- Music ----
+ // Two tracks from the game, each brought to the same loudness when it was encoded: its main theme while the carton is
+ // shut, and the hall of the X Tower, quietly, once it is open. One slider in Appearance sets how loud they are (0 stops
+ // them); the Sound effects switch does not touch them. A track loops by crossing into a second copy of itself, since an
+ // MP3 cannot loop without a gap.
+ const musicKey='bbx.music',tracks={title:{file:'music-title.mp3',base:.5,rise:.7},hall:{file:'music-hall.mp3',base:.28,rise:2.2}}
+ let musicLevel=40,musicOn=null,musicClock=0
+ try{const kept=localStorage.getItem(musicKey);if(kept!==null&&kept!==''&&isFinite(+kept))musicLevel=Math.min(100,Math.max(0,+kept))}catch{}
+ const loudness=()=>(musicLevel/100)**1.5
+ function deck(name){
+  const t=tracks[name]
+  if(!t.a){
+   t.a=[0,1].map(i=>{const a=new window.Audio();a.preload=i?'metadata':'auto';a.src=new URL(t.file,url).href.split('?')[0];a.volume=0;return a})
+   t.now=0;t.gain=0;t.goal=0;t.cross=0
+  }
+  return t
+ }
+ // A browser may refuse to play before a first press: the music then waits for it instead of asking again and again.
+ let held=false
+ const start=a=>{const p=a.play();if(p)p.catch(e=>{if(e?.name==='NotAllowedError')held=true})}
+ function mix(){
+  const dt=.04
+  let busy=false
+  for(const name in tracks){
+   const t=tracks[name]
+   if(!t.a)continue
+   const cur=t.a[t.now],next=t.a[1-t.now],silent=!musicLevel||document.hidden
+   const goal=silent||held?0:t.goal
+   // Fades: in at the track's own pace, out in under a second.
+   t.gain+=Math.max(-dt/.85,Math.min(dt/t.rise,goal-t.gain))
+   if(goal&&cur.paused&&!t.cross)start(cur)
+   // Near its end the track crosses into its other copy, over 1.2 s.
+   if(!t.cross&&cur.duration&&cur.currentTime>cur.duration-1.5&&goal){next.currentTime=0;start(next);t.cross=performance.now()}
+   let w=1
+   if(t.cross){
+    w=Math.min(1,(performance.now()-t.cross)/1200)
+    if(w>=1){cur.pause();t.now=1-t.now;t.cross=0;w=0}
+   }
+   const level=Math.max(0,Math.min(1,t.gain*t.base*loudness()))
+   t.a[t.now].volume=t.cross?level*(1-w):level
+   t.a[1-t.now].volume=t.cross?level*w:0
+   if(t.gain<=0&&!goal){for(const a of t.a)a.pause();t.cross=0}
+   else busy=true
+  }
+  if(!busy){clearInterval(musicClock);musicClock=0}
+ }
+ function music(name){
+  musicOn=name
+  // With the slider at zero nothing is fetched at all.
+  if(!musicLevel&&!musicClock&&!Object.values(tracks).some(t=>t.a))return
+  for(const key in tracks)if(key===name||tracks[key].a)deck(key).goal=key===name?1:0
+  if(!musicClock)musicClock=setInterval(mix,40)
+ }
+ play.music=music
+ // What is playing, for a check that cannot listen.
+ play.musicState=()=>({on:musicOn,level:musicLevel,held,tracks:Object.fromEntries(Object.entries(tracks).filter(([,t])=>t.a).map(([k,t])=>[k,{gain:+t.gain.toFixed(2),playing:t.a.some(a=>!a.paused),at:+t.a[t.now].currentTime.toFixed(1),volume:+Math.max(...t.a.map(a=>a.volume)).toFixed(3)}]))})
+ // A browser that holds sound back until a first press lets the music start then; a hidden tab keeps quiet.
+ for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>{held=false;if(musicOn&&!musicClock)music(musicOn)},{capture:true,passive:true})
+ document.addEventListener('visibilitychange',()=>{if(musicOn)music(musicOn)})
+ const musicRow=document.createElement('label')
+ musicRow.className='musicRow'
+ musicRow.innerHTML='Music<input type="range" id="musicLevel" min="0" max="100" step="1" aria-label="Music volume">'
+ const fader=musicRow.firstElementChild
+ fader.value=musicLevel;fader.style.setProperty('--f',(musicLevel/100).toFixed(4))
+ fader.oninput=()=>{
+  musicLevel=+fader.value;fader.style.setProperty('--f',(musicLevel/100).toFixed(4))
+  try{localStorage.setItem(musicKey,String(musicLevel))}catch{}
+  if(musicOn)music(musicOn)
+ }
+ row.after(musicRow)
+ // The main theme belongs to the carton; with no carton on the page the hall plays from the start.
+ music(document.querySelector('.lid:not(.opening)')?'title':'hall')
+ // The hall is fetched while the carton is still shut, so it is ready to come in as the carton opens.
+ if(musicLevel&&musicOn==='title')setTimeout(()=>deck('hall'),1200)
  // Every control ticks softly as the pointer comes onto it, a Bey or a part a little more clearly. A card or a row with
  // buttons of its own counts as one piece, so moving about inside it stays silent, and the piece that is already chosen
  // says nothing. Silence is part of it: nothing sounds while the page scrolls or redraws under a pointer at rest, while
@@ -174,7 +245,8 @@
   const now=performance.now()
   if(e.pointerType!=='mouse'||e.buttons||now-lastScroll<260)return
   const hit=e.target.closest?.(control),unit=hit?.closest(piece)||hit
-  if(unit&&!unit.contains(e.relatedTarget)&&!choice.contains(unit)&&!unit.matches('.on,:disabled,[aria-disabled="true"],[aria-pressed="true"],[aria-selected="true"]')){
+  // (The carton at the start is one large hidden button: moving over it is not a hover.)
+  if(unit&&unit.id!=='skipIntro'&&!unit.contains(e.relatedTarget)&&!choice.contains(unit)&&!unit.matches('.on,:disabled,[aria-disabled="true"],[aria-pressed="true"],[aria-selected="true"]')){
    const cue=unit.matches('#list button,#loadout button,.savedBey,.invList>div')?'hoverBey':'hover'
    if(now-lastMove<120)play(cue)
    else{arriving=cue;arrivedAt=now}

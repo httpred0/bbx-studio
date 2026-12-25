@@ -702,25 +702,58 @@ ${slot}
   const lid=el('div','lid',`<i class="inside"></i><div class="flap flapTop">${side}</div><div class="flap flapBottom">${side}</div><i class="slit"></i>`)
   document.body.append(lid)
   const lines=lid.querySelectorAll('.status span')
-  const say=()=>{const now=status?.textContent.trim();if(now)for(const line of lines)put(line,now)}
+  const say=()=>{if(intro.dataset.waitForSound)return;const now=status?.textContent.trim();if(now)for(const line of lines)put(line,now)}
   if(status)new MutationObserver(say).observe(status,{childList:true,characterData:true,subtree:true})
   say()
   const open=()=>{
    if(lid.classList.contains('opening'))return
+   document.removeEventListener('keydown',hurry,true)
    lid.classList.add('opening')
-   document.dispatchEvent(new CustomEvent('bbx:unbox',{detail:{fast:lid.classList.contains('fast')}}))
+   document.dispatchEvent(new CustomEvent('bbx:unbox'))
    lid.querySelector('.flapBottom').addEventListener('animationend',e=>{if(e.target.classList.contains('flap'))lid.remove()})
    setTimeout(()=>lid.remove(),1500)
   }
-  // The carton stays shut only long enough to be read: once the Bey is ready behind it, and no sooner than HOLD after it
-  // appeared, the app's own intro is ended and the carton opens. A key or a press opens it at once, without the slit.
-  const HOLD=800,began=performance.now(),bey=get('model')
-  const end=()=>get('skipIntro')?.click()
-  const due=()=>setTimeout(end,Math.max(0,HOLD-(performance.now()-began)))
-  if(bey?.dataset.combo)due();else bey?.addEventListener('load',due,{once:true})
-  const hurry=()=>{lid.classList.add('fast');end()}
-  addEventListener('keydown',hurry,{capture:true,once:true})
-  intro.addEventListener('pointerdown',hurry,{once:true})
+  // The carton never opens by itself. It carries a strip of paper tape that asks to be opened, from the first moment,
+  // and waits for the press. Under it the status tells how far the Bey is; once it is ready, and the last message has
+  // been read, it says Ready and Go Shoot! A press that comes before the Bey is ready is kept, and the carton opens the
+  // moment it is.
+  intro.dataset.manual='true'
+  const openAt=Number(intro.dataset.openAt)||performance.now()+3000,bey=get('model'),button=get('skipIntro')
+  const prompt=matchMedia('(pointer:coarse)').matches?'Tap to open':'Click to open'
+  const call=el('div','openCarton','<span></span>')
+  put(call.firstChild,prompt)
+  lid.append(call)
+  button?.setAttribute('aria-label',prompt)
+  let passing=false,wanted=false
+  const loaded=()=>!!bey?.dataset.combo
+  const end=()=>{passing=true;button?.click()}
+  const set=()=>{
+   if(!intro.isConnected||intro.style.pointerEvents==='none'||intro.dataset.waitForSound)return
+   if(wanted)return end()
+   // (The name is from when only a silent browser made the carton wait; the app's intro and the stylesheet read it.)
+   intro.dataset.waitForSound='true'
+   for(const line of lines){put(line.previousElementSibling,'Ready');put(line,'Go Shoot!')}
+   lid.classList.add('ready')
+   button?.focus({preventScroll:true})
+  }
+  const due=()=>{if(wanted)end();else setTimeout(set,Math.max(0,openAt-performance.now()))}
+  if(loaded())due();else bey?.addEventListener('load',due,{once:true})
+  setTimeout(()=>{if(loaded()&&!intro.dataset.waitForSound&&intro.isConnected)set()},Math.max(0,openAt-performance.now())+150)
+  function hurry(e){
+   if(e.type==='keydown'&&!['Enter',' ','Escape'].includes(e.key))return
+   const direct=e.target===button&&e.type==='click'
+   // The carton's own press on the hidden button goes through to the app, which ends its intro.
+   if(direct&&passing)return
+   if(e.type==='keydown'||direct)e.preventDefault()
+   if(direct)e.stopImmediatePropagation()
+   window.bbxSound?.unlock()
+   if(loaded())return end()
+   if(wanted)return
+   wanted=true;lid.classList.add('wanted')
+   setTimeout(()=>{if(intro.isConnected&&!passing)end()},8000)
+  }
+  intro.addEventListener('click',hurry,true)
+  document.addEventListener('keydown',hurry,true)
   const ready=()=>{if(intro.style.pointerEvents==='none'||!intro.isConnected)open()}
   new MutationObserver(ready).observe(intro,{attributes:true,attributeFilter:['style']})
   new MutationObserver(ready).observe(document.body,{childList:true})
