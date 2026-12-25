@@ -201,7 +201,16 @@
   spear(over,11,78,4.6,-40,376,1)
   spear(over,11,43,4,-352,70,0)
   spear(under,11,27,3.6,-352,10,0)
-  return {over,under}
+  // Thin the finished composition once, so resizing never reshuffles the ink.
+  // Keep paper cutouts and the paired outlines of the three accent strokes.
+  const thin=lanes=>lanes.filter(({k})=>k===5||k>=10||rand()>=.30)
+  const field={over:thin(over),under:thin(under)}
+  // Deepen every sixth tinted stroke without changing the seeded layout.
+  for(const group of Object.values(field)){
+   let tinted=0
+   for(const lane of group)if(lane.k===2&&++tinted%6===3)lane.k=3
+  }
+  return field
  })()
  function printField(g){
   const out=TONES.map(()=>[]),{R,oy,s}=g
@@ -388,8 +397,13 @@ ${slot}
   if(bandName.dataset.print!==large){bandName.dataset.print=large;bandName.lastChild.innerHTML=large}
   fitBand()
   put(logo.firstChild,line);put(logo.lastChild,lineName[line]||'')
-  const left=typeof spinWay==='function'&&spinWay()<0,seal=left?'<b>L</b><i lang="ja">左回転</i>Left spin':'<b>R</b>Right spin'
-  if(spin.innerHTML!==seal)spin.innerHTML=seal
+  const left=typeof spinWay==='function'&&spinWay()<0
+  const side=left?'L':'R'
+  if(spin.dataset.side!==side){
+   spin.dataset.side=side
+   const letter=left?'M4.9 3.5h1.9V9h3.1v1.5h-5z':'M4.2 3.5h3.2q2.55 0 2.55 2.3 0 1.5-1.4 2.05l1.7 2.65H8.1L6.7 8.1H6v2.4H4.2zM6 5v1.7h1.3q.85 0 .85-.85T7.3 5z'
+   spin.innerHTML=`<svg aria-hidden="true" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="var(--ink)"/><path fill="var(--paper)" fill-rule="evenodd" d="${letter}"/></svg>`+(left?'<i lang="ja">\u5de6\u56de\u8ee2</i>Left spin':'Right spin')
+  }
   spin.hidden=typeof spinWay!=='function'||!get('titleId').textContent.trim()
   for(const small of loadout.querySelectorAll('button[data-code] small')){
    const jp=kana[small.dataset.short]||kana[small.textContent.trim()]||''

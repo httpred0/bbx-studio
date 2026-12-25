@@ -272,7 +272,7 @@ body header .panelSwitch button[aria-pressed=true] #total{color:inherit;opacity:
  border:1.5px solid var(--outline);background:var(--paper);transform:skewX(var(--lean))}
 .caption #identity[data-type]:not(:empty):not([hidden]):before{display:block;width:12px;height:12px;border-radius:0;background:currentColor;mask:var(--mark) center/contain no-repeat}
 .spinSeal[hidden]{display:none}
-.spinSeal b{display:grid;place-items:center;width:14px;height:14px;margin-left:-3px;border-radius:50%;background:var(--ink);color:var(--paper);font:900 9px/1 Archivo,sans-serif;font-style:normal}
+.spinSeal svg{display:block;flex:none;width:14px;height:14px;margin-left:-3px;stroke:none}
 .spinSeal i{font:900 11px/1 'Noto Sans JP',sans-serif;font-style:normal;transform:skewX(var(--lean))}
 .caption .modelName{line-height:.9}
 .caption .modelName :is(#titleId,#specification){font:italic 900 1em/.95 Archivo,sans-serif;font-stretch:62%;letter-spacing:-.025em;word-spacing:.16em;text-transform:uppercase;padding-bottom:.04em}
@@ -462,8 +462,7 @@ dialog h2{font:italic 900 21px/1.05 Archivo,sans-serif!important;font-stretch:62
 .lid{position:fixed;inset:0;z-index:99;overflow:hidden;perspective:110vh;perspective:110dvh;pointer-events:none;
  --kraft:#cdab7d;--kraft2:#c29f6f;--mark:#2b2621;--wet:#a9783a2b;--dim:#15110c;--core:#8f7047;--slash:#1a1510;
  --tapeW:clamp(58px,11vmin,108px);--tri:clamp(118px,24vmin,246px);--pl:clamp(50px,10vmin,100px);--ph:clamp(40px,min(11.5vmin,9.6vw),112px)}
-/* Dark stays dark: the same carton in black board, printed in silver. */
-html[data-theme=dark] .lid{--kraft:#1e1f23;--kraft2:#17181b;--mark:#cdd0d5;--wet:#0000002e;--dim:#000;--core:#3a3c42;--slash:#000}
+
 /* Inside the box it is dark until the flaps let the light in; darkest under the flaps' edges. */
 .lid .inside{position:absolute;inset:0;background:linear-gradient(var(--dim),color-mix(in srgb,var(--dim) 62%,#0000) 50%,var(--dim))}
 .lid .flap{position:absolute;left:0;right:0;height:50%;transform-style:preserve-3d}
@@ -480,7 +479,6 @@ html[data-theme=dark] .lid{--kraft:#1e1f23;--kraft2:#17181b;--mark:#cdd0d5;--wet
 .lid .art>:is(.print,.board,.shade){position:absolute;inset:0}
 /* The board's own tooth lies over the print as well, so the ink sits in the paper instead of on it. */
 .lid .board{background:url(kraft.webp) 0 0/384px}
-html[data-theme=dark] .lid .board{filter:invert(1);opacity:.55}
 /* The print. One ink; whatever is reversed out of it shows the board. */
 .lid .print{color:var(--mark)}
 .lid .corner{position:absolute;left:0;top:0;width:var(--tri);height:var(--tri);background:var(--mark);clip-path:polygon(0 0,100% 0,0 100%)}
@@ -514,12 +512,8 @@ html[data-theme=dark] .lid .board{filter:invert(1);opacity:.55}
 .lid .tape:before{content:'';position:absolute;inset:0;
  background:linear-gradient(112deg,#fff0 13%,#ffffff30 13.6% 16.4%,#fff0 17%,#fff0 18.2%,#ffffff1f 18.7% 19.9%,#fff0 20.4%),
   linear-gradient(112deg,#fff0 66%,#ffffff26 66.6% 70.6%,#fff0 71.2%,#fff0 72.6%,#ffffff17 73% 73.8%,#fff0 74.3%)}
-html[data-theme=dark] .lid .tape{background:url(tape.webp) 0 50%/auto 100% repeat-x,linear-gradient(#ffffff2b,#ffffff10 5%,#ffffff07 30%,#0000 62%,#00000033),var(--wet);
- box-shadow:0 1px 0 #ffffff4d inset,0 -1px 0 #00000080 inset,0 1.5px 2.5px #00000080,0 -1px 2px #0000004d}
-html[data-theme=dark] .lid .tape:before{opacity:.5}
 .lid .shade{background:#000;opacity:0}
 .lid .sheen{position:absolute;left:0;right:0;height:26%;opacity:0;background:linear-gradient(#fff0,#ffffff4d 50%,#fff0)}
-html[data-theme=dark] .lid .sheen{background:linear-gradient(#fff0,#ffffff1f 50%,#fff0)}
 .lid .flapTop .sheen{top:0}
 .lid .flapBottom .sheen{bottom:0}
 /* Light runs along the tape while the parts load. */
@@ -846,7 +840,7 @@ body.painting small[role=status]{color:var(--ink)}
  /* So does the title: a bar across the sheet that takes the sheet's own finish once something runs under it. */
  dialog:is(.productSheet,.transferDialog)>h2,#inventoryDialog>h2{position:sticky;top:-7px;z-index:3;flex:none;margin:-7px -20px -8px;padding:7px 80px 8px 20px;pointer-events:none}
  dialog.transferDialog>h2{margin-bottom:-2px}
- dialog.comboActions>h2{padding-right:20px}
+ dialog.comboActions>h2{padding-right:62px}
  #inventoryDialog>h2{margin-bottom:10px}
  dialog>.sheetGrip.pinned,dialog:has(>.sheetGrip.pinned)>h2{background:var(--gloss,var(--coat));background-size:100% var(--riseMax);background-repeat:no-repeat}
  dialog:has(>.sheetGrip.pinned)>h2{background-position:0 -25px}
@@ -1021,4 +1015,10 @@ body dialog.sheetDragging{transition:none}
  body .viewerActions>button{height:clamp(33px,10.3dvh,44px)}
  body main{margin-left:env(safe-area-inset-left,0px)}
  body aside{padding-right:max(14px,env(safe-area-inset-right,0px))}
+}
+
+dialog.comboActions>button[aria-label=Close]{padding:0;transition:color .2s var(--mo-soft)}
+@media(min-width:801px),(min-width:600px) and (orientation:landscape){
+ dialog.productSheet.comboActions>button[aria-label=Close]{position:absolute;inset:12px 12px auto auto;width:44px;height:44px;margin:0}
+ dialog.comboActions>h2{margin-right:0;padding-right:36px}
 }

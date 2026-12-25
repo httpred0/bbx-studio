@@ -292,6 +292,19 @@ menu();reset();requestAnimationFrame(reveal)
 function manageCombo(b,index,open,label){
  const d=document.createElement('dialog')
  d.className='productSheet comboActions'
+ d.setAttribute('closedby','any')
+ if(!('closedBy' in d)){
+  const outside=e=>{
+   const r=d.getBoundingClientRect()
+   return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)
+  }
+  let startedOutside=false
+  d.onpointerdown=e=>{startedOutside=outside(e)}
+  d.onclick=e=>{if(startedOutside&&outside(e))d.close()}
+ }
+ const close=document.createElement('button')
+ close.type='button';close.setAttribute('aria-label','Close')
+ close.textContent='\u00d7';close.onclick=()=>d.close();d.append(close)
  const h=document.createElement('h2');h.textContent=b.name;d.append(h)
  const add=(text,fn)=>{
   const btn=document.createElement('button');btn.textContent=text
