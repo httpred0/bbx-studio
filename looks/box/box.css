@@ -1244,13 +1244,14 @@ body:has(.lid.pulling) #skipIntro{cursor:grabbing}
 .lid .status b{transition:background-color .2s,color .2s}
 .lid.ready .status b{background:var(--mark);border-color:var(--mark);color:var(--kraft)}
 .lid.wanted .openCarton{scale:.96}
+@font-face{font-family:Kalam;src:url(Kalam-Bold.ttf) format('truetype');font-weight:400 700;font-display:swap}
 .lid .openCarton{
  position:absolute;top:50%;left:50%;translate:-50% -50%;rotate:-2deg;white-space:nowrap;
  filter:drop-shadow(0 2px 2px #49270d55);transition:opacity .15s,scale .18s;
  --tornEdge:polygon(2% 0,99% 1%,98% 10%,100% 15%,98% 24%,99% 31%,97% 43%,99% 47%,98% 58%,99% 61%,97% 74%,98% 82%,96% 89%,98% 100%,1% 99%,2% 89%,0 85%,2% 77%,1% 67%,3% 54%,1% 51%,2% 40%,0 34%,2% 26%,1% 20%,3% 11%)
 }
 .lid .openCarton span{
- display:block;padding:5px 32px 3px;color:#422c19;font:700 clamp(21px,3vmin,27px)/1.5 Kalam,cursive;
+ display:block;padding:5px 32px 3px;color:#422c19;font:400 clamp(27px,3.9vmin,35px)/1.16 'Covered By Your Grace',Kalam,cursive;
  background:linear-gradient(102deg,#99581d29,transparent 16%,#fff5 17%,transparent 18%,transparent 84%,#a5652722),linear-gradient(#fff0ccaa,#ffe9baa8),url(kraft.webp) center/260px;
  box-shadow:inset 0 1px #fff8,inset 0 -2px #8d572429;
  clip-path:var(--tornEdge)
@@ -1261,42 +1262,41 @@ body:has(.lid.pulling) #skipIntro{cursor:grabbing}
    --tilt, which box.js eases as it goes, so a corner lifts first). Let go early and it lies back down; once it has come far enough it comes away.
    .tapeFace is the part still stuck, .tapePeel the part folded over: the same strip, cut at the fold and mirrored in it. */
 @property --peel{syntax:'<length>';inherits:true;initial-value:0px}
-.lid .openCarton .tapeStrip{display:block;position:relative;font-style:normal;--fold:calc(var(--peel) - var(--skew,8px));
+.lid .openCarton .tapeStrip{display:block;position:relative;font-style:normal;--fold:calc(var(--peel) - var(--skew,5px));
  transition:--peel .44s cubic-bezier(.22,1.28,.36,1)}
 .lid .openCarton .tapeFace{display:block;text-decoration:none;
- clip-path:polygon(calc(var(--fold) - var(--skew,8px)) 0,200% 0,200% 100%,calc(var(--fold) + var(--skew,8px)) 100%)}
+ clip-path:polygon(calc(var(--fold) - var(--skew,5px)) 0,200% 0,200% 100%,calc(var(--fold) + var(--skew,5px)) 100%)}
 .lid .openCarton .tapePeel{position:absolute;inset:0;pointer-events:none;transform-origin:0 0;
- clip-path:polygon(-100% 0,calc(var(--fold) - var(--skew,8px)) 0,calc(var(--fold) + var(--skew,8px)) 100%,-100% 100%);
+ clip-path:polygon(-100% 0,calc(var(--fold) - var(--skew,5px)) 0,calc(var(--fold) + var(--skew,5px)) 100%,-100% 100%);
  /* Mirrored in the fold, and drawn shorter than it is (--curl): paper that curls up, not paper folded flat. */
- transform:translate(var(--fold),50%) rotate(calc(90deg - var(--tilt,20deg))) scaleY(calc(-1*var(--curl,.66))) rotate(calc(var(--tilt,20deg) - 90deg)) translate(calc(-1*var(--fold)),-50%)}
+ transform:translate(var(--fold),50%) rotate(calc(90deg - var(--tilt,12deg))) scaleY(calc(-1*var(--curl,.66))) rotate(calc(var(--tilt,12deg) - 90deg)) translate(calc(-1*var(--fold)),-50%)}
 /* What is lifted throws its own shadow, on the strip and on the board. */
 .lid .openCarton .tapeLift{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(2px 4px 4px #2b190966) drop-shadow(0 1px 1px #2b190940)}
 /* The underside: the same paper, bare and paler... */
 .lid .openCarton .tapePeel b{position:relative;display:block;width:100%;height:100%;clip-path:var(--tornEdge);
  background:linear-gradient(#fff6e0b8,#f0dfbcb0),url(kraft.webp) center/260px,#e4cfa4}
 /* ...rounding over the fold: brightest where it turns, a thin dark rim at the very edge, and dimmer toward its loose end. */
-.lid .openCarton .tapePeel b:after{content:'';position:absolute;top:-70%;height:240%;width:110px;left:calc(var(--fold) - 110px);
- transform-origin:100% 50%;transform:rotate(calc(-1*var(--tilt,20deg)));
- background:linear-gradient(90deg,#5a3d1c33,#5a3d1c1a 38%,#fff0 60%,#ffffff8c 84%,#fffdf6e6 94%,#fff8 97%,#9a7a4e99)}
-/* The fold itself is round: a narrow roll of paper along it, lit on top. It shows only where the strip is. */
-.lid .openCarton .tapeLift:before{content:'';position:absolute;top:-3%;height:106%;width:8px;left:calc(var(--fold) - 6px);border-radius:5px;
- transform:rotate(calc(-1*var(--tilt,20deg)));
+.lid .openCarton .tapePeel b:after{content:'';position:absolute;top:-70%;height:240%;width:900px;left:calc(var(--fold) - 900px);
+ transform-origin:100% 50%;transform:rotate(calc(-1*var(--tilt,12deg)));
+ background:linear-gradient(270deg,#9a7a4e99,#fff8 3px,#fffdf6e6 7px,#ffffff8c 18px,#fff0 44px,#5a3d1c1a 70px,#5a3d1c2b 120px)}
+/* The fold itself is round: a narrow roll of paper along it, lit on top. Its box ends where the strip ends, so while
+   only a corner is lifted the roll is as short as the fold is, and never hangs outside the tape. */
+.lid .openCarton .tapeRoll{position:absolute;inset:0;pointer-events:none;clip-path:inset(-14px -90px -14px 3px)}
+.lid.leftward .openCarton .tapeRoll{clip-path:inset(-14px 3px -14px -90px)}
+.lid .openCarton .tapeRoll:before{content:'';position:absolute;top:-3%;height:106%;width:8px;left:calc(var(--fold) - 6px);border-radius:5px;
+ transform:rotate(calc(-1*var(--tilt,12deg)));
  background:linear-gradient(90deg,#fdf3dc,#fffdf7 30%,#ecdcba 62%,#b49565);
  clip-path:inset(-10% 0);opacity:clamp(0,calc((var(--peel) - 5px)/6px),1)}
 .lid .openCarton span{position:relative}
-/* The part still stuck dims a little where it starts to leave the board. */
-.lid .openCarton span:after{content:'';position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(90deg,#0000 calc(var(--fold) - 1px),#3a220c2e var(--fold),#0000 calc(var(--fold) + 20px))}
 /* Pulled the other way, it peels from the other end. */
-.lid.leftward .openCarton .tapeFace{clip-path:polygon(-100% 0,calc(100% - var(--fold) + var(--skew,8px)) 0,calc(100% - var(--fold) - var(--skew,8px)) 100%,-100% 100%)}
+.lid.leftward .openCarton .tapeFace{clip-path:polygon(-100% 0,calc(100% - var(--fold) + var(--skew,5px)) 0,calc(100% - var(--fold) - var(--skew,5px)) 100%,-100% 100%)}
 .lid.leftward .openCarton .tapePeel{
- clip-path:polygon(calc(100% - var(--fold) + var(--skew,8px)) 0,200% 0,200% 100%,calc(100% - var(--fold) - var(--skew,8px)) 100%);
- transform:translate(calc(100% - var(--fold)),50%) rotate(calc(90deg + var(--tilt,20deg))) scaleY(calc(-1*var(--curl,.66))) rotate(calc(-90deg - var(--tilt,20deg))) translate(calc(var(--fold) - 100%),-50%)}
+ clip-path:polygon(calc(100% - var(--fold) + var(--skew,5px)) 0,200% 0,200% 100%,calc(100% - var(--fold) - var(--skew,5px)) 100%);
+ transform:translate(calc(100% - var(--fold)),50%) rotate(calc(90deg + var(--tilt,12deg))) scaleY(calc(-1*var(--curl,.66))) rotate(calc(-90deg - var(--tilt,12deg))) translate(calc(var(--fold) - 100%),-50%)}
 .lid.leftward .openCarton .tapeLift{filter:drop-shadow(-2px 4px 4px #2b190966) drop-shadow(0 1px 1px #2b190940)}
-.lid.leftward .openCarton .tapeLift:before{left:calc(100% - var(--fold) - 3px);transform:rotate(var(--tilt,20deg));background:linear-gradient(270deg,#fdf3dc,#fffdf7 30%,#ecdcba 62%,#b49565)}
-.lid.leftward .openCarton .tapePeel b:after{left:calc(100% - var(--fold));transform-origin:0 50%;transform:rotate(var(--tilt,20deg));
- background:linear-gradient(270deg,#5a3d1c33,#5a3d1c1a 38%,#fff0 60%,#ffffff8c 84%,#fffdf6e6 94%,#fff8 97%,#9a7a4e99)}
-.lid.leftward .openCarton span:after{background:linear-gradient(270deg,#0000 calc(var(--fold) - 1px),#3a220c2e var(--fold),#0000 calc(var(--fold) + 20px))}
+.lid.leftward .openCarton .tapeRoll:before{left:calc(100% - var(--fold) - 3px);transform:rotate(var(--tilt,12deg));background:linear-gradient(270deg,#fdf3dc,#fffdf7 30%,#ecdcba 62%,#b49565)}
+.lid.leftward .openCarton .tapePeel b:after{left:calc(100% - var(--fold));transform-origin:0 50%;transform:rotate(var(--tilt,12deg));
+ background:linear-gradient(90deg,#9a7a4e99,#fff8 3px,#fffdf6e6 7px,#ffffff8c 18px,#fff0 44px,#5a3d1c1a 70px,#5a3d1c2b 120px)}
 .lid.pulling .openCarton .tapeStrip{transition:none}
 .lid.torn .openCarton{scale:1.025}
 /* Come away: the rest peels in one go and the strip leaves with the hand. */

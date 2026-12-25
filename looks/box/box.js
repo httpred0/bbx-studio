@@ -725,7 +725,7 @@ ${slot}
   intro.dataset.manual='true'
   const openAt=Number(intro.dataset.openAt)||performance.now()+3000,bey=get('model'),button=get('skipIntro')
   const prompt='Pull to open'
-  const call=el('div','openCarton','<em class="tapeStrip"><u class="tapeFace"><span></span></u><i class="tapeLift"><i class="tapePeel"><b></b></i></i></em>')
+  const call=el('div','openCarton','<em class="tapeStrip"><u class="tapeFace"><span></span></u><i class="tapeLift"><i class="tapePeel"><b></b></i><s class="tapeRoll"></s></i></em>')
   put(call.querySelector('span'),prompt)
   lid.append(call)
   button?.setAttribute('aria-label','Open the box')
@@ -760,7 +760,7 @@ ${slot}
   // The fold leans (--tilt), most when only a corner is up and less as more of the strip comes off; --skew is what
   // that lean amounts to over the strip's height.
   let tiltBack=0
-  const tapeSize=(tilt=20)=>{
+  const tapeSize=(tilt=12)=>{
    call.style.setProperty('--tilt',tilt.toFixed(1)+'deg')
    call.style.setProperty('--skew',(call.offsetHeight/2*Math.tan(tilt*Math.PI/180)).toFixed(1)+'px')
   }
@@ -773,7 +773,7 @@ ${slot}
    const part=lin<.25?lin*lin*2+lin*.5:lin
    lid.classList.toggle('leftward',dx<0)
    lid.classList.toggle('torn',a>=far)
-   clearTimeout(tiltBack);tapeSize(20-11*Math.min(1,part))
+   clearTimeout(tiltBack);tapeSize(12*(1-Math.min(1,part)))
    strip.style.setProperty('--peel',(part*.66*call.offsetWidth).toFixed(1)+'px')
   }
   const tapeDrop=()=>{strip.style.removeProperty('--peel');lid.classList.remove('pulling','torn');tiltBack=setTimeout(()=>tapeSize(),420)}
