@@ -181,16 +181,31 @@
   if(stamping&&!target){status.textContent='Tap to paint · Drag to rotate';return}
   if(!target){status.textContent='Select a surface, then press Apply.';return}
   if(single)checkpoint()
+  globalThis.paintEase='spread'
   colors={...colors,[target.region]:{...brush}}
   focus=null;status.textContent='Painted · Select another surface or drag to rotate.'
   draw();update();if(single)window.workspace?.record()
+ }
+ // The surface just chosen lights up for a moment, then lets go.
+ let glow=1,glowFrame=0
+ function flash(){
+  cancelAnimationFrame(glowFrame)
+  if(!focus||motion.matches){glow=1;flashTimer=setTimeout(()=>{focus=null;draw()},420);return}
+  const began=performance.now(),region=focus
+  const step=now=>{
+   const t=(now-began)/520
+   if(t>=1||focus!==region){glow=1;if(focus===region)focus=null;draw();return}
+   glow=t<.16?t/.16:t<.45?1:1-((t-.45)/.55)**2
+   draw();glowFrame=requestAnimationFrame(step)
+  }
+  glow=0;glowFrame=requestAnimationFrame(step)
  }
  function choose(part){
   target=part;setSurface(part)
   status.textContent=part?'Adjust the color or apply your current paint.':'Hold to select a surface · Drag to rotate'
   if(colors[part?.region]){brush={...colors[part.region]};setHex(brush.hex)}
   focus=part?.region;clearTimeout(flashTimer)
-  flashTimer=setTimeout(()=>{focus=null;draw()},420)
+  flash()
   update();draw()
  }
  function regions(){
@@ -283,13 +298,15 @@
   palette=palette.includes(brush.hex)?palette.filter(x=>x!==brush.hex):[brush.hex,...palette]
   store('palette',palette);swatches()
  }
- function change(next){colors=next;choose(target);focus=null;draw();window.workspace?.record();if(stamping)brushMode(true)}
+ function change(next){globalThis.paintEase='fade';colors=next;choose(target);focus=null;draw();window.workspace?.record();if(stamping)brushMode(true)}
  act('undo').onclick=()=>{future.push(colors);change(past.pop())}
  act('redo').onclick=()=>{past.push(colors);change(future.pop())}
  act('restore').onclick=()=>{checkpoint();const next={...colors};delete next[target.region];change(next)}
  act('reset').onclick=()=>{checkpoint();change({})}
  for(const b of panel.querySelectorAll('[data-finish]'))b.onclick=()=>{
   brush.finish=+b.dataset.finish;brush.alpha=brush.finish===4?.55:1;update();apply();remember()
+  // The new finish is shown under a passing light.
+  if(target)window.beyGleam?.(560)
  }
  act('format').onclick=()=>{rgb=!rgb;input.maxLength=rgb?13:7;input.setAttribute('aria-label',rgb?'RGB':'HEX');act('format').textContent=rgb?'HEX':'RGB';update()}
  input.onkeydown=e=>{if(e.key==='Enter')input.blur()}
@@ -382,8 +399,8 @@
  model.addEventListener('wheel',cancelPress)
  window.addEventListener('blur',cancelPress)
  window.addEventListener('resize',cancelPress)
- function load(data={}){colors={...data};past=[];future=[];target=focus=gesture=null;signature=combo.join();draw()}
- return {get active(){return !panel.hidden&&!collapsed},get changed(){return !!Object.keys(colors).length},get colors(){return colors},get focus(){return hovered||focus},
+ function load(data={}){globalThis.paintEase='fade';colors={...data};past=[];future=[];target=focus=gesture=null;signature=combo.join();draw()}
+ return {get active(){return !panel.hidden&&!collapsed},get changed(){return !!Object.keys(colors).length},get colors(){return colors},get focus(){return hovered||focus},get glow(){return hovered?1:glow},
   panel,open,close,load,sync(){
    if(signature!==combo.join())load(Object.fromEntries(Object.entries(colors).filter(([key])=>combo.includes(key.split(':')[0]))))
   },press:startPress,release,cancelPress

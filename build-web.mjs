@@ -5,7 +5,8 @@ const original=process.argv.includes('--original')
 // The site has one look, Box. Stadium, the look it had before, is kept for us in looks/stadium and is not published:
 // "node build-web.mjs --stadium" builds it on its own into dist-stadium, to open on this machine.
 const stadium=process.argv.includes('--stadium')
-const output=original?'dist-original':stadium?'dist-stadium':'dist'
+// BBX_OUT builds into another folder, to check a change before it reaches the folder the local preview serves.
+const output=process.env.BBX_OUT||(original?'dist-original':stadium?'dist-stadium':'dist')
 const parts=JSON.parse(await readFile('assets/parts.json','utf8'))
 // UX-21 has no native 8-80. Fit the eight-contact ring to the 80-height core.
 if(!original){

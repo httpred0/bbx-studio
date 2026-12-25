@@ -411,7 +411,7 @@ dialog.compareSheet input[type=search]{align-self:center}
    top edge that runs out with it, so the board and its glare carry on under it. --fill is a registered colour, so the
    tint still eases in and out. */
 #list button{--fill:#0000;background-image:linear-gradient(90deg,var(--fill) 24%,#0000 96%);
- transition:--fill var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft),transform 180ms var(--mo-ease)}
+ transition:--fill var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft),transform 180ms var(--mo-ease),scale 260ms var(--mo-ease)}
 #list button.on,html[data-theme] #list button.on{--fill:var(--rowOn);background-color:#0000;background-image:linear-gradient(90deg,var(--glowIn),#0000 70%),linear-gradient(90deg,var(--fill) 24%,#0000 96%);background-size:100% 1px,auto;background-repeat:no-repeat;color:var(--ink);box-shadow:none;border-color:transparent;border-radius:3px;clip-path:none}
 #list button:has(+button.on){border-bottom-color:transparent}
 #list button.on :is(b,svg){color:var(--ink)!important}
@@ -437,8 +437,9 @@ aside footer .tools button{background:none;border:1.5px solid var(--outline);bor
 aside footer #addInventory{background:var(--ink);color:var(--paper);clip-path:none}
 /* Whichever button lies in a sheet's cut corner takes the same cut (box.js finds it). */
 .atCut,body .atCut{clip-path:var(--fit)!important}
-/* An outlined button keeps its outline along the cut. */
-body .atCut.lined{background-image:linear-gradient(to bottom right,#0000 calc(50% - 1.4px),var(--ink) calc(50% - 1.4px) calc(50% + .6px),#0000 calc(50% + .6px))!important;
+/* An outlined button keeps its outline along the cut, in the outline's own colour. */
+aside footer .tools button.atCut{--cutLine:var(--outline)}
+body .atCut.lined{background-image:linear-gradient(to bottom right,#0000 calc(50% - var(--cutWide,1.5px)),var(--cutLine,var(--ink)) calc(50% - var(--cutWide,1.5px)) calc(50% + .5px),#0000 calc(50% + .5px))!important;
  background-size:13px 13px!important;background-position:100% 100%!important;background-repeat:no-repeat!important;background-origin:border-box!important}
 
 /* ---- Dialogs and menus: loose sheets ---- */
@@ -606,11 +607,14 @@ dialog h2{font:italic 900 21px/1.05 Archivo,sans-serif!important;font-stretch:62
 #savedList .empty p+button{margin-top:10px;background:var(--ink);color:var(--paper)}
 #savedList .empty .emptyImport{background:var(--well);box-shadow:var(--rim);color:var(--ink)}
 /* Close marks are drawn, so each sits level with the title beside it. */
-#closeCollection,dialog :is(button[aria-label=Close],.invClose):not(:has(svg)){display:grid;place-items:center;font-size:0;border-radius:0;background:none;color:var(--muted)}
+/* The label is kept for readers at no size; without a line of its own, or it would push the drawn X off centre. */
+#closeCollection,dialog :is(button[aria-label=Close],.invClose):not(:has(svg)){display:grid;place-items:center;font-size:0;line-height:0;gap:0;align-content:center;border-radius:0;background:none;color:var(--muted)}
 :is(#closeCollection,dialog :is(button[aria-label=Close],.invClose):not(:has(svg))):before{content:'';width:18px;height:18px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat}
 @media(hover:hover){:is(#closeCollection,dialog :is(button[aria-label=Close],.invClose)):hover{color:var(--ink)}}
 @media(min-width:801px){
- .transferDialog button[aria-label=Close]{top:29px;right:21px}
+ /* Each X sits on the centre line of its title's capitals. */
+ .transferDialog button[aria-label=Close]{top:24.5px;right:21px}
+ #inventoryDialog .invClose{top:15px}
  dialog.productSheet:not(.toolsMenu)>button[aria-label=Close]{top:27px;right:24px}
 }
 /* Export and import: each choice is a line in an index, ruled off from the next, with a mark that it leads on. */
@@ -889,13 +893,13 @@ body.painting small[role=status]{color:var(--ink)}
 
 /* -- Hover, pressed and selected: every control eases its colours. :where() keeps this rule the weakest in the file, so a
       control that names its own timing above keeps it. The seal next to the logo has its own motion. */
-:where(button:not(#beyCharm),a[href],select,summary,[role=button],[role=tab],[role=option],[role=menuitem],[role=switch]){transition:background-color var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),box-shadow var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft),transform 180ms var(--mo-ease)}
+:where(button:not(#beyCharm),a[href],select,summary,[role=button],[role=tab],[role=option],[role=menuitem],[role=switch]){transition:background-color var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),box-shadow var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft),transform 180ms var(--mo-ease),scale 260ms var(--mo-ease),translate 160ms var(--mo-soft)}
 /* Pieces that are not buttons but answer the pointer, and the small parts of a control that change with it. A dragged
    card is moved by the app frame by frame, so these never ease a transform. */
 :where(.find,input:not([type=range]),textarea,.invList>div,#savedList .savedBey,#total,#loadout button small){transition:background-color var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),outline-color var(--mo-quick) var(--mo-soft),box-shadow var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft)}
 /* A part card's band thickens under the pointer: that is a size, eased by name with the card's colours. A card that stops
    being the chosen one grows its band from zero. */
-#loadout button{transition:background-color var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),box-shadow var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft),transform 180ms var(--mo-ease),background-size var(--mo-quick) var(--mo-soft)}
+#loadout button{transition:background-color var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),box-shadow var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft),transform 180ms var(--mo-ease),background-size var(--mo-quick) var(--mo-soft),scale 260ms var(--mo-ease),translate 160ms var(--mo-soft)}
 /* The buttons of the Appearance card sit inside the camera tools and took their 1 px hop under the pointer, with nothing
    to ease it. The tools themselves do not hop, so neither do these. */
 .controls #lightPanel button:hover{transform:none}
@@ -1115,3 +1119,115 @@ dialog button[aria-label="Close"] svg{width:18px;height:18px}
 #lightPanel #soundChoice button[aria-pressed=true]{color:var(--paper)}
 @media(pointer:coarse){#lightPanel .soundRow{height:48px}#soundChoice{height:40px}}
 @media(prefers-reduced-motion:reduce){#soundChoice:before{transition:none}}
+
+/* ==== Touch (begin) ======================================================================================================
+   Weight under the hand, timed to the sounds. A control gives a little under the press (80 ms), comes back a touch past
+   its size and settles (260 ms); a free-standing button rises 1 px under the pointer and a tool's icon rises in its
+   place; each main icon makes the one small move its action names. Nothing travels more than 4 px or stretches more than
+   2 %, and all of it is off for anyone who asked for less motion. */
+@media(prefers-reduced-motion:no-preference){
+ :where(button,[role=button],[role=tab],summary){--press:.97;--over:1.012}
+ :where(.viewerActions button,.controls button,header button,#typeToggle,[aria-label=Close],.invClose,#typeChoices button,.invTypes button,#paintPanel button,dialog .actions button){--press:.95;--over:1.02}
+ :where(#list button,.savedBey>button:first-child,.transferDialog>button:has(small),.workRow,.invList>div button:first-child){--press:.985;--over:1.004}
+ :is(button,[role=button],[role=tab],summary):not(#beyCharm,:disabled):active{scale:var(--press);transition-duration:80ms}
+ :is(button,[role=button],[role=tab],summary).tapped:not(#beyCharm){animation:tap 260ms cubic-bezier(.3,.7,.3,1)}
+ @keyframes tap{0%{scale:var(--press)}55%{scale:var(--over)}100%{scale:1}}
+ :where(button) svg{transition:translate 160ms var(--mo-soft),rotate 260ms var(--mo-ease)}
+ :where(button) svg :is(.i1,.i2,.i3){transition:translate 260ms var(--mo-ease)}
+ @media(hover:hover){
+  :is(header .panelSwitch button,#typeToggle,aside footer>button,#productBrowser,dialog button:not([aria-label=Close],.workRow,:has(small)),.invTools button,.invWelcome button):hover:not(:active,:disabled,[aria-pressed=true],.chosen){translate:0 -1px}
+  :is(.viewerActions,.controls) button:hover:not(:active,:disabled) svg{translate:0 -1px}
+ }
+ /* -- Icons: one move each, peaking as the sound lands. */
+ #saveBuild.tapped svg{animation:ic-drop 340ms var(--mo-ease)}
+ #collection.tapped svg{transform-origin:50% 12%;animation:ic-swing 440ms ease-out}
+ #inventoryTab.tapped svg{animation:ic-hop 340ms var(--mo-ease)}
+ #exportPNG.tapped .i1{animation:ic-down 360ms var(--mo-ease)}
+ #spinBtn.tapped svg{animation:ic-turn 460ms var(--mo-ease)}
+ #paintToggle.tapped svg{transform-origin:72% 28%;animation:ic-stroke 400ms ease-out}
+ #typeToggle.tapped .i2{animation:ic-right 340ms var(--mo-ease)}
+ #typeToggle.tapped .i3{animation:ic-left 340ms var(--mo-ease)}
+ :is(#back,.deckBack).tapped svg{animation:ic-back 320ms var(--mo-ease)}
+ #explodeBtn.tapped .i1{animation:ic-rise 380ms var(--mo-ease)}
+ #explodeBtn.tapped .i3{animation:ic-sink 380ms var(--mo-ease)}
+ #explodeBtn[aria-pressed=true] .i1{translate:0 -1.6px}
+ #explodeBtn[aria-pressed=true] .i3{translate:0 1.6px}
+ @keyframes ic-drop{0%{translate:0 -4px}55%{translate:0 1.5px}100%{translate:0 0}}
+ @keyframes ic-swing{30%{rotate:10deg}62%{rotate:-6deg}100%{rotate:0deg}}
+ @keyframes ic-hop{38%{translate:0 -3px}72%{translate:0 1px}100%{translate:0 0}}
+ @keyframes ic-down{45%{translate:0 3.5px}100%{translate:0 0}}
+ @keyframes ic-turn{to{rotate:360deg}}
+ @keyframes ic-stroke{32%{rotate:-15deg;translate:-1.5px 1.5px}68%{rotate:7deg;translate:1px -.5px}100%{rotate:0deg;translate:0 0}}
+ @keyframes ic-right{45%{translate:2.5px 0}100%{translate:0 0}}
+ @keyframes ic-left{45%{translate:-2.5px 0}100%{translate:0 0}}
+ @keyframes ic-back{40%{translate:-3.5px 0}100%{translate:0 0}}
+ @keyframes ic-rise{45%{translate:0 -3px}}
+ @keyframes ic-sink{45%{translate:0 3px}}
+ /* -- Library: the chosen Bey's thumbnail hops, its name steps in a little, its mark grows from the middle; a list of variants comes
+       in row after row. */
+ #list button>:is(b,span){transition:translate 260ms var(--mo-ease)}
+ #list button.on>:is(b,span){translate:3px 0}
+ #list button.picked img{animation:thumb-hop 320ms var(--mo-ease)}
+ #list button.picked:before{animation:mark-in 280ms var(--mo-ease)}
+ #list.stagger>button{animation:row-in 260ms var(--mo-ease) backwards}
+ #list.stagger>button:nth-child(2){animation-delay:25ms}#list.stagger>button:nth-child(3){animation-delay:50ms}
+ #list.stagger>button:nth-child(4){animation-delay:75ms}#list.stagger>button:nth-child(5){animation-delay:100ms}
+ #list.stagger>button:nth-child(6){animation-delay:125ms}#list.stagger>button:nth-child(7){animation-delay:150ms}
+ #list.stagger>button:nth-child(8){animation-delay:175ms}#list.stagger>button:nth-child(n+9){animation-delay:200ms}
+ @keyframes thumb-hop{35%{translate:0 -3px;scale:1.05}100%{translate:0 0;scale:1}}
+ @keyframes mark-in{from{scale:1 0}}
+ @keyframes row-in{from{opacity:0;translate:10px 0}}
+ /* -- Part cards: the thumbnail floats under the pointer and the band opens from the middle; a new part's thumbnail
+       comes in raised and turned, and seats as the part does on the Bey. */
+ #loadout button{background-position:50% 100%}
+ @media(hover:hover){
+  #loadout button:hover:not(.on) img{translate:0 -2px}
+  html:not([data-theme=dark]) #loadout button:hover:not(.on,.tapped){animation:band-open 260ms var(--mo-ease)}
+ }
+ @keyframes band-open{from{background-size:30% 6px}}
+ #loadout button img{transition:transform 320ms var(--mo-ease),opacity 200ms var(--mo-soft),translate 200ms var(--mo-soft),rotate 260ms cubic-bezier(.3,1.5,.5,1),scale 260ms cubic-bezier(.3,1.5,.5,1)}
+ #loadout button.incoming img{rotate:-16deg;translate:0 -5px;scale:.9;transition:none}
+ /* -- Switches: the inked block runs a hair past its place and comes back. */
+ .series:before{transition:transform 340ms cubic-bezier(.3,1.35,.5,1),opacity var(--mo-quick) var(--mo-soft)}
+ /* -- What stands in a dialog comes in after it, piece by piece; the notice lands with a small push. */
+ @media(min-width:801px){
+  dialog.arriving>:not(dialog,[aria-label=Close],.invClose,form),dialog.arriving>form>*{animation:piece-in 300ms var(--mo-ease) backwards}
+  dialog.arriving>:nth-child(2),dialog.arriving>form>:nth-child(2){animation-delay:25ms}
+  dialog.arriving>:nth-child(3),dialog.arriving>form>:nth-child(3){animation-delay:50ms}
+  dialog.arriving>:nth-child(4),dialog.arriving>form>:nth-child(4){animation-delay:75ms}
+  dialog.arriving>:nth-child(5){animation-delay:100ms}dialog.arriving>:nth-child(n+6){animation-delay:125ms}
+ }
+ @keyframes piece-in{from{opacity:0;translate:0 6px}}
+ #toast:not([hidden]){animation:toast-in 340ms var(--mo-ease)}
+ @keyframes toast-in{0%{opacity:0;scale:.96;translate:0 -8px}60%{opacity:1;translate:0 2px}100%{scale:1;translate:0 0}}
+ /* -- A new Bey's name is set line by line: series and type, name, build, blader; on the band the code, then the name. */
+ html.renamed .caption .eyebrow{animation:name-in 380ms var(--mo-ease) backwards}
+ html.renamed .caption #titleId{animation:name-in 420ms var(--mo-ease) 45ms backwards}
+ html.renamed .caption #specification{animation:name-in 420ms var(--mo-ease) 90ms backwards}
+ html.renamed .caption #blader{animation:name-in 420ms var(--mo-ease) 135ms backwards}
+ html.renamed .band .code{animation:name-in 400ms var(--mo-ease) 70ms backwards}
+ html.renamed .band .bandName>span{animation:name-in 400ms var(--mo-ease) 115ms backwards}
+ html.renamed .band .bandName>strong{animation:name-in 400ms var(--mo-ease) 160ms backwards}
+ @keyframes name-in{from{opacity:0;translate:14px 0}}
+ /* -- Collection: rows make room while one is dragged; a completed deck answers as one; a saved Bey travels to it. */
+ #savedList.sorting .savedBey:not(.dragCopy){transition:translate 190ms var(--mo-ease)}
+ #savedList.sorting .savedBey:is(.insertBefore,.insertAfter){box-shadow:var(--rim)}
+ #savedList .savedBey.deckDone{animation:deck-done 680ms var(--mo-ease)}
+ #savedList .savedBey.deckDone img{animation:deck-hop 520ms var(--mo-ease) 60ms}
+ @keyframes deck-done{0%{scale:1;box-shadow:var(--rim),0 0 0 0 var(--ink)}26%{scale:.985;box-shadow:var(--rim),0 0 0 2px var(--ink)}62%{scale:1.008}100%{scale:1;box-shadow:var(--rim),0 0 0 2px #0000}}
+ @keyframes deck-hop{40%{translate:0 -4px}}
+ .saveFlight{position:fixed;z-index:80;width:96px;height:96px;pointer-events:none;filter:drop-shadow(0 6px 8px #0c0d1030)}
+ /* -- Inventory: the lamp of a part just added lights with one pulse. */
+ #loadout button.stocked::before{animation:lamp-on 680ms var(--mo-ease)}
+ :is(.invList,#inventoryPanel,dialog) [data-stock].stocked{animation:stock-on 560ms var(--mo-ease)}
+ @keyframes lamp-on{0%{scale:.6;filter:brightness(1)}30%{scale:1.5;filter:brightness(1.5) drop-shadow(0 0 5px var(--lamp))}100%{scale:1;filter:brightness(1)}}
+ @keyframes stock-on{30%{scale:1.12}}
+ /* -- Save: the button shows a tick and says so for a moment; Collection takes the Bey with a hop and a new count. */
+ #saveBuild.saved svg{animation:ic-drop 340ms var(--mo-ease)}
+ #collection.bump>span,#collection.bump>svg{animation:ic-hop 360ms var(--mo-ease) 180ms backwards}
+ #total{display:inline-block;white-space:pre}
+ #collection.bump #total{animation:count-in 380ms var(--mo-ease) 220ms backwards}
+ @keyframes count-in{from{opacity:0;translate:0 6px}}
+}
+#saveBuild.saved{color:var(--ink)}
+/* ==== Touch (end) ==== */

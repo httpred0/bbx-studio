@@ -449,6 +449,11 @@ ${slot}
   // The band reads like the one on the box: the product code, then the name in Latin letters over the name and the build.
   // A single part shown on its own keeps the build alone on the large line.
   const name=get('titleId').textContent.trim(),build=get('specification').textContent.trim()
+  // A new name is set line by line (box.css, "Touch"), in step with the Bey that arrives.
+  if(name&&name!==root.dataset.named){
+   if(root.dataset.named){root.classList.remove('renamed');void root.offsetWidth;root.classList.add('renamed');clearTimeout(print.timer);print.timer=setTimeout(()=>root.classList.remove('renamed'),800)}
+   root.dataset.named=name
+  }
   const ja=document.querySelector('#scene.isolated')?'':jaName(name)
   const large=ja?`<i lang="ja" style="--n:${[...ja].length}">${ja}</i>${esc(build.replace(/\s+/g,''))}`:esc(build)
   put(code,official(line)||line)
@@ -626,6 +631,8 @@ ${slot}
    b.classList.add('atCut')
    const look=getComputedStyle(b)
    b.classList.toggle('lined',look.borderBottomStyle!=='none'&&parseFloat(look.borderBottomWidth)>0&&parseFloat(look.borderRightWidth)>0)
+   // The cut is drawn in the outline's own weight (and, in box.css, its colour), so it reads as one line with it.
+   if(b.classList.contains('lined'))b.style.setProperty('--cutWide',look.borderRightWidth)
   }
  }
  let cornerSoon=0,cornerLate=0
@@ -701,6 +708,7 @@ ${slot}
   const open=()=>{
    if(lid.classList.contains('opening'))return
    lid.classList.add('opening')
+   document.dispatchEvent(new CustomEvent('bbx:unbox',{detail:{fast:lid.classList.contains('fast')}}))
    lid.querySelector('.flapBottom').addEventListener('animationend',e=>{if(e.target.classList.contains('flap'))lid.remove()})
    setTimeout(()=>lid.remove(),1500)
   }
@@ -717,5 +725,153 @@ ${slot}
   new MutationObserver(ready).observe(intro,{attributes:true,attributeFilter:['style']})
   new MutationObserver(ready).observe(document.body,{childList:true})
   ready()
+ }
+ // ---- Touch: the triggers for the weight the stylesheet gives (see "Touch" in box.css) ----
+ {
+  const still=matchMedia('(prefers-reduced-motion:reduce)')
+  // Puts a short-lived class on an element, starting its animation again if it is already there.
+  const once=(el,name,ms)=>{el.classList.remove(name);void el.offsetWidth;el.classList.add(name);clearTimeout(el['_'+name]);el['_'+name]=setTimeout(()=>el.classList.remove(name),ms)}
+  // Icons whose parts move on their own are drawn as separate strokes.
+  const strokes={exportPNG:[['M12 2v13m-5-5 5 5 5-5','i1'],['M4 15v5h13l3-3v-2','']],
+   typeToggle:[['M3 5h18l-3 3H6z',''],['M7 12h10','i2'],['M10 17h4','i3']],
+   explodeBtn:[['M5 8l7-3 7 3-7 3zM10 2h4','i1'],['M3 12l9 4 9-4',''],['M3 17l9 4 9-4','i3']]}
+  for(const [id,list] of Object.entries(strokes)){
+   const path=get(id)?.querySelector('svg path')
+   if(path)path.replaceWith(...list.map(([d,c])=>{const p=path.cloneNode();p.setAttribute('d',d);if(c)p.setAttribute('class',c);return p}))
+  }
+  // A dialog's pieces come in after it once, as it opens, and never again when its contents are redrawn.
+  for(const how of ['show','showModal']){
+   const open=HTMLDialogElement.prototype[how]
+   HTMLDialogElement.prototype[how]=function(){const r=open.apply(this,arguments);if(!still.matches)once(this,'arriving',520);return r}
+  }
+  const list=get('list'),loadout=get('loadout')
+  let variants=0,fitAt=0,codes=[],held=null,seatTimer=0
+  document.addEventListener('click',e=>{
+   const b=e.target.closest?.('button,[role=button],[role=tab],summary')
+   if(!b||b.disabled||still.matches)return
+   once(b,'tapped',480)
+   if(b.matches('#list button[data-k]'))once(b,'picked',420)
+   if(b.matches('#list [data-group]'))variants=performance.now()
+  },true)
+  // A list of variants comes in row after row.
+  if(list)new MutationObserver(()=>{if(performance.now()-variants<500&&!still.matches){variants=0;once(list,'stagger',560)}}).observe(list,{childList:true})
+  // A changed part's thumbnail waits raised and turned, and settles when the part seats on the Bey (the same instant
+  // as the click of the fit).
+  const seat=()=>{clearTimeout(seatTimer);if(!held)return;const card=held;held=null;void card.offsetWidth;card.classList.remove('incoming')}
+  document.addEventListener('bbx:fit',()=>{fitAt=performance.now()})
+  document.addEventListener('bbx:seat',seat)
+  if(loadout)new MutationObserver(()=>{
+   const cards=[...loadout.querySelectorAll('button[data-code]')],next=cards.map(b=>b.dataset.code)
+   if(next.join()===codes.join())return
+   const changed=cards.filter((b,i)=>codes[i]!==next[i])
+   if(!still.matches&&changed.length===1&&cards.length===codes.length&&performance.now()-fitAt<1500){
+    seat();held=changed[0];held.classList.add('incoming');seatTimer=setTimeout(seat,900)
+   }
+   codes=next
+  }).observe(loadout,{childList:true,subtree:true,attributes:true,attributeFilter:['data-code']})
+  // A studio light crossing the Bey's metal once, from left to right.
+  const gleam=(ms=620)=>{
+   if(still.matches||typeof draw!=='function')return
+   const began=performance.now(),run=now=>{
+    const t=Math.min(1,(now-began)/ms)
+    globalThis.beySweep=t<1?-1.7+3.4*t:9
+    draw()
+    if(t<1)requestAnimationFrame(run)
+   }
+   requestAnimationFrame(run)
+  }
+  window.beyGleam=gleam
+  // ---- A new Bey ----
+  // The one on show leaves still turning, along the streaks of the box; the next comes in along the same line, runs down
+  // and settles, the streaks giving a little as it lands and a light crossing its metal. The renderer calls these two.
+  const stage=get('model')
+  let gone=false,turning=0
+  const turn=(from,to,ms,ease)=>{
+   cancelAnimationFrame(turning)
+   const began=performance.now(),step=now=>{
+    const t=Math.min(1,(now-began)/ms)
+    viewTurn=from+(to-from)*ease(t)
+    draw()
+    if(t<1)turning=requestAnimationFrame(step)
+   }
+   turning=requestAnimationFrame(step)
+  }
+  const clearSwap=()=>stage.getAnimations().filter(a=>a.id==='beySwap'||a.id==='modelEntry').forEach(a=>a.cancel())
+  const spins=()=>typeof spinWay==='function'?spinWay():1
+  window.beyLeave=()=>{
+   if(still.matches||gone||!stage?.offsetWidth||typeof draw!=='function')return null
+   gone=true
+   clearSwap()
+   // Should the next Bey never arrive (a failed load), the stage is not left empty.
+   clearTimeout(window.beyLeave.rescue);window.beyLeave.rescue=setTimeout(()=>{if(gone){gone=false;clearSwap();viewTurn=0;draw()}},5000)
+   turn(viewTurn,-spins()*.85,170,t=>t*t)
+   return stage.animate([{translate:'0 0',scale:1,opacity:1},{translate:'-46px 12.3px',scale:.93,opacity:0}],{id:'beySwap',duration:170,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}).finished.catch(()=>{})
+  }
+  window.beyEnter=()=>{
+   gone=false
+   clearSwap()
+   if(still.matches||typeof draw!=='function'){viewTurn=0;return}
+   stage.animate([{translate:'56px -15px',scale:.95,opacity:0},{opacity:1,offset:.32},{translate:'0 0',scale:1,opacity:1}],{id:'beySwap',duration:440,easing:'cubic-bezier(.16,1,.3,1)'})
+   turn(spins()*1.15,0,540,t=>1-(1-t)**3)
+   document.querySelector('.box .strokes')?.animate([{translate:'0 0'},{translate:'-15px 4px',offset:.28},{translate:'0 0'}],{duration:560,easing:'cubic-bezier(.3,.6,.3,1)'})
+   setTimeout(gleam,170,560)
+  }
+  // Saved: the Bey takes a small push and a studio light crosses its metal, the button shows a tick and says so,
+  // and Collection takes the new count with a hop. About 600 ms, and nothing waits on it.
+  const TICK='M5 12.5l4.5 4.5L19 7.5'
+  let restore=0
+  // Complete decks are counted as the list is drawn, so a save can tell that it has just completed one (the list is
+  // already redrawn when the save is announced, and this count is brought up to date only afterwards).
+  const deckCount=()=>document.querySelectorAll('#savedList .openDeck').length
+  let decksKnown=deckCount(),deckOwed=0
+  if(get('savedList'))new MutationObserver(()=>{decksKnown=deckCount()}).observe(get('savedList'),{childList:true})
+  const deckDone=()=>{
+   // A deck's title follows its three rows.
+   let row=[...document.querySelectorAll('#savedList .openDeck')].at(-1)?.closest('#savedList>*')?.previousElementSibling
+   for(let n=0;row&&n<3;row=row.previousElementSibling)if(row.classList.contains('savedBey')){once(row,'deckDone',760);n++}
+  }
+  get('collection')?.addEventListener('click',()=>{if(performance.now()-deckOwed<60000){deckOwed=0;setTimeout(deckDone,460)}})
+  // A part added to the Inventory: its lamp lights with a small pulse, wherever it shows.
+  new MutationObserver(list=>{
+   if(still.matches||performance.now()-(globalThis.stockedAt??-1e9)>700)return
+   for(const m of list)if(m.target.dataset.stock==='exact'&&m.oldValue!=='exact')once(m.target,'stocked',720)
+  }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-stock'],attributeOldValue:true})
+  document.addEventListener('bbx:saved',()=>{
+   const bey=get('model'),save=get('saveBuild'),path=save?.querySelector('svg path'),label=save?.querySelector('span')
+   if(path&&label){
+    if(!restore){path.dataset.d=path.getAttribute('d');label.dataset.t=label.textContent}
+    path.setAttribute('d',TICK);label.textContent='Saved';once(save,'saved',1500)
+    clearTimeout(restore);restore=setTimeout(()=>{path.setAttribute('d',path.dataset.d);label.textContent=label.dataset.t;restore=0},1500)
+   }
+   const shelf=get('collection')
+   // A third Bey completes a deck: its three cards answer together, now if the Collection is on show, or when it is opened.
+   const decks=deckCount()
+   if(decks>decksKnown&&!still.matches){
+    if(get('savedPanel')?.hidden===false)setTimeout(deckDone,80)
+    else deckOwed=performance.now()
+   }
+   if(still.matches||!bey?.offsetWidth||typeof draw!=='function'){if(shelf&&!still.matches)once(shelf,'bump',800);return}
+   // After the dialog has left: the Bey takes the push, and a small copy of it travels to Collection, which answers
+   // as it arrives.
+   setTimeout(()=>{
+    bey.animate([{scale:1},{scale:.96,offset:.28,easing:'cubic-bezier(.3,0,.3,1)'},{scale:1.02,offset:.66,easing:'ease-out'},{scale:1}],{duration:540,easing:'ease-out'})
+    gleam()
+    const land=()=>shelf&&once(shelf,'bump',800)
+    const from=bey.getBoundingClientRect(),to=shelf?.getBoundingClientRect()
+    if(!to?.width){land();return}
+    draw()
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     const shot=document.createElement('canvas'),side=Math.min(bey.width,bey.height)*.62
+     shot.width=shot.height=160
+     try{shot.getContext('2d').drawImage(bey,(bey.width-side)/2,(bey.height-side)/2,side,side,0,0,160,160)}catch{land();return}
+     shot.className='saveFlight'
+     shot.style.left=from.left+from.width/2-48+'px';shot.style.top=from.top+from.height/2-48+'px'
+     document.body.append(shot)
+     const dx=to.left+to.width/2-(from.left+from.width/2),dy=to.top+to.height/2-(from.top+from.height/2)
+     shot.animate([{translate:'0 0',scale:1,opacity:0},{translate:`${dx*.06}px ${dy*.2}px`,scale:.92,opacity:.96,offset:.16},{translate:`${dx*.58}px ${dy*.86}px`,scale:.5,opacity:.96,offset:.66},{translate:`${dx}px ${dy}px`,scale:.14,opacity:0}],{duration:560,easing:'cubic-bezier(.45,0,.25,1)'}).onfinish=()=>shot.remove()
+     setTimeout(land,430)
+    }))
+   },170)
+  })
  }
 })()

@@ -79,7 +79,7 @@ function renderLoadout(selected){
 const ease='cubic-bezier(.34,.02,.16,1)'
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 function softEntry(el){
- if(el.tagName==='DIALOG'&&document.documentElement.dataset.look==='box')return
+ if((el.tagName==='DIALOG'||el.id==='toast')&&document.documentElement.dataset.look==='box')return
  if(motion.matches)return
  const searching=el===document.getElementById('list')&&document.activeElement===search
  if(searching)return
@@ -124,6 +124,29 @@ let opticalKey=''
 // A look may play the view for a moment (the Box look launches the Bey at you). While it holds the view, the optical
 // fit below waits: it reads the canvas back, which is too slow to do on every frame of a flight.
 let viewHeld=false
+// Extra turn about the Bey's axis that a look adds for a moment (a Bey leaving or arriving), on top of the camera's.
+let viewTurn=0
+// A released drag carries on for a moment and runs down, like a Bey turned by hand. Radians per millisecond.
+let coastFrame=0,coastLast=0,coastX=0,coastY=0,coastAt=0
+function stopCoast(){cancelAnimationFrame(coastFrame);coastFrame=0}
+function startCoast(){
+ if(motion.matches)return
+ const pace=Math.hypot(coastX,coastY)
+ if(pace<.0008)return
+ if(pace>.011){coastX*=.011/pace;coastY*=.011/pace}
+ coastLast=performance.now()
+ const step=now=>{
+  const dt=Math.min(48,now-coastLast),keep=Math.exp(-dt/220)
+  coastLast=now
+  y+=coastY*dt;x+=coastX*dt
+  turnDial(-coastY*dt/.012,coastX*dt/.012)
+  coastX*=keep;coastY*=keep
+  if(Math.hypot(coastX,coastY)<.00007){coastFrame=0;endDrag();return}
+  queueDrag()
+  coastFrame=requestAnimationFrame(step)
+ }
+ coastFrame=requestAnimationFrame(step)
+}
 function fitDial(pic,readPaint=false,resize=true){
  if(viewHeld&&!readPaint)return
  const spin=Math.min(1,speed*2)
@@ -169,6 +192,7 @@ function presentModel(pic,request){
  }
 }
 function camera(tx,ty,tz){
+ stopCoast()
  if(!speed && spinAngle){if(ty===y)ty+=spinAngle;y+=spinAngle;spinAngle=0}
  cancelAnimationFrame(camFrame)
  if(x===undefined||motion.matches){x=tx;y=ty;z=tz;draw();return}
@@ -200,15 +224,18 @@ function advanceActions(now){
  const dt=Math.min(.15,Math.max(0,(now-actionTime)/1000))
  actionTime=now
  const target=pressed(explodeBtn)?1:0,run=pressed(spinBtn)
- const next=Math.min(1,Math.max(0,spread+(target?1:-1)*dt*1.6))
+ const next=Math.min(1,Math.max(0,spread+(target?1:-1)*dt*1.2))
  spread=motion.matches?target:next
- speed=Math.min(1,Math.max(0,speed+(run?1:-1)*dt*2.3))
+ // A launch gathers speed over most of a second; switched off, the Bey runs down for about two, as a real one does.
+ speed=Math.min(1,Math.max(0,speed+(run?1.1:-.55)*dt))
+ // Turning speed against that: slow to start and long to die away, so the last turns can be seen.
+ const pace=(Math.exp(5.5*speed)-1)/(Math.exp(5.5)-1)
  currentRPM+=(Number(rateInput.value)-currentRPM)*(1-Math.exp(-dt*15))
  if(speed&&!motion.matches){
-  dialGoal+=spinWay()*dt*(speed*speed*(3-2*speed))*currentRPM*.095
+  dialGoal+=spinWay()*dt*pace*currentRPM*.095
   if(!dialRAF){dialLast=now;dialRAF=requestAnimationFrame(easeDial)}
  }
- spinAngle=(spinAngle-spinWay()*dt*(speed*speed*(3-2*speed))*currentRPM*Math.PI/30)%(2*Math.PI)
+ spinAngle=(spinAngle-spinWay()*dt*pace*currentRPM*Math.PI/30)%(2*Math.PI)
  actionFrame=(speed||run||spread!==target)?requestAnimationFrame(advanceActions):0
  draw()
 }
@@ -341,6 +368,7 @@ function fingerDistance(){
 }
 model.onpointerdown=e=>{
  cancelAnimationFrame(camFrame);zoomTarget=0
+ stopCoast();coastX=coastY=0;z=Math.min(4,Math.max(.4,z))
  clearTimeout(partTap);model.setPointerCapture(e.pointerId);touches.set(e.pointerId,e)
  tapStart=touches.size===1?e:null
  if(window.paintStudio?.active)paintStudio.press(tapStart)
@@ -369,12 +397,18 @@ model.onpointermove=e=>{
    printStrokes.style.translate=trailShift+'px '+(-trailShift*.268)+'px'
   }
   y-=(e.clientX-prev.clientX)*.012;x+=(e.clientY-prev.clientY)*.012
+  // The pace of the hand, smoothed over the last few moves: what the Bey keeps when it is let go.
+  const dt=Math.max(1,e.timeStamp-prev.timeStamp),share=Math.min(1,dt/50)
+  coastY+=(-(e.clientX-prev.clientX)*.012/dt-coastY)*share
+  coastX+=((e.clientY-prev.clientY)*.0072/dt-coastX)*share
+  coastAt=e.timeStamp
   if(tapStart&&Math.hypot(e.clientX-tapStart.clientX,e.clientY-tapStart.clientY)>6)tapStart=null
  }
  queueDrag()
 }
 model.onpointerup=e=>{
  touches.delete(e.pointerId)
+ const flung=!tapStart&&!touches.size&&!window.paintStudio?.active&&e.timeStamp-coastAt<90
  if(window.paintStudio?.active)paintStudio.release(e)
  else if(tapStart&&e.timeStamp-tapStart.timeStamp<260){
   if(prevTap&&e.timeStamp-prevTap<310){clearTimeout(partTap);prevTap=0;reset()}
@@ -390,6 +424,7 @@ model.onpointerup=e=>{
  }
  if(!touches.size)endDrag()
  tapStart=null
+ if(flung)startCoast()
 }
 model.onlostpointercapture=model.onpointercancel=e=>{
  if(touches.delete(e.pointerId)){window.paintStudio?.cancelPress();tapStart=null;if(!touches.size)endDrag()}

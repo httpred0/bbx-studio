@@ -56,7 +56,7 @@ window.inventory=(()=>{
    if(!entries.has(k)||n<0||!Number.isSafeInteger(n))return false
    if(n)next.set(k,n);else next.delete(k)
   }
-  try{localStorage.setItem(storage,JSON.stringify(Object.fromEntries(next)))}
+  try{localStorage.setItem(storage,JSON.stringify(Object.fromEntries(next)));globalThis.stockedAt=performance.now()}
   catch{flash('Storage unavailable. Inventory unchanged.');return false}
   owned=next
   if(libraryOptions.size||partOptions.size){const y=list.scrollTop;menu();list.scrollTop=y}

@@ -200,7 +200,7 @@ function bindOrder(row,open,index){
   if(!e.isPrimary||e.button!==0||(!handle.contains(e.target)&&(!open.contains(e.target)||e.pointerType==='touch')))return
   const start=e.clientY,rect=row.getBoundingClientRect(),bounds=savedList.getBoundingClientRect()
   const rows=[...savedList.querySelectorAll('.savedBey')]
-  let y=start,to=index,ghost,frame,origin
+  let y=start,to=index,ghost,frame,origin,home
   function position(){
    if(!row.isConnected)return stop()
    const dy=y>bounds.bottom-36?9:y<bounds.top+36?-9:0
@@ -209,7 +209,8 @@ function bindOrder(row,open,index){
    const mid=y
    let target=index
    rows.forEach((r,i)=>{
-    const box=r.getBoundingClientRect(),center=box.top+box.height/2
+    // Measured where each row rests, not where it has been moved to make room.
+    const center=home[i][0]-savedList.scrollTop+home[i][1]/2
     if(i>index&&mid>center)target=i
     if(i<index&&mid<center)target=Math.min(target,i)
    })
@@ -217,6 +218,9 @@ function bindOrder(row,open,index){
     rows[to].classList.remove('insertBefore','insertAfter')
     to=target
     if(to!==index)rows[to].classList.add(to<index?'insertBefore':'insertAfter')
+    // The rows in between make room, and the one in hand shows where it would land.
+    const room=home[index][1]+(home[1]?Math.max(0,home[1][0]-home[0][0]-home[0][1]):0)
+    rows.forEach((r,i)=>{r.style.translate=i===index?'0 '+(home[to][0]-home[index][0])+'px':i>index&&i<=to?'0 '+-room+'px':i<index&&i>=to?'0 '+room+'px':''})
    }
    frame=requestAnimationFrame(position)
   }
@@ -228,6 +232,8 @@ function bindOrder(row,open,index){
     ghost=row.cloneNode(true)
     ghost.classList.add('dragCopy');ghost.inert=true
     Object.assign(ghost.style,{width:rect.width+'px',top:'0px',left:'0px'})
+    home=rows.map(r=>{const b=r.getBoundingClientRect();return [b.top+savedList.scrollTop,b.height]})
+    savedList.classList.add('sorting')
     savedList.append(ghost);origin=ghost.getBoundingClientRect()
     ghost.style.left=rect.left-origin.left+'px';row.classList.add('dragSource');position()
    }
@@ -236,6 +242,7 @@ function bindOrder(row,open,index){
    row.onpointermove=row.onpointerup=row.onpointercancel=row.onlostpointercapture=null
    if(!ghost)return
    cancelAnimationFrame(frame);ghost.remove();row.classList.remove('dragSource')
+   savedList.classList.remove('sorting');rows.forEach(r=>r.style.translate='')
    rows[to].classList.remove('insertBefore','insertAfter')
    if(ev?.type==='pointerup')reorder(index,to)
   }
@@ -312,7 +319,7 @@ function commit(){
  const uid=prior?.uid||crypto.randomUUID()
  const b={uid,...snapshot(buildName.value.trim())}
  if(!persist(prior?builds.map(old=>old.uid===uid?b:old):[...builds,b])){summary.textContent='Unable to save. Enable browser storage.';return}
- editing=uid;dismiss();show();window.bbxSound?.('save');flash(prior?'Combo updated':'Saved to Collection')
+ editing=uid;dismiss();show();window.bbxSound?.('save');document.dispatchEvent(new CustomEvent('bbx:saved',{detail:{updated:!!prior}}));flash(prior?'Combo updated':'Saved to Collection')
 }
 saveForm.onsubmit=e=>{e.preventDefault();commit()}
 

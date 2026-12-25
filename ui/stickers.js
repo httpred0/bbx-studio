@@ -25,6 +25,8 @@
  }
  function update(zone,item){
   revision++;value={...value}
+  // The renderer lays a sticker down when the user has just applied it.
+  if(item)globalThis.stickerLaid=performance.now()
   if(item)value[zone]=item
   else delete value[zone]
   show();webRenderer.schedule()
