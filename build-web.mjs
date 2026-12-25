@@ -26,7 +26,11 @@ await Promise.all([...files].map(name=>access('assets/'+name)))
 await mkdir(output+'/ui',{recursive:true})
 // Each look owns its styles. The markup, scripts, models and data are shared.
 if(original||stadium)await cp('looks/stadium',output+'/ui',{recursive:true})
-else await cp('looks/box',output+'/ui/box',{recursive:true})
+else{
+ await cp('looks/box',output+'/ui/box',{recursive:true})
+ // The stage: the page a desktop browser is sent to, which shows this site in a frame scaled to the window (stage.js).
+ await copyFile('looks/box/stage.html',output+'/stage.html')
+}
 for(const file of ['paint.js','transfer.js','studio.js','catalog.js','controls.js','webgl.js','x-tower.png']){
   await copyFile('ui/'+file,output+'/ui/'+file)
 }
@@ -239,6 +243,8 @@ const icon=brandIcon?'<link rel="icon" href="data:image/svg+xml,'+encodeURICompo
 const page=original?html:html.replace('<title>',icon+'<title>').replace('<body>','<link rel="stylesheet" href="/ui/paint.css"><body>').replace('</body>','<script src="/ui/paint.js"></script><script src="/ui/stickers.js"></script><script src="/ui/transfer.js"></script><script src="/ui/deck.js"></script><script src="/ui/inventory.js"></script><script src="/ui/workspace.js"></script></body>')
 // The page is printed in the Box look: its own styles, fonts and script, and its own theme, which starts in light.
 const boxTheme="<script>try{document.documentElement.dataset.theme=localStorage.getItem('bbxTheme-box')||'light'}catch{}</script>"
+// ...and on the stage: the first thing the page does on a desktop is hand itself over to stage.html (looks/box/stage.js).
+const stageScript=original||stadium?'':'<script>'+(await readFile('looks/box/stage.js','utf8')).replace(/^\s*\/\/.*$/gm,'').replace(/\n\s*\n+/g,'\n').replaceAll('</script','<\\/script')+'</script>'
 const publicSite='https://bbx-studio.vercel.app/'
 const shareImage=publicSite+'ui/box/bbx-cover.jpg'
 const description='Build and paint Beyblade X combos in 3D, track your parts and plan your next deck.'
@@ -261,12 +267,12 @@ const previewTags=`
 const boxPage=original||stadium?'':page
   .replace('</title>', '</title>'+previewTags)
   .replace('<html lang="en"','<html lang="en" data-look="box"')
-  .replace(/<script>try\{document\.documentElement\.dataset\.theme=localStorage\.getItem\('bbxTheme'\)\|\|'dark'\}catch\{\}<\/script>/,()=>boxTheme)
+  .replace(/<script>try\{document\.documentElement\.dataset\.theme=localStorage\.getItem\('bbxTheme'\)\|\|'dark'\}catch\{\}<\/script>/,()=>boxTheme+stageScript)
   .replace(/<link href="https:\/\/fonts\.googleapis[^>]*>/,'<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+JP:wght@900&display=swap" rel="stylesheet">')
   .replace('/ui/studio.css','/ui/box/studio.css').replace('/ui/paint.css"','/ui/box/paint.css"><link rel="stylesheet" href="/ui/box/box.css"')
   .replace('</body>','<script src="/ui/box/box.js"></script><script src="/ui/box/audio.js"></script></body>')
 const site=boxPage||page
-if(boxPage&&(!boxPage.includes('data-look="box"')||!boxPage.includes('bbxTheme-box')||!boxPage.includes('box.css')||!boxPage.includes('box.js')))throw Error('The Box page was not generated')
+if(boxPage&&(!boxPage.includes('data-look="box"')||!boxPage.includes('bbxTheme-box')||!boxPage.includes('/stage.html#')||!boxPage.includes('box.css')||!boxPage.includes('box.js')))throw Error('The Box page was not generated')
 const versioned=new Map()
 for(const [,path] of site.matchAll(/(?:src|href)="(\/ui\/[^"]+\.(?:js|css))"/g)){
  const hash=createHash('sha256').update(await readFile(output+path)).digest('hex').slice(0,12)

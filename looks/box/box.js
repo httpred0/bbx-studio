@@ -701,6 +701,8 @@ ${slot}
 </div><i class="board"></i><i class="seam"></i><i class="tape"><i class="glint"></i></i><i class="shade"></i><i class="sheen"></i></div></div><i class="edge"></i>`
   const lid=el('div','lid',`<i class="inside"></i><div class="flap flapTop">${side}</div><div class="flap flapBottom">${side}</div><i class="slit"></i>`)
   document.body.append(lid)
+  // The Bey is not lying in the box when it opens: it is kept out of sight and comes in as the flaps part.
+  if(get('model'))get('model').style.opacity='0'
   const lines=lid.querySelectorAll('.status span')
   const say=()=>{if(intro.dataset.waitForSound)return;const now=status?.textContent.trim();if(now)for(const line of lines)put(line,now)}
   if(status)new MutationObserver(say).observe(status,{childList:true,characterData:true,subtree:true})
@@ -710,6 +712,9 @@ ${slot}
    document.removeEventListener('keydown',hurry,true)
    lid.classList.add('opening')
    document.dispatchEvent(new CustomEvent('bbx:unbox'))
+   // ... the way a newly chosen Bey does: from the right along the streaks, turning, and settling. It waits until the
+   // flaps are nearly apart (they take .17 s to start and .6 s to part), so it arrives in an open box.
+   setTimeout(()=>{const m=get('model');if(!m)return;window.beyEnter?.();m.style.opacity=''},690)
    lid.querySelector('.flapBottom').addEventListener('animationend',e=>{if(e.target.classList.contains('flap'))lid.remove()})
    setTimeout(()=>lid.remove(),1500)
   }
@@ -719,14 +724,89 @@ ${slot}
   // moment it is.
   intro.dataset.manual='true'
   const openAt=Number(intro.dataset.openAt)||performance.now()+3000,bey=get('model'),button=get('skipIntro')
-  const prompt=matchMedia('(pointer:coarse)').matches?'Tap to open':'Click to open'
-  const call=el('div','openCarton','<span></span>')
-  put(call.firstChild,prompt)
+  const prompt='Pull to open'
+  const call=el('div','openCarton','<em class="tapeStrip"><u class="tapeFace"><span></span></u><i class="tapeLift"><i class="tapePeel"><b></b></i></i></em>')
+  put(call.querySelector('span'),prompt)
   lid.append(call)
-  button?.setAttribute('aria-label',prompt)
+  button?.setAttribute('aria-label','Open the box')
   let passing=false,wanted=false
   const loaded=()=>!!bey?.dataset.combo
   const end=()=>{passing=true;button?.click()}
+  // A press that opens: at once if the Bey is ready, otherwise kept until it is.
+  const takePress=()=>{
+   if(loaded())return end()
+   if(wanted)return
+   wanted=true;lid.classList.add('wanted')
+   setTimeout(()=>{if(intro.isConnected&&!passing)end()},8000)
+  }
+  // The music plays on the shut carton. A browser that keeps a page silent until it is pressed cannot do that
+  // (bbx:held, audio.js): there the first press is what starts it. So the carton is opened by pulling the tape: the
+  // press starts the music, the pull tears the tape along the seam, and letting go opens the box. A plain press or a
+  // key still opens it, for whoever cannot drag; where the music was waiting for that press, it only starts the music
+  // and shows which way to pull, and the next one opens.
+  let silent=false,asked=false
+  const ask=()=>{if(!asked&&!passing&&intro.isConnected&&!lid.classList.contains('opening'))asked=silent=true}
+  document.addEventListener('bbx:held',ask)
+  if(window.bbxSound?.musicHeld?.())ask()
+  // (Any key lets the browser play: the carton then no longer waits for a press to do it.)
+  document.addEventListener('keydown',()=>setTimeout(()=>{if(silent&&!window.bbxSound?.musicHeld?.())silent=false},0),true)
+  const calm=matchMedia('(prefers-reduced-motion:reduce)')
+  const tapeHint=()=>{if(calm.matches)return;lid.classList.remove('hint');void lid.offsetWidth;lid.classList.add('hint')}
+  // The pull: the tape peels like a sticker, its end folding back over the rest as the pointer goes (the fold and the
+  // underside are drawn by the stylesheet from --peel). Past tapeReach enough of it is off for it to come away.
+  let grip=null,pulledAt=-1e9
+  const strip=call.firstChild
+  const tapeReach=()=>Math.min(200,Math.max(92,lid.clientWidth*.15))
+  // The fold leans (--tilt), most when only a corner is up and less as more of the strip comes off; --skew is what
+  // that lean amounts to over the strip's height.
+  let tiltBack=0
+  const tapeSize=(tilt=20)=>{
+   call.style.setProperty('--tilt',tilt.toFixed(1)+'deg')
+   call.style.setProperty('--skew',(call.offsetHeight/2*Math.tan(tilt*Math.PI/180)).toFixed(1)+'px')
+  }
+  requestAnimationFrame(()=>tapeSize())
+  const tapeTear=dx=>{
+   const far=tapeReach(),a=Math.abs(dx)
+   // At the reach two thirds of the strip are off; beyond it the rest gives only slowly.
+   const lin=a<=far?a/far:1+Math.min(1.6,(a-far)/far)*.22
+   // (The corner lifts gently: the first pixels of the pull count for less.)
+   const part=lin<.25?lin*lin*2+lin*.5:lin
+   lid.classList.toggle('leftward',dx<0)
+   lid.classList.toggle('torn',a>=far)
+   clearTimeout(tiltBack);tapeSize(20-11*Math.min(1,part))
+   strip.style.setProperty('--peel',(part*.66*call.offsetWidth).toFixed(1)+'px')
+  }
+  const tapeDrop=()=>{strip.style.removeProperty('--peel');lid.classList.remove('pulling','torn');tiltBack=setTimeout(()=>tapeSize(),420)}
+  intro.addEventListener('pointerdown',e=>{
+   if(passing||grip||e.button>0||lid.classList.contains('opening')||lid.classList.contains('pulled'))return
+   grip={id:e.pointerId,x:e.clientX,dx:0,moved:false}
+  },true)
+  intro.addEventListener('pointermove',e=>{
+   if(!grip||e.pointerId!==grip.id)return
+   grip.dx=e.clientX-grip.x
+   if(!grip.moved){
+    if(Math.abs(grip.dx)<7)return
+    grip.moved=true;lid.classList.remove('hint');lid.classList.add('pulling')
+   }
+   tapeTear(grip.dx)
+  },true)
+  const tapeRelease=e=>{
+   if(!grip||e.pointerId!==grip.id)return
+   const g=grip;grip=null
+   // A plain press: the click that follows decides (hurry).
+   if(!g.moved)return
+   pulledAt=performance.now()
+   // The press of this pull has already let the music start.
+   silent=false
+   if(e.type==='pointerup'&&Math.abs(g.dx)>=tapeReach()){
+    // Off: the rest of the strip peels in one go, it leaves with the hand, and the box opens.
+    lid.classList.remove('pulling');lid.classList.add('pulled')
+    strip.style.setProperty('--peel',(call.offsetWidth*1.15).toFixed(1)+'px')
+    takePress()
+   }else tapeDrop()
+  }
+  intro.addEventListener('pointerup',tapeRelease,true)
+  intro.addEventListener('pointercancel',tapeRelease,true)
   const set=()=>{
    if(!intro.isConnected||intro.style.pointerEvents==='none'||intro.dataset.waitForSound)return
    if(wanted)return end()
@@ -742,15 +822,17 @@ ${slot}
   function hurry(e){
    if(e.type==='keydown'&&!['Enter',' ','Escape'].includes(e.key))return
    const direct=e.target===button&&e.type==='click'
+   // The click a browser sends after a pull is not a press.
+   if(e.type==='click'&&e.isTrusted&&performance.now()-pulledAt<600){pulledAt=-1e9;e.preventDefault();e.stopImmediatePropagation();return}
    // The carton's own press on the hidden button goes through to the app, which ends its intro.
    if(direct&&passing)return
    if(e.type==='keydown'||direct)e.preventDefault()
    if(direct)e.stopImmediatePropagation()
    window.bbxSound?.unlock()
-   if(loaded())return end()
-   if(wanted)return
-   wanted=true;lid.classList.add('wanted')
-   setTimeout(()=>{if(intro.isConnected&&!passing)end()},8000)
+   if(lid.classList.contains('pulled'))return
+   // (Escape does not let a browser play, so it is never the press that starts the music.)
+   if(silent&&e.key!=='Escape'){silent=false;window.bbxSound?.music?.('full');tapeHint();return}
+   takePress()
   }
   intro.addEventListener('click',hurry,true)
   document.addEventListener('keydown',hurry,true)

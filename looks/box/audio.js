@@ -151,14 +151,14 @@
  // The clips are also made ready as the page loads, so the carton at the start can sound wherever the browser lets a
  // page play before a first click or key. The lid checks needsGesture before opening.
  unlock()
- document.addEventListener('bbx:unbox',()=>{play('tape');music('hall')})
+ // The carton opens: the knife through the cardboard, and the music steps back to play under the studio.
+ document.addEventListener('bbx:unbox',()=>{play('tape');music('under')})
 
  // ---- Music ----
- // Two tracks from the game, each brought to the same loudness when it was encoded: its main theme while the carton is
- // shut, and the hall of the X Tower, quietly, once it is open. One slider in Appearance sets how loud they are (0 stops
- // them); the Sound effects switch does not touch them. A track loops by crossing into a second copy of itself, since an
- // MP3 cannot loop without a gap.
- const musicKey='bbx.music',tracks={title:{file:'music-title.mp3',base:.5,rise:.7},hall:{file:'music-hall.mp3',base:.28,rise:2.2}}
+ // One track from the game, the music of the X Tower: in full while the carton is shut ('full'), and quietly under the
+ // studio once it is open ('under'). One slider in Appearance sets how loud it is (0 stops it); the Sound effects switch
+ // does not touch it. The track loops by crossing into a second copy of itself, since an MP3 cannot loop without a gap.
+ const musicKey='bbx.music',tracks={tower:{file:'music-hall.mp3',base:.5,rise:.7}},under=.56
  let musicLevel=40,musicOn=null,musicClock=0
  try{const kept=localStorage.getItem(musicKey);if(kept!==null&&kept!==''&&isFinite(+kept))musicLevel=Math.min(100,Math.max(0,+kept))}catch{}
  const loudness=()=>(musicLevel/100)**1.5
@@ -172,7 +172,8 @@
  }
  // A browser may refuse to play before a first press: the music then waits for it instead of asking again and again.
  let held=false
- const start=a=>{const p=a.play();if(p)p.catch(e=>{if(e?.name==='NotAllowedError')held=true})}
+ // (bbx:held tells the carton, which then asks for the sound before it asks to be opened: box.js.)
+ const start=a=>{const p=a.play();if(p)p.catch(e=>{if(e?.name!=='NotAllowedError'||held)return;held=true;document.dispatchEvent(new CustomEvent('bbx:held'))})}
  function mix(){
   const dt=.04
   let busy=false
@@ -181,8 +182,8 @@
    if(!t.a)continue
    const cur=t.a[t.now],next=t.a[1-t.now],silent=!musicLevel||document.hidden
    const goal=silent||held?0:t.goal
-   // Fades: in at the track's own pace, out in under a second.
-   t.gain+=Math.max(-dt/.85,Math.min(dt/t.rise,goal-t.gain))
+   // Fades: in at the track's own pace, out in under a second (slower when it only steps back).
+   t.gain+=Math.max(-dt/(t.fall||.85),Math.min(dt/t.rise,goal-t.gain))
    if(goal&&cur.paused&&!t.cross)start(cur)
    // Near its end the track crosses into its other copy, over 1.2 s.
    if(!t.cross&&cur.duration&&cur.currentTime>cur.duration-1.5&&goal){next.currentTime=0;start(next);t.cross=performance.now()}
@@ -199,18 +200,23 @@
   }
   if(!busy){clearInterval(musicClock);musicClock=0}
  }
- function music(name){
-  musicOn=name
+ function music(mode){
+  musicOn=mode
+  const t=tracks.tower
   // With the slider at zero nothing is fetched at all.
-  if(!musicLevel&&!musicClock&&!Object.values(tracks).some(t=>t.a))return
-  for(const key in tracks)if(key===name||tracks[key].a)deck(key).goal=key===name?1:0
+  if(!musicLevel&&!musicClock&&!t.a)return
+  // Stepping back under the studio takes a few seconds; any other fade out is quick.
+  t.fall=mode==='under'?5:0
+  deck('tower').goal=mode==='under'?under:1
   if(!musicClock)musicClock=setInterval(mix,40)
  }
  play.music=music
+ // True while the browser keeps the music from playing on the carton until the page is pressed.
+ play.musicHeld=()=>held&&musicLevel>0&&musicOn==='full'
  // What is playing, for a check that cannot listen.
  play.musicState=()=>({on:musicOn,level:musicLevel,held,tracks:Object.fromEntries(Object.entries(tracks).filter(([,t])=>t.a).map(([k,t])=>[k,{gain:+t.gain.toFixed(2),playing:t.a.some(a=>!a.paused),at:+t.a[t.now].currentTime.toFixed(1),volume:+Math.max(...t.a.map(a=>a.volume)).toFixed(3)}]))})
  // A browser that holds sound back until a first press lets the music start then; a hidden tab keeps quiet.
- for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>{held=false;if(musicOn&&!musicClock)music(musicOn)},{capture:true,passive:true})
+ for(const event of ['pointerdown','keydown','click'])document.addEventListener(event,()=>{held=false;if(musicOn&&!musicClock)music(musicOn)},{capture:true,passive:true})
  document.addEventListener('visibilitychange',()=>{if(musicOn)music(musicOn)})
  const musicRow=document.createElement('label')
  musicRow.className='musicRow'
@@ -223,10 +229,8 @@
   if(musicOn)music(musicOn)
  }
  row.after(musicRow)
- // The main theme belongs to the carton; with no carton on the page the hall plays from the start.
- music(document.querySelector('.lid:not(.opening)')?'title':'hall')
- // The hall is fetched while the carton is still shut, so it is ready to come in as the carton opens.
- if(musicLevel&&musicOn==='title')setTimeout(()=>deck('hall'),1200)
+ // In full on the carton; with no carton on the page it plays under the studio from the start.
+ music(document.querySelector('.lid:not(.opening)')?'full':'under')
  // Every control ticks softly as the pointer comes onto it, a Bey or a part a little more clearly. A card or a row with
  // buttons of its own counts as one piece, so moving about inside it stays silent, and the piece that is already chosen
  // says nothing. Silence is part of it: nothing sounds while the page scrolls or redraws under a pointer at rest, while
