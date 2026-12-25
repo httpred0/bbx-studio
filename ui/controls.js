@@ -1,3 +1,6 @@
+// Each look remembers its own theme.
+const themeKey=document.documentElement.dataset.look?'bbxTheme-'+document.documentElement.dataset.look:'bbxTheme'
+const defaultTheme=document.documentElement.dataset.look?'light':'dark'
 function reveal(){
  const active=list.querySelector('.on')
  if(active)list.scrollTop=Math.max(0,active.offsetTop-list.clientHeight*.35)
@@ -5,9 +8,9 @@ function reveal(){
 function setTheme(t){
  document.documentElement.dataset.theme=t;theme.setAttribute('aria-checked',t==='dark')
  theme.title=t==='dark'?'Switch to light mode':'Switch to dark mode'
- try{localStorage.setItem('bbxTheme',t)}catch{}
+ try{localStorage.setItem(themeKey,t)}catch{}
 }
-try{setTheme(localStorage.getItem('bbxTheme')||'dark')}catch{setTheme('dark')}
+try{setTheme(localStorage.getItem(themeKey)||defaultTheme)}catch{setTheme(defaultTheme)}
 theme.onclick=()=>{
  setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')
  draw()
@@ -265,6 +268,7 @@ saveBuild.onclick=()=>{
  saveDialog.showModal();buildName.select()
 }
 function dismiss(){
+ if(document.documentElement.dataset.look==='box')return saveDialog.close()
  saveDialog.animate([{opacity:1},{opacity:0,transform:'translateY(8px)'}],{duration:180}).onfinish=()=>saveDialog.close()
 }
 cancelSave.onclick=dismiss

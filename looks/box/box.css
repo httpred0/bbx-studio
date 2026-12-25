@@ -1,0 +1,980 @@
+/* Box look: the studio built as a Beyblade X retail box. Each part of the interface is a piece
+   cut from that box and laid on its printed face. studio.css and paint.css sit in a lower cascade
+   layer and hold the layout, so any rule here wins. */
+:root{
+ --tan:.268; /* every diagonal runs at 15 degrees */
+ /* Card stock: the sheet, the same sheet in shade, and the printed face of the box. */
+ --grain:url(grain.webp);
+ --paper:#fdfdfc;--paper2:#eceef1;--print:#f3f4f7;
+ /* The stock is laminated, as the box is. A coated piece has no tooth: its tone cools a little towards the foot (--board),
+    and a lamp shows on it as a wide glare with soft edges, never a stripe. --r1 is the heart of that glare and --r0 its
+    shoulder; --q1 and --q0 are the same glare on an inked piece; --f1, --f0 and --f3 are the lamp on the printed face of
+    the box, where it lifts the colours it crosses, and --lit is the light that stays. --coat is the finish on a piece
+    whose glare stands still. "The lamp", further down, is the glare that drifts. */
+ --board:linear-gradient(180deg,#fcfcfd,#eaedf2);
+ --r1:#fffffff0;--r0:#ffffff59;--q1:#ffffff24;--q0:#ffffff0c;
+ --f1:#ffffff4d;--f0:#ffffff1a;--f3:#ffffff26;--lit:radial-gradient(85% 65% at 26% 6%,#fff,#fff0 64%),linear-gradient(180deg,#0000 50%,#0c14200d);
+ --coat:linear-gradient(104deg,#fff0 24%,var(--r0) 38%,var(--r1) 50%,var(--r0) 62%,#fff0 76%),var(--board);
+ --coatOn:linear-gradient(104deg,#fff0 24%,var(--q0) 38%,var(--q1) 50%,var(--q0) 62%,#fff0 76%);
+ --hair:#0c0d1038;--behind:#c3c7cd;--outline:#c6cad1;--build:#a6aab1;
+ --lens:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d525a' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6'/%3E%3C/svg%3E");
+ --bg:var(--print);--mid:#fff;--card:#0c0d1008;--glass:var(--paper);--stroke:#0c0d1021;--ink:#0c0d10;--muted:#4d525a;
+ --accent:#0c0d10;--wash:#0c0d100f;--shadow:#0000;--well:#0c0d1013;--tile:#fff;--chosen:#0c0d102b;--surface:var(--paper);
+ --shelf:#fff;--selected:#fff;--sheen:none;--lift:none;--raised:none;--sunken:none;--recess:none;--contact:#0000;
+ --panel-light:none;--pool:#0000;--paint:var(--ink);
+ /* Spot colours of the product line: the code band, the seals and the build in the name. */
+ --band:#dd7208;--pick:#dd7208;--onPick:#0c0d10;--text:#b85800;--under:#0c0d10;--under2:#0000;
+ /* The speed field is printed in the Bey's own colour, as on each box: the app reads the dominant hue of the Bey on screen
+    (--paint-hue; a grey Bey gives a grey field), and the field adds a light neutral and black to it.
+    Pure green and cyan are the only inks too loud at full strength, so they are printed a little deeper and duller. */
+ --green:max(0,1 - max(var(--paint-hue,210) - 120,120 - var(--paint-hue,210))/50);--cyan:max(0,1 - max(var(--paint-hue,210) - 180,180 - var(--paint-hue,210))/30);
+ --bladeSat:calc((var(--paint-sat,19%)*1.44 - 21.4%)*(1 - .22*var(--green) - .12*var(--cyan)));--bladeDim:calc(11%*var(--green) + 7%*var(--cyan));
+ --blade:hsl(var(--paint-hue,210) var(--bladeSat) calc(47% - var(--bladeDim)));--bladeTint:hsl(var(--paint-hue,210) var(--bladeSat) calc(74% - var(--bladeDim)*.4));--bladeDeep:hsl(var(--paint-hue,210) var(--bladeSat) calc(29% - var(--bladeDim)*.5));
+ --brush:#d3d7dc;--brush3:#0c0d10;
+ /* A cut piece: the edge of the card catches a little light, and it sits close to the sheet under it. */
+ --cut:drop-shadow(0 1px 0 #0c0d1033) drop-shadow(0 3px 4px #14171d33);
+ --rest:0 0 0 1px var(--hair),0 3px 5px #14171d2e;
+ /* Cut pieces: a sheet loses its top-left and bottom-right corners. These are the plain cuts;
+    where the browser can draw them, the points are eased a little below, as a die leaves them. */
+ --sheet:polygon(22px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 22px);
+ --slip:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+ --panel:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+ --cell:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+ --capTop:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px);
+ --capBottom:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
+ --fit:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);
+ --cutL:polygon(14px 0,100% 0,100% 100%,0 100%,0 14px);
+ --cutR:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);
+ --tag:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%,0 14px);
+ /* A grey block on the sheet is a tint of ink, never a solid colour: the board and the lamp show through it. A block that
+    is pressed in (a field, a row of tabs) is shaded at its top edge and lit at its bottom one; a block that stands on the
+    sheet (a tile, a chosen row) is lit at its top edge. */
+ --rowOn:#0c0d1021;--glowIn:#ffffffa6;
+ --sink:inset 0 1px 2px #0c0d101f,inset 0 -1px 0 #ffffffb3;--rim:inset 0 1px 0 #ffffffd9,inset 0 -1px 0 #0c0d1017;
+ --lean:-12.8deg
+}
+@supports (clip-path:shape(from 0 0,line to 1px 1px,close)){:root{
+ --sheet:shape(from 26px 0,hline to calc(100% - 4px),curve to 100% 4px with 100% 0,vline to calc(100% - 28px),curve to calc(100% - 2.83px) calc(100% - 21.17px) with 100% calc(100% - 24px),line to calc(100% - 21.17px) calc(100% - 2.83px),curve to calc(100% - 28px) 100% with calc(100% - 24px) 100%,hline to 4px,curve to 0 calc(100% - 4px) with 0 100%,vline to 26px,curve to 2.83px 19.17px with 0 22px,line to 19.17px 2.83px,curve to 26px 0 with 22px 0,close);
+ --slip:shape(from 15px 0,hline to calc(100% - 3px),curve to 100% 3px with 100% 0,vline to calc(100% - 15px),curve to calc(100% - 2.12px) calc(100% - 9.88px) with 100% calc(100% - 12px),line to calc(100% - 9.88px) calc(100% - 2.12px),curve to calc(100% - 15px) 100% with calc(100% - 12px) 100%,hline to 3px,curve to 0 calc(100% - 3px) with 0 100%,vline to 15px,curve to 2.12px 9.88px with 0 12px,line to 9.88px 2.12px,curve to 15px 0 with 12px 0,close);
+ --panel:shape(from 17px 0,hline to calc(100% - 3px),curve to 100% 3px with 100% 0,vline to calc(100% - 17px),curve to calc(100% - 2.12px) calc(100% - 11.88px) with 100% calc(100% - 14px),line to calc(100% - 11.88px) calc(100% - 2.12px),curve to calc(100% - 17px) 100% with calc(100% - 14px) 100%,hline to 3px,curve to 0 calc(100% - 3px) with 0 100%,vline to 17px,curve to 2.12px 11.88px with 0 14px,line to 11.88px 2.12px,curve to 17px 0 with 14px 0,close);
+ --cell:shape(from 11.5px 0,hline to calc(100% - 2px),curve to 100% 2px with 100% 0,vline to calc(100% - 11.5px),curve to calc(100% - 1.77px) calc(100% - 7.23px) with 100% calc(100% - 9px),line to calc(100% - 7.23px) calc(100% - 1.77px),curve to calc(100% - 11.5px) 100% with calc(100% - 9px) 100%,hline to 2px,curve to 0 calc(100% - 2px) with 0 100%,vline to 11.5px,curve to 1.77px 7.23px with 0 9px,line to 7.23px 1.77px,curve to 11.5px 0 with 9px 0,close);
+ --capTop:shape(from 15px 0,hline to calc(100% - 3px),curve to 100% 3px with 100% 0,vline to 100%,hline to 0,vline to 15px,curve to 2.12px 9.88px with 0 12px,line to 9.88px 2.12px,curve to 15px 0 with 12px 0,close);
+ --capBottom:shape(from 0 0,hline to 100%,vline to calc(100% - 15px),curve to calc(100% - 2.12px) calc(100% - 9.88px) with 100% calc(100% - 12px),line to calc(100% - 9.88px) calc(100% - 2.12px),curve to calc(100% - 15px) 100% with calc(100% - 12px) 100%,hline to 3px,curve to 0 calc(100% - 3px) with 0 100%,vline to 0,close);
+ --fit:shape(from 3px 0,hline to calc(100% - 3px),curve to 100% 3px with 100% 0,vline to calc(100% - 16px),curve to calc(100% - 2.12px) calc(100% - 10.88px) with 100% calc(100% - 13px),line to calc(100% - 10.88px) calc(100% - 2.12px),curve to calc(100% - 16px) 100% with calc(100% - 13px) 100%,hline to 3px,curve to 0 calc(100% - 3px) with 0 100%,vline to 3px,curve to 3px 0 with 0 0,close);
+ --cutL:shape(from 17px 0,hline to calc(100% - 3px),curve to 100% 3px with 100% 0,vline to calc(100% - 3px),curve to calc(100% - 3px) 100% with 100% 100%,hline to 3px,curve to 0 calc(100% - 3px) with 0 100%,vline to 17px,curve to 2.12px 11.88px with 0 14px,line to 11.88px 2.12px,curve to 17px 0 with 14px 0,close);
+ --cutR:shape(from 3px 0,hline to calc(100% - 17px),curve to calc(100% - 11.88px) 2.12px with calc(100% - 14px) 0,line to calc(100% - 2.12px) 11.88px,curve to 100% 17px with 100% 14px,vline to calc(100% - 3px),curve to calc(100% - 3px) 100% with 100% 100%,hline to 3px,curve to 0 calc(100% - 3px) with 0 100%,vline to 3px,curve to 3px 0 with 0 0,close);
+ --tag:shape(from 17px 0,hline to calc(100% - 17px),curve to calc(100% - 11.88px) 2.12px with calc(100% - 14px) 0,line to calc(100% - 2.12px) 11.88px,curve to 100% 17px with 100% 14px,vline to calc(100% - 3px),curve to calc(100% - 3px) 100% with 100% 100%,hline to 3px,curve to 0 calc(100% - 3px) with 0 100%,vline to 17px,curve to 2.12px 11.88px with 0 14px,line to 11.88px 2.12px,curve to 17px 0 with 14px 0,close);
+}}
+html[data-theme=dark]{
+ /* Dark is a deep slate, not black: every surface leans a few degrees towards blue, and the box is lit from its middle. */
+ --rowOn:#ffffff1f;--glowIn:#ffffff2e;
+ --sink:inset 0 1px 2px #00000080,inset 0 -1px 0 #ffffff14;--rim:inset 0 1px 0 #ffffff21,inset 0 -1px 0 #0000005c;
+ --grain:url(grain-dark.webp);
+ --board:linear-gradient(180deg,#252932,#181b22);
+ --r1:#ffffff14;--r0:#ffffff07;--q1:#0c0d1012;--q0:#0c0d1006;
+ --f1:#ffffff1f;--f0:#ffffff0b;--f3:#ffffff12;--lit:radial-gradient(115% 90% at 44% 46%,#aab8d414,#0000 52%,#02030673);
+ --paper:#1b1e25;--paper2:#13161b;--print:#12151b;
+ --hair:#ffffff33;--behind:#06070a;--outline:#494e58;--build:#626873;
+ --lens:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23afb3ba' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6'/%3E%3C/svg%3E");
+ --mid:#20232b;--stroke:#ffffff24;--ink:#f4f5f6;--muted:#afb3ba;--accent:#fff;--wash:#ffffff12;
+ --well:#00000061;--tile:#20232b;--chosen:#ffffff21;--shelf:#20232b;--selected:#20232b;--brush:#2f333c;--brush3:#c9ccd1;--under:#06070a;
+ --blade:hsl(var(--paint-hue,210) var(--bladeSat) calc(50% - var(--bladeDim)));--bladeTint:hsl(var(--paint-hue,210) var(--bladeSat) calc(68% - var(--bladeDim)*.4));--bladeDeep:hsl(var(--paint-hue,210) var(--bladeSat) calc(30% - var(--bladeDim)*.5));
+ --cut:drop-shadow(0 -1px 0 #ffffff4d) drop-shadow(1px 0 0 #ffffff26) drop-shadow(-1px 0 0 #ffffff26) drop-shadow(0 1px 0 #ffffff1a) drop-shadow(0 4px 5px #000000cc);
+ --rest:0 0 0 1px var(--hair),0 4px 6px #000000b3
+}
+html[data-line=BX],.savedBey[data-line=BX]{--band:#35b4e3;--pick:#b7d13c;--onPick:#0c0d10;--text:#0b7fb3;--under2:#c8202b}
+html[data-line=UX],.savedBey[data-line=UX]{--band:#dd7208;--pick:#dd7208;--onPick:#0c0d10;--text:#b85800}
+html[data-line=CX],.savedBey[data-line=CX]{--onBand:#fff;--band:#cf0f78;--pick:#cf0f78;--onPick:#fff;--text:#c40d71}
+html[data-theme=dark][data-line=BX]{--text:#b7d13c}
+html[data-theme=dark][data-line=UX]{--text:#ff9a3c}
+html[data-theme=dark][data-line=CX]{--text:#ff6bb5}
+
+body,button,input,textarea,select{font-family:Archivo,'Segoe UI',sans-serif}
+body{background:var(--print);letter-spacing:0}
+body:before,body.expanded:before,main:before,main:after,#scene:before,#scene:after{display:none!important}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* ---- The box: printed face, side panel, code band, white top ---- */
+.box{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+ --w:calc(100vw - var(--side) - 22px);--cx:calc(var(--w)/2);--bt:clamp(84px,calc(var(--w)*.121),124px);background:var(--print)}
+.expanded .box{--w:100vw}
+.box>i{position:absolute;inset:0}
+.box .face{background:var(--print)}
+/* ---- The lamp ----
+   The gloss does not stand still and does not wait for the pointer: a lamp sways slowly over the desk, and its glare
+   drifts across the face of the box, the sheet and the part cards. Each glare is a layer of its own that only slides,
+   so the sway is carried by the compositor and repaints nothing. With reduced motion it rests where it hangs. */
+@keyframes sway{from{translate:calc(var(--swing)*-1) 0}to{translate:var(--swing) 0}}
+/* The face: the light that stays (in dark it pools behind the Bey and falls off towards the corners) and two glares
+   that drift at different paces, as two planes of one reflection do. */
+.tooth{background:var(--lit);overflow:hidden}
+/* Each glare is wider than the piece it crosses and swings only as far as keeps its heart on the piece (on the face, on
+   the part of it the sheet does not cover). */
+.tooth b{position:absolute;inset:-6% -24% -6% -40%;--swing:12%;background:linear-gradient(101deg,#fff0 34%,var(--f0) 42%,var(--f1) 50%,var(--f0) 58%,#fff0 66%)}
+.tooth b+b{--swing:9%;background:linear-gradient(101deg,#fff0 35%,var(--f3) 40%,#fff0 45%)}
+/* The sheet and the part cards: one glare each, under what is written on them. Along the row of cards each glare runs
+   a little behind the one before it, so the light crosses the row rather than blinking on every card at once. */
+aside:after,#loadout button:after{content:'';display:block;position:absolute;inset:0 -45%;--swing:16%;z-index:-1;width:auto;height:auto;border:0;border-radius:0;opacity:1;transform:none;transition:none;pointer-events:none;
+ background:linear-gradient(104deg,#fff0 26%,var(--ray0,var(--r0)) 40%,var(--ray1,var(--r1)) 50%,var(--ray0,var(--r0)) 60%,#fff0 74%)}
+#loadout button{isolation:isolate;overflow:hidden}
+#loadout button.on{--ray1:var(--q1);--ray0:var(--q0)}
+@media(prefers-reduced-motion:no-preference){
+ .tooth b{animation:sway 28s ease-in-out infinite alternate;will-change:translate}
+ .tooth b+b{animation-duration:37s;animation-delay:-11s}
+ aside:after,#loadout button:after{animation:sway 22s ease-in-out calc(-6s - var(--nth,0)*2.2s) infinite alternate;will-change:translate}
+ #loadout button:nth-child(2){--nth:1}#loadout button:nth-child(3){--nth:2}#loadout button:nth-child(4){--nth:3}
+ #loadout button:nth-child(5){--nth:4}#loadout button:nth-child(6){--nth:5}#loadout button:nth-child(7){--nth:6}
+}
+/* ---- The charm ----
+   A seal beside the logo, parted from it by a rule: a round face in one line, brows set like a blader's before a
+   battle. It is the one piece of colour in the chrome and the one thing here that is only for fun: pressing it
+   launches the Bey on the box at you (box.js). While the Bey is in the air it is above everything, as a thing that has
+   left its box is, and it takes no pointer. */
+.logo .charmRule{flex:none;width:1px;height:18px;margin:0 13px 0 16px;background:var(--outline)}
+#beyCharm{position:relative;flex:none;width:25px;height:25px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#f2621b;cursor:pointer;letter-spacing:0;
+ transition:scale .18s cubic-bezier(.16,1,.3,1)}
+#beyCharm:before{content:'';position:absolute;inset:-9px;border-radius:50%}
+#beyCharm svg{display:block;width:100%;height:100%;margin:0;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.45;stroke-linecap:round;stroke-linejoin:round}
+#beyCharm .head{fill:var(--paper)}
+#beyCharm .eye{fill:currentColor;stroke:none}
+#beyCharm:active{scale:.9}
+#beyCharm:focus-visible{outline-offset:2px}
+/* Where the box is narrow its hang hole would crowd the seal, so the hole is left off. */
+@media(max-width:899px){.box .hole{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ #beyCharm svg{transition:rotate .55s cubic-bezier(.16,1,.3,1)}
+ @media(hover:hover){#beyCharm:hover svg{rotate:-14deg}}
+}
+.beyFlight #model{pointer-events:none}
+.beyAloft main,.beyAloft #model{z-index:60}
+/* The speed field: needles at the angle of the band, swept behind the Bey and pointed at both ends. The outer column softens the print.
+   The last tone of the stroke is bare paper, for the slits a dry brush leaves in its own stroke. */
+.box .strokes{position:absolute;inset:0;width:100%;height:100%}
+/* Reduce the ink behind the model without fading the product lettering. */
+html[data-theme=light] .box .strokes{opacity:.75}
+html[data-theme=light] .box .band{background-color:color-mix(in srgb,var(--beyBand,var(--band)) 68%,#838994)}
+
+html[data-theme=dark] .box .strokes{opacity:.62}
+html[data-theme=dark] .box .band{background-color:color-mix(in srgb,var(--beyBand,var(--band)) 53%,#363941)}
+html[data-theme=dark] .box .bandIn{color:#f4f5f6}
+html[data-theme=dark] #loadout{--cut:drop-shadow(0 3px 5px #0005)}
+html[data-theme=dark] #loadout button{
+ background:linear-gradient(165deg,#ffffff0d,transparent 72%),#23262ef2;
+ box-shadow:inset 0 1px #ffffff0c;color:#f2f3f5
+}
+html[data-theme=dark] #loadout button:after{opacity:.22}
+html[data-theme=dark] #loadout button small{color:inherit;opacity:.72}
+@media(hover:hover){html[data-theme=dark] #loadout button:not(.on):hover{background-color:#383c45}}
+html[data-theme=dark] #loadout button.on{background-color:#e3e6eb;color:#16191e}
+
+.strokes stop{stop-color:color-mix(in srgb,var(--tone) var(--strength),var(--brush));transition:stop-color .45s}
+.box .band:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#777c8938,transparent 23%,#74798557 52%,transparent 78%,#80859040) 0 0 / calc(var(--w) + 70px) 100% no-repeat}
+.strokes path{stroke:none;transition:fill .45s}
+.strokes .k0{fill:var(--brush)}.strokes .k1{fill:url(#ink-blade)}.strokes .k2{fill:url(#ink-bladeTint)}.strokes .k3{fill:url(#ink-bladeDeep)}.strokes .k4{fill:var(--brush3)}.strokes .k5{fill:var(--print)}
+/* Behind the stroke, the far plane, out of focus: broad soft passes of the neutral, hairlines of it at two strengths, and
+   a breath of the Bey's tint. In front of it, the near plane: ink and the Bey's shade, each trapped in a hairline of paper. */
+.strokes .k6{fill:var(--brush);opacity:.5;filter:blur(2.2px)}
+.strokes .k7{fill:color-mix(in srgb,var(--brush) 76%,var(--brush3))}.strokes .k8{fill:color-mix(in srgb,var(--brush) 90%,var(--brush3))}.strokes .k9{fill:url(#ink-bladeTint);opacity:.75}
+.strokes .k10{fill:var(--print)}.strokes .k11{fill:var(--brush3)}.strokes .k12{fill:url(#ink-bladeDeep)}
+/* The top of the box is the same sheet left unprinted. The speed field never reaches it; the band is tucked under it. */
+.box .flap{bottom:auto;height:var(--y0,200px);background:var(--print)}
+
+/* The code band, set out as on the box: the product code, then the name over the build. */
+.band{position:absolute;left:-40px;width:190vw;height:var(--bt);transform-origin:0 100%;rotate:-15deg;background:var(--band);color:#fff;white-space:nowrap;transition:background-color .45s,color .45s;
+ box-shadow:0 calc(var(--bt)*.07) 0 var(--under),0 calc(var(--bt)*.095) 0 var(--under2)}
+/* On the stage the band is printed in a second colour of the Bey (see the script); the line's own colour is kept for its tag. */
+.box .band{bottom:calc(100% - var(--by,850px) - 11px);background:var(--beyBand,var(--band));color:var(--onBeyBand,#fff);--under2:#0000}
+.bandIn{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;gap:calc(var(--bt)*.14);padding:calc(var(--bt)*.1) 0 0 84px}
+.band .code{font:italic 900 calc(var(--bt)*.92)/1 Archivo,sans-serif;font-stretch:62%;letter-spacing:-.02em}
+.bandName{display:grid;align-content:space-between;justify-items:start;height:calc(var(--bt)*.92*.686)}
+.bandName span{font:italic 800 calc(var(--bt)*.165)/.72 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase;letter-spacing:.05em;
+ padding-bottom:calc(var(--bt)*.04);border-bottom:max(1.5px,calc(var(--bt)*.014)) solid}
+.bandName strong{font:italic 900 calc(var(--bt)*.52*var(--fit,1))/.7 Archivo,sans-serif;font-stretch:62%;letter-spacing:-.01em;word-spacing:.14em;text-transform:uppercase}
+/* The official Japanese name, where there is one, leads the large line as on the box: heavy, narrow and leaning with the band.
+   The face has no narrow cut, so each line is pressed to four fifths of its width; --n is its number of characters. */
+.bandName strong i{display:inline-block;font:900 .84em/1 'Noto Sans JP',sans-serif;font-style:normal;letter-spacing:-.03em;white-space:nowrap;
+ transform:skewX(var(--lean)) scaleX(.8);transform-origin:0 100%;margin-right:calc(var(--n)*-.194em + .16em);vertical-align:.02em}
+.bandName span:empty{visibility:hidden}
+/* The line's own logo sits in the corner under the band, as on the box. */
+.box .lineLogo{position:absolute;left:calc(var(--w) - 40px);bottom:30px;translate:-100% 0;width:max-content;display:grid;justify-items:center;gap:4px;color:var(--text);white-space:nowrap}
+.box .lineLogo b{font:italic 900 62px/.8 Archivo,sans-serif;font-stretch:62%;letter-spacing:-.02em}
+.box .lineLogo span{font:900 10px/1 'Noto Sans JP',sans-serif;color:var(--ink);letter-spacing:.04em}
+/* Hang slot: you see through it to whatever is behind the box. */
+.hole{position:absolute;left:calc(var(--cx,50%) - 35px);top:28px;width:70px;height:27.6px;overflow:visible;filter:drop-shadow(0 1px 0 #fff)}
+.hole path{fill:url(#slotDepth);stroke:#0c0d1038;stroke-width:1}
+.hole stop:first-child{stop-color:#8f959e}.hole stop:last-child{stop-color:var(--behind)}
+html[data-theme=dark] .hole{filter:drop-shadow(0 1px 0 #ffffff38)}
+html[data-theme=dark] .hole path{stroke:#ffffff26}
+html[data-theme=dark] .hole stop{stop-color:#000}
+/* Shadow thrown by the library sheet onto the box. */
+.box .cast{position:absolute;left:var(--ax,auto);top:var(--ay,22px);width:var(--aw,var(--side));height:var(--ah,calc(100% - 44px));filter:var(--cut)}
+.box .cast i{position:absolute;inset:0;background:var(--board);clip-path:var(--sheet)}
+.expanded .box .cast{visibility:hidden;transition:visibility 0s .38s}
+/* Expanding the stage slides the sheet off whole: it keeps its width while its column closes, never squeezed, and it leaves the tab order once it is gone. */
+@media(min-width:801px){
+ aside{min-width:var(--side)}
+ .expanded aside{visibility:hidden;transition:transform .38s var(--ease),opacity .35s,visibility 0s .38s}
+}
+
+/* The streaks and rotated band share one screen-space fade. */
+.boxArt{position:absolute;inset:0}
+@media(min-width:801px){
+ body:not(.expanded) .boxArt{mask-image:linear-gradient(90deg,#000 var(--ax, var(--w)),transparent calc(var(--ax, var(--w)) + var(--aw,var(--side))))}
+ .box .cast i{opacity:.6}
+ body aside{background:linear-gradient(180deg,#fcfcfdd9,#eaedf2d9)}
+ html[data-theme=dark] body aside{background:linear-gradient(180deg,#252932d9,#181b22d9)}
+ /* The shadow leaves and returns with its sheet when the stage is expanded: the same move in the same time. */
+ .box .cast{transition:transform .38s var(--ease),opacity .35s}
+ .expanded .box .cast{opacity:0;transform:translateX(50px);transition:transform .38s var(--ease),opacity .35s,visibility 0s .38s}
+}
+
+/* ---- Speed lines in the Bey's own colour, only while it spins ---- */
+#scene .dial{visibility:hidden}
+.trail{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;opacity:0;transition:opacity .3s;
+ --s0:hsl(var(--paint-hue,205) 88% 56%);--s1:hsl(var(--paint-hue,205) 88% 74%);--s2:#fff}
+html[data-theme=dark] .trail{--s1:hsl(var(--paint-hue,205) 80% 40%)}
+.spinningBey .trail{opacity:1}
+.trail svg{position:absolute;width:min(152cqh,118cqw);height:auto;aspect-ratio:5/4;overflow:visible;fill:none}
+.trail path{stroke:none}.trail path.s0{fill:var(--s0)}.trail path.s1{fill:var(--s1)}.trail path.s2{fill:var(--s2)}
+#scene.isolated .trail{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .trail path{transform-box:fill-box;transform-origin:0 50%}
+ .spinningBey .trail path{animation:rush .52s linear infinite}
+ .spinningBey .trail path.s1{animation-duration:.38s;animation-delay:-.2s}
+ .spinningBey .trail path.s2{animation-duration:.66s;animation-delay:-.4s}
+}
+@keyframes rush{from{transform:translateX(-14%) scaleX(.35)}60%{opacity:1}to{transform:translateX(34%) scaleX(1.15);opacity:0}}
+/* The Bey is the largest thing on the box. */
+/* The Bey stands between the title block and the print on the band, as on the box: box.js measures the free paper. */
+@media(min-width:801px){body:not(.expanded,.deckMode) #scene{inset:var(--st,17%) 0 var(--sb,11%)}}
+
+/* ---- Hang tab: logo and the seals that switch panels ---- */
+header .logo{color:var(--ink);font-family:'Inter Tight','Segoe UI',sans-serif}
+body header .panelSwitch:has(#inventoryTab){gap:6px;background:none;box-shadow:none}
+header .panelSwitch:has(#inventoryTab)::before{display:none}
+body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab){height:30px;padding:0 11px;border:1.5px solid var(--outline);border-radius:3px;
+ background:none;color:var(--ink);font:800 12px/1 Archivo,sans-serif;letter-spacing:0}
+body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab):before{display:none}
+body header .panelSwitch:has(#inventoryTab) button[aria-pressed=true]:is(#collection,#browseBeys,#inventoryTab){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+/* The count beside Collection is a quiet grey on paper; on the inked tab it takes the tab's own lettering, a little lighter. */
+body header .panelSwitch button[aria-pressed=true] #total{color:inherit;opacity:.78}
+@media(hover:hover){body header .panelSwitch:has(#inventoryTab) button[aria-pressed=false]:is(#collection,#browseBeys,#inventoryTab):hover{background:var(--wash);color:var(--ink)}}
+
+/* ---- Name and seals ---- */
+.caption .eyebrow{gap:6px;margin-bottom:6px;letter-spacing:0}
+.caption .eyebrow:before,.caption .eyebrow:after{display:none!important}
+.caption #family{position:relative;isolation:isolate;background:none;color:var(--onBand,#0c0d10);font:italic 900 17px/20px Archivo,sans-serif;font-stretch:62%;letter-spacing:0;padding:1px 11px;height:22px;box-sizing:border-box}
+.caption #family:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:2px;background:var(--band);transform:skewX(var(--lean))}
+.caption #identity:not(:empty),.caption .spinSeal:not([hidden]){position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:5px;height:22px;box-sizing:border-box;padding:0 11px;border:0;border-radius:0;
+ color:var(--ink);font:italic 700 12px/1 Archivo,sans-serif;letter-spacing:0;text-transform:none;opacity:1;background:none}
+/* Every seal leans at the angle of the line seal, frame and lettering alike. */
+.caption #identity:not(:empty):after,.caption .spinSeal:not([hidden]):before{content:'';display:block;position:absolute;inset:0;z-index:-1;width:auto;height:auto;margin:0;opacity:1;border-radius:2px;
+ border:1.5px solid var(--outline);background:var(--paper);transform:skewX(var(--lean))}
+.caption #identity[data-type]:not(:empty):not([hidden]):before{display:block;width:12px;height:12px;border-radius:0;background:currentColor;mask:var(--mark) center/contain no-repeat}
+.spinSeal[hidden]{display:none}
+.spinSeal b{display:grid;place-items:center;width:14px;height:14px;margin-left:-3px;border-radius:50%;background:var(--ink);color:var(--paper);font:900 9px/1 Archivo,sans-serif;font-style:normal}
+.spinSeal i{font:900 11px/1 'Noto Sans JP',sans-serif;font-style:normal;transform:skewX(var(--lean))}
+.caption .modelName{line-height:.9}
+.caption .modelName :is(#titleId,#specification){font:italic 900 1em/.95 Archivo,sans-serif;font-stretch:62%;letter-spacing:-.025em;word-spacing:.16em;text-transform:uppercase;padding-bottom:.04em}
+/* The build is the quiet half of the title: the name in ink, the build in grey. */
+.caption .modelName #specification{color:var(--build);font-size:1em}
+@media(min-width:801px) and (min-height:650px){.caption .modelName{font-size:clamp(44px,5.4vw,76px)}}
+#blader:not([hidden]){gap:9px;margin-top:8px;color:var(--ink);font-size:14px}
+#blader>span{font-weight:800;line-height:1;color:var(--ink)}
+@media(min-width:801px) and (min-height:650px){
+ /* The blader's name is a line of its own under the title. The portrait is centred on its capitals, not on its line box,
+    and its right edge leans away from the name, so the name starts right at the corner of its box: any gap would read as a hole. */
+ #blader:not([hidden]){gap:0;margin-top:6px;font-size:22px;letter-spacing:-.015em}
+ #blader>span{margin-left:-2px}
+ #blader .portrait{width:80px;height:32px;translate:0 -1px}
+}
+/* The title sits a little clear of the hang tab. */
+@media(min-width:801px) and (min-height:771px){.caption{top:calc(3% + 6px)}}
+
+/* ---- Camera tools, printed on the side panel ---- */
+.controls,body .controls{background:none;border:0;box-shadow:none;backdrop-filter:none;color:var(--ink)}
+body .controls button{color:var(--ink);background:none;box-shadow:none;font-weight:700;border-radius:0}
+.controls>*+*:before{background:var(--stroke)}
+/* ---- Actions: a strip cut from the box ---- */
+.viewerActions,body .viewerActions{background:none;border:0;box-shadow:none;backdrop-filter:none;color:var(--ink);isolation:isolate;filter:var(--cut)}
+.viewerActions:before{content:'';display:block;position:absolute;inset:0;width:auto;border:0;z-index:-1;background:var(--coat)}
+body .viewerActions button{color:var(--ink);background:none;box-shadow:none;font-weight:700;border-radius:0}
+body .viewerActions #exportPNG:after{background:var(--stroke)}
+@media(min-width:801px){
+ /* The camera tools keep the room a holder like the action strip would give them, without the holder. */
+ #viewTools{background:none;left:1%;width:56px;padding:0;gap:0;translate:0 calc(var(--toolsUp,0px)*-1)}
+ body #viewTools :is(.scale,.angles){width:100%;gap:0;padding:0;align-items:stretch}
+ body #viewTools :is(.scale,.angles)>button,body #viewTools>button{width:100%;height:clamp(34px,5dvh,46px)}
+ body #viewTools>*+*{margin-top:14px}
+ body #viewTools :is(.scale,.angles):after{left:50%;bottom:-7.5px;translate:-50% 0}
+ /* The strip is cut at its top-left and bottom-right corners. Its buttons span it, and the two at the ends take the same cuts. */
+ body .viewerActions{padding:0;gap:0}
+ .viewerActions:before{clip-path:var(--slip)}
+ body .viewerActions>button{width:100%;height:clamp(40px,6.4dvh,58px)}
+ body .viewerActions>button.capTop{clip-path:var(--capTop)}
+ body .viewerActions>button.capBottom{clip-path:var(--capBottom)}
+}
+/* Tools and actions: the cell under the pointer takes a light grey wash, and the one switched on is inked in black. Colour is left to the box.
+   A camera tool is always cut to its cell, so on hover only the ink fades in and out and nothing jumps. */
+body :is(.controls,.viewerActions) button{transition:background-color .14s ease-out,color .14s ease-out}
+body .controls :is(.scale,.angles)>button,body .controls>button{clip-path:var(--cell)}
+@media(hover:hover){
+ body .viewerActions>button:hover:not(:disabled),
+ body .controls :is(.scale,.angles)>button:hover,body .controls>button:hover{background:var(--wash);color:var(--ink);transform:none}
+}
+body .viewerActions button[aria-pressed=true],
+body .controls :is(.scale,.angles)>button[aria-pressed=true],body .controls>button[aria-pressed=true]{background:var(--ink)!important;color:var(--paper)!important;box-shadow:none}
+/* An icon always takes the colour of its own button, so it never sinks into a filled one. */
+:is(.viewerActions,.controls,header .panelSwitch) button :is(svg,.xIcon){color:inherit}
+/* ---- Appearance and spin speed: small cut cards. No outline: only a shadow lifts them off the box. ---- */
+#lightPanel,#speedPanel{isolation:isolate;background:none;color:var(--ink);border:0;box-shadow:none;filter:drop-shadow(0 1px 1px #14171d26) drop-shadow(0 8px 14px #14171d38)}
+/* In the dark a shadow cannot lift a card, so the card itself is a shade lighter than the box under it. */
+html[data-theme=dark] :is(#lightPanel,#speedPanel){--paper:#242830;filter:drop-shadow(0 10px 16px #000000e6)}
+:is(#lightPanel,#speedPanel):before{content:'';position:absolute;inset:0;z-index:-1;background:var(--coat);clip-path:var(--panel)}
+/* One measure for the whole card: every control is as wide as the next, so their edges line up under each other. */
+#lightPanel{--ctl:148px;width:274px;grid-template-columns:1fr 1fr;gap:0 8px;align-items:center;padding:18px}
+#lightPanel>b{font:italic 900 17px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:0;word-spacing:.12em;margin-bottom:11px}
+#lightPanel>b+button{justify-self:end;height:20px;margin:0 -5px 11px 0;padding:0 5px;border:0;border-radius:3px;background:none;color:var(--muted);font:700 12px/1 Archivo,sans-serif}
+#lightPanel :is(.themeRow,label){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;height:40px;margin:0;padding:0;border:0;border-top:1px solid var(--stroke);
+ color:var(--ink);font:600 13px/1 Archivo,sans-serif;text-decoration:none}
+/* Theme: two cells, the chosen one inked in, as on the library's tabs. */
+#lightPanel .themeRow #theme{position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;width:var(--ctl);height:28px;padding:0;border:0;border-radius:3px;background:var(--well);box-shadow:var(--sink);isolation:isolate;overflow:hidden}
+#lightPanel .themeRow #theme svg{place-self:center;width:15px;height:15px;color:var(--ink);transition:color .18s}
+#lightPanel .themeRow #theme span{top:0;left:0;width:50%;height:100%;border-radius:0;background:var(--ink);box-shadow:none;z-index:-1;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+#lightPanel .themeRow #theme[aria-checked=true] span{transform:translateX(100%)}
+#lightPanel .themeRow #theme[aria-checked=false] svg:first-child,#lightPanel .themeRow #theme[aria-checked=true] svg:nth-child(2){color:var(--paper)}
+#lightPanel label input[type=range]{flex:0 0 var(--ctl);width:var(--ctl)}
+#lightPanel #settingsEntry,#lightPanel #settingsEntry+button{min-height:34px;margin-top:14px;padding:0 12px;border-radius:3px;background:var(--well);box-shadow:var(--rim);color:var(--ink);font:700 12.5px/1 Archivo,sans-serif}
+@media(hover:hover){
+ #lightPanel>b+button:hover{background:var(--well);color:var(--ink)}
+ #lightPanel #settingsEntry:hover,#lightPanel #settingsEntry+button:hover{background:var(--chosen)}
+}
+#speedPanel{grid-template-columns:1fr auto;align-items:baseline;gap:7px 14px;padding:15px 16px 8px}
+#speedPanel label{grid-column:1;display:block;font:600 13px/1 Archivo,sans-serif;color:var(--ink)}
+#speedPanel output{grid-column:2;font:800 13px/1 Archivo,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#speedPanel input{grid-column:1/-1}
+#speedControl #speedToggle{height:32px;min-width:0;padding:0 11px;border:0;border-radius:3px;background:var(--coat);color:var(--ink);font:800 12px/1 Archivo,sans-serif;
+ filter:drop-shadow(0 1px 1px #14171d26) drop-shadow(0 4px 8px #14171d2e)}
+/* Sliders are faders: the rule is inked up to the value (box.js mirrors it into --f) and a leaning tab rides along it. */
+:is(#lightPanel,#speedPanel,#paintPanel label) input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;padding:0;border:0;background:none;cursor:pointer;--at:calc(4px + (100% - 8px)*var(--f,0))}
+:is(#lightPanel,#speedPanel,#paintPanel label) input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:1px;background:linear-gradient(90deg,var(--ink) var(--at),color-mix(in srgb,var(--ink) 26%,transparent) var(--at))}
+:is(#lightPanel,#speedPanel,#paintPanel label) input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:8px;height:18px;margin-top:-8px;border:0;border-radius:1.5px;background:var(--ink);box-shadow:0 0 0 2px var(--paper);transform:skewX(var(--lean))}
+:is(#lightPanel,#speedPanel,#paintPanel label) input[type=range]::-moz-range-track{height:2px;border-radius:1px;background:color-mix(in srgb,var(--ink) 26%,transparent)}
+:is(#lightPanel,#speedPanel,#paintPanel label) input[type=range]::-moz-range-progress{height:2px;border-radius:1px;background:var(--ink)}
+:is(#lightPanel,#speedPanel,#paintPanel label) input[type=range]::-moz-range-thumb{width:8px;height:18px;border:0;border-radius:1.5px;background:var(--ink);box-shadow:0 0 0 2px var(--paper);transform:skewX(var(--lean))}
+#note:not(:empty){background:var(--paper);color:var(--ink);font-weight:700;width:max-content;max-width:94%;left:50%;right:auto;translate:-50% 0;margin:0;padding:4px 10px;height:auto;z-index:3;border-radius:3px;box-shadow:var(--rest)}
+#note.hint{display:none}
+#note button{color:inherit}
+
+/* ---- Parts: one row cut from the back of the box, its two outer corners trimmed ---- */
+#loadout{z-index:5;filter:var(--cut)}
+#loadout button{background:linear-gradient(var(--beyBand,var(--band)),var(--beyBand,var(--band))) 0 100%/100% 3px no-repeat,var(--paper2);color:var(--ink);box-shadow:none;border:0;border-radius:3px;clip-path:none}
+#loadout button.cutLeft{clip-path:var(--cutL)}
+#loadout button.cutRight{clip-path:var(--cutR)}
+#loadout button.cutLeft.cutRight{clip-path:var(--tag)}
+#loadout button small{color:inherit;opacity:.78;font-weight:600}
+#loadout button b{color:inherit;font-weight:800}
+#loadout button small[data-kana]:not([data-tight]):after{content:attr(data-kana);margin-left:5px;font:900 .82em/1 'Noto Sans JP',sans-serif;white-space:nowrap}
+#loadout button>svg{color:inherit;stroke:currentColor}
+#loadout button.on{background-color:var(--ink);background-size:100% 0;color:var(--paper)}
+#loadout button.on small{opacity:1}
+@media(hover:hover){#loadout button:hover:not(.on){background-size:100% 6px}}
+
+/* ---- Library: a sheet laid over the box ---- */
+aside{background:var(--board);box-shadow:none;border:0}
+/* The heading of every sheet sits close to its top edge, the same on each: library, collection, inventory, paint. */
+@media(min-width:801px){aside{clip-path:var(--sheet);padding-top:13px}#savedPanel{padding-top:13px}}
+/* Titles speak in the same voice as the Bey's name: narrow, heavy and leaning with the band. */
+aside .library h2{font:italic 900 21px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:0;word-spacing:.12em}
+#typeToggle{background:none;box-shadow:none;border:1.5px solid var(--outline);border-radius:3px;color:var(--ink);font-weight:700}
+#typeToggle.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+@media(hover:hover){#typeToggle:not(.active):hover,aside footer .tools button:hover{background:var(--wash)}}
+/* One search field for the whole app: a plain well with the lens on its left, eased at all four corners. */
+.find,#inventoryPanel>input[type=search],dialog input[type=search],#buildName{border:0;border-radius:3px;background-color:var(--well);box-shadow:var(--sink)}
+#inventoryPanel>input[type=search],dialog input[type=search]{flex:none;height:41px;min-height:0;padding:0 13px 0 40px;color:var(--ink);font:500 13px/1 Archivo,sans-serif;
+ background:var(--lens) 13px 50%/18px no-repeat var(--well)}
+:is(#inventoryPanel>input[type=search],dialog input[type=search])::placeholder{color:var(--muted);opacity:1}
+dialog.compareSheet input[type=search]{align-self:center}
+.find:focus-within,#inventoryPanel>input[type=search]:focus-visible,dialog input[type=search]:focus-visible,#buildName:focus-visible{outline:2px solid var(--ink)!important;outline-offset:-2px!important}
+.find input:focus-visible{outline:0!important}
+@media(max-width:800px){#inventoryPanel>input[type=search],dialog input[type=search]{height:43px;font-size:16px}}
+/* Four equal tabs; the chosen one is inked in, whichever line it is. */
+.series{background:var(--well);box-shadow:var(--sink);padding:0;height:34px;border-radius:3px;overflow:hidden}
+.series button{font-weight:800;color:var(--ink);height:100%}
+.series:before{left:0;top:0;width:25%;height:100%!important;background:var(--ink);box-shadow:none;clip-path:none;border-radius:0}
+.series .chosen,html[data-theme] .series .chosen{color:var(--paper)}
+#list button{border-radius:0;margin:0;border-bottom:1px solid var(--stroke)}
+#list button b{font-weight:700}
+/* The chosen row is marked in a light grey: the line's colour belongs to the box, not to the list.
+   Its block meets the rows above and below, so no rule is left hanging over it. */
+/* A chosen row is not a block of grey: its tint is full by the thumbnail and runs out before the far edge, with a lit
+   top edge that runs out with it, so the board and its glare carry on under it. --fill is a registered colour, so the
+   tint still eases in and out. */
+#list button{--fill:#0000;background-image:linear-gradient(90deg,var(--fill) 24%,#0000 96%);
+ transition:--fill var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft),transform 180ms var(--mo-ease)}
+#list button.on,html[data-theme] #list button.on{--fill:var(--rowOn);background-color:#0000;background-image:linear-gradient(90deg,var(--glowIn),#0000 70%),linear-gradient(90deg,var(--fill) 24%,#0000 96%);background-size:100% 1px,auto;background-repeat:no-repeat;color:var(--ink);box-shadow:none;border-color:transparent;border-radius:3px;clip-path:none}
+#list button:has(+button.on){border-bottom-color:transparent}
+#list button.on :is(b,svg){color:var(--ink)!important}
+#list button.on :is(span,span:after){color:var(--muted)!important}
+#list button.on:before{display:none}
+/* A list runs under the head of its sheet as it runs under the foot. Once it has moved, the head casts the same shadow
+   on it that the foot does (box.js marks a list that has moved). On the desktop the list reaches both edges of the sheet,
+   so the shadow does too. */
+@media(min-width:801px){aside>#list{margin-inline:-16px;padding-inline:20px}}
+:is(#list,#savedList,.invList):before{content:'';display:block;position:sticky;top:0;z-index:2;height:12px;margin:-3px -20px -9px;pointer-events:none;opacity:0;transition:opacity .25s;
+ background:linear-gradient(to bottom,#14171d24,#14171d0a 55%,#0000)}
+#savedList:before{margin:-12px -15px 0}
+#inventoryPanel .invList:before{margin:0 0 -12px}
+html[data-theme=dark] :is(#list,#savedList,.invList):before{background:linear-gradient(to bottom,#000000b3,#00000033 55%,#0000)}
+:is(#list,#savedList,.invList)[data-scrolled]:before{opacity:1}
+/* The foot of the sheet lies over the list and throws a soft shadow on it. */
+aside footer{position:relative;z-index:1;border-top:0}
+aside footer:before{content:'';position:absolute;left:0;right:0;bottom:100%;height:12px;pointer-events:none;background:linear-gradient(to top,#14171d24,#14171d0a 55%,#0000)}
+html[data-theme=dark] aside footer:before{background:linear-gradient(to top,#000000b3,#00000033 55%,#0000)}
+@media(min-width:801px){aside footer{margin:-16px -16px 0;padding:14px 16px 4px}}
+aside footer button,#productBrowser,#addInventory{border-radius:3px;box-shadow:none}
+aside footer .tools button{background:none;border:1.5px solid var(--outline);border-radius:3px;color:var(--ink);font-weight:700}
+aside footer #addInventory{background:var(--ink);color:var(--paper);clip-path:none}
+/* Whichever button lies in a sheet's cut corner takes the same cut (box.js finds it). */
+.atCut,body .atCut{clip-path:var(--fit)!important}
+/* An outlined button keeps its outline along the cut. */
+body .atCut.lined{background-image:linear-gradient(to bottom right,#0000 calc(50% - 1.4px),var(--ink) calc(50% - 1.4px) calc(50% + .6px),#0000 calc(50% + .6px))!important;
+ background-size:13px 13px!important;background-position:100% 100%!important;background-repeat:no-repeat!important;background-origin:border-box!important}
+
+/* ---- Dialogs and menus: loose sheets ---- */
+dialog{background:var(--coat);box-shadow:0 8px 14px #14171d4d;border:0;border-radius:0;color:var(--ink)}
+/* On a desk-sized screen a dialog is cut like the library sheet. The dark backdrop sets it off, so it needs no outline. */
+@media(min-width:801px){dialog{clip-path:var(--sheet);box-shadow:none}}
+dialog::backdrop{background:#0c0d10a8;backdrop-filter:none}
+dialog h2{font:italic 900 21px/1.05 Archivo,sans-serif!important;font-stretch:62%!important;text-transform:uppercase;letter-spacing:0;word-spacing:.12em}
+.primary,button.primary{background:var(--ink)!important;color:var(--paper)!important;box-shadow:none!important;font-weight:800}
+.primary :is(b,small,span,svg){color:inherit!important}
+#toast{background:var(--ink);color:var(--paper);font-weight:700;border:0;border-radius:3px;box-shadow:0 4px 6px #14171d4d}
+:focus-visible{outline:2.5px solid var(--ink)!important;outline-offset:-2.5px}
+
+/* ---- Intro: the shipping carton. Two flaps of board meet at a seam closed with clear tape; the tape is slit and
+   they swing open towards you. Everything on it is printed in one ink, as on the real cartons. ---- */
+#intro.running{background:none}
+#intro .introFace{visibility:hidden}
+/* The app's own status line stays readable to a screen reader; the carton prints it for the eye. */
+#intro .introText{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The eye sits level with the seam, a little over one box height away, so each flap turns edge-on exactly at the screen's edge. */
+.lid{position:fixed;inset:0;z-index:99;overflow:hidden;perspective:110vh;perspective:110dvh;pointer-events:none;
+ --kraft:#cdab7d;--kraft2:#c29f6f;--mark:#2b2621;--wet:#a9783a2b;--dim:#15110c;--core:#8f7047;--slash:#1a1510;
+ --tapeW:clamp(58px,11vmin,108px);--tri:clamp(118px,24vmin,246px);--pl:clamp(50px,10vmin,100px);--ph:clamp(40px,min(11.5vmin,9.6vw),112px)}
+/* Dark stays dark: the same carton in black board, printed in silver. */
+html[data-theme=dark] .lid{--kraft:#1e1f23;--kraft2:#17181b;--mark:#cdd0d5;--wet:#0000002e;--dim:#000;--core:#3a3c42;--slash:#000}
+/* Inside the box it is dark until the flaps let the light in; darkest under the flaps' edges. */
+.lid .inside{position:absolute;inset:0;background:linear-gradient(var(--dim),color-mix(in srgb,var(--dim) 62%,#0000) 50%,var(--dim))}
+.lid .flap{position:absolute;left:0;right:0;height:50%;transform-style:preserve-3d}
+.lid .flapTop{top:0;transform-origin:50% 0}
+.lid .flapBottom{bottom:0;transform-origin:50% 100%}
+.lid .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
+/* The thickness of the board, seen as a flap tilts: two liners with the fluting dark between them. */
+.lid .edge{position:absolute;left:0;right:0;height:7px;background:linear-gradient(var(--kraft2) 1.5px,var(--core) 1.5px 5.5px,var(--kraft2) 5.5px)}
+.lid .flapTop .edge{bottom:0;transform-origin:50% 100%;transform:rotateX(90deg)}
+.lid .flapBottom .edge{top:0;transform-origin:50% 0;transform:rotateX(-90deg)}
+.lid .art{position:absolute;left:0;right:0;height:200%;background:linear-gradient(var(--kraft),var(--kraft2))}
+.lid .flapTop .art{top:0}
+.lid .flapBottom .art{bottom:0}
+.lid .art>:is(.print,.board,.shade){position:absolute;inset:0}
+/* The board's own tooth lies over the print as well, so the ink sits in the paper instead of on it. */
+.lid .board{background:url(kraft.webp) 0 0/384px}
+html[data-theme=dark] .lid .board{filter:invert(1);opacity:.55}
+/* The print. One ink; whatever is reversed out of it shows the board. */
+.lid .print{color:var(--mark)}
+.lid .corner{position:absolute;left:0;top:0;width:var(--tri);height:var(--tri);background:var(--mark);clip-path:polygon(0 0,100% 0,0 100%)}
+.lid .corner b{position:absolute;left:35.5%;top:35.5%;translate:-50% -50%;rotate:-45deg;white-space:nowrap;color:var(--kraft);font:900 calc(var(--tri)*.158)/1 'Noto Sans JP',sans-serif;letter-spacing:.05em}
+.lid .plates{position:absolute;right:clamp(16px,4.4vmin,48px);top:clamp(16px,4.4vmin,48px);display:flex;gap:clamp(6px,1.1vmin,11px)}
+.lid .plates span{display:grid;place-items:center;width:var(--pl);height:calc(var(--pl)*.72);border-radius:calc(var(--pl)*.12);background:var(--mark);color:var(--kraft);
+ font:900 calc(var(--pl)*.235)/1.16 'Noto Sans JP',sans-serif;letter-spacing:.1em;text-indent:.1em;text-align:center}
+.lid .plates svg{display:block;width:66%;height:auto}
+/* Above the tape: the maker's mark. Below it: the plate with what the carton holds, and the status as its small print. */
+.lid .upper{position:absolute;left:0;right:0;top:0;height:calc(50% - var(--tapeW)/2);display:grid;place-items:center;padding-top:clamp(18px,5.2vmin,54px)}
+.lid .maker{display:flex;align-items:center;white-space:nowrap;font:600 clamp(38px,min(10.6vmin,10.2vw),106px)/1 'Inter Tight','Segoe UI',sans-serif;letter-spacing:-.036em}
+.lid .maker svg{flex:none;width:2.52em;height:1.62em;margin-right:.4em}
+.lid .maker b{font-weight:700}
+.lid .maker em{font-style:normal;font-weight:500;margin-left:.19em}
+.lid .lower{position:absolute;left:0;right:0;bottom:0;height:calc(50% - var(--tapeW)/2);display:grid;justify-items:center;align-content:center;gap:clamp(12px,3vmin,30px);padding-bottom:clamp(8px,2.4vmin,26px)}
+.lid .lot{display:flex;align-items:center;gap:calc(var(--ph)*.17);white-space:nowrap}
+.lid .lot em{font:900 calc(var(--ph)*.27)/1 'Noto Sans JP',sans-serif;font-style:normal;letter-spacing:.05em;padding:.42em .5em .46em;border:max(1.5px,calc(var(--ph)*.026)) solid;border-radius:3px}
+.lid .plate{display:flex;align-items:center;gap:calc(var(--ph)*.2);height:var(--ph);padding:0 calc(var(--ph)*.3) 0 calc(var(--ph)*.26);border-radius:3px;background:var(--mark);color:var(--kraft)}
+.lid .plate b{font:italic 900 calc(var(--ph)*.72)/1 Archivo,sans-serif;font-stretch:62%;letter-spacing:0}
+.lid .plate p{display:grid;gap:calc(var(--ph)*.09);margin:0}
+.lid .plate p span{font:italic 800 calc(var(--ph)*.145)/1 Archivo,sans-serif;font-stretch:100%;letter-spacing:.11em;text-transform:uppercase}
+.lid .plate p strong{font:900 calc(var(--ph)*.29)/1 'Noto Sans JP',sans-serif;letter-spacing:-.02em;transform:skewX(var(--lean));transform-origin:0 100%}
+.lid .status{display:flex;align-items:center;gap:.75em;margin:0;white-space:nowrap;font:700 clamp(12px,2vmin,19px)/1 Archivo,sans-serif}
+.lid .status b{font:800 .76em/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:.1em;text-transform:uppercase;padding:.42em .55em;border:1.5px solid;border-radius:2px}
+/* The seam, and the clear tape over it: a film that wets the board a little, bright along its upper edge. */
+.lid .seam{position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:color-mix(in srgb,var(--dim) 72%,#0000);box-shadow:0 2px 3px color-mix(in srgb,var(--dim) 26%,#0000)}
+.lid .tape{position:absolute;left:0;right:0;top:calc(50% - var(--tapeW)/2);height:var(--tapeW);overflow:hidden;
+ background:url(tape.webp) 0 50%/auto 100% repeat-x,linear-gradient(#ffffff3d,#ffffff14 5%,#ffffff08 30%,#0000 62%,#0000000f),var(--wet);
+ box-shadow:0 1px 0 #ffffff80 inset,0 -1px 0 #00000029 inset,0 1.5px 2.5px #2a1c0838,0 -1px 2px #2a1c081f}
+/* Glare: the film throws back the room's light in a few slanted bars, which is what tells it from the board. */
+.lid .tape:before{content:'';position:absolute;inset:0;
+ background:linear-gradient(112deg,#fff0 13%,#ffffff30 13.6% 16.4%,#fff0 17%,#fff0 18.2%,#ffffff1f 18.7% 19.9%,#fff0 20.4%),
+  linear-gradient(112deg,#fff0 66%,#ffffff26 66.6% 70.6%,#fff0 71.2%,#fff0 72.6%,#ffffff17 73% 73.8%,#fff0 74.3%)}
+html[data-theme=dark] .lid .tape{background:url(tape.webp) 0 50%/auto 100% repeat-x,linear-gradient(#ffffff2b,#ffffff10 5%,#ffffff07 30%,#0000 62%,#00000033),var(--wet);
+ box-shadow:0 1px 0 #ffffff4d inset,0 -1px 0 #00000080 inset,0 1.5px 2.5px #00000080,0 -1px 2px #0000004d}
+html[data-theme=dark] .lid .tape:before{opacity:.5}
+.lid .shade{background:#000;opacity:0}
+.lid .sheen{position:absolute;left:0;right:0;height:26%;opacity:0;background:linear-gradient(#fff0,#ffffff4d 50%,#fff0)}
+html[data-theme=dark] .lid .sheen{background:linear-gradient(#fff0,#ffffff1f 50%,#fff0)}
+.lid .flapTop .sheen{top:0}
+.lid .flapBottom .sheen{bottom:0}
+/* Light runs along the tape while the parts load. */
+.lid .glint{position:absolute;top:0;bottom:0;left:-14vw;width:10vw;skew:-24deg;background:linear-gradient(90deg,#fff0,#ffffff42 45%,#ffffff42 55%,#fff0);animation:glint 2.1s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes glint{from{translate:0 0}to{translate:175vw 0}}
+/* The blade: the tape parts along the seam from left to right. */
+.lid .slit{position:absolute;left:0;right:0;top:calc(50% - 1.5px);height:3px;background:var(--slash);scale:0 1;transform-origin:0 50%}
+.lid .slit:after{content:'';position:absolute;right:0;top:-3px;width:9vw;height:9px;background:linear-gradient(90deg,#fff0,#ffffffd9);border-radius:0 5px 5px 0}
+/* Opening: the slit runs the seam, the flaps give a little, then swing out past you while the light comes in. */
+.lid.opening{--t:.6s;--wait:.17s}
+.lid.opening.fast{--t:.38s;--wait:0s}
+.lid.opening .glint{display:none}
+.lid.opening:not(.fast) .slit{animation:lidSlit .2s cubic-bezier(.5,0,.3,1) both,lidSlitOut .12s calc(var(--wait) + .02s) both}
+.lid.opening.fast .slit{display:none}
+.lid.opening .flapTop{animation:lidTop var(--t) var(--wait) both}
+.lid.opening .flapBottom{animation:lidBottom var(--t) calc(var(--wait) + var(--t)*.08) both}
+.lid.opening .flapTop .shade{animation:lidShade var(--t) var(--wait) cubic-bezier(.45,0,.9,.6) both}
+.lid.opening .flapBottom .shade{animation:lidShade var(--t) calc(var(--wait) + var(--t)*.08) cubic-bezier(.45,0,.9,.6) both}
+.lid.opening .flapTop .sheen{animation:lidSheen var(--t) var(--wait) cubic-bezier(.4,0,.8,.6) both;--to:320%}
+.lid.opening .flapBottom .sheen{animation:lidSheen var(--t) calc(var(--wait) + var(--t)*.08) cubic-bezier(.4,0,.8,.6) both;--to:-320%}
+.lid.opening .inside{animation:lidLight calc(var(--t)*.72) calc(var(--wait) + var(--t)*.12) cubic-bezier(.3,0,.5,1) both}
+@keyframes lidSlit{0%{scale:0 1}92%{scale:1 1}to{scale:1 1}}
+@keyframes lidSlitOut{to{opacity:0}}
+@keyframes lidTop{0%{transform:rotateX(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}17%{transform:rotateX(5deg);animation-timing-function:cubic-bezier(.6,0,.9,.62)}to{transform:rotateX(70deg)}}
+@keyframes lidBottom{0%{transform:rotateX(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}17%{transform:rotateX(-5deg);animation-timing-function:cubic-bezier(.6,0,.9,.62)}to{transform:rotateX(-70deg)}}
+@keyframes lidShade{to{opacity:.38}}
+@keyframes lidSheen{0%,20%{opacity:0;translate:0 0}48%{opacity:1}to{opacity:.6;translate:0 var(--to)}}
+@keyframes lidLight{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.lid{display:none}}
+#intro #skipIntro{display:none}
+
+/* ---- Phones ---- */
+@media(max-width:800px) and (orientation:portrait),(max-width:599px){
+ .box{--w:100vw}
+ .box{--bt:84px}
+ .box :is(.hole,.lineLogo,.cast,.bandName){display:none}
+ .bandIn{padding-left:50px}
+ #loadout button small[data-kana]:after{display:none}
+ #paintPanel [role=status]{background:var(--ink);color:var(--paper);font-weight:700;width:max-content;max-width:92vw;margin-inline:auto;padding:3px 9px}
+ .caption .modelName{font-size:clamp(34px,10.6vw,50px)}
+ aside{box-shadow:0 -1px 0 var(--hair),0 -4px 8px #14171d33}
+ .controls,body .controls{background:var(--coat);box-shadow:var(--rest)}
+}
+@media(max-width:800px){header .panelSwitch:has(#inventoryTab){background:none;box-shadow:none}}
+
+/* ---- Look switch, titles inside panels ---- */
+#paintPanel h2{white-space:nowrap}
+#paintPanel h2,.collectionPrompt,.invWelcome :is(h2,h3,b,strong){font:italic 900 21px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:0;word-spacing:.12em}
+.collectionPrompt{font-size:28px}
+.caption .collectionPrompt{font-size:34px}
+/* ---- Paint Studio: the same cut sheet as the library ---- */
+#paintPanel{background:var(--coat);box-shadow:none}
+#paintPanel button,#paintPanel input:not([type=range]){border-radius:3px;background:var(--well);color:var(--ink);font-weight:700}
+#paintPanel :is([aria-pressed=true],[data-do=apply],[data-do=done]){background:var(--ink);color:var(--paper)}
+#paintPanel .pSwatches button{border-radius:50%}
+#paintPanel .pField,#paintPanel [aria-label=Hue]{border-radius:3px}
+#paintPanel strong{color:var(--ink);font-size:12px;font-weight:800}
+@media(hover:hover){#paintPanel button:hover:not(:disabled,[aria-pressed=true],[data-do=apply],[data-do=done],.pSwatches button){background:var(--chosen)}}
+@media(min-width:801px){
+ #paintPanel{clip-path:var(--sheet);padding:15px 20px 20px;gap:14px}
+ /* The title and Done share the first line; the two modes sit under them as equal tabs. */
+ #paintPanel .pRow:first-child{display:grid;grid-template-columns:1fr 1fr;gap:14px 6px}
+ #paintPanel .pRow:first-child h2{grid-area:1/1;margin:0}
+ #paintPanel .pRow:first-child [data-do=done]{grid-area:1/2;justify-self:end;height:30px;padding:0 14px;font-weight:800}
+ #paintPanel .pRow:first-child #stickerLaunch{grid-area:2/1}
+ #paintPanel .pRow:first-child [data-do=brush]{grid-area:2/2}
+ #paintPanel .pFinishes{display:grid;grid-template-columns:repeat(4,1fr)}
+ #paintPanel [data-do=favorite]{height:28px}
+}
+/* ---- Collection: each saved combo is a plain tile; its line shows as a small seal ---- */
+#savedList .savedBey{--fill:var(--well);grid-template-columns:minmax(0,1fr) 22px 30px;padding-right:4px;margin:0 0 6px;border:0;outline:0;border-radius:3px;background:linear-gradient(90deg,var(--fill),color-mix(in srgb,var(--fill) 34%,#0000));color:var(--ink);
+ transition:--fill var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),box-shadow var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft)}
+#savedList .savedBey:not(.insertBefore,.insertAfter){box-shadow:var(--rim)}
+/* The copy that follows the pointer passes over the other tiles, so it alone is solid. */
+#savedList .savedBey.dragCopy{background:linear-gradient(var(--well),var(--well)),var(--paper);box-shadow:var(--rim),0 8px 16px #0c0d1040}
+#savedList .savedBey:is(:hover,:focus-within){--fill:var(--chosen)}
+#savedList .savedBey>button:first-child{display:grid;grid-template-columns:52px minmax(0,1fr);align-content:center;align-items:center;gap:6px 11px;min-height:72px;padding:9px 2px 9px 9px;text-align:left}
+#savedList .savedBey>button:first-child img{grid-row:1/3;width:52px;height:52px}
+#savedList .savedBey :is(b,strong){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance;font:800 14px/1.2 Archivo,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+#savedList .savedBey b[data-name]{font-size:0}
+#savedList .savedBey b[data-name]:before{content:attr(data-name);font-size:14px}
+#savedList .savedBey small{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;white-space:nowrap;font:600 12px/1 Archivo,sans-serif;color:var(--muted)}
+#savedList .savedBey small:before{content:var(--lineCode,none);flex:none;padding:3px 7px 2px;background:var(--band);color:var(--onBand,#0c0d10);font:italic 900 11px/1 Archivo,sans-serif;font-stretch:62%;clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)}
+.savedBey[data-line=BX]{--lineCode:'BX'}.savedBey[data-line=UX]{--lineCode:'UX'}.savedBey[data-line=CX]{--lineCode:'CX'}
+#savedList .savedBey>button+button{background:none;color:var(--muted)}
+@media(hover:hover){#savedList .savedBey>button+button:hover{background:none;color:var(--ink)}}
+/* An empty collection: two buttons of one size, close together. */
+#savedList>.empty{gap:8px}
+#savedList .empty button{width:195px;min-height:40px;margin-top:0;padding:8px 14px;border-radius:3px;font-size:13px;font-weight:700}
+#savedList .empty p+button{margin-top:10px;background:var(--ink);color:var(--paper)}
+#savedList .empty .emptyImport{background:var(--well);box-shadow:var(--rim);color:var(--ink)}
+/* Close marks are drawn, so each sits level with the title beside it. */
+#closeCollection,dialog :is(button[aria-label=Close],.invClose):not(:has(svg)){display:grid;place-items:center;font-size:0;border-radius:0;background:none;color:var(--muted)}
+:is(#closeCollection,dialog :is(button[aria-label=Close],.invClose):not(:has(svg))):before{content:'';width:18px;height:18px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(hover:hover){:is(#closeCollection,dialog :is(button[aria-label=Close],.invClose)):hover{color:var(--ink)}}
+@media(min-width:801px){
+ .transferDialog button[aria-label=Close]{top:29px;right:21px}
+ dialog.productSheet:not(.toolsMenu)>button[aria-label=Close]{top:27px;right:24px}
+}
+/* Export and import: each choice is a line in an index, ruled off from the next, with a mark that it leads on. */
+.transferDialog>p{margin:6px 0 14px;font-size:13px}
+.transferDialog>button:has(small){position:relative;display:block;width:calc(100% + 24px);min-height:0;margin:0 -12px;padding:13px 44px 13px 12px;border-radius:3px;background:none;color:var(--ink);font:700 14px/1.2 Archivo,sans-serif;text-align:left}
+.transferDialog>button:has(small) small{display:block;margin-top:5px;font:500 12.5px/1.3 Archivo,sans-serif;color:var(--muted)}
+.transferDialog>button:has(small):before{content:'';position:absolute;left:12px;right:12px;top:0;height:1px;background:var(--stroke)}
+.transferDialog>button:has(small):after{content:'';position:absolute;right:13px;top:50%;width:16px;height:16px;translate:0 -50%;background:var(--muted);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;transition:translate .16s ease-out,background-color .16s}
+@media(hover:hover){
+ .transferDialog>button:has(small):enabled:hover{background:var(--rowOn)}
+ .transferDialog>button:has(small):enabled:hover:before,.transferDialog>button:has(small):enabled:hover+button:has(small):before{opacity:0}
+ .transferDialog>button:has(small):enabled:hover:after{translate:3px -50%;background:var(--ink)}
+}
+.transferDialog>button:not([aria-label=Close]):not(:has(small)){min-height:40px;margin-top:10px;padding:0 14px;border-radius:3px;background:var(--well);box-shadow:var(--rim);color:var(--ink);font:700 13px/1 Archivo,sans-serif;text-align:center}
+.transferDialog>textarea{border-radius:3px;background:var(--well);box-shadow:var(--sink)}
+.transferDialog>textarea+button{background:var(--ink)!important;color:var(--paper)!important}
+/* Every plain box is eased like the cut pieces. */
+.invTabs{padding:0;gap:0;height:34px;background:var(--well);box-shadow:var(--sink);overflow:hidden}
+.invTabs button{height:100%;border-radius:0;color:var(--ink);font-weight:800}
+.invTabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.invTabs,.invTypes button,#typeChoices button,.invHero,.addQuantity button,dialog .compareControls button,dialog.productSheet .workRow,
+.productSheet :is(.productCard,img.ready){border-radius:3px}
+/* Command buttons in the side panels are eased like the cut pieces. */
+:is(.invWelcome,.invTools,.invActions,.collectionTransfer) button,.invMore{border-radius:3px}
+
+/* ---- Deck: three Beys share one box, so the side panel and the band's print step back ---- */
+:is(.deckMode,.choosingBuild) .box :is(.lineLogo,.bandIn){display:none}
+/* The deck view shows three Beys at once, so the box carries no band there and the names stand on clear paper. */
+.deckMode .box .band{visibility:hidden}
+#deckBoard .deckHint>span{display:none}
+/* A Bey that is not the chosen one is greyed, not see-through: the field behind it must not show through its body. */
+#deckBoard:not(.allColors) .deckGrid button[aria-pressed=false] canvas{filter:grayscale(1) contrast(.56) brightness(1.24)}
+html[data-theme=dark] #deckBoard:not(.allColors) .deckGrid button[aria-pressed=false] canvas{filter:grayscale(1) contrast(.62) brightness(.58)}
+/* While a saved combo is being chosen the stage steps back the same way: greyed, never see-through, so the band and the field do not show through the Bey or the row of parts. */
+.choosingBuild :is(#model,#loadout){opacity:1}
+.choosingBuild #model{filter:grayscale(1) contrast(.56) brightness(1.24)}
+.choosingBuild #loadout{filter:var(--cut) grayscale(1) contrast(.62) brightness(1.12)}
+html[data-theme=dark] .choosingBuild #model{filter:grayscale(1) contrast(.62) brightness(.58)}
+html[data-theme=dark] .choosingBuild #loadout{filter:var(--cut) grayscale(1) contrast(.7) brightness(.72)}
+#deckBoard :is(.deckRing,.deckBackdrop){visibility:hidden}
+#deckBoard .deckBar input{font:italic 900 32px/1.1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:0;word-spacing:.12em;color:var(--ink)}
+#deckBoard button{color:var(--ink)}
+#deckBoard .deckBar button,#deckBoard .deckHint button{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;
+ background:transparent;border:1.5px solid var(--outline);border-radius:3px;box-shadow:none;
+ font:700 13px/1 Archivo,sans-serif;opacity:1;
+ transition:background-color .2s var(--mo-soft),border-color .2s var(--mo-soft),color .2s var(--mo-soft),transform .2s var(--mo-ease)
+}
+#deckBoard .deckHint{gap:8px}
+#deckBoard .deckHint button{width:104px;padding:0 10px}
+#deckBoard :is(.deckBar,.deckHint) button svg{width:16px;height:16px;flex:none}
+@media(hover:hover){#deckBoard :is(.deckBar,.deckHint) button:hover{background-color:var(--wash);border-color:var(--muted)}}
+#deckBoard .deckHint button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#deckBoard :is(.deckBar,.deckHint) button:active{transform:scale(.97)}
+@media(max-width:599px){#deckBoard .deckBar button{font-size:12px;gap:5px}}
+#deckBoard .deckGrid :is(h3,b,strong){font:italic 900 clamp(17px,2.1vw,30px)/1.05 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:-.015em;word-spacing:.14em}
+body.painting small[role=status]{color:var(--ink)}
+/* ---- Short windows and phones held sideways ---- */
+@media(min-width:801px) and (max-height:780px){
+ .box{--bt:clamp(76px,calc(var(--w)*.1),96px)}
+ .caption .modelName{font-size:clamp(36px,4vw,54px)}
+}
+@media(max-width:1319px){.box .lineLogo{display:none}}
+@media(max-height:540px) and (orientation:landscape){
+ header .panelSwitch:has(#inventoryTab){background:none;box-shadow:none}
+ .box :is(.hole,.bandName){display:none}
+ .box{--bt:64px}
+}
+.chipUpload{background:var(--well)!important;color:var(--ink);border:2px dashed var(--outline)!important}
+.chipUpload :is(b,small){color:var(--ink)}
+/* ---- Filters: each group is a row of printed tags; the ones switched on are inked in ---- */
+#typeOptions{padding:2px 0 6px}
+#typeOptions>div{padding:0 0 8px}
+#typeOptions>div strong,#typeChoices strong{font:700 12px/1 Archivo,sans-serif;color:var(--muted)}
+#typeOptions #typeChoices,#typeOptions #typeChoices:has(strong),#typeOptions #typeChoices:has(button:nth-child(5)){display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;padding:0}
+#typeChoices strong{flex:0 0 100%;margin:10px 0 2px}
+#typeChoices button{flex:none;height:30px;min-width:44px;padding:0 11px;border:1.5px solid var(--outline);border-radius:3px;background:none;color:var(--ink);font:700 12px/1 Archivo,sans-serif}
+#typeOptions button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#clearTypes{height:22px;margin:-5px -6px -5px 0;padding:0 6px;border-radius:3px;color:var(--muted);font:700 12px/1 Archivo,sans-serif}
+@media(hover:hover){#typeChoices button[aria-pressed=false]:hover,#clearTypes:hover{background:var(--wash);color:var(--ink)}}
+/* ---- Inventory: the row under the pointer takes the same light grey wash as a row of the library ---- */
+.invList{margin:0 -8px}
+.invList>div{padding:0 8px;border-radius:3px}
+@media(hover:hover){.invList>div:hover{background:var(--wash)}}
+/* ==== Phones: sheets, reach and touch (start) ====
+   On a phone every panel that covers the stage is a sheet standing on the bottom edge: full width, no taller than 88% of
+   the screen, its top-left corner cut like every sheet of the box, its head (grab strip, title, close) always in reach and
+   its foot clear of the home bar. Whatever a thumb aims at answers on 44px or more: where a piece keeps a smaller printed
+   size, an unseen margin around it takes the touch. Layout, sizes, reach and scrolling only: how a sheet moves is set elsewhere. */
+@media(max-width:800px) and (orientation:portrait),(max-width:599px){
+ /* The cut of a risen sheet and the lit edge of that cut; the foot runs off the screen, so it stays square. */
+ :root{
+  --rise:polygon(22px 0,100% 0,100% 100%,0 100%,0 22px);
+  --riseEdge:polygon(0 22px,22px 0,100% 0,100% 1px,22.41px 1px,0 23.41px);
+  --riseX:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")}
+ @supports (clip-path:shape(from 0 0,line to 1px 1px,close)){:root{
+  --rise:shape(from 26px 0,hline to calc(100% - 4px),curve to 100% 4px with 100% 0,vline to 100%,hline to 0,vline to 26px,curve to 2.83px 19.17px with 0 22px,line to 19.17px 2.83px,curve to 26px 0 with 22px 0,close);
+  --riseEdge:shape(from 0 26px,curve to 2.83px 19.17px with 0 22px,line to 19.17px 2.83px,curve to 26px 0 with 22px 0,hline to calc(100% - 4px),curve to 100% 4px with 100% 0,hline to calc(100% - 1px),curve to calc(100% - 4px) 1px with calc(100% - 1px) 1px,hline to 26.41px,curve to 19.58px 3.83px with 22.41px 1px,line to 2.83px 20.58px,curve to 0 27.41px with 0 23.41px,close)}}
+
+ /* ---- Header: the three views and the seal answer on 44px; a notice drops under the header instead of covering it ---- */
+ body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab){position:relative;width:40px;height:34px}
+ body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab):after{content:'';position:absolute;inset:-6.5px -4.5px}
+ #beyCharm:before{inset:-10px}
+ /* Notices sit under the header, where they cover no button, on one line; centred by their margins, because the app's
+    entry move uses the property that centred them. A notice with Undo stands below a hint that is still showing. */
+ #toast,.undoNotice{left:0;right:0;width:fit-content;max-width:94%;margin-inline:auto;translate:none}
+ #toast,.undoNotice{top:calc(env(safe-area-inset-top,0px) + var(--top,56px) + 3px)}
+ .undoNotice{bottom:auto;display:flex;align-items:center}
+ #toast:not([hidden])~.undoNotice{top:calc(env(safe-area-inset-top,0px) + var(--top,56px) + 63px)}
+ .undoNotice button{position:relative}
+ .undoNotice button:after{content:'';position:absolute;inset:-10px -6px}
+
+ /* ---- Stage: view tools and spin speed ---- */
+ .controls button,.controls #focusMode,.controls #zoomRead{height:44px}
+ #speedControl #speedToggle{position:relative}
+ #speedControl #speedToggle:after{content:'';position:absolute;inset:-6px 0}
+ #speedPanel{padding:10px 16px 2px}
+ #speedControl #speedPanel input[type=range]{height:44px}
+
+ /* ---- The library, collection and inventory sheet ---- */
+ aside{clip-path:var(--rise);box-shadow:none}
+ aside:before{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;background:var(--hair);clip-path:var(--riseEdge)}
+ /* The grab strip is 44px deep. The title row tucks under its lower part; its buttons stay on top of it. */
+ #sheetHandle{height:44px;margin-bottom:-22px;align-items:flex-start;padding-top:12px}
+ body.browsing.sheetMini #sheetHandle{height:46px;align-items:center;padding-top:0}
+ aside:has(#savedPanel:not([hidden])) #sheetHandle{width:calc(100% - 112px)}
+ aside>.library{z-index:8;pointer-events:none}
+ aside>.library :is(button,select,[role=menu]){pointer-events:auto}
+ #savedPanel{padding-top:30px}
+ #back{width:44px;min-width:44px;height:44px}
+ #sheetDone{min-width:48px;min-height:44px}
+ #typeToggle{position:relative;min-width:44px}
+ #typeToggle:after{content:'';position:absolute;inset:-5.5px -3px}
+ #partPicker{inset:-6px}
+ /* One search field: the whole well takes the touch, the type is 16px so the phone does not zoom, and the clear mark is the look's own. */
+ .find{position:relative;height:44px}
+ .find input{position:absolute;inset:0;width:100%;height:100%;padding:0 6px 0 40px;font-size:16px}
+ .find svg{pointer-events:none}
+ #inventoryPanel>input[type=search],dialog input[type=search]{height:44px}
+ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:40px;height:44px;margin:0 -6px 0 0;background:var(--muted);-webkit-mask:var(--riseX) 50%/16px no-repeat;mask:var(--riseX) 50%/16px no-repeat}
+ /* Tabs keep their printed height; the touch reaches into the gaps above and below. */
+ .series{overflow:visible}
+ .series:before{border-radius:3px}
+ .series button{position:relative}
+ .series button:after{content:'';position:absolute;inset:-5px 0}
+ /* The list and the foot run to both edges of the sheet, so the shadows of head and foot do too. */
+ aside>#list{margin-inline:-15px;padding-inline:19px}
+ #list:before{margin:-3px -19px -9px}
+ .recentStrip summary{padding-block:15px}
+ aside footer{margin-inline:-15px;padding-inline:15px}
+ aside footer .tools button,#productBrowser,#addInventory{min-height:44px}
+ #variantLabel #invStep button{width:44px;height:44px}
+ #variantLabel>button{position:relative;height:36px}
+ #variantLabel>button:after{content:'';position:absolute;inset:-4px 0}
+ /* Filters: Clear is a 44px target in the first row, and each chip reaches into the gaps around it. */
+ #typeOptions{padding:4px 0 8px}
+ #typeOptions>div{min-height:44px;padding:0}
+ #clearTypes{position:relative;z-index:1;height:44px;min-width:48px;margin:0 -6px 0 0}
+ #typeOptions #typeChoices,#typeOptions #typeChoices:has(strong),#typeOptions #typeChoices:has(button:nth-child(5)){gap:10px 6px}
+ #typeChoices strong{margin:6px 0 -2px}
+ #typeChoices button{position:relative;height:34px}
+ #typeChoices button:after{content:'';position:absolute;inset:-6.5px -1.5px}
+ /* Collection */
+ #closeCollection,#inventoryPanel>.library>button{position:relative}
+ #closeCollection:after,#inventoryPanel>.library>button:after{content:'';position:absolute;inset:-5px}
+ #savedList .savedBey{grid-template-columns:minmax(0,1fr) 44px 44px;padding-right:0}
+ #savedList .savedBey>button+button:not([data-confirm=true]){width:44px}
+ .deckTitle input{min-width:44px;min-height:44px}
+ .deckTitle input:focus{font-size:16px}
+ .collectionTransfer button,#savedList .empty button{min-height:44px}
+ /* Deck view: the outlined buttons keep their printed height and take the touch on 44px. */
+ #deckBoard .deckBar button,#deckBoard .deckSpin{position:relative;min-height:34px}
+ #deckBoard .deckBar button:after,#deckBoard .deckSpin:after{content:'';position:absolute;inset:-6.5px 0}
+ /* Inventory */
+ .invTabs{overflow:visible}
+ .invTabs button:first-child{border-radius:3px 0 0 3px}
+ .invTabs button:last-child{border-radius:0 3px 3px 0}
+ .invTabs button,.invTypes button{position:relative}
+ .invTabs button:after,.invTypes button:after{content:'';position:absolute;inset:-5px 0}
+ .invTypes{padding-block:5px;margin-block:-5px}
+ .invList{margin:0 -16px;padding:0 8px}
+ #inventoryPanel .invList:before{margin:0 -8px -12px}
+ #inventoryPanel .invList>div{grid-template-columns:40px minmax(0,1fr) 44px auto 44px}
+ #inventoryPanel .invList button{width:44px;height:44px}
+ #inventoryPanel .invTools button,.invWelcome button,.invMore{min-height:44px}
+
+ /* ---- Paint Studio: the same sheet, standing on the bottom edge. Every control is 44px, so each page is a little taller;
+         the stage and the hint above follow --paintH as before. The grab strip reaches 16px above the sheet, where only the hint is. ---- */
+ body.painting{--paintH:172px}
+ body.painting:has(#paintPanel[data-page=color]){--paintH:clamp(252px,calc(33dvh + 12px),284px)}
+ body.painting:has(#paintPanel[data-page=finish]){--paintH:226px}
+ body.painting:has(#paintPanel[data-page=more]){--paintH:266px}
+ body.painting:has(#paintPanel.tall[data-page]){--paintH:clamp(266px,45dvh,390px)}
+ #paintPanel{inset:auto 0 0;height:calc(var(--paintH) + 16px + max(8px,env(safe-area-inset-bottom,0px)));padding:28px 20px calc(12px + max(8px,env(safe-area-inset-bottom,0px)));overflow:visible;background:none}
+ #paintPanel:before,#paintPanel:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+ #paintPanel:before{background:var(--gloss,var(--coat));clip-path:var(--rise)}
+ #paintPanel:after{background:var(--hair);clip-path:var(--riseEdge)}
+ #paintPanel.folded:not(.dragging){height:calc(38px + max(8px,env(safe-area-inset-bottom,0px)))}
+ /* The hint stands 10px above the sheet on a small label of its own, so it reads over the print of the box. */
+ body.painting .paintHint,body.painting:has(#paintPanel.tall) .paintHint{left:0;right:0;bottom:calc(var(--paintH) + 26px + max(8px,env(safe-area-inset-bottom,0px)));width:fit-content;max-width:calc(100% - 28px);margin-inline:auto;padding:3px 9px;border-radius:3px;background:var(--paper);color:var(--ink)}
+ #paintPanel #paintHandle{top:-16px;height:44px;align-items:flex-start;padding-top:28px;background:none}
+ #paintPanel.folded:not(.dragging) #paintHandle{top:0;height:46px;align-items:center;padding-top:0}
+ #paintPanel .paintDock button{height:44px}
+ #paintPanel .dockTools :is([data-do=undo],[data-do=redo],[data-tab=more]){width:44px;min-width:44px}
+ #paintPanel .paintDock .pSwatches{gap:0;min-height:46px}
+ /* The base gives a phone swatch no shadow, so white vanished on the sheet: a hairline holds its edge. */
+ #paintPanel .paintDock .pSwatches button{width:44px;height:44px;box-shadow:inset 0 2px 4px #fff4,inset 0 0 0 1px var(--hair)}
+ #paintPanel .paintDock .pField{height:calc(var(--paintH) - 216px)}
+ #paintPanel .paintDock [aria-label=Hue]{box-sizing:content-box;height:12px;margin:-4px 0 -12px;border:solid #0000;border-width:16px 0;border-radius:3px/19px;background-clip:padding-box}
+ #paintPanel .paintDock .pValues input{height:44px}
+ #paintPanel .paintDock .pValues input[type=color]{width:44px}
+ #paintPanel .paintDock .pValues :is([data-do=drop],[data-do=format]){min-width:44px}
+ #paintPanel .paintDock [data-page=finish] label,#paintPanel .paintDock [data-page=finish] input{height:44px}
+ #paintPanel .paintDock [data-do=favorite]{position:relative;height:32px}
+ #paintPanel .paintDock [data-do=favorite]:after{content:'';position:absolute;inset:-6px 0}
+
+ /* ---- Modals: each one is a sheet on the bottom edge ---- */
+ dialog:is(#saveDialog,#inventoryDialog,.productSheet,.transferDialog){
+  --riseMax:min(88dvh,calc(100svh - 16px),calc(var(--available,100dvh) - 12px - env(safe-area-inset-top,0px)));
+  max-height:var(--riseMax);clip-path:var(--rise);box-shadow:none}
+ /* The grab strip takes the touch 44px deep, across the sheet. */
+ dialog>.sheetGrip:after{content:'';position:absolute;inset:0 0 -13px}
+ /* Close stays in the corner while the sheet scrolls, on a 44px target, with its mark in the middle. */
+ dialog.productSheet>button[aria-label=Close],dialog.transferDialog>button[aria-label=Close],#inventoryDialog>.invClose{
+  float:right;position:sticky;top:-10px;right:auto;z-index:5;flex:none;width:44px;min-width:44px;height:44px;margin:-10px -12px -34px auto}
+ dialog :is(button[aria-label=Close],.invClose):not(:has(svg)),#closeCollection{align-content:center}
+ /* So does the title: a bar across the sheet that takes the sheet's own finish once something runs under it. */
+ dialog:is(.productSheet,.transferDialog)>h2,#inventoryDialog>h2{position:sticky;top:-7px;z-index:3;flex:none;margin:-7px -20px -8px;padding:7px 80px 8px 20px;pointer-events:none}
+ dialog.transferDialog>h2{margin-bottom:-2px}
+ dialog.comboActions>h2{padding-right:20px}
+ #inventoryDialog>h2{margin-bottom:10px}
+ dialog>.sheetGrip.pinned,dialog:has(>.sheetGrip.pinned)>h2{background:var(--gloss,var(--coat));background-size:100% var(--riseMax);background-repeat:no-repeat}
+ dialog:has(>.sheetGrip.pinned)>h2{background-position:0 -25px}
+ dialog:has(>.sheetGrip.pinned)>h2:after{content:'';position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(to bottom,#14171d24,#14171d0a 55%,#0000)}
+ html[data-theme=dark] dialog:has(>.sheetGrip.pinned)>h2:after{background:linear-gradient(to bottom,#000000b3,#00000033 55%,#0000)}
+ /* Where a sheet holds one long list, the list scrolls and the head, the search field and the foot stay where they are.
+    Each list keeps a least height: on a screen too short for it the sheet itself scrolls, so nothing is ever cut off. */
+ dialog[open]:is(.packPicker,.compareSheet),#inventoryDialog[open]{display:flex;flex-direction:column}
+ dialog:is(.packPicker,.compareSheet)>*,#inventoryDialog>*,dialog.sheetGallery>:is(.sheetGrip,button,h2,p,input,nav){flex:none}
+ dialog.packPicker{padding-bottom:0}
+ dialog.packPicker>section{flex:1 1 auto;min-height:132px;overflow:auto;overscroll-behavior:contain;margin:8px -20px 0;padding:0 20px max(20px,env(safe-area-inset-bottom,0px))}
+ dialog.compareSheet{height:var(--riseMax)}
+ dialog.compareSheet .compareDetails{flex:1 1 0;min-height:120px;max-height:100dvh}
+ /* While the search field of Compare has focus the keyboard is up: the two Beys, their controls and the part rows step
+    aside and the results take the sheet. Both changes wait a moment, so nothing moves under the finger that tapped. */
+ dialog.compareSheet>:is(.compareStage,.compareControls){max-height:100dvh}
+ dialog.compareSheet>:is(.compareStage,.compareControls,.compareDetails){transition:max-height 0s .3s,min-height 0s .3s,margin 0s .3s,visibility 0s .3s}
+ dialog.compareSheet:has(>input[type=search]:focus)>:is(.compareStage,.compareControls,.compareDetails){max-height:0;min-height:0;margin-block:0;visibility:hidden;transition-delay:.12s}
+ dialog.compareSheet .compareOptions{flex:1 1 0;min-height:140px;max-height:none}
+ #inventoryDialog[open]>.invItems{flex:0 1 auto;min-height:64px;overflow:auto;overscroll-behavior:contain}
+ /* Rows, steppers, tabs and links */
+ dialog.comboActions>button,dialog.packPicker>section>button,dialog.packPicker label{min-height:44px}
+ dialog.productSheet summary{padding-block:15px}
+ dialog .compareControls button{min-width:44px;height:44px}
+ dialog .addQuantity button{width:44px;height:44px}
+ dialog .invActions button{min-height:44px}
+ /* With no second line under the name, the picture of the Bey and its name sit level. */
+ .invHero:not(:has(button)) img{grid-row:auto}
+ .transferDialog>button:not([aria-label=Close]):not(:has(small)){min-height:44px}
+ dialog.productSheet a{display:inline-flex;align-items:center;min-height:44px}
+ dialog.productSheet>a{margin:8px 22px 0 0}
+ dialog.stickerUI nav button{position:relative}
+ dialog.stickerUI nav button:after{content:'';position:absolute;inset:-6px 0}
+ #buildName{height:44px}
+}
+/* ==== Phones: sheets, reach and touch (end) ==== */
+
+/* ==== Motion (begin) =====================================================================================================
+   One way of moving for the whole look. A colour, a fill or an edge takes about 150 ms to change, in and out. A sheet, a
+   dialog or a small card arrives in about a quarter of a second on an ease-out curve and leaves a little faster. Nothing
+   bounces and nothing sweeps light across a piece. Every move hangs on a state, never on a move having run, so a piece
+   cannot be left hidden; the app's own reduced-motion rule cuts every duration here to nothing.
+   Coated pieces are moved by named properties only: never by background, background-image or all. */
+@property --fill{syntax:'<color>';inherits:false;initial-value:#0000}
+:root{--mo-quick:150ms;--mo-enter:260ms;--mo-leave:170ms;--mo-ease:cubic-bezier(.22,1,.36,1);--mo-soft:cubic-bezier(.33,1,.68,1)}
+
+/* -- Hover, pressed and selected: every control eases its colours. :where() keeps this rule the weakest in the file, so a
+      control that names its own timing above keeps it. The seal next to the logo has its own motion. */
+:where(button:not(#beyCharm),a[href],select,summary,[role=button],[role=tab],[role=option],[role=menuitem],[role=switch]){transition:background-color var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),box-shadow var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft),transform 180ms var(--mo-ease)}
+/* Pieces that are not buttons but answer the pointer, and the small parts of a control that change with it. A dragged
+   card is moved by the app frame by frame, so these never ease a transform. */
+:where(.find,input:not([type=range]),textarea,.invList>div,#savedList .savedBey,#total,#loadout button small){transition:background-color var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),outline-color var(--mo-quick) var(--mo-soft),box-shadow var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft)}
+/* A part card's band thickens under the pointer: that is a size, eased by name with the card's colours. A card that stops
+   being the chosen one grows its band from zero. */
+#loadout button{transition:background-color var(--mo-quick) var(--mo-soft),color var(--mo-quick) var(--mo-soft),border-color var(--mo-quick) var(--mo-soft),box-shadow var(--mo-quick) var(--mo-soft),opacity var(--mo-quick) var(--mo-soft),transform 180ms var(--mo-ease),background-size var(--mo-quick) var(--mo-soft)}
+/* The buttons of the Appearance card sit inside the camera tools and took their 1 px hop under the pointer, with nothing
+   to ease it. The tools themselves do not hop, so neither do these. */
+.controls #lightPanel button:hover{transform:none}
+/* The ring of a text field fades in: at rest the field carries the same ring, clear. */
+@media(forced-colors:none){.find,#inventoryPanel>input[type=search],dialog input[type=search],#buildName{outline:2px solid #0000;outline-offset:-2px}}
+/* The inked block of the line tabs runs to its tab on the same curve as everything else, and the thumbnails turn at once. */
+.series:before{transition:transform var(--mo-enter) var(--mo-ease),opacity var(--mo-quick) var(--mo-soft)}
+:is(#list,#savedList,#loadout) img{transition:transform 320ms var(--mo-ease),opacity 200ms var(--mo-soft)}
+/* The rule between two export options fades with the wash; their arrow has its own timing above. */
+.transferDialog>button:has(small):before{transition:opacity var(--mo-quick) var(--mo-soft)}
+/* The row of parts greys out with the Bey while a saved combo is being chosen. A filter only eases between two lists that
+   start alike, so the greyed list (Collection, above) starts with the row's own var(--cut). */
+#loadout{transition:filter 350ms ease}
+
+/* One timeline per direction, also for dialogs inserted and opened in one frame. */
+dialog::backdrop{background:transparent;animation:none}
+html:after{content:'';position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:#0c0d10a8;opacity:0;transition:opacity 190ms ease-out}
+html:has(dialog:modal):after{opacity:1;transition-duration:320ms}
+body dialog{
+ --arrival:26px;--departure:12px;--zoom:.965;
+ animation:none;opacity:0;translate:0 var(--departure);scale:.985;
+ transition:opacity 190ms ease-in,translate 190ms ease-in,scale 190ms ease-in,overlay 190ms allow-discrete,display 190ms allow-discrete
+}
+body dialog[open]{
+ animation:none;opacity:1;translate:0 0;scale:1;
+ transition:opacity 300ms ease-out,translate 410ms cubic-bezier(.2,.78,.22,1),scale 410ms cubic-bezier(.2,.78,.22,1)
+}
+body dialog:not([open]){pointer-events:none}
+body dialog.toolsMenu{transform-origin:right center}
+body dialog.sheetDragging{transition:none}
+@media(max-width:800px){
+ body dialog,body dialog.toolsMenu{transform-origin:center bottom;--arrival:clamp(64px,16dvh,140px);--departure:48px;--zoom:1;scale:1}
+}
+@starting-style{
+ body dialog[open]{opacity:0;translate:0 var(--arrival);scale:var(--zoom)}
+}
+@media(prefers-reduced-motion:reduce){body dialog,body dialog[open],html:after{transition:none}}
+
+/* -- Small cards. The app fades the part menu, Filters, the speed chip and its notices in itself, from a little over half
+      strength; a veil that clears in the same time takes that start down to nothing, so each comes from clear. Appearance
+      carries its shadow as a filter, so there the paper and what stands on it clear instead. The speed card loses the
+      shrink it had and rises 6 px; the speed chip, which the app simply removes, slides back to the strip as it fades. */
+@media(min-width:801px){
+ #partMenu,#speedControl,#toast,.undoNotice{animation:mo-veil 220ms var(--mo-soft)}
+ #lightPanel>*{animation:mo-clear 220ms var(--mo-soft)}
+ #lightPanel:before{transition:opacity 220ms var(--mo-soft)}
+ @starting-style{#lightPanel:before{opacity:0}}
+ #speedPanel{transition:opacity var(--mo-enter) var(--mo-ease),transform var(--mo-enter) var(--mo-ease),visibility var(--mo-enter)}
+ #speedPanel[inert]{transform:translateY(6px);transition-duration:var(--mo-leave);transition-timing-function:var(--mo-soft)}
+ #speedControl{transition:opacity var(--mo-leave) var(--mo-soft),translate var(--mo-leave) var(--mo-soft),display var(--mo-leave) allow-discrete}
+ #speedControl[hidden]{opacity:0;translate:8px 0}
+}
+@keyframes mo-veil{from{filter:opacity(0)}}
+@keyframes mo-clear{from{opacity:0}}
+/* -- Notices. The app lifts a notice 4 px as it appears, with the same property that centred it, so every notice started
+      half its width to the right and jumped back. Centred by its margins, it only rises. */
+@media(min-width:801px){#toast,.undoNotice{left:0;right:0;margin-inline:auto;width:fit-content;translate:none}}
+
+/* -- Reduced motion: the app already cuts every duration to nothing; these moves are switched off by name as well. */
+@media(prefers-reduced-motion:reduce){
+ :is(aside,.box .cast),dialog[open],aside>:is(.find,.series,#list),#partMenu,#speedControl,#toast,.undoNotice,#lightPanel>*{animation:none}
+ /* Under reduced motion a start value would still show for one frame: the paper of the Appearance card and the settle of
+    the sheet under Filters are switched off outright. */
+ #lightPanel:before{transition:none}
+ dialog.comboActions[open]{animation:none}
+}
+/* ==== Motion (end) ==== */
+
+@media(min-width:801px){.undoNotice{display:flex;align-items:center;width:max-content;max-width:96vw}}
+@media(max-width:800px){
+ body .cameraOpen .controls,body .controls{width:min(calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)),400px);padding-inline:0}
+ body .controls :is(.scale,.angles){gap:0;padding:0;margin:0}
+ body .controls :is(.scale,.angles)>button,body .controls>button,body .controls #zoomRead{width:min(44px,12.5vw);min-width:0;margin:0}
+}
+
+#typeOptions{overflow:hidden;min-height:0;flex:none}

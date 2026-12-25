@@ -126,19 +126,13 @@
  },
  "LC_Cerberus_real_Yellow": {
   "source": "SR-PRD-084174-06",
-  "model": "LC_Cerberus_01_0"
+  "photo": "INK-LC-Cerberus-Yellow.png",
+  "sheet": true
  },
  "LC_Sol_real_White": {
   "source": "SR-PRD-097167-04",
-  "model": "LC_Sol_02_1",
-  "inks": {
-   "781485": "f3eddf",
-   "ba84b8": "fff8f1",
-   "009b62": "d09b2a",
-   "a53d90": "ffffff",
-   "980711": "ba0060",
-   "d9e584": "ffa82a"
-  }
+  "photo": "INK-LC-Sol-White.png",
+  "sheet": true
  },
  "LC_Leon_real_Black": {
   "source": "HB-G2748",
@@ -153,16 +147,13 @@
  },
  "LC_Wolf_real_Black": {
   "source": "SR-PRD-084174-05",
-  "model": "LC_Wolf_00_0"
+  "photo": "INK-LC-Wolf-Black.png",
+  "sheet": true
  },
  "LC_Unicorn_real_Pink": {
   "source": "SR-PRD-096146-02",
-  "model": "LC_Unicorn_02_3",
-  "inks": {
-   "999999": "e7ded9",
-   "ca3e8f": "fa0a69",
-   "7f1f59": "9d1050"
-  }
+  "photo": "INK-LC-Unicorn-Pink.png",
+  "sheet": true
  },
  "BD_01_real_Red": {
   "source": "SR-PRD-939672-00",
@@ -229,14 +220,8 @@
  },
  "BD_06_real_Yellow": {
   "source": "SR-PRD-096146-04",
-  "model": "BD_06_02_1",
-  "inks": {
-   "c3d600": "0066c1",
-   "abcd07": "0057b5",
-   "77b444": "074697",
-   "d9e158": "4c98fb",
-   "deead6": "fffcd4"
-  }
+  "photo": "INK-BD-06-Yellow.png",
+  "sheet": true
  },
  "BD_18_real_Green": {
   "source": "SR-PRD-914532-02",
@@ -430,7 +415,8 @@
  },
  "LC_Kraken_real_Lime": {
   "source": "HB-G3084-06",
-  "model": "LC_Kraken_02_2"
+  "photo": "INK-LC-Kraken-Lime.png",
+  "sheet": true
  },
  "LC_Valkyrie_real_Gunmetal": {
   "source": "SR-PRD-056102-00",
@@ -442,7 +428,8 @@
  },
  "LC_Dran_real_Graphite": {
   "source": "SR-PRD-080572-00",
-  "model": "LC_Dran_03_0"
+  "photo": "INK-LC-Dran-Graphite.png",
+  "sheet": true
  },
  "BD_01_real_Azure": {
   "source": "SR-PRD-080657-00",
@@ -466,26 +453,27 @@
  },
  "BD_05_real_Cyan": {
   "source": "SR-PRD-957799-01",
-  "model": "BD_05_03_4"
+  "model": "BD_05_03_2"
  },
  "BD_05_real_Obsidian": {
   "source": "SR-PRD-957799-02",
-  "model": "BD_05_04_0"
+  "model": "BD_05_03_4"
  },
  "BD_05_real_Violet": {
   "source": "SR-PRD-957799-03",
-  "model": "BD_05_04_1"
+  "model": "BD_05_03_3"
  },
  "LC_Bahamut_real_Amber": {
   "source": "SR-PRD-990012-00",
-  "model": "LC_Bahamut_03_0"
+  "photo": "INK-LC-Bahamut-Amber.png",
+  "sheet": true
  },
  "BD_52_real_Lime": {
   "source": "SR-PRD-077602-05",
   "model": "BD_52_04_1",
   "inks": {
-   "e3c122": "bdd933",
-   "eedc25": "d4ec24"
+   "e3c122": "c51b22",
+   "eedc25": "ed3843"
   }
  },
  "BD_45_real_Magenta": {
@@ -615,5 +603,69 @@
    161
   ],
   "inks": {}
+ },
+ "BD_05_real_Magenta": {
+  "source": "SR-PRD-957799-03",
+  "model": "BD_05_03_3"
+ },
+ "BD_12_real_Blue": {
+  "source": "SR-PRD-085690-00",
+  "photo": "INK-BD-12-Blue.png",
+  "sheet": true
+ },
+ "BD_18_real_Orange": {
+  "source": "SR-PRD-749987-01",
+  "photo": "PRINT-BD-18-Orange.png",
+  "sheet": true
+ },
+ "BD_22_real_White": {
+  "source": "SR-PRD-098843-00",
+  "photo": "INK-BD-22-White.png",
+  "sheet": true
+ },
+ "BD_26_real_Yellow": {
+  "source": "HB-G0199-02",
+  "photo": "INK-BD-26-Yellow.png",
+  "sheet": true
+ },
+ "BD_37_real_Yellow": {
+  "source": "HB-G0286",
+  "photo": "INK-BD-37-Yellow.png",
+  "sheet": true
+ },
+ "BD_49_real_Blue": {
+  "source": "HB-G0199-01",
+  "photo": "INK-BD-49-Blue.png",
+  "sheet": true
+ },
+ "LC_Phenix_real_Clear": {
+  "source": "SR-PRD-077596-01",
+  "photo": "PRINT-LC-Phenix-Clear.png",
+  "sheet": true
+ },
+ "LC_Bahamut_real_Gold": {
+  "source": "SR-PRD-990012-00",
+  "photo": "INK-LC-Bahamut-Gold.png",
+  "sheet": true
+ },
+ "LC_Bahamut_real_White": {
+  "source": "SR-PRD-097280-00",
+  "photo": "INK-LC-Bahamut-White.png",
+  "sheet": true
+ },
+ "LC_Bucks_real_Yellow": {
+  "source": "HB-G1684",
+  "photo": "INK-LC-Bucks-Yellow.png",
+  "sheet": true
+ },
+ "LC_Kraken_real_Green": {
+  "source": "HB-G1683",
+  "photo": "INK-LC-Kraken-Green.png",
+  "sheet": true
+ },
+ "LC_Pegasus_real_Blue": {
+  "source": "SR-PRD-097167-03",
+  "photo": "INK-LC-Pegasus-Blue.png",
+  "sheet": true
  }
 }

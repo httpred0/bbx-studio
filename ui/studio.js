@@ -78,6 +78,7 @@ function renderLoadout(selected){
 const ease='cubic-bezier(.34,.02,.16,1)'
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 function softEntry(el){
+ if(el.tagName==='DIALOG'&&document.documentElement.dataset.look==='box')return
  if(motion.matches)return
  const searching=el===document.getElementById('list')&&document.activeElement===search
  if(searching)return
@@ -89,13 +90,19 @@ const dialElement=document.querySelector('.dial')
 const sample=document.createElement('canvas')
 sample.width=sample.height=96
 const pixels=sample.getContext('2d',{willReadFrequently:true})
+// What the Bey on screen is made of: how much of each hue (36 bins of 10 degrees) and how much of it is black.
+// A look that prints more than the one hue reads it here, and hears of each new reading through the "paintsample" event.
+let paintSample=null
 // Use the dominant chromatic hue of the first frame, stable while orbiting.
 function samplePaint(data){
  const weights=new Float32Array(36)
+ let seen=0,dark=0
  for(let i=0;i<data.length;i+=4){
   if(data[i+3]<150)continue
   const r=data[i],g=data[i+1],b=data[i+2]
   const hi=Math.max(r,g,b),lo=Math.min(r,g,b),chroma=hi-lo
+  seen++
+  if(chroma<32&&hi<80)dark++
   if(chroma<32||hi<50)continue
   const h=hi===r?(g-b)/chroma:hi===g?2+(b-r)/chroma:4+(r-g)/chroma
   const bin=Math.round(6*h+36)%36
@@ -107,11 +114,17 @@ function samplePaint(data){
  const peak=Math.max(...weights)
  document.documentElement.style.setProperty('--paint-hue',peak>14?weights.indexOf(peak)*10:210)
  document.documentElement.style.setProperty('--paint-sat',peak>14?'76%':'19%')
+ paintSample={weights,dark:seen?dark/seen:0}
+ document.dispatchEvent(new CustomEvent('paintsample',{detail:paintSample}))
 }
 // Weight the visible silhouette against the bounds already centered by the renderer.
 // Keep the spin axis stationary when only the azimuth changes.
 let opticalKey=''
+// A look may play the view for a moment (the Box look launches the Bey at you). While it holds the view, the optical
+// fit below waits: it reads the canvas back, which is too slow to do on every frame of a flight.
+let viewHeld=false
 function fitDial(pic,readPaint=false,resize=true){
+ if(viewHeld&&!readPaint)return
  const spin=Math.min(1,speed*2)
  const key=spin===1?[id,x,z,spread].join('|'):''
  if(key&&key===opticalKey&&!readPaint)return
@@ -179,6 +192,9 @@ function viewURL(png=false,angle=y+spinAngle){
  else if(speed||actionFrame||touches.size)params.set('fast','1')
  return '/view?'+params
 }
+// Right-spin Beys turn clockwise from above. These Blades are left-spin.
+const leftSpin=/^(BD_22|BD_35|BD_36|BD_42|BD_64)_/
+const spinWay=(parts=combo)=>leftSpin.test(parts[0])?-1:1
 function advanceActions(now){
  const dt=Math.min(.15,Math.max(0,(now-actionTime)/1000))
  actionTime=now
@@ -188,10 +204,10 @@ function advanceActions(now){
  speed=Math.min(1,Math.max(0,speed+(run?1:-1)*dt*2.3))
  currentRPM+=(Number(rateInput.value)-currentRPM)*(1-Math.exp(-dt*15))
  if(speed&&!motion.matches){
-  dialGoal+=dt*(speed*speed*(3-2*speed))*currentRPM*.095
+  dialGoal+=spinWay()*dt*(speed*speed*(3-2*speed))*currentRPM*.095
   if(!dialRAF){dialLast=now;dialRAF=requestAnimationFrame(easeDial)}
  }
- spinAngle=(spinAngle+dt*(speed*speed*(3-2*speed))*currentRPM*Math.PI/30)%(2*Math.PI)
+ spinAngle=(spinAngle-spinWay()*dt*(speed*speed*(3-2*speed))*currentRPM*Math.PI/30)%(2*Math.PI)
  actionFrame=(speed||run||spread!==target)?requestAnimationFrame(advanceActions):0
  draw()
 }

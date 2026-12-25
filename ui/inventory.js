@@ -133,7 +133,7 @@ window.inventory=(()=>{
    }
    if(!list.childElementCount)list.append(node('p','No matched 3D combos. Try a product code or add individual parts.'))
   }
-  field.oninput=renderPacks;renderPacks();field.focus()
+  field.oninput=renderPacks;renderPacks();if(!mobileLayout.matches)field.focus()
  }
  let picking=false
  function pickMode(on){

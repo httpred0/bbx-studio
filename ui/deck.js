@@ -31,7 +31,7 @@ window.deckView=(()=>{
   if(!spinning||!draft)return
   const dt=Math.min(50,now-lastTime)/1000
   lastTime=now
-  cards[index].turn(dt*Number(rateInput.value)*Math.PI/30)
+  cards[index].turn(-spinWay(draft[index].parts)*dt*Number(rateInput.value)*Math.PI/30)
   frame=requestAnimationFrame(tick)
  }
  spin.onclick=()=>{

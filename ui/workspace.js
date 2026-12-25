@@ -439,7 +439,11 @@ window.workspace=(()=>{
     const close=e.type==='pointerup'&&(dy>Math.min(105,d.offsetHeight*.26)||dy>34&&dy/(e.timeStamp-start.time)>.55)
     start=null;d.classList.remove('sheetDragging')
     if(close){
-     if(motion.matches)d.close()
+     if(document.documentElement.dataset.look==='box'){
+      d.style.setProperty('--departure','105%')
+      d.close()
+      d.addEventListener('beforetoggle',()=>d.style.removeProperty('--departure'),{once:true})
+     }else if(motion.matches)d.close()
      else d.animate([{translate:d.style.translate||'0 0'},{translate:'0 105%'}],{duration:180,easing:'ease-in'}).onfinish=()=>{if(d.open)d.close()}
     }
     d.style.removeProperty('translate')

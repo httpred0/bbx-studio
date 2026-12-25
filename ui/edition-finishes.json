@@ -371,9 +371,10 @@
   "blade": "LC_Sol",
   "key": "MB_Brave_real_Clear",
   "model": "MB_Brave_00_0",
+  "printModel": "MB_Brave_04_1",
   "slots": {
    "1": "9da4ad",
-   "3": "ee388f"
+   "3": "dcd3da"
   },
   "source": "SR-PRD-097167-04",
   "swatch": "9da4ad"
@@ -433,6 +434,7 @@
   "blade": "LC_Hornet",
   "key": "MB_Fort_real_Yellow",
   "model": "MB_Fort_00_0",
+  "inks": {"ed7134": "561a12", "f5f8f7": "f0b832"},
   "slots": {
    "0": "93979a",
    "2": "ffbe18"
@@ -667,6 +669,7 @@
   "blade": "LC_Bucks",
   "key": "MB_Antlers_real_Pink",
   "model": "MB_Antlers_00_0",
+  "printModel": "MB_Antlers_02_2",
   "slots": {
    "0": "d42590",
    "2": "969799",

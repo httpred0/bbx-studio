@@ -38,9 +38,10 @@ const retail=(()=>{
  }
  // Photo-matched sRGB midtones. Convert per draw call, keeping the original
  // UVs, transparency and specular response of each material.
- function fromPhoto([nodes,draws],profile){
+ function fromPhoto([nodes,draws],profile,id){
   return [nodes,draws.map((draw,index)=>{
-   if(draw[3]===1&&profile.inks)return [draw[0],draw[1]+'#finish:'+profile.source,...draw.slice(2)]
+   if(draw[3]===1&&isStripe(draw))return draw
+   if(draw[3]===1&&profile.inks)return [draw[0],draw[1]+'#finish:'+id,...draw.slice(2)]
    if(draw[3]===1&&profile.decal){
     const printed=draw.slice()
     printed[3]=({G3497:3,DranzerBlack:4,DranzerRed:5,DranzerTeal:6,NavyWing:7,BlueScythe:8,PrizeBronze:9,PrizeSilver:10,PrizeGold:11,WizardCX20:12,SharkCX20:13})[profile.decal]??1
@@ -48,14 +49,21 @@ const retail=(()=>{
    }
    const hex=profile.slots[index]
    if(!hex)return draw
+   if(hex==='metal')return [draw[0],'83fc3fb929eaa8b9d2f5f0c8.webp',[.047,.047,.047],2,1,[.9,.93,.94],draw[6]]
    const rgb=hex.match(/../g).map(channel=>parseInt(channel,16)/255)
    const layer=draw.slice()
    const reflective=draw[3]===2
    layer[2]=rgb.map(v=>Math.pow(v,1.51)*(reflective?.60:.74))
    if(reflective)layer[5]=rgb.map(v=>.09+.38*v)
+   if(profile.opacity?.[index]!=null)layer[4]=profile.opacity[index]
+   if(profile.pearl===index){
+    layer[2]=[1.09,1.09,1.12]
+    layer[5]=[.25,.25,.27]
+   }
    return layer
   })]
  }
+ const isStripe=draw=>Object.values(bladeOverlays).includes(draw[1])
  function attach(models){
   const donors=new Map()
   for(const [key,model] of Object.entries(models)){
@@ -70,8 +78,15 @@ const retail=(()=>{
    if(profile?.slots){
     const model=models[profile.model]||donor
     // A print variant can share the mesh while using different shell colors.
-    const print=models[profile.printModel]?.[1].find(draw=>draw[3]===1)
-    models[id]=fromPhoto(print?[model[0],model[1].map(d=>d[3]===1?[d[0],print[1],...d.slice(2)]:d)]:model,profile)
+    // Match layers by mesh, so optional stripes keep their own artwork.
+    const prints=models[profile.printModel]?.[1].filter(draw=>draw[3]===1)||[]
+    const artwork=d=>{
+     if(d[3]!==1||isStripe(d))return d
+     if(profile.printSheet)return [d[0],'/ui/part-photos/'+profile.printSheet,...d.slice(2)]
+     const print=prints.find(p=>p[0]===d[0])||(prints.length===1?prints[0]:null)
+     return print?[d[0],print[1],...d.slice(2)]:d
+    }
+    models[id]=fromPhoto([model[0],model[1].map(artwork)],profile,id)
    }
    else if(id==='BD_33_real_Blue'){
     const [nodes,draws]=source
@@ -107,7 +122,7 @@ const retail=(()=>{
  function finishStatus(id){
    const profile=finishProfiles[id]
    return stockDonors[id]&&!profile?.slots?'Model finish':profile?.reconstructed?'Reconstructed model':profile?.slots&&!profile.estimated?
-     (profile.view==='assembly'?'Assembly reference':'Photo reference'):'Estimated finish'
+     (profile.view==='assembly'?'Assembly reference':data.partPhotos?.[id]?'Photo reference':'Estimated finish'):'Estimated finish'
  }
  function details(title,subtitle){
   const dialog=document.createElement('dialog')
@@ -265,12 +280,14 @@ const retail=(()=>{
    const profile=finishProfiles[id]
    const status=finishStatus(id)
    const dialog=details(nameOf(id),types[type(id)]+' · '+item.color+' · '+status)
-   const photoFile=data.partPhotos?.[id]
+   const assembly=data.assemblyPhotos?.[id]
+   const photoFile=data.partPhotos?.[id]||assembly
    const preview=photoFile?new Image():thumb([id],true)
    if(photoFile)preview.src='/ui/part-photos/'+photoFile
-   preview.alt=nameOf(id)+' · '+item.color
+   preview.alt=(assembly?'Assembled blade with ':'')+nameOf(id)+' · '+item.color
    dialog.append(preview)
-   if(!photoFile)dialog.append(element('small','3D preview'))
+   if(assembly)dialog.append(element('small','Assembled blade - '+nameOf(id)+' is shown installed'))
+   else if(!photoFile)dialog.append(element('small','3D preview'))
    for(const [prefix,maker] of [['TT ','Takara Tomy'],['Hasbro ','Hasbro']]){
     const codes=new Set(item.releases.filter(v=>v.startsWith(prefix)).flatMap(v=>v.slice(prefix.length).split(/, (?=[BCU]X-|[FG]\d{4})/)))
     for(const [release,products] of Object.entries(data.products)){

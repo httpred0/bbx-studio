@@ -312,7 +312,8 @@ class Handler(BaseHTTPRequestHandler):
    elif u.path=='/xone':
     self.send_response(302);self.send_header('Location','/');self.end_headers();return
    elif u.path=='/preview':data=preview(q['id'][0],q.get('day')==['1']);mime='image/webp'
-   elif u.path in ('/ui/studio.css','/ui/studio.js','/ui/catalog.js','/ui/controls.js'):
+   elif u.path=='/ui/studio.css':data=Path('looks/stadium/studio.css').read_bytes();mime='text/css'
+   elif u.path in ('/ui/studio.js','/ui/catalog.js','/ui/controls.js'):
     data=Path(u.path[1:]).read_bytes();mime='text/css' if u.path.endswith('css') else 'text/javascript; charset=utf-8'
    elif evo.re.fullmatch(r'/ui/bladers/charaNav[0-9]{2}[BC]?\.png',u.path):
     data=Path(u.path[1:]).read_bytes();mime='image/png'

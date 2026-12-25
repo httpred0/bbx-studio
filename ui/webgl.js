@@ -1,3 +1,15 @@
+// Optional CoroCoro overlays are separate meshes. Keep the base print underneath.
+const bladeOverlays={
+ MB_Brave:'d4f102718d26ec048738d309.webp',
+ MB_Arc:'3d4e85c5c8e24964128b2ea5.webp',
+ MB_Reaper:'3713b4410544202d056458ac.webp'
+}
+function stripeZone(key){
+ // Drake Brave uses its own mold, without the optional layer.
+ if(key==='MB_Brave_real_Navy')return null
+ const part=key?.split('_real_')[0]
+ return Object.hasOwn(bladeOverlays,part)?part.slice(3).toLowerCase():null
+}
 const webRenderer=(()=>{
  const manifest=fetch('/assets/parts.json').then(r=>r.json()).then(retail.attach)
  const sockets={RA:'Ratchet_Null',BD:'Blead_Null',AB:'Blead_Null',MB:'MainBlade_Null',MtB:'MainBlade_Null',OB:'OverbBlade_Null',LC:'LockChip_Null'}
@@ -7,13 +19,32 @@ const webRenderer=(()=>{
  layout(location=0) in vec3 pos;
  layout(location=1) in vec3 nor;
  layout(location=2) in vec2 uv;
- uniform mat3 rot;uniform vec3 move;uniform float scale;
- out vec3 n;out vec2 u;out vec3 surface;
- void main(){vec3 p=rot*pos+move;gl_Position=vec4(-p.x,p.y,p.z*.15,1./scale);n=rot*nor;u=uv;surface=vec3(-pos.x,pos.z,nor.y);}`
+ uniform mat3 rot;uniform vec3 move;uniform float scale,unit;
+ out vec3 n;out vec2 u;out vec3 surface;out vec4 place;
+ void main(){vec3 p=rot*pos+move;gl_Position=vec4(-p.x,p.y,p.z*.15,1./scale);n=rot*nor;u=uv;surface=vec3(-pos.x,pos.z,nor.y);place=vec4(p*unit,pos.y);}`
  const fragment=`#version 300 es
  precision highp float;
  precision highp int;
 in vec3 surface;uniform sampler2D art;uniform bool hasArt;uniform float artRadius,printScale;in vec3 n; in vec2 u; out vec4 frag; uniform vec3 tint,capTint; uniform bool isEvo,daylight; uniform sampler2D tex; uniform vec3 pigment; uniform int finish; uniform float pickCode,highlight; uniform int mode; uniform float opacity,light,clarity;
+// The studio is fixed to the camera, which looks along +z: y is up and +x is the left of the picture.
+// place.xyz is where the fragment stands in it (the Bey spans about one unit either way), place.w its height on its own part.
+// nook: the level of the part's top, the scale of its recesses, its radius and how much they darken.
+// cover: the radius and the underside of the part standing over this one, and how closely it still sits.
+in vec4 place;uniform vec4 nook;uniform vec3 cover;uniform float pane;
+// The lamps, as a mirror turned to show E would see them; e is how far the surface blurs their edges.
+// x: the bank overhead. Its bright half hangs behind the Bey, and its edge is what crosses a flat top turned to the camera.
+// y: the key box beside the camera, up and to the left. z: a strip at either side. w: a rim strip behind either shoulder.
+vec4 lamps(vec3 E,float e){
+ float bank=smoothstep(.28-e,.52+e,E.y)*(.30+.70*smoothstep(.44-e,.50+e,E.z+.35*E.x));
+ float z=dot(E,vec3(.300,.550,-.780));
+ vec2 q=abs(vec2(dot(E,vec3(-.933,0.,-.359)),dot(E,vec3(-.197,.835,.513))))/max(z,.05);
+ vec2 m=1.-smoothstep(vec2(.50,.34)-e,vec2(.50,.34)+e,q);
+ float key=z>.05?m.x*m.y:0.;
+ float tall=1.-smoothstep(.50-e,.60+e,abs(E.y+.12));
+ float side=((1.-smoothstep(.05,.07+2.*e,abs(E.x-.86)))+.6*(1.-smoothstep(.035,.055+2.*e,abs(E.x+.86))))*tall*step(-.25,E.z);
+ float rim=((1.-smoothstep(.12,.14+2.*e,abs(E.x-.52)))+(1.-smoothstep(.11,.13+2.*e,abs(E.x+.58))))*tall*smoothstep(.45,.60,E.z);
+ return vec4(bank,key,side,rim);
+}
 void main(){vec3 N=normalize(n);vec2 printUV=printScale>0.?vec2(surface.x,-surface.y)*printScale+.5:u;
 vec4 t=texture(tex,mode==2?vec2(-N.x,N.y)*.48+.5:printUV);
 // G3497 uses the same UV artwork as the red Bison, with a brown head and orange rim.
@@ -71,6 +102,8 @@ if(opacity<1.){
  alpha=mix(.15,.86,colored)+(1.-mix(.15,.86,colored))*shine;
 }
 lit=pow(max(lit,vec3(0.)),vec3(.88));
+// gleam: what the surface mirrors. shade: how much light reaches it. The rest is kept for a painted finish.
+vec3 gleam=vec3(0.);float shade=1.,seen=0.,graze=0.,glint=0.,wall=0.,turn=0.;
 if(isEvo){
  float fres=pow(1.-abs(N.z),2.1);
  vec3 paint=pow(max(tint,vec3(0.)),vec3(.72));
@@ -78,38 +111,110 @@ if(isEvo){
  float spec=pow(l,32.)+.38*pow(soft,36.);
  float lum=.66+.49*l+.28*soft;
  float spread=max(tint.r,max(tint.g,tint.b))-min(tint.r,min(tint.g,tint.b));
+ // Dark bronze or navy alloys have a small spread but a clear hue.
+ float hue=spread/max(max(tint.r,max(tint.g,tint.b)),.001);
  if(mode==1||mode>=3)lit=t.rgb*(.88+.18*l+.08*soft);
- else if(mode==2 && opacity>=1. && spread<.065)
+ else if(mode==2 && opacity>=1. && spread<.065 && hue<.42)
   lit=reflection*(.92+.21*l)+paint*.68+.082*soft+.19*spec+.025;
  else if(opacity>.32){
   lit=paint*lum;
   if(mode==2)lit=lit*.83+reflection*(.26+paint*.64);
   lit+=.24*spec+.10*fres;
-  if(opacity<1.){
-   vec3 R=reflect(vec3(0,0,1),N);
-   float strip=1.-smoothstep(.01,.115,abs(dot(R,normalize(vec3(.45,.86,.26)))-.58));
-   lit+=vec3(.16,.19,.22)*strip+.13*fres;
-   alpha=mix(opacity,1.,fres);
-  }
- }else{
-  alpha=.18+.54*fres+.14*spec;
-  lit=mix(vec3(.38,.55,.64),vec3(.88,.97,1.),min(1.,fres+spec));
  }
  float gray=dot(lit,vec3(.2126,.7152,.0722));
  lit=mix(vec3(gray),lit,1.18);
+ bool ink=mode==1||mode>=3;
+ bool alloy=mode==2&&opacity>=1.;
+ bool steel=alloy&&spread<.065&&hue<.42;
+ bool glossy=mode==2||opacity<1.;
+ // Coloured alloys reflect their own colour; only neutral metal reflects white.
+ float top=max(paint.r,max(paint.g,paint.b));
+ float chroma=top>.001?(top-min(paint.r,min(paint.g,paint.b)))/top:0.;
+ vec3 sheen=mix(vec3(1.),paint/max(top,.001),mode==2?.85*smoothstep(.17,.50,chroma):.35*chroma);
+ // Studio light, matched to the part photos: keep the shadows, lift the midtones
+ // and add broad reflections. Printed ink stays flat.
+ if(mode==0||mode==2){
+  float facing=.5*l+.5*soft;
+  float studio=smoothstep(.30,.80,facing);
+  float glow=smoothstep(.68,.90,facing);
+  lit*=glossy?mix(.98,1.42,studio):mix(.96,1.02,studio);
+  lit+=sheen*((glossy?.25:.15)*glow+(glossy?.015:0.)*studio);
+ }
+ // ---- Form and depth ----
+ // The key comes from the upper left: what is turned to it gains a little, what is turned away falls into shadow.
+ vec3 F=N.z>0.?-N:N;
+ float face=-F.z;
+ float filled=smoothstep(0.,.9,dot(F,normalize(vec3(-.65,.25,-.72))));
+ float form=mix((daylight?.72:.69)+.20*filled,1.13,smoothstep(-.1,.95,dot(F,normalize(vec3(.4,.7,-.55)))));
+ // Recesses: below the level of the part's own top, and away from its rim, less light gets in.
+ float axis=length(surface.xy);
+ float pit=smoothstep(0.,1.,(nook.x-place.w)*nook.y)*(1.-smoothstep(.55,1.,axis/max(nook.z,.0001)));
+ // The part above stands in the light: darkest right under its edge, clearing further down.
+ float below=max(cover.y-place.w,0.),inside=cover.x-axis;
+ float lid=inside>0.?mix(1.,below/(below+inside+.0001),cover.z):1.;
+ shade=(1.-nook.w*pit)*mix(1.,lid,.55);
+ graze=pow(1.-face,5.);
+ // The outline turns away from every lamp; on white paper it is what draws the shape.
+ float outline=1.-(daylight?.40:.22)*pow(1.-face,4.);
+ if(ink)lit*=mix(1.,form*shade,.6);
+ else if(opacity>.32)lit*=(steel?.92*mix(1.,form,.55):form)*shade*outline;
+ // Roll off by the brightest channel so highlights keep their hue.
+ if(mode==0||mode==2){
+  float top2=max(lit.r,max(lit.g,lit.b)),over=max(top2-.80,0.);
+  if(over>0.)lit*=(.80+over/(1.+3.2*over))/top2;
+ }
+ // ---- See-through plastic ----
+ // Clear plastic shows by its edges: where a wall is seen through its length, or the surface turns away from
+ // the camera, less of what lies behind comes through. Its flat faces keep only a faint tint.
+ wall=smoothstep(.30,.92,1.-abs(surface.z));
+ turn=pow(1.-face,3.);
+ if(opacity<1.&&!ink){
+  float dense=opacity;
+  if(opacity>.32){
+   // A light, nearly neutral tint is clear plastic, not coloured: milky, and half of what lies behind shows.
+   float clear=(1.-smoothstep(.16,.30,hue))*smoothstep(.30,.42,max(tint.r,max(tint.g,tint.b)));
+   lit=lit*1.06+.018;
+   lit=mix(lit,min(lit,vec3(.70,.74,.78)),clear);
+   dense=mix(opacity,.50,clear);
+  }
+  if(opacity<=.32){
+   dense=opacity*mix(.9,1.15,pane)+.03;
+   lit=mix(vec3(.50,.58,.66),vec3(.80,.87,.93),turn)*mix(1.,form,.5)*(1.-.18*wall)*shade;
+  }
+  dense+=(1.-dense)*.42*wall;
+  alpha=dense+(1.-dense)*(opacity<=.32?mix(.60,.88,pane):.88)*turn;
+ }
+ // ---- What the surface mirrors ----
+ // The lamps hang about two and a half Bey-widths away, so what a flat face mirrors slides across it.
+ vec3 E=normalize(reflect(vec3(0.,0.,1.),F)+.38*place.xyz);
+ vec4 lamp=lamps(E,ink?.10:steel?.07:alloy?.05:glossy?.03:.10);
+ // The sheet the Bey stands on and the room around it: white paper sends light back up, a dark room does not.
+ float up=smoothstep(-.4,.35,E.y);
+ seen=(daylight?mix(.46,.15,up):mix(.015,.07,up))+(3.*lamp.x+(steel?2.2:4.2)*lamp.y)*lid+4.*lamp.z+(daylight?1.2:2.8)*lamp.w;
+ // The key itself, where the surface throws it straight at the camera.
+ glint=pow(max(dot(F,vec3(.232,.406,-.884)),0.),alloy?45.:90.);
+ if(ink)gleam=vec3(min((.02+.98*graze)*seen*.35,.10)+.08*glint)*t.a;
+ else if(steel)gleam=mix(max(capTint*.46+.06,vec3(.20)),vec3(1.),graze)*seen*.165+max(capTint*.5+.2,vec3(.34))*.5*glint;
+ else if(alloy)gleam=sheen*mix(.42,1.,smoothstep(.06,.40,top))*(min(mix(.30,1.,graze)*seen*.28,.50)+.45*glint);
+ else if(opacity>.32)gleam=mix(vec3(1.),sheen,.5)*(min((.045+.5*graze)*seen*(glossy?1.15:.9),glossy?.30:.20)+(glossy?.34:.20)*glint);
+ else gleam=vec3(min((mix(.015,.06,pane)+.94*graze)*seen*1.1,mix(.30,.45,pane))+.55*glint);
+ // Bright metal already carries its surroundings in its body; where that is near white the lamps add less.
+ if(steel)gleam*=1.-.55*smoothstep(.50,.85,max(lit.r,max(lit.g,lit.b)));
+ gleam*=shade;
 }
 lit*=light;
 if(daylight){
- // Preserve midtone contrast under the bright surround and roll off highlights.
+ // On white paper light comes back up from the sheet, so what faces it opens up; and a light part must still
+ // stand off the paper, so its body rolls off below the sheet's white. Only what it mirrors goes higher.
  float bounce=max(dot(N,normalize(vec3(-.22,-.82,-.68))),0.);
  vec3 base=max(lit,vec3(0.));
  float peak=max(base.r,max(base.g,base.b));
  float shadow=1.-smoothstep(.08,.62,peak);
- float diffuse=.84+.09*l+.045*soft;
+ float diffuse=.90+.07*l+.035*soft;
  base*=diffuse+shadow*(.08+.17*bounce);
  base+=vec3(.012+.018*bounce)*shadow;
- vec3 excess=max(base-.72,vec3(0.));
- lit=min(base,vec3(.72))+excess/(1.+3.6*excess);
+ vec3 excess=max(base-.76,vec3(0.));
+ lit=min(base,vec3(.76))+excess/(1.+2.6*excess);
 }
 // Clear chip windows must keep the printed emblem visible even at 100%.
 if(opacity<1.){
@@ -130,22 +235,48 @@ if(finish>0){
  }
  if(finish==4)coat+=.34*gloss+.14*rim;
  if(mode==1||mode>=3)coat*=.12+.88*dot(t.rgb,vec3(.3,.59,.11));
- lit=coat*light;
- alpha=opacity*((mode==1||mode>=3)?t.a:1.);
+ lit=coat*light*shade;
+ float coatF=.045+.5*graze;
+ gleam=shade*(finish==3?vec3(coatF*seen*.25):finish==2?pigment*(min(mix(.30,1.,graze)*seen*.28,.50)+.45*glint):vec3(min(coatF*seen*(finish==4?1.15:1.),.30)+.30*glint));
+ float inked=(mode==1||mode>=3)?t.a:1.;
+ gleam*=inked;
+ alpha=opacity*inked;
+ if(opacity<1.&&inked>=1.){
+  float dense=opacity+(1.-opacity)*.42*wall;
+  alpha=dense+(1.-dense)*.88*turn;
+ }
+}
+// Dark studio: soft floor bounce on the underside and a cool grazing light.
+if(!daylight && mode!=1 && mode<3){
+ float peak=max(lit.r,max(lit.g,lit.b));
+ float fill=(1.-smoothstep(.12,.65,peak))*(.55+.45*max(-N.y,0.));
+ lit*=.94+.29*fill;
+ lit+=vec3(.024,.029,.038)*fill*light;
+ float edge=pow(1.-abs(N.z),3.)*smoothstep(-.55,.8,N.y);
+ gleam=gleam*.76+vec3(.10,.115,.14)*edge*(finish==3?.35:1.);
 }
 // Raised emblems share a mesh with the shell. Limit ink to the badge.
 if(printScale>0. && mode==0 && length(surface.xy)<artRadius){
  lit=t.rgb*(.88+.18*l+.08*soft);
+ gleam*=.6;
  alpha=1.;
 }
 if(hasArt && artRadius>0. && surface.z>.12){
  vec2 coord=surface.xy/(2.*artRadius)+.5;
  vec4 ink=texture(art,coord);
  if(all(greaterThanEqual(coord,vec2(0.)))&&all(lessThanEqual(coord,vec2(1.))))
-  lit=mix(lit,ink.rgb*(.84+.25*l),ink.a);
+  {lit=mix(lit,ink.rgb*(.84+.25*l),ink.a);gleam*=1.-.4*ink.a;}
 }
+// What a surface mirrors lies over it and over whatever shows through it, so a highlight on clear plastic
+// keeps its full strength however little of the plastic itself is seen.
+alpha=min(alpha,1.);
+vec3 sum=lit*alpha+gleam*light;
+float top3=max(sum.r,max(sum.g,sum.b));
+if(top3>.86)sum*=(.86+.14*(1.-exp(-(top3-.86)/.14)))/top3;
+alpha=max(min(1.,alpha+max(gleam.r,max(gleam.g,gleam.b))*light),max(sum.r,max(sum.g,sum.b)));
+lit=sum/max(alpha,.0001);
 lit=mix(lit,vec3(.62,.88,1.),highlight);
-frag=vec4(lit,min(alpha,1.));}
+frag=vec4(lit,alpha);}
  `
  function device(canvas){
   const gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:true})
@@ -161,13 +292,13 @@ frag=vec4(lit,min(alpha,1.));}
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
   gl.useProgram(program)
   const u={}
-  for(const key of 'art hasArt artRadius printScale rot move scale isEvo daylight light clarity mode opacity tint capTint pigment finish pickCode highlight'.split(' '))u[key]=gl.getUniformLocation(program,key)
+  for(const key of 'art hasArt artRadius printScale rot move scale unit nook cover pane isEvo daylight light clarity mode opacity tint capTint pigment finish pickCode highlight'.split(' '))u[key]=gl.getUniformLocation(program,key)
   gl.uniform1i(u.isEvo,1)
   gl.uniform1i(u.art,1)
   const sheets={}
-  let bravePrint=false
+  let stripeKeys={}
   function prepare(value={}){
-   bravePrint=value?.brave?.key==='MB_Brave_real_Blue'
+   stripeKeys=value||{}
    for(const zone of ['chip','blade']){
     const src=value[zone]?.src,old=sheets[zone]
     if(old?.src===src)continue
@@ -265,6 +396,9 @@ frag=vec4(lit,min(alpha,1.));}
     const buf=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
     const count=new DataView(buf).getUint32(0,true)
     const data=new Float32Array(buf,4,count*8),indices=new Uint32Array(buf,4+count*32)
+    // Source meshes are left-handed. Convert X on load, or shells and lettering
+    // appear mirrored compared with the physical parts.
+    for(let j=0;j<data.length;j+=8){data[j]=-data[j];data[j+3]=-data[j+3]}
     const vao=gl.createVertexArray(),v=gl.createBuffer(),i=gl.createBuffer()
     gl.bindVertexArray(vao)
     gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
@@ -276,7 +410,7 @@ frag=vec4(lit,min(alpha,1.));}
    }
    const img=response&&await createImageBitmap(await response.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'})
    let logo
-   const sheet=variant?.startsWith('finish:')?Object.values(finishProfiles).find(f=>f.source===variant.slice(7)&&f.inks):editionPrints[variant]
+   const sheet=variant?.startsWith('finish:')?finishProfiles[variant.slice(7)]:editionPrints[variant]
    if(sheet?.crest){
     logo=new Image();logo.src='/ui/brands/barcelona.svg';await logo.decode()
    }
@@ -301,16 +435,21 @@ frag=vec4(lit,min(alpha,1.));}
      const [nodes,parts]=catalog[key],g=group(key)
      const offset=keys.length===1||g==='BT'?0:mounts[sockets[g]]??mounts.Ratchet_Null??0
      for(const [name,value] of Object.entries(nodes))mounts[name]=value+offset
-     let slot=0;const layer={offset,points:[]};layers.push(layer)
+     let slot=0;const layer={offset,points:[],faces:0,sum:0,squares:0};layers.push(layer)
      let seat=-Infinity
      for(const [m,t,tint,mode,opacity,cap,queue] of parts){
       const mesh=await files.get(m),{tex}=await files.get(t)
-      const optionalBrave=key==='MB_Brave_real_Blue'&&t==='d4f102718d26ec048738d309.webp'
-      draws.push({optionalBrave,key,slot,region:key+":"+slot++,mesh,tex,tint,mode,opacity,cap,queue,layer})
+      const zone=stripeZone(key)
+      const optionalStripe=zone&&t?.split('#')[0]===bladeOverlays[key.split('_real_')[0]]?zone:null
+      draws.push({optionalStripe,key,slot,region:key+":"+slot++,mesh,tex,tint,mode,opacity,cap,queue,layer})
       const p=mesh.data
       layer.points.push(p)
       let radius=0
-      for(let i=0;i<p.length;i+=8)radius=Math.max(radius,p[i]**2+p[i+2]**2)
+      for(let i=0;i<p.length;i+=8){
+       radius=Math.max(radius,p[i]**2+p[i+2]**2)
+       // The heights of what faces up tell the level of the part's top from its recesses.
+       if(p[i+4]>.7){layer.faces++;layer.sum+=p[i+1];layer.squares+=p[i+1]**2}
+      }
       mesh.radius=Math.sqrt(radius)
       layer.radius=Math.max(layer.radius||0,mesh.radius)
       for(let i=0;i<p.length;i+=8){
@@ -321,6 +460,11 @@ frag=vec4(lit,min(alpha,1.));}
      }
      const error=mounts.Ratchet_Null-seat
      if(error>.005&&error<.025)mounts.Ratchet_Null=seat
+     // For the light: the level of this part's top, how deep its recesses run, and the underside of its outer half.
+     const level=layer.faces?layer.sum/layer.faces:0,rough=layer.faces?Math.sqrt(Math.max(0,layer.squares/layer.faces-level*level)):0
+     layer.nook=[level-.6*rough,1/Math.max(1.6*rough,.08*layer.radius),layer.radius,g==='BT'?.12:g==='RA'?.2:.28]
+     layer.under=Infinity
+     for(const p of layer.points)for(let i=0;i<p.length;i+=8)if(p[i]**2+p[i+2]**2>(.6*layer.radius)**2)layer.under=Math.min(layer.under,p[i+1])
     }
     const center=(low+high)/2
     let size2=r2
@@ -347,11 +491,18 @@ frag=vec4(lit,min(alpha,1.));}
     previous=hi+shift;layer.shift=shift*spread
     bottom=Math.min(bottom,lo+layer.shift);top=Math.max(top,hi+layer.shift)
    }
-   gl.uniform1f(u.scale,.87*z/Math.max(size,spread?Math.max(right-left,top-bottom)/2:0))
+   const fit=Math.max(size,spread?Math.max(right-left,top-bottom)/2:0)
+   gl.uniform1f(u.scale,.87*z/fit);gl.uniform1f(u.unit,1/fit)
+   // The widest part above each one shades it, less as the Bey is taken apart.
+   for(const [i,layer] of layers.entries()){
+    let over
+    for(const next of layers.slice(i+1))if(!over||next.radius>over.radius)over=next
+    layer.cover=over?[over.radius*.97,over.under+over.offset-layer.offset,Math.max(0,1-(over.shift-layer.shift)/(.3*size))]:[0,0,0]
+   }
    gl.uniform1i(u.daylight,day);gl.uniform1f(u.light,light);gl.uniform1f(u.clarity,clarity)
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
    for(const transparent of [false,true])for(const [index,part] of draws.entries()){
-    if(part.optionalBrave&&!bravePrint)continue
+    if(part.optionalStripe&&stripeKeys[part.optionalStripe]?.key!==part.key)continue
     const {mesh,tex,tint,mode,cap,layer,region}=part
     const custom=colors[region]
     const opacity=custom?custom.alpha:part.opacity
@@ -362,6 +513,9 @@ frag=vec4(lit,min(alpha,1.));}
     if((opacity<1)!==transparent)continue
     gl.uniform3f(u.move,-(left+right)/2,a*layer.offset+layer.shift-(top+bottom)/2,b*layer.offset)
     gl.uniform3fv(u.tint,tint);gl.uniform3fv(u.capTint,cap);gl.uniform1i(u.mode,mode);gl.uniform1f(u.opacity,opacity)
+    gl.uniform4fv(u.nook,layer.nook);gl.uniform3fv(u.cover,layer.cover)
+    // Clear plastic wider than a chip's window (.153) is a piece of its own: it may show more of itself than a window may.
+    gl.uniform1f(u.pane,opacity<=.32&&mesh.radius>.184?1:0)
     const centerSlot=editionPrints[part.key]?.centerSlot
     const chip=centerSlot!=null?part.slot===centerSlot:(mode===1||mode>=3)&&/^(BD|LC)_/.test(part.key)
     // Project the physical print in model space, independent of the camera.
@@ -427,7 +581,7 @@ frag=vec4(lit,min(alpha,1.));}
     try{
      preview.prepare(JSON.parse(params.get('stickers')||'{}'))
      if(params.has('stickers'))await preview.ready()
-     preview.paint(part,key.includes('~')?-.97:-.76,.28,1.06,+params.get('day'),1.15,0,0,0,JSON.parse(params.get("paint")||"{}"))
+     preview.paint(part,key.includes('~')?-.97:-.76,.28,1.06,+params.get('day'),+params.get('day')?1.03:1.11,0,0,0,JSON.parse(params.get("paint")||"{}"))
      previews.set(url,small.toDataURL('image/webp',.92))
      if(previews.size>320)previews.delete(previews.keys().next().value)
     }finally{part.dispose()}
@@ -477,5 +631,5 @@ frag=vec4(lit,min(alpha,1.));}
    }
   })
  }
- return {device,schedule,thumbnail,manifest,pick:e=>shown===id&&scene?main.pick(view(),e):null,regions:()=>shown===id&&scene?scene.draws.filter(p=>!p.optionalBrave||window.stickers?.value.brave):[]}
+ return {device,schedule,thumbnail,manifest,pick:e=>shown===id&&scene?main.pick(view(),e):null,regions:()=>shown===id&&scene?scene.draws.filter(p=>!p.optionalStripe||window.stickers?.value[p.optionalStripe]?.key===p.key):[]}
 })()

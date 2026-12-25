@@ -8,8 +8,8 @@
  function validate(input={},parts){
   const result={}
   for(const [zone,item] of Object.entries(input)){
-   if(zone==='brave'&&item?.key==='MB_Brave_real_Blue'&&parts.includes(item.key)){
-    result.brave={key:item.key,name:'Brave X stripes'};continue
+   if(zone===stripeZone(item?.key)&&parts.includes(item.key)){
+    result[zone]={key:item.key,name:nameOf(item.key)+' X stripes'};continue
    }
    if(!['chip','blade'].includes(zone)||!item||item.key!==owner(zone,parts)||!item.key||
       typeof item.name!=='string'||item.name.length>180||typeof item.src!=='string'||
@@ -161,26 +161,27 @@
   drop.ondragover=e=>{e.preventDefault();drop.classList.add('dragging')}
   drop.ondragleave=()=>drop.classList.remove('dragging')
   drop.ondrop=e=>{e.preventDefault();drop.ondragleave();upload(e.dataTransfer.files[0])}
-  if(owner('blade')==='MB_Brave_real_Blue'){
+  const key=owner('blade'),zone=stripeZone(key)
+  if(zone){
    const group=make('section');group.className='braveFinish'
-   group.append(make('b','Brave · Main Blade'))
+   group.append(make('b',nameOf(key)+' · Main Blade'))
    const choices=make('section')
    for(const on of [false,true]){
     const option=button('',()=>{
-     if(!!value.brave!==on)update('brave',on?{key:'MB_Brave_real_Blue',name:'Brave X stripes'}:null)
+     if(!!value[zone]!==on)update(zone,on?{key,name:nameOf(key)+' X stripes'}:null)
      exit()
     })
-    option.setAttribute('aria-pressed',String(!!value.brave===on))
-    const style={...value};delete style.brave
-    if(on)style.brave={key:'MB_Brave_real_Blue',name:'Brave X stripes'}
-    option.append(thumb(combo,true,paintStudio.colors,style),make('span',on?'X stickers':'No stickers'))
+    option.setAttribute('aria-pressed',String(!!value[zone]===on))
+    const style={...value};delete style[zone]
+    if(on)style[zone]={key,name:nameOf(key)+' X stripes'}
+    option.append(thumb(combo,true,paintStudio.colors,style),make('span',on?'X stickers':'Original'))
     choices.append(option)
    }
    group.append(choices);d.append(group)
   }
   d.append(file,drop)
   for(const [zone,item] of Object.entries(value)){
-   if(zone==='brave')continue
+   if(zone===stripeZone(item.key))continue
    const row=make('section'),img=new Image()
    img.src=item.src;img.alt=''
    row.className='appliedArt'

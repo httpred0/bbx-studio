@@ -1,8 +1,11 @@
 import {createHash} from 'node:crypto'
-import {mkdir,copyFile,readFile,writeFile,cp,access} from 'node:fs/promises'
+import {mkdir,copyFile,readFile,writeFile,cp,access,rm} from 'node:fs/promises'
 
 const original=process.argv.includes('--original')
-const output=original?'dist-original':'dist'
+// The site has one look, Box. Stadium, the look it had before, is kept for us in looks/stadium and is not published:
+// "node build-web.mjs --stadium" builds it on its own into dist-stadium, to open on this machine.
+const stadium=process.argv.includes('--stadium')
+const output=original?'dist-original':stadium?'dist-stadium':'dist'
 const parts=JSON.parse(await readFile('assets/parts.json','utf8'))
 // UX-21 has no native 8-80. Fit the eight-contact ring to the 80-height core.
 if(!original){
@@ -20,7 +23,10 @@ for(const [key,[,draws]] of Object.entries(parts)){
 }
 await Promise.all([...files].map(name=>access('assets/'+name)))
 await mkdir(output+'/ui',{recursive:true})
-for(const file of ['studio.css','paint.css','paint.js','transfer.js','studio.js','catalog.js','controls.js','webgl.js','x-tower.png']){
+// Each look owns its styles. The markup, scripts, models and data are shared.
+if(original||stadium)await cp('looks/stadium',output+'/ui',{recursive:true})
+else await cp('looks/box',output+'/ui/box',{recursive:true})
+for(const file of ['paint.js','transfer.js','studio.js','catalog.js','controls.js','webgl.js','x-tower.png']){
   await copyFile('ui/'+file,output+'/ui/'+file)
 }
 await cp('ui/bladers',output+'/ui/bladers',{recursive:true})
@@ -54,6 +60,8 @@ if(!original){
     for(const color of Object.keys(colors[part]))data.ids.push(colorKey(part,color))
   }
   data.partPhotos=JSON.parse(await readFile('ui/part-photos.json','utf8'))
+  data.assemblyPhotos=JSON.parse(await readFile('ui/assembly-photos.json','utf8'))
+  for(const file of new Set([...Object.values(data.partPhotos),...Object.values(data.assemblyPhotos)]))await access('ui/part-photos/'+file)
   await cp('ui/part-photos',output+'/ui/part-photos',{recursive:true})
   data.photos=JSON.parse(await readFile('ui/photo-catalog.json','utf8'))
   await cp('ui/photos',output+'/ui/photos',{recursive:true})
@@ -158,6 +166,17 @@ if(!original){
     }
     finishes[target]={...finish,view:data.partPhotos[target]?'part':'assembly'}
   }
+  // Colors sampled from part photos, projected onto each material slot.
+  // "metal" is the unpainted alloy, for shells the source model tints.
+  const sampled=JSON.parse(await readFile('ui/photo-colors.json','utf8'))
+  for(const [key,slots] of Object.entries(sampled)){
+    if(!data.ids.includes(key)||!finishes[key]?.slots)throw Error('Unknown sampled color '+key)
+    const finish=finishes[key]={...finishes[key],slots:{...finishes[key].slots}}
+    for(const [slot,hex] of Object.entries(slots)){
+      if(hex!=='metal'&&finish.swatch===finish.slots[slot])finish.swatch=hex
+      finish.slots[slot]=hex
+    }
+  }
   const {audit}=await import('./audit-catalog.mjs')
   await audit(data,colors,colorKey,output)
   const unique=(values,label)=>{
@@ -179,19 +198,24 @@ for(const [id,profile] of Object.entries(finishes)){
   const prefix=id.split('_real_')[0]
   if(profile.model&&!profile.model.startsWith(prefix+'_'))throw Error('Wrong model '+id)
   const donor=profile.model||(parts[prefix+'_00_0']?prefix+'_00_0':Object.keys(parts).find(k=>k.startsWith(prefix+'_')))
-  if(profile.printModel&&(!profile.printModel.startsWith(prefix+'_')||
-      parts[profile.printModel]?.[1].filter(d=>d[3]===1&&d[1]).length!==1||
-      parts[donor][1].filter(d=>d[3]===1).length!==1))throw Error('Invalid print source '+id)
+  if(profile.printSheet)await access('ui/part-photos/'+profile.printSheet)
+  if(profile.printModel){
+    const from=parts[profile.printModel]?.[1].filter(d=>d[3]===1&&d[1])||[]
+    const to=parts[donor][1].filter(d=>d[3]===1)
+    if(!profile.printModel.startsWith(prefix+'_')||!(from.length===1&&to.length===1||
+        from.length&&to.every(d=>from.some(p=>p[0]===d[0]))))throw Error('Invalid print source '+id)
+  }
   for(const [slot,hex] of Object.entries(profile.slots||{})){
     const draw=parts[donor]?.[1][slot]
-    if(!draw||draw[3]===1||!/^#[0-9a-f]{6}$/i.test('#'+hex))throw Error('Invalid finish '+id+' / '+slot)
+    if(!draw||draw[3]===1||hex==='metal'&&draw[3]!==2||!/^([0-9a-f]{6}|metal)$/i.test(hex))throw Error('Invalid finish '+id+' / '+slot)
   }
 }
 const prints=original?{}:JSON.parse(await readFile('ui/prints.json','utf8'))
 for(const [key,print] of Object.entries(prints)){
   const base=key.split('_real_')[0]
   if(!data.ids.includes(key)||!print.source)throw Error('Unknown print '+key)
-  if(print.badge==='victory'){
+  if(print.sheet)await access('ui/part-photos/'+print.photo)
+  else if(print.badge==='victory'){
     if(base!=='BD_44'||parts.BD_44_00_0[1][print.centerSlot]?.[3]!==0)throw Error('Invalid badge surface')
   }else if(print.model){
     if(!print.model.startsWith(base+'_')||!parts[print.model]?.[1].filter(d=>d[3]===1)[print.layer??0]?.[1]||
@@ -212,10 +236,25 @@ const html=(await readFile('index.html','utf8'))
 const brandIcon=html.match(/<div class="logo">(<svg.*?<\/svg>)/)?.[1]
 const icon=brandIcon?'<link rel="icon" href="data:image/svg+xml,'+encodeURIComponent(brandIcon.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll('currentColor','#83959f'))+'">':''
 const page=original?html:html.replace('<title>',icon+'<title>').replace('<body>','<link rel="stylesheet" href="/ui/paint.css"><body>').replace('</body>','<script src="/ui/paint.js"></script><script src="/ui/stickers.js"></script><script src="/ui/transfer.js"></script><script src="/ui/deck.js"></script><script src="/ui/inventory.js"></script><script src="/ui/workspace.js"></script></body>')
+// The page is printed in the Box look: its own styles, fonts and script, and its own theme, which starts in light.
+const boxTheme="<script>try{document.documentElement.dataset.theme=localStorage.getItem('bbxTheme-box')||'light'}catch{}</script>"
+const boxPage=original||stadium?'':page
+  .replace('<html lang="en"','<html lang="en" data-look="box"')
+  .replace(/<script>try\{document\.documentElement\.dataset\.theme=localStorage\.getItem\('bbxTheme'\)\|\|'dark'\}catch\{\}<\/script>/,()=>boxTheme)
+  .replace(/<link href="https:\/\/fonts\.googleapis[^>]*>/,'<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+JP:wght@900&display=swap" rel="stylesheet">')
+  .replace('/ui/studio.css','/ui/box/studio.css').replace('/ui/paint.css"','/ui/box/paint.css"><link rel="stylesheet" href="/ui/box/box.css"')
+  .replace('</body>','<script src="/ui/box/box.js"></script></body>')
+const site=boxPage||page
+if(boxPage&&(!boxPage.includes('data-look="box"')||!boxPage.includes('bbxTheme-box')||!boxPage.includes('box.css')||!boxPage.includes('box.js')))throw Error('The Box page was not generated')
 const versioned=new Map()
-for(const [,path] of page.matchAll(/(?:src|href)="(\/ui\/[^"]+\.(?:js|css))"/g)){
+for(const [,path] of site.matchAll(/(?:src|href)="(\/ui\/[^"]+\.(?:js|css))"/g)){
  const hash=createHash('sha256').update(await readFile(output+path)).digest('hex').slice(0,12)
  versioned.set(path,path+'?v='+hash)
 }
-await writeFile(output+'/index.html',page.replace(/((?:src|href)=")(\/ui\/[^"]+\.(?:js|css))"/g,(_,attr,path)=>attr+versioned.get(path)+'"'))
+// Addresses the site no longer has ("/stadium/", "/box/", "/package/", "/futurista/") may still be here from an older build.
+if(!original&&!stadium){
+  for(const folder of ['stadium','box','package','futurista'])await rm(output+'/'+folder,{recursive:true,force:true})
+  for(const file of ['studio.css','paint.css'])await rm(output+'/ui/'+file,{force:true})
+}
+await writeFile(output+'/index.html',site.replace(/((?:src|href)=")(\/ui\/[^"]+\.(?:js|css))"/g,(_,attr,path)=>attr+versioned.get(path)+'"'))
 console.log('Ready:',Object.keys(parts).length,'parts and variants,',files.size,'shared assets')

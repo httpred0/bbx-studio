@@ -106,12 +106,30 @@ const bitTypes=new Map(Object.entries(bitGroups).flatMap(([label,codes])=>codes.
 const bitType=parts=>bitTypes.get(get(parts,'BT')?.split('_')[1])||''
 const chosenTypes=new Set()
 const typeToggle=document.getElementById('typeToggle'),typeOptions=document.getElementById('typeOptions')
+let filterMove
 function filterPanel(open){
  typeToggle.setAttribute('aria-expanded',String(open))
+ if(document.documentElement.dataset.look==='box'&&!motion.matches){
+  const el=typeOptions
+  if(!filterMove&&open===!el.hidden)return
+  const start=el.offsetHeight,alpha=el.hidden?0:getComputedStyle(el).opacity
+  filterMove?.cancel()
+  el.hidden=false;el.inert=!open
+  if(open)setSheet(true)
+  const gap=parseFloat(getComputedStyle(el.parentElement).rowGap)||0
+  const end=el.offsetHeight,style=getComputedStyle(el),pad=style.paddingTop+' '+style.paddingBottom
+  const move=filterMove=el.animate([
+   {height:start+'px',paddingBlock:start?pad:'0px',opacity:alpha,marginBottom:start?'0px':-gap+'px'},
+   {height:(open?end:0)+'px',paddingBlock:open?pad:'0px',opacity:open?1:0,marginBottom:open?'0px':-gap+'px'}
+  ],{duration:230,easing:'cubic-bezier(.22,1,.36,1)'})
+  move.onfinish=()=>{if(filterMove===move){el.hidden=!open;filterMove=null}}
+  return
+ }
+ filterMove?.cancel();filterMove=null;typeOptions.inert=false
  typeOptions.hidden=!open
  if(open){softEntry(typeOptions);setSheet(true)}
 }
-typeToggle.onclick=()=>filterPanel(typeOptions.hidden)
+typeToggle.onclick=()=>filterPanel(typeToggle.getAttribute("aria-expanded")!=="true")
 const partFilters=new Map(),ratchetNumbers=new Set()
 let filterScope=null,variantGroup='',groupScroll=0
 const libraryOptions=new Set(),partOptions=new Set()
