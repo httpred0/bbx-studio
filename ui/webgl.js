@@ -115,11 +115,11 @@ if(isEvo){
  float hue=spread/max(max(tint.r,max(tint.g,tint.b)),.001);
  if(mode==1||mode>=3)lit=t.rgb*(.88+.18*l+.08*soft);
  else if(mode==2 && opacity>=1. && spread<.065 && hue<.42)
-  lit=reflection*(.92+.21*l)+paint*.68+.082*soft+.19*spec+.025;
+  lit=reflection*(.88+.19*l)+paint*.68+.092*soft+.15*spec+.034;
  else if(opacity>.32){
   lit=paint*lum;
   if(mode==2)lit=lit*.83+reflection*(.26+paint*.64);
-  lit+=.24*spec+.10*fres;
+  lit+=.19*spec+(daylight?.085:.12)*fres+.027*soft;
  }
  float gray=dot(lit,vec3(.2126,.7152,.0722));
  lit=mix(vec3(gray),lit,1.18);
@@ -507,7 +507,7 @@ frag=vec4(lit,alpha);}
     const custom=colors[region]
     const opacity=custom?custom.alpha:part.opacity
     gl.uniform1f(u.pickCode,pick?index+1:0)
-    gl.uniform1f(u.highlight,focus===region ? .24 : 0)
+    gl.uniform1f(u.highlight,focus===region ? .24 : focus===part.key ? .18 : 0)
     gl.uniform1i(u.finish,custom?.finish||0)
     if(custom)gl.uniform3fv(u.pigment,custom.hex.slice(1).match(/../g).map(h=>parseInt(h,16)/255))
     if((opacity<1)!==transparent)continue
@@ -607,13 +607,13 @@ frag=vec4(lit,alpha);}
      scene?.dispose();scene=next;shown=key
      if(!motion.matches&&!window.workspace?.preview){
       model.getAnimations().filter(a=>a.id==='modelEntry').forEach(a=>a.cancel())
-      model.animate([{opacity:.85,scale:.992},{opacity:1,scale:1}],{id:'modelEntry',duration:215,easing:'ease-out'})
+      model.animate([{opacity:.52,scale:.963},{opacity:1,scale:1}],{id:'modelEntry',duration:325,easing:'cubic-bezier(.2,.75,.25,1)'})
      }
      note.textContent='Drag to rotate   ·   Scroll to zoom'
     }
     if(!scene||shown!==key)return
     main.prepare(window.stickers?.value)
-    main.paint(...view(),false,window.paintStudio?.focus)
+    main.paint(...view(),false,window.paintStudio?.active?paintStudio.focus:window.workspace?.previewPart||model.dataset.hoverPart)
     fitDial(model,model.dataset.combo!==key,model.dataset.combo!==key)
     if(model.dataset.combo!==key){
      model.dataset.combo=key

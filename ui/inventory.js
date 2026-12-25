@@ -16,6 +16,9 @@ window.inventory=(()=>{
  themeRow.className='themeRow'
  themeRow.append('Theme',theme)
  brightness.closest('label').before(themeRow)
+ const mobileStock=document.createElement('small')
+ mobileStock.className='mobileStock'
+ tab.append(mobileStock)
  tab.onclick=()=>panelOpen('inventory',true)
  const pane=document.createElement('section')
  pane.id='inventoryPanel'
@@ -127,6 +130,12 @@ window.inventory=(()=>{
       box.onchange=()=>{if(box.type==='radio')selected.clear();if(box.checked)selected.add(s);else selected.delete(s);update()}
       row.append(box,thumb(s[2],true),node('span',text(s)+' · '+s[2].map(k=>entries.get(k).color).join(' / ')))
       list.append(row)
+     }
+     if(combos.length>1&&!/random|booster select/i.test(name)){
+      const all=action('Select all combos',()=>{
+       for(const box of list.querySelectorAll('input[type=checkbox]'))if(!box.checked)box.click()
+      })
+      list.append(all)
      }
      update();list.append(submit);d.scrollTop=0
     }))
@@ -321,6 +330,16 @@ window.inventory=(()=>{
  function refresh(){
   syncStep()
   const slots=availability(window.deckView?.parts||[combo]),active=window.deckView?.index??0
+  const missing=slots.filter(slot=>slot.state==='missing').length
+  const summary=owned.size?(missing?missing+' missing':'Buildable'):''
+  tab.title=summary?'My Inventory · '+summary:'My Inventory'
+  tab.dataset.availability=summary
+  tab.setAttribute('aria-label',tab.title)
+  mobileStock.textContent=summary
+  const prior=builds.find(b=>b.uid===editing)
+  const dirty=prior?prior.parts.join()!==combo.join()||JSON.stringify(prior.paint||{})!==JSON.stringify(window.paintStudio?.colors||{})||JSON.stringify(prior.stickers||{})!==JSON.stringify(window.stickers?.value||{}):combo.join()!==initial[2].join()||!!window.paintStudio?.changed||!!window.stickers?.changed
+  saveBuild.classList.toggle('unsaved',!!dirty)
+  saveBuild.title=dirty?'Save unsaved changes':'Save combo'
   status.hidden=true
   for(const b of document.querySelectorAll('#loadout button[data-code]')){
    const k=b.dataset.code,slot=slots.find(s=>s.i===active&&s.k===k)

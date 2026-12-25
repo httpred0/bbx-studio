@@ -256,6 +256,11 @@ const retail=(()=>{
  }
  function photo(item){
   const dialog=details(item.name+(item.variant?' · '+item.variant:''),item.ratchet+item.bit+' · '+item.family+' · Photo only')
+  const jp=window.boxJapaneseName?.(item.name)
+  if(jp){
+   const line=document.createElement('small');line.lang='ja';line.textContent=jp
+   dialog.querySelector('h2')?.append(line)
+  }
   dialog.append(picture(item))
 
   product(dialog,item.brand,sku(item.product)||item.product,[item.name+' '+item.ratchet+item.bit])

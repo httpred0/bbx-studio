@@ -45,6 +45,7 @@ function thumb(pieces,immediate=false,paint=null,stickers=null){
  return el
 }
 function renderLoadout(selected){
+ if(model.dataset.hoverPart&&!combo.includes(model.dataset.hoverPart)){delete model.dataset.hoverPart;partHint.classList.remove('visible')}
  const dock=document.getElementById('loadout')
  const paint=window.paintStudio?.colors
  const signature=combo.join()+JSON.stringify(paint||{})+(window.stickers?.revision??0)
@@ -270,10 +271,12 @@ handleSheet.onclick=e=>{
 }
 handleSheet.onpointerdown=e=>{
  if(!e.isPrimary)return
- sheetOrigin=e.clientY;swiped=false;handleSheet.setPointerCapture(e.pointerId)
+ movingPanel.dataset.startTime=e.timeStamp;sheetOrigin=e.clientY;swiped=false;handleSheet.setPointerCapture(e.pointerId)
 }
 const movingPanel=handleSheet.closest('aside')
 function stopSheetDrag(){
+ sheetClasses.remove('draggingPanel')
+ document.body.style.removeProperty('--sheetHeight')
  movingPanel.style.removeProperty('transition')
  movingPanel.style.removeProperty('height')
 }
@@ -283,15 +286,18 @@ handleSheet.onpointermove=e=>{
  if(Math.abs(dy)<4&&!movingPanel.style.height)return
  if(!movingPanel.style.height)movingPanel.dataset.start=movingPanel.offsetHeight
  movingPanel.style.transition='none'
- movingPanel.style.height=Math.max(46,Math.min(innerHeight*.88,movingPanel.dataset.start-dy))+'px'
+ movingPanel.style.height=Math.max(46,Math.min((window.visualViewport?.height||innerHeight)*.88,movingPanel.dataset.start-dy))+'px'
+ sheetClasses.add('draggingPanel')
+ document.body.style.setProperty('--sheetHeight',movingPanel.style.height)
 }
 handleSheet.onpointerup=e=>{
  stopSheetDrag()
  if(sheetOrigin===null)return
  const delta=e.clientY-sheetOrigin
  sheetOrigin=null
- if(Math.abs(delta)<14)return
+ if(Math.abs(delta)<8)return
  swiped=true
+ if(Math.abs(delta)<14||Math.abs(delta)<32&&Math.abs(delta)/(e.timeStamp-movingPanel.dataset.startTime)<.35)return
  document.activeElement?.blur()
  const level=sheetClasses.contains('sheetMini')?0:sheetClasses.contains('sheetTall')?2:1
  if(!level&&delta>0)closeMobileSheet()
@@ -300,6 +306,34 @@ handleSheet.onpointerup=e=>{
 handleSheet.onpointercancel=()=>{sheetOrigin=null;stopSheetDrag()}
 document.getElementById('search').addEventListener('focus',()=>{if(mobileLayout.matches)setSheet(true)})
 const touches=new Map()
+let partFrame=0,partTap
+const partHint=document.createElement('div')
+partHint.className='partHint'
+partHint.setAttribute('aria-hidden','true')
+document.body.append(partHint)
+function positionHint(e){
+ const w=partHint.offsetWidth
+ const left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+16))
+ partHint.style.translate=left+'px '+Math.max(8,e.clientY-44)+'px'
+}
+function highlightPart(key=''){
+ if((model.dataset.hoverPart||'')===key)return
+ model.dataset.hoverPart=key
+ if(key)partHint.textContent=types[type(key)]+' · '+nameOf(key)
+ partHint.classList.toggle('visible',!!key)
+ for(const b of document.querySelectorAll('#loadout [data-code]'))b.classList.toggle('pointed',b.dataset.code===key)
+ draw()
+}
+function hitPart(e){
+ if(window.paintStudio?.active||window.deckView?.active||window.workspace?.preview||touches.size||speed||document.body.classList.contains('choosingBuild'))return
+ return typeof webRenderer==='undefined'?null:webRenderer.pick(e)?.key
+}
+model.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||e.buttons||partFrame)return
+ partFrame=requestAnimationFrame(()=>{partFrame=0;highlightPart(model.matches(':hover')?hitPart(e):'');if(model.dataset.hoverPart)positionHint(e)})
+})
+for(const event of ['pointerleave','pointerdown'])model.addEventListener(event,()=>{cancelAnimationFrame(partFrame);partFrame=0;highlightPart()})
+
 let pinchStart=0,pinchZoom=1,tapStart=null,prevTap=0
 function fingerDistance(){
  const [a,b]=touches.values()
@@ -307,11 +341,18 @@ function fingerDistance(){
 }
 model.onpointerdown=e=>{
  cancelAnimationFrame(camFrame);zoomTarget=0
- model.setPointerCapture(e.pointerId);touches.set(e.pointerId,e)
+ clearTimeout(partTap);model.setPointerCapture(e.pointerId);touches.set(e.pointerId,e)
  tapStart=touches.size===1?e:null
  if(window.paintStudio?.active)paintStudio.press(tapStart)
  if(touches.size===2){pinchStart=Math.max(1,fingerDistance());pinchZoom=z}
 }
+let trailShift=0,printStrokes
+model.addEventListener('pointerdown',()=>{printStrokes=document.querySelector('.box .strokes')})
+function settlePrint(){
+ trailShift=0
+ printStrokes?.style.removeProperty('translate')
+}
+for(const name of ['pointerup','pointercancel','lostpointercapture'])model.addEventListener(name,settlePrint)
 model.onpointermove=e=>{
  const prev=touches.get(e.pointerId)
  if(!prev)return
@@ -323,6 +364,10 @@ model.onpointermove=e=>{
  if(touches.size===2)z=Math.max(.4,Math.min(4,pinchZoom*fingerDistance()/pinchStart))
  else if(touches.size===1){
   turnDial(e.clientX-prev.clientX,e.clientY-prev.clientY)
+  if(!motion.matches&&printStrokes){
+   trailShift=Math.max(-12,Math.min(12,trailShift+(e.clientX-prev.clientX)*.08))
+   printStrokes.style.translate=trailShift+'px '+(-trailShift*.268)+'px'
+  }
   y-=(e.clientX-prev.clientX)*.012;x+=(e.clientY-prev.clientY)*.012
   if(tapStart&&Math.hypot(e.clientX-tapStart.clientX,e.clientY-tapStart.clientY)>6)tapStart=null
  }
@@ -332,8 +377,16 @@ model.onpointerup=e=>{
  touches.delete(e.pointerId)
  if(window.paintStudio?.active)paintStudio.release(e)
  else if(tapStart&&e.timeStamp-tapStart.timeStamp<260){
-  if(prevTap&&e.timeStamp-prevTap<310){prevTap=0;reset()}
-  else prevTap=e.timeStamp
+  if(prevTap&&e.timeStamp-prevTap<310){clearTimeout(partTap);prevTap=0;reset()}
+  else {
+   prevTap=e.timeStamp
+   const key=hitPart(e),current=id
+   if(key)partTap=setTimeout(()=>{
+    if(current!==id||touches.size||window.paintStudio?.active||document.querySelector('dialog[open]'))return
+    const card=[...document.querySelectorAll('#loadout [data-code]')].find(b=>b.dataset.code===key)
+    if(card&&!card.classList.contains('on'))card.click()
+   },310)
+  }
  }
  if(!touches.size)endDrag()
  tapStart=null

@@ -58,14 +58,73 @@
  const jaChip={Bahamut:'バハムート',Brachio:'ブラキオ',Cerberus:'ケルベロス',Drake:'ドレイク',Dran:'ドラン',Emperor:'エンペラー',Fox:'フォックス',Hells:'ヘルズ',Knight:'ナイト',Pegasus:'ペガサス',Perseus:'ペルセウス',Phoenix:'フェニックス',Ragna:'ラグナ',Rhino:'ライノ',Sol:'ソル',Unicorn:'ユニコーン',Valkyrie:'ワルキューレ',Whale:'ホエール',Wizard:'ウィザード',Wolf:'ウルフ'}
  const jaMain={Arc:'アーク',Blast:'ブラスト',Brave:'ブレイブ',Brush:'ブラッシュ',Dark:'ダーク',Eclipse:'エクリプス',Flame:'フレイム',Flare:'フレア',Hunt:'ハント',Might:'マイト',Reaper:'リーパー',Volt:'ボルト',Blitz:'ブリッツ',Delta:'デルタ',Fortress:'フォートレス',Rage:'レイジ',Whip:'ウィップ'}
  const jaWhole={'Bucks Antlers':'バックスアントラーズ','Kraken Wriggle':'クラーケンリグル','Hornet Fort':'ホーネットフォート'}
- // Use the Latin product name alone when the Japanese spelling has no source.
+ // Phonetic fallbacks for regional products and custom chip/blade combinations.
+ Object.assign(jaChip,{Leon:'レオン',Kraken:'クラーケン',Bucks:'バックス',Hornet:'ホーネット',Kid:'キッド',Tiga:'ティガ',AFC:'エーエフシー',NFC:'エヌエフシー',EVA:'エヴァ'})
+ Object.assign(jaMain,{Fang:'ファング',Wriggle:'リグル',Antlers:'アントラーズ',Fort:'フォート'})
+ const phonetic={
+  "Shinobi Knife": "シノビナイフ",
+  "Samurai Steel": "サムライスチール",
+  "Orochi Cluster": "オロチクラスター",
+  "Bison Valor": "バイソンヴァラー",
+  "Croc Crunch": "クロッククランチ",
+  "Spinosaurus": "スピノサウルス",
+  "Quetzalcoatlus": "ケツァルコアトルス",
+  "The Mandalorian": "マンダロリアン",
+  "Moff Gideon": "モフ・ギデオン",
+  "Yell Kong": "エールコング",
+  "Iron Man": "アイアンマン",
+  "Thanos": "サノス",
+  "Spider-Man": "スパイダーマン",
+  "Venom": "ヴェノム",
+  "Luke Skywalker": "ルーク・スカイウォーカー",
+  "Darth Vader": "ダース・ベイダー",
+  "Optimus Primal": "オプティマスプライマル",
+  "Starscream": "スタースクリーム",
+  "Optimus Prime": "オプティマスプライム",
+  "Megatron": "メガトロン",
+  "Captain America": "キャプテン・アメリカ",
+  "Red Hulk": "レッドハルク",
+  "Miles Morales": "マイルス・モラレス",
+  "Green Goblin": "グリーンゴブリン",
+  "Bumblebee": "バンブルビー",
+  "Shockwave": "ショックウェーブ",
+  "Obi-Wan Kenobi": "オビ＝ワン・ケノービ",
+  "General Grievous": "グリーヴァス将軍",
+  "Chewbacca": "チューバッカ",
+  "Stormtrooper": "ストームトルーパー",
+  "Gust Bat": "ガストバット",
+  "Stun Medusa": "スタンメデューサ",
+  "Hurricane Enlil IS": "ハリケーンエンリルIS",
+  "Hack Viking": "ハックバイキング",
+  "Clamp Crab": "クランプクラブ",
+  "Grogu": "グローグー",
+  "Snowtrooper": "スノートルーパー",
+  "Mister Fantastic": "ミスター・ファンタスティック",
+  "Doctor Doom": "ドクター・ドゥーム",
+  "Hulk": "ハルク",
+  "Ridge Triceratops": "リッジトリケラトプス",
+  "Shatter Horus": "シャッターホルス",
+  "Glare Cyclops": "グレアサイクロプス",
+  "Luster Dragoon": "ラスタードラグーン",
+  "Sieg Superion": "ジークスペリオン",
+  "Croco Tread": "クロコトレッド",
+  "Phoenix Force WH": "フェニックスフォースWH",
+  "Horus Shatter": "ホルスシャッター",
+  "T. Rex": "ティラノサウルス",
+  "Mosasaurus": "モササウルス",
+  "Cutter Shinobi": "カッターシノビ",
+  "Rampart Aegis": "ランパートイージス",
+  "Vanish Lucifer": "ヴァニッシュルシファー",
+  "Seize Jaguar": "シーズジャガー"
+}
  // Phoenix Feather: Takara Tomy CX-20 manual.
  jaBlade['Phoenix Feather']='フェニックスフェザー'
  const jaName=t=>{
   if(jaWhole[t]||jaBlade[t])return jaWhole[t]||jaBlade[t]
   const cut=t.indexOf(' '),chip=jaChip[t.slice(0,cut)],blade=jaMain[t.slice(cut+1)]
-  return cut>0&&chip&&blade?chip+blade:''
+  return cut>0&&chip&&blade?chip+blade:phonetic[t]||''
  }
+ window.boxJapaneseName=jaName
  const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')
  const el=(tag,cls,html='')=>{const e=document.createElement(tag);e.className=cls;e.setAttribute('aria-hidden','true');e.innerHTML=html;return e}
  const shown=e=>e&&e.checkVisibility({visibilityProperty:true,opacityProperty:true})&&e.getBoundingClientRect().height>0
@@ -388,7 +447,7 @@ ${slot}
   const line=get('family').textContent.trim()||'CX'
   root.dataset.line=line
   // The band reads like the one on the box: the product code, then the name in Latin letters over the name and the build.
-  // A single part shown on its own, or a Bey with no official Japanese name, keeps the build alone on the large line.
+  // A single part shown on its own keeps the build alone on the large line.
   const name=get('titleId').textContent.trim(),build=get('specification').textContent.trim()
   const ja=document.querySelector('#scene.isolated')?'':jaName(name)
   const large=ja?`<i lang="ja" style="--n:${[...ja].length}">${ja}</i>${esc(build.replace(/\s+/g,''))}`:esc(build)

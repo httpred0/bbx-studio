@@ -65,13 +65,17 @@ window.workspace=(()=>{
    saved='Draft restored on this device'
   }).catch(()=>flash('Could not restore this draft'))
  }catch{}
+ let previewOwner,previewPart,previewFade
  function hover(b,k){
   const leave=()=>{clearTimeout(hoverTimer);if(preview){preview=null;draw()}}
   b.onpointerenter=e=>{
    if(e.pointerType!=='mouse'||deckView.active||combo.includes(k))return
    hoverTimer=setTimeout(()=>{
     if(!b.isConnected||!b.matches(':hover'))return
-    preview=(isolated?[k]:combo.map(i=>type(i)===type(k)?k:i)).map(i=>'E:'+i).join('~')
+    previewOwner=b;previewPart=k
+    clearTimeout(previewFade)
+    previewFade=setTimeout(()=>{previewPart=null;if(preview)draw()},420)
+    preview=(isolated?[k]:partsWith(k,combo.slice())).map(i=>'E:'+i).join('~')
     draw()
    },170)
   }
@@ -142,7 +146,7 @@ window.workspace=(()=>{
   }
   const slots=inventory.availability([combo])
   const owned=slots.filter(s=>s.state!=='missing').length
-  add('Compare Beys','','M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4zM15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4z',compare)
+  add('Compare Beys',combo.join()!==initial[2].join()||paintStudio.changed||stickers.changed?'Original':'','M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4zM15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4z',compare)
   add('Bey Analysis',massLabel(combo),'M3 18a10 10 0 1 1 18 0M12 15l5-6M11 15a1 1 0 1 0 2 0 1 1 0 1 0-2 0',()=>deckView.analyzeBey(current()))
   add('Buildability',ids.some(k=>inventory.count(k)>0)?owned+' / '+slots.length:'Set up','M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',buildability)
   if(!mobileLayout.matches){
@@ -379,7 +383,10 @@ window.workspace=(()=>{
    if(!options.childElementCount)options.append(el('p','No matching Beys'))
    options.scrollTop=0
   }
-  load(panes[0],a);select(pool.find(b=>b.parts.join()!==combo.join())||a)
+  const custom=combo.join()!==initial[2].join()||paintStudio.changed||stickers.changed
+  if(custom)a.name='Custom · '+text(a)
+  load(panes[0],a)
+  select(custom?{name:'Original · '+text({parts:initial[2]}),parts:initial[2].slice(),source:initial[1],light:a.light,opacity:a.opacity}:pool.find(b=>b.parts.join()!==combo.join())||a)
   field.oninput=searchOptions;searchOptions()
  }
  let lastPulse=0
@@ -442,6 +449,7 @@ window.workspace=(()=>{
     const dy=e.clientY-start.y
     const close=e.type==='pointerup'&&(dy>Math.min(105,d.offsetHeight*.26)||dy>34&&dy/(e.timeStamp-start.time)>.55)
     start=null;d.classList.remove('sheetDragging')
+    if(!close&&!motion.matches&&d.style.translate)d.animate([{translate:d.style.translate},{translate:'0 0'}],{duration:220,easing:'cubic-bezier(.2,.75,.25,1)'})
     if(close){
      if(document.documentElement.dataset.look==='box'){
       d.style.setProperty('--departure','105%')
@@ -464,7 +472,7 @@ window.workspace=(()=>{
  document.addEventListener('close',e=>{
   if(e.target instanceof HTMLDialogElement)e.target.querySelector('.sheetGrip')?.remove()
  },true)
- return {shopping,recentParts,record,hover,get preview(){return preview},
+ return {shopping,recentParts,record,hover,get previewPart(){return preview?previewPart:null},get preview(){if(preview&&!previewOwner?.isConnected)preview=null;return preview},
  remember(){context={q:search.value,top:list.scrollTop,variantGroup,line}},
  back(){
   if(!context||deckView.active)return false

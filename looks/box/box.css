@@ -18,7 +18,7 @@
  --coatOn:linear-gradient(104deg,#fff0 24%,var(--q0) 38%,var(--q1) 50%,var(--q0) 62%,#fff0 76%);
  --hair:#0c0d1038;--behind:#c3c7cd;--outline:#c6cad1;--build:#a6aab1;
  --lens:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d525a' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6'/%3E%3C/svg%3E");
- --bg:var(--print);--mid:#fff;--card:#0c0d1008;--glass:var(--paper);--stroke:#0c0d1021;--ink:#0c0d10;--muted:#4d525a;
+ --bg:var(--print);--mid:#fff;--card:#0c0d1008;--glass:var(--paper);--stroke:#0c0d1021;--ink:#0c0d10;--muted:#434953;
  --accent:#0c0d10;--wash:#0c0d100f;--shadow:#0000;--well:#0c0d1013;--tile:#fff;--chosen:#0c0d102b;--surface:var(--paper);
  --shelf:#fff;--selected:#fff;--sheen:none;--lift:none;--raised:none;--sunken:none;--recess:none;--contact:#0000;
  --panel-light:none;--pool:#0000;--paint:var(--ink);
@@ -49,7 +49,7 @@
  /* A grey block on the sheet is a tint of ink, never a solid colour: the board and the lamp show through it. A block that
     is pressed in (a field, a row of tabs) is shaded at its top edge and lit at its bottom one; a block that stands on the
     sheet (a tile, a chosen row) is lit at its top edge. */
- --rowOn:#0c0d1021;--glowIn:#ffffffa6;
+ --rowOn:#0c0d1019;--glowIn:#ffffffa6;
  --sink:inset 0 1px 2px #0c0d101f,inset 0 -1px 0 #ffffffb3;--rim:inset 0 1px 0 #ffffffd9,inset 0 -1px 0 #0c0d1017;
  --lean:-12.8deg
 }
@@ -67,7 +67,7 @@
 }}
 html[data-theme=dark]{
  /* Dark is a deep slate, not black: every surface leans a few degrees towards blue, and the box is lit from its middle. */
- --rowOn:#ffffff1f;--glowIn:#ffffff2e;
+ --rowOn:#ffffff30;--glowIn:#ffffff2e;
  --sink:inset 0 1px 2px #00000080,inset 0 -1px 0 #ffffff14;--rim:inset 0 1px 0 #ffffff21,inset 0 -1px 0 #0000005c;
  --grain:url(grain-dark.webp);
  --board:linear-gradient(180deg,#252932,#181b22);
@@ -76,7 +76,7 @@ html[data-theme=dark]{
  --paper:#1b1e25;--paper2:#13161b;--print:#12151b;
  --hair:#ffffff33;--behind:#06070a;--outline:#494e58;--build:#626873;
  --lens:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23afb3ba' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6'/%3E%3C/svg%3E");
- --mid:#20232b;--stroke:#ffffff24;--ink:#f4f5f6;--muted:#afb3ba;--accent:#fff;--wash:#ffffff12;
+ --mid:#20232b;--stroke:#ffffff24;--ink:#f4f5f6;--muted:#c1c5cc;--accent:#fff;--wash:#ffffff12;
  --well:#00000061;--tile:#20232b;--chosen:#ffffff21;--shelf:#20232b;--selected:#20232b;--brush:#2f333c;--brush3:#c9ccd1;--under:#06070a;
  --blade:hsl(var(--paint-hue,210) var(--bladeSat) calc(50% - var(--bladeDim)));--bladeTint:hsl(var(--paint-hue,210) var(--bladeSat) calc(68% - var(--bladeDim)*.4));--bladeDeep:hsl(var(--paint-hue,210) var(--bladeSat) calc(30% - var(--bladeDim)*.5));
  --cut:drop-shadow(0 -1px 0 #ffffff4d) drop-shadow(1px 0 0 #ffffff26) drop-shadow(-1px 0 0 #ffffff26) drop-shadow(0 1px 0 #ffffff1a) drop-shadow(0 4px 5px #000000cc);
@@ -1022,3 +1022,87 @@ dialog.comboActions>button[aria-label=Close]{padding:0;transition:color .2s var(
  dialog.productSheet.comboActions>button[aria-label=Close]{position:absolute;inset:12px 12px auto auto;width:44px;height:44px;margin:0}
  dialog.comboActions>h2{margin-right:0;padding-right:36px}
 }
+
+/* Library and collection share the same print, spacing and interaction rhythm. */
+#list button.on:before{content:'';display:block;position:absolute;inset:17px auto 17px 0;width:3px;height:auto;background:var(--ink);transform:none;clip-path:polygon(0 3px,100% 0,100% calc(100% - 3px),0 100%);animation:none}
+#list button.on b{font-weight:800}
+#list button[data-format] span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list button[data-format] span:before{font:800 10px/1 Archivo,sans-serif;content:var(--medium);background:var(--wash);padding:3px 4px;border-radius:2px;flex:none}
+#list [data-format="Photo"]{--medium:"PHOTO"}
+#list [data-format="3D"]{--medium:"3D"}
+#list button span,#savedList .savedBey small{font-size:12.5px;line-height:1.3}
+#loadout button.pointed:not(.on){background-color:var(--wash);background-size:100% 6px}
+#saveBuild.unsaved span:after{content:' *';font-weight:900}
+#inventoryTab:not([data-availability=""])[data-availability] span:after{content:' · ' attr(data-availability);font-size:11px}
+.savedTools:not([hidden]){display:flex;align-items:center;gap:8px}
+.inventoryOpen .savedTools{display:none}
+.savedTools input{flex:1;min-width:0;width:0}
+.savedTools :is(input,button),#typeToggle,.collectionTransfer button{box-sizing:border-box;min-height:36px;padding-inline:12px;border-radius:3px}
+.savedTools :is(input,button){font:600 13px Archivo,sans-serif;background:var(--wash);color:var(--ink);border:none}
+#savedList .savedBey.insertBefore{box-shadow:inset 0 3px var(--ink)}
+#savedList .savedBey.insertAfter{box-shadow:inset 0 -3px var(--ink)}
+#savedList .savedBey.dragSource{opacity:.4}
+#savedList .empty>b,.invWelcome>b{font:italic 900 21px/1.1 Archivo,sans-serif;font-stretch:70%;text-transform:uppercase}
+#savedList .empty p,.invWelcome p{max-width:30ch;line-height:1.45;color:var(--muted);text-wrap:balance}
+#list button.clearResults,#savedList .clearResults{display:block;text-align:center;width:100%;padding:16px 8px;background:var(--wash);border-radius:3px}
+dialog h2{line-height:1.15!important;text-wrap:balance;overflow-wrap:anywhere}
+dialog>h2,dialog form>h2{padding-right:30px}
+dialog>h2+p,dialog #summary{margin:8px 0 18px;color:var(--muted);font-size:13px;line-height:1.45}
+dialog .actions{gap:8px;margin-top:18px}
+dialog .actions button,dialog .workRow{min-height:38px;border-radius:3px}
+@media(hover:hover){
+ #list button:not(.on):hover{--fill:var(--wash)}
+ .savedTools button:hover,dialog .workRow:hover{background-color:var(--rowOn)}
+}
+@media(prefers-reduced-motion:no-preference){
+ :is(#list,.savedTools,.viewerActions,#loadout,.actions,#typeOptions) button:enabled:active{transform:scale(.975)}
+ #list button:enabled:active{transform:scale(.99)}
+}
+@media(max-width:800px){
+ .savedTools :is(input,button),dialog .actions button,dialog .workRow,#typeToggle{min-height:44px}
+ .savedTools input,dialog input[type=search],#buildName{font-size:16px}
+ #inventoryTab[data-availability] span:after{display:none}
+ dialog.sheetDragging{transition:none!important}
+}
+
+.mobileStock{display:none}
+dialog h2 small[lang=ja]{display:block;margin-top:6px;color:var(--muted);font:700 13px/1.4 'Noto Sans JP',sans-serif;letter-spacing:.03em}
+#list button[data-format] span:before{display:inline-block;margin-right:6px;vertical-align:1px}
+@media(max-width:800px){
+ body.browsing:not(.deckMode,.sheetMini,.sheetTall):has(#back:not([hidden])):not(:has(#search:focus)) {--sheet:min(68dvh,max(410px,59dvh));--sheetHeight:min(68dvh,max(410px,59dvh))}
+ body.browsing:not(.deckMode) #scene{transition:height .32s var(--mo-ease),opacity .22s ease}
+ body.browsing.draggingPanel:not(.deckMode) #scene{transition:none}
+ #inventoryTab .mobileStock{display:block;position:absolute;right:0;top:calc(100% + 4px);font:700 10px Archivo,sans-serif;color:var(--ink);white-space:nowrap;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){body.browsing:not(.deckMode) #scene{transition:none}}
+
+/* Small cues on the printed face and the index. */
+.caption .modelName #specification{font-size:.9em;letter-spacing:-.015em}
+.box .strokes{transition:translate .34s var(--mo-ease)}
+.partHint{position:fixed;inset:0 auto auto 0;z-index:90;pointer-events:none;opacity:0;transform:translateY(3px);border-radius:3px;padding:8px 11px;background:var(--ink);color:var(--paper);font:700 12px/1.2 Archivo,sans-serif;transition:opacity .16s,transform .2s var(--mo-ease)}
+.partHint.visible{opacity:1;transform:none}
+#list button[data-k]{column-gap:12px;min-height:68px}
+#list button[data-format]{touch-action:pan-y pinch-zoom}
+#list .variantSamples{display:inline-flex;align-items:center;vertical-align:middle;margin-right:7px;gap:2px}
+#list button .variantSamples img{width:21px;height:21px;object-fit:contain;filter:none;transform:none}
+#list button[data-group] span{line-height:22px}
+#list button[data-group] b{align-self:end}
+#savedList .deckTrio{display:flex;align-items:center;flex:none}
+#savedList .deckTrio img{width:25px;height:25px;object-fit:contain;margin-left:-5px;filter:drop-shadow(0 1px 1px #0002)}
+#savedList .deckTitle{gap:7px;margin:2px 0 18px}
+#savedList .deckTitle input{max-width:34%;color:var(--ink);font-weight:750}
+#savedList .savedBey:not(:has(.deckGrip)){grid-template-columns:minmax(0,1fr) 30px}
+dialog>h2,dialog form>h2{margin-top:0;margin-bottom:10px;line-height:1.16!important}
+dialog button[aria-label="Close"]{display:grid;place-items:center}
+dialog button[aria-label="Close"] svg{width:18px;height:18px}
+:is(.viewerActions,#viewTools) button svg:not([fill=currentColor]){width:17px;height:17px;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){
+ #list img.ready,#savedList .savedBey img.ready{animation:printThumb .28s var(--mo-ease)}
+ @keyframes printThumb{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+}
+@media(max-width:800px){
+ #list button[data-k]{min-height:64px;column-gap:10px}
+ #savedList .deckTitle{gap:3px}
+ #savedList .deckTrio img{width:21px;height:21px}
+}
+@media(prefers-reduced-motion:reduce){.partHint,.box .strokes{transition:none}}

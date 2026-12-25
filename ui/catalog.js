@@ -338,14 +338,20 @@ function show(){
   variants.append(b)
   if(physicalMode&&k===selected)requestAnimationFrame(()=>{if(b.isConnected)b.scrollIntoView({block:"nearest",inline:"nearest"})})
  }
+ const marker=list.querySelector('button.on')
  for(const b of list.children)b.classList.toggle('on',isPart()?!!selected&&b.dataset.k===base(selected):!editing&&!changed&&b.dataset.k===initial[1])
+ const marked=list.querySelector('button.on')
+ if(marker&&marked&&marker!==marked&&!motion.matches&&typeof KeyframeEffect!=='undefined'&&'pseudoElement' in KeyframeEffect.prototype){
+  const dy=marker.offsetTop-marked.offsetTop
+  if(Math.abs(dy)<list.clientHeight)marked.animate([{transform:'translateY('+dy+'px)'},{transform:'translateY(0)'}],{pseudoElement:'::before',duration:260,easing:'cubic-bezier(.2,.75,.3,1)'})
+ }
  if(physicalMode)retail.comboProducts()
  window.deckView?.sync()
  window.inventory?.refresh();window.workspace?.record()
  fitHeading()
  if(previous!==id){softEntry(document.querySelector('.caption'));if(x!==undefined)draw()}
 }
-function swap(k){
+function partsWith(k,combo){
  const t=type(k),i=combo.findIndex(a=>type(a)===t)
  const integrated=b=>['BT_Tr','BT_Op'].includes(base(b))
  const donor=sets.find(s=>s[2].includes(k))||sets.find(s=>s[2].some(b=>base(b)===base(k)))
@@ -362,6 +368,10 @@ function swap(k){
  combo[combo.findIndex(b=>type(b)===t)]=k
  if(t==='BT'&&integrated(k)||t==='BD'&&['BD_68','BD_69','BD_71','BD_72'].includes(base(k)))combo=combo.filter(b=>type(b)!=='RA')
  if(!get(combo,'RA')&&!integrated(get(combo,'BT'))&&!['BD_68','BD_69','BD_71','BD_72'].includes(base(get(combo,'BD')||'')))combo.splice(-1,0,get(initial[2],'RA')||fallbackParts[1])
+ return combo
+}
+function swap(k){
+ combo=partsWith(k,combo.slice())
  show()
 }
 function menu(){
@@ -394,14 +404,14 @@ function menu(){
   const family=bladeLines[base(a[0])]||'CX'
   if(!inLine(family)||(chosenTypes.size&&!chosenTypes.has(bitType(a))))continue
   const products=physicalMode?(data.products[s[1]]||[]).map(retail.brand):[]
-  rows.push([title(a),family+' · '+spec(a)+' · '+(products.join(' / ')||bitType(a)),s[1],()=>{search.blur();setSheet(false);window.stickers?.load();window.paintStudio?.load();editing=null;initial=s;combo=a.slice();isolated=false;show();draw();window.inventory?.onSelected()},[...(data.regionalNames?.[title(a)]||[]),...a.map(nameOf),names[base(a[0])],...products,...products.map(product=>retail.keywords(product,a)),physicalMode?retail.entries.get(a[0])?.color:'',a[0]==='BD_54_real_Orange'?'Yellow':''].join(' '),a])
+  rows.push([title(a),family+' · '+spec(a)+' · '+(products.join(' / ')||bitType(a)),s[1],()=>{search.blur();if(!swipingVariant)setSheet(false);window.stickers?.load();window.paintStudio?.load();editing=null;initial=s;combo=a.slice();isolated=false;show();draw();window.inventory?.onSelected()},[...(data.regionalNames?.[title(a)]||[]),...a.map(nameOf),names[base(a[0])],...products,...products.map(product=>retail.keywords(product,a)),physicalMode?retail.entries.get(a[0])?.color:'',a[0]==='BD_54_real_Orange'?'Yellow':''].join(' '),a])
  }
  if(!part&&physicalMode)for(const photo of data.photos){
   const kind=bitTypes.get(photo.bit)||''
   if(!inLine(photo.family)||(chosenTypes.size&&!chosenTypes.has(kind)))continue
   const label=photo.name+(photo.variant?' · '+photo.variant:'')
   const sub=[photo.ratchet+photo.bit,photo.brand,photo.product.split(' ')[0],'Photo'].join(' · ')
-  rows.push([label,sub,photo.key,()=>retail.photo(photo),[...Object.entries(data.regionalNames||{}).filter(([n,list])=>n===photo.name||list.includes(photo.name)).flatMap(([n,list])=>[n,...list]),photo.product,...(photo.otherProducts||[]),photo.also,photo.also?'Takara Tomy':'',kind,photo.family,...photo.parts.flat()].join(' '),[],photo])
+  rows.push([label,sub,photo.key,()=>{search.blur();retail.photo(photo)},[...Object.entries(data.regionalNames||{}).filter(([n,list])=>n===photo.name||list.includes(photo.name)).flatMap(([n,list])=>[n,...list]),photo.product,...(photo.otherProducts||[]),photo.also,photo.also?'Takara Tomy':'',kind,photo.family,...photo.parts.flat()].join(' '),[],photo])
  }
  const words=search.value.trim().split(/\s+/).map(norm).filter(Boolean)
  rows=rows.filter(([label,sub,key,,details,pieces,photo])=>{
@@ -432,6 +442,7 @@ function menu(){
    rows=[...groups].map(([name,items])=>{
     if(items.length===1)return items[0]
     const r=(items.find(a=>a[2]===initial[1])||items.find(a=>!a[6])||items[0]).slice()
+    r[7]=items.filter(item=>item[2]!==r[2]).slice(0,3)
     r[0]=name;r[1]=items.length+' variants';r[3]=()=>{groupScroll=list.scrollTop;variantGroup=name;menu()}
     return r
    })
@@ -443,10 +454,27 @@ function menu(){
  const heading=document.querySelector('.partHeading h2')
  const headingText=part?types[category.value]:variantGroup?'Variants':'Library'
  if(heading.textContent!==headingText){heading.textContent=headingText;softEntry(heading)}
- for(const [label,sub,key,click,_,pieces,photo] of rows){
+ for(const [label,sub,key,click,_,pieces,photo,samples] of rows){
   let b=document.createElement('button'),info=document.createElement('span')
   if(!part&&sub.endsWith(' variants'))b.dataset.group='true'
   b.dataset.k=key;b.title=part?label:label+' · '+sub;const txt=document.createElement('b');txt.textContent=label;info.textContent=sub;b.append(photo?retail.picture(photo):thumb(pieces),txt,info);b.onclick=click;list.append(b)
+  if(samples){
+   const strip=document.createElement('i')
+   strip.className='variantSamples';strip.setAttribute('aria-hidden','true')
+   for(const item of samples){
+    const image=item[6]?retail.picture(item[6]):thumb(item[5])
+    image.title=item[1]
+    strip.append(image)
+   }
+   info.prepend(strip)
+  }
+  if(part)window.workspace?.hover(b,pieces[0])
+  else if(!b.dataset.group){
+   b.dataset.format=photo?'Photo':'3D'
+   info.textContent=sub.replace(/ · Photo$/,'')
+   info.title=info.textContent
+   b.setAttribute('aria-label',label+' · '+info.textContent+' · '+b.dataset.format)
+  }
   if(!part&&!photo&&!b.dataset.group&&physicalMode){
    b.oncontextmenu=e=>{e.preventDefault();window.inventory?.choose(pieces)}
    b.title+=' · Right-click to add to Inventory'
@@ -485,3 +513,27 @@ const theme=document.querySelector('#theme')
 
 
 
+
+// Swipes belong to the variant list, never the 3D camera.
+let variantTouch,swipingVariant=false
+list.addEventListener('pointerdown',e=>{
+ variantTouch=e.isPrimary&&e.pointerType==='touch'&&variantGroup&&!isPart()?e:null
+})
+list.addEventListener('pointercancel',()=>{variantTouch=null})
+list.addEventListener('pointerup',e=>{
+ const start=variantTouch
+ variantTouch=null
+ if(!start||start.pointerId!==e.pointerId||!variantGroup||isPart())return
+ const dx=e.clientX-start.clientX
+ if(Math.abs(dx)<52||Math.abs(dx)<2*Math.abs(e.clientY-start.clientY))return
+ const rows=[...list.querySelectorAll('button[data-format="3D"]')]
+ if(!rows.length)return
+ const active=rows.findIndex(b=>b.dataset.k===initial[1])
+ const next=rows[active<0?0:(active+(dx<0?1:-1)+rows.length)%rows.length]
+ const block=ev=>{if(ev.isTrusted){ev.preventDefault();ev.stopImmediatePropagation()}}
+ list.addEventListener('click',block,true)
+ setTimeout(()=>list.removeEventListener('click',block,true),300)
+ swipingVariant=true
+ try{next.click()}finally{swipingVariant=false}
+ next.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'})
+})

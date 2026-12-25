@@ -128,6 +128,17 @@ document.querySelector('.caption').append(collectionPrompt)
 function deckTitle(start){
  const heading=document.createElement('h3'),input=document.createElement('input')
  heading.className='deckTitle'
+ const trio=document.createElement('span')
+ trio.className='deckTrio';trio.setAttribute('aria-hidden','true')
+ for(const row of [...savedList.querySelectorAll('.savedBey')].slice(start,start+3)){
+  const img=row.querySelector('img')
+  if(!img)continue
+  const mini=new Image();mini.alt='';mini.onload=()=>mini.classList.add('ready')
+  const sync=()=>{mini.src=img.src}
+  if(img.complete&&img.naturalWidth)sync()
+  img.addEventListener('load',sync)
+  trio.append(mini)
+ }
  const label=start?'Deck '+(1+start/3):'Deck'
  input.value=builds[start].deck||label
  input.maxLength=44;input.setAttribute('aria-label','Rename '+label)
@@ -160,7 +171,7 @@ function deckTitle(start){
   heading.prepend(iconButton('openDeck','View deck in 3D','<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.25"/>',()=>deckView.open(start,input.value)))
   heading.append(iconButton('exportDeck','Export deck as TXT','<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',()=>window.exportDeck(start,input.value)))
  }
- savedList.append(heading)
+ input.before(trio);savedList.append(heading)
 }
 function reorder(from,to){
  if(from===to||to<0||to>=builds.length)return
@@ -169,7 +180,7 @@ function reorder(from,to){
  if(!persist(next))return flash('Storage unavailable')
  savedList.scrollTop=scroll
  const row=savedList.querySelectorAll('.savedBey')[to]
- row.animate([{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:230,easing:'ease-out'})
+ if(row&&!motion.matches)row.animate([{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:230,easing:'ease-out'})
  return row
 }
 function bindOrder(row,open,index){
@@ -231,7 +242,21 @@ function bindOrder(row,open,index){
   row.onpointerup=row.onpointercancel=row.onlostpointercapture=stop
  }
 }
+const savedTools=document.createElement('div')
+savedTools.className='savedTools'
+savedTools.innerHTML='<input type="search" placeholder="Search collection" aria-label="Search collection"><button type="button" title="Change display order">Deck order</button>'
+const [savedQuery,orderButton]=savedTools.children
+savedList.before(savedTools)
+let alphabetical=false
+savedQuery.oninput=redrawCollection
+orderButton.onclick=()=>{alphabetical=!alphabetical;orderButton.textContent=alphabetical?'Name A–Z':'Deck order';redrawCollection()}
 function redrawCollection(){
+ if(!builds.length){savedQuery.value='';alphabetical=false;orderButton.textContent='Deck order'}
+ savedTools.hidden=!builds.length
+ const term=savedQuery.value.trim().toLowerCase(),filtered=alphabetical||!!term
+ const results=[...builds.entries()].filter(([i,b])=>[b.name,spec(b.parts),...b.parts.map(nameOf),builds[i-i%3].deck||'Deck '+(1+Math.floor(i/3))].join(' ').toLowerCase().includes(term))
+ if(alphabetical)results.sort((a,b)=>a[1].name.localeCompare(b[1].name,'en',{numeric:true}))
+
  collectionPrompt.textContent=builds.length?'Choose a saved combo':'Choose a Bey to get started'
  total.textContent=builds.length?' ('+builds.length+')':''
  savedList.replaceChildren()
@@ -242,7 +267,11 @@ function redrawCollection(){
   blank.querySelector('button').onclick=()=>panelOpen(false,true,true)
   savedList.append(blank)
  }
- for(const [index,b] of builds.entries()){
+ if(builds.length&&!results.length){
+  const reset=document.createElement('button');reset.className='clearResults';reset.textContent='No matches · Clear search'
+  reset.onclick=()=>{savedQuery.value='';redrawCollection()};savedList.append(reset)
+ }
+ for(const [index,b] of results){
   const row=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button')
   const label=document.createElement('b'),info=document.createElement('small')
   row.className='savedBey';row.setAttribute('role','group');row.setAttribute('aria-label',b.name)
@@ -252,6 +281,7 @@ function redrawCollection(){
   del.setAttribute('aria-label','Manage '+b.name)
   del.onclick=()=>manageCombo(b,index,open,label)
   row.append(open,del);savedList.append(row)
+  if(filtered){info.textContent+=' · '+(builds[index-index%3].deck||'Deck '+(1+Math.floor(index/3)));continue}
   bindOrder(row,open,index)
   if(index%3===2||index===builds.length-1)deckTitle(index-index%3)
  }
@@ -309,6 +339,23 @@ function manageCombo(b,index,open,label){
  const add=(text,fn)=>{
   const btn=document.createElement('button');btn.textContent=text
   btn.onclick=()=>{d.close();fn()};d.append(btn)
+ }
+ if(builds.length>3){
+  const move=document.createElement('button');move.textContent='Move to deck'
+  move.onclick=()=>{
+   d.replaceChildren(close,h)
+   const original=index-index%3
+   for(let i=0;i<builds.length;i+=3){
+    if(i===original)continue
+    const deck=builds[i].deck||'Deck '+(i/3+1)
+    for(let j=i;j<Math.min(i+3,builds.length);j++)add(deck+' · Swap with '+builds[j].name,()=>{
+     const next=builds.slice()
+     ;[next[index],next[j]]=[next[j],next[index]]
+     flash(persist(next)?'Moved to '+deck:'Storage unavailable')
+    })
+   }
+  }
+  d.append(move)
  }
  add('Rename',()=>{
   const field=document.createElement('input')
