@@ -1106,3 +1106,12 @@ dialog button[aria-label="Close"] svg{width:18px;height:18px}
  #savedList .deckTrio img{width:21px;height:21px}
 }
 @media(prefers-reduced-motion:reduce){.partHint,.box .strokes{transition:none}}
+
+#lightPanel .soundRow{gap:5px;white-space:nowrap}
+#soundChoice{display:grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;width:var(--ctl);height:28px;flex:none;border-radius:3px;overflow:hidden;background:var(--well);box-shadow:var(--sink)}
+#soundChoice:before{content:'';position:absolute;inset:0 50% 0 0;background:var(--ink);z-index:-1;transition:transform .2s var(--mo-ease)}
+#soundChoice[data-on=true]:before{transform:translateX(100%)}
+#lightPanel #soundChoice button{display:grid;place-items:center;width:100%;height:100%;min-height:0;padding:0;border:0;border-radius:3px;background:none;box-shadow:none;color:var(--ink);font:700 12px/1 Archivo,sans-serif;transition:color .18s}
+#lightPanel #soundChoice button[aria-pressed=true]{color:var(--paper)}
+@media(pointer:coarse){#lightPanel .soundRow{height:48px}#soundChoice{height:40px}}
+@media(prefers-reduced-motion:reduce){#soundChoice:before{transition:none}}

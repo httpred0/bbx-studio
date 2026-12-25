@@ -473,7 +473,7 @@ frag=vec4(lit,alpha);}
     return {layers,draws:draws.sort((a,b)=>a.queue-b.queue),size:Math.sqrt(size2),dispose}
    }catch(e){dispose();throw e}
   }
-  function paint({layers,draws,size},x,y,z,day,light,clarity,spread=0,spin=0,colors={},pick=false,focus=null){
+  function paint({layers,draws,size},x,y,z,day,light,clarity,spread=0,spin=0,colors={},pick=false,focus=null,fitMotion=null){
    const a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y)
    gl.uniformMatrix3fv(u.rot,false,[c,b*d,-a*d,0,a,b,d,-b*c,a*c])
    let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity,previous
@@ -511,7 +511,14 @@ frag=vec4(lit,alpha);}
     gl.uniform1i(u.finish,custom?.finish||0)
     if(custom)gl.uniform3fv(u.pigment,custom.hex.slice(1).match(/../g).map(h=>parseInt(h,16)/255))
     if((opacity<1)!==transparent)continue
-    gl.uniform3f(u.move,-(left+right)/2,a*layer.offset+layer.shift-(top+bottom)/2,b*layer.offset)
+    let offset=layer.offset
+    if(fitMotion){
+     const active=part.key===fitMotion.key
+     const angle=y+(active?fitMotion.turn:0),co=Math.cos(angle),si=Math.sin(angle)
+     gl.uniformMatrix3fv(u.rot,false,[co,b*si,-a*si,0,a,b,si,-b*co,a*co])
+     if(active)offset+=fitMotion.lift*size
+    }
+    gl.uniform3f(u.move,-(left+right)/2,a*offset+layer.shift-(top+bottom)/2,b*offset)
     gl.uniform3fv(u.tint,tint);gl.uniform3fv(u.capTint,cap);gl.uniform1i(u.mode,mode);gl.uniform1f(u.opacity,opacity)
     gl.uniform4fv(u.nook,layer.nook);gl.uniform3fv(u.cover,layer.cover)
     // Clear plastic wider than a chip's window (.153) is a piece of its own: it may show more of itself than a window may.
@@ -570,7 +577,37 @@ frag=vec4(lit,alpha);}
  }
  const small=document.createElement('canvas')
  small.width=small.height=152
- let main,preview,scene,requested,frame,timer
+ // Only an explicit part choice arms a snap. Thumbnails and hover previews never do.
+ let pendingFit
+ function fitPart(old,key){
+  document.dispatchEvent(new Event('bbx:fit'))
+  pendingFit={old,key,deck:!!window.deckView?.active}
+  if(motion.matches){window.bbxSound?.('part');pendingFit=null}
+ }
+ function takeFit(key,deck){
+  if(!pendingFit||pendingFit.deck!==deck)return
+  const change=pendingFit
+  pendingFit=null
+  if(key.split('~').includes('E:'+change.key))return change
+ }
+ function travel(change,incoming,paint,valid){
+  const dir=['BT','RA','AB'].includes(group(change.key))?-1:1
+  return new Promise(resolve=>{
+   const start=performance.now()
+   let locked=false
+   function step(now){
+    if(!valid())return resolve()
+    const t=Math.min(1,Math.max(0,(now-start)/(incoming?210:85)))
+    const gap=!incoming?t*t:t<.74?1-(t/.74)**2:-.058*Math.sin(Math.PI*(t-.74)/.26)
+    if(incoming&&t>=.74&&!locked){locked=true;window.bbxSound?.('part')}
+    paint({key:incoming?change.key:change.old,lift:dir*.32*gap,turn:(incoming?-.72:.28)*gap})
+    if(t===1)resolve()
+    else requestAnimationFrame(step)
+   }
+   step(start)
+  })
+ }
+ let main,preview,scene,requested,frame,timer,entering
  const previews=new Map()
  async function thumbnail(el){
   const url=el.dataset.url,params=new URL(url,location.href).searchParams,key=params.get('id')
@@ -602,10 +639,17 @@ frag=vec4(lit,alpha);}
     main??=device(model)
     if(requested!==key){
      requested=key
+     const change=takeFit(key,false)
+     entering=null
      const next=await main.assemble(key)
+     const valid=()=>requested===key&&id===key&&!window.deckView?.active
+     if(change?.old&&scene&&valid()&&scene.draws.some(p=>p.key===change.old)){
+      await travel(change,false,m=>main.paint(...view(),false,null,m),valid)
+     }
      if(key!==(window.workspace?.preview||id)||key!==requested){next.dispose();if(requested===key)requested=null;return}
      scene?.dispose();scene=next;shown=key
-     if(!motion.matches&&!window.workspace?.preview){
+     if(change&&valid())entering=change
+     if(!change&&!motion.matches&&!window.workspace?.preview){
       model.getAnimations().filter(a=>a.id==='modelEntry').forEach(a=>a.cancel())
       model.animate([{opacity:.52,scale:.963},{opacity:1,scale:1}],{id:'modelEntry',duration:325,easing:'cubic-bezier(.2,.75,.25,1)'})
      }
@@ -613,6 +657,24 @@ frag=vec4(lit,alpha);}
     }
     if(!scene||shown!==key)return
     main.prepare(window.stickers?.value)
+    // A hovered variant may already be assembled before pointerup commits it.
+    if(!entering&&key===id){
+     entering=takeFit(key,false)
+     if(entering){
+      const change=entering
+      entering=null
+      const valid=()=>shown===key&&requested===key&&id===key&&!window.deckView?.active
+      await travel({...change,old:change.key},false,m=>main.paint(...view(),false,null,{...m,turn:-2.57*m.turn}),valid)
+      if(!valid())return
+      entering=change
+     }
+    }
+    if(entering){
+     const active=entering
+     entering=null
+     await travel(active,true,m=>main.paint(...view(),false,null,m),()=>scene&&shown===key&&requested===key&&id===key&&!window.deckView?.active)
+     if(shown!==key||requested!==key)return
+    }
     main.paint(...view(),false,window.paintStudio?.active?paintStudio.focus:window.workspace?.previewPart||model.dataset.hoverPart)
     fitDial(model,model.dataset.combo!==key,model.dataset.combo!==key)
     if(model.dataset.combo!==key){
@@ -631,5 +693,5 @@ frag=vec4(lit,alpha);}
    }
   })
  }
- return {device,schedule,thumbnail,manifest,pick:e=>shown===id&&scene?main.pick(view(),e):null,regions:()=>shown===id&&scene?scene.draws.filter(p=>!p.optionalStripe||window.stickers?.value[p.optionalStripe]?.key===p.key):[]}
+ return {device,schedule,thumbnail,manifest,fitPart,takeFit,travel,pick:e=>shown===id&&scene?main.pick(view(),e):null,regions:()=>shown===id&&scene?scene.draws.filter(p=>!p.optionalStripe||window.stickers?.value[p.optionalStripe]?.key===p.key):[]}
 })()

@@ -62,10 +62,10 @@ window.deckView=(()=>{
    ry+=delta;angle+=delta*16;dial.style.rotate=angle+'deg';paint()
   }
   let gpu,scene,key,version=0,rx,ry,drag
-  function paint(){
+  function paint(move=null){
    if(scene&&draft){
     const b=draft[i]
-    gpu.paint(scene,rx,ry,1.08,document.documentElement.dataset.theme==='light',b.light/100,b.opacity/100,0,spinning&&index===i?1:0,b.paint||{})
+    gpu.paint(scene,rx,ry,1.08,document.documentElement.dataset.theme==='light',b.light/100,b.opacity/100,0,spinning&&index===i?1:0,b.paint||{},false,null,move?.key?move:null)
    }
   }
   function reset(){
@@ -80,14 +80,20 @@ window.deckView=(()=>{
    if(key===next)return
    key=next
    const token=++version
-   canvas.style.opacity=.3
+   const change=i===index?webRenderer.takeFit(next,true):null
+   if(!change)canvas.style.opacity=.3
    try{
     gpu??=webRenderer.device(canvas)
     gpu.prepare(b.stickers)
     const loaded=await gpu.assemble(next)
     await gpu.ready()
     if(version!==token){loaded.dispose();return}
-    scene?.dispose();scene=loaded;paint();canvas.style.opacity=1
+    const valid=()=>version===token&&!!draft
+    if(change?.old&&scene)await webRenderer.travel(change,false,paint,valid)
+    if(!valid()){loaded.dispose();return}
+    scene?.dispose();scene=loaded;canvas.style.opacity=1
+    if(change)await webRenderer.travel(change,true,paint,valid)
+    if(valid())paint()
    }catch(err){
     if(version===token){key=null;el.querySelector('small').textContent='Unable to load · Retry';console.error(err)}
    }
@@ -296,7 +302,7 @@ window.deckView=(()=>{
   initial=prior.initial;editing=prior.editing;combo=current?.parts.slice()||prior.combo
   window.stickers.load(current?current.stickers:prior.stickers);window.paintStudio.load(current?current.paint:prior.paint)
   category.value=prior.category;switchTab('Game');panelOpen(toCollection,true)
-  if(save)flash('Deck saved')
+  if(save){window.bbxSound?.('save');flash('Deck saved')}
  }
  board.querySelector('button').onclick=()=>finish(false)
  board.querySelector('.deckBar button:last-child').onclick=()=>finish(true)

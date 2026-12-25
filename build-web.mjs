@@ -263,7 +263,7 @@ const boxPage=original||stadium?'':page
   .replace(/<script>try\{document\.documentElement\.dataset\.theme=localStorage\.getItem\('bbxTheme'\)\|\|'dark'\}catch\{\}<\/script>/,()=>boxTheme)
   .replace(/<link href="https:\/\/fonts\.googleapis[^>]*>/,'<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+JP:wght@900&display=swap" rel="stylesheet">')
   .replace('/ui/studio.css','/ui/box/studio.css').replace('/ui/paint.css"','/ui/box/paint.css"><link rel="stylesheet" href="/ui/box/box.css"')
-  .replace('</body>','<script src="/ui/box/box.js"></script></body>')
+  .replace('</body>','<script src="/ui/box/box.js"></script><script src="/ui/box/audio.js"></script></body>')
 const site=boxPage||page
 if(boxPage&&(!boxPage.includes('data-look="box"')||!boxPage.includes('bbxTheme-box')||!boxPage.includes('box.css')||!boxPage.includes('box.js')))throw Error('The Box page was not generated')
 const versioned=new Map()

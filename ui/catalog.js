@@ -371,7 +371,9 @@ function partsWith(k,combo){
  return combo
 }
 function swap(k){
+ const old=get(combo,type(k))
  combo=partsWith(k,combo.slice())
+ if(old!==k&&typeof webRenderer!=='undefined')webRenderer.fitPart(old,k)
  show()
 }
 function menu(){

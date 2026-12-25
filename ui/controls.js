@@ -312,7 +312,7 @@ function commit(){
  const uid=prior?.uid||crypto.randomUUID()
  const b={uid,...snapshot(buildName.value.trim())}
  if(!persist(prior?builds.map(old=>old.uid===uid?b:old):[...builds,b])){summary.textContent='Unable to save. Enable browser storage.';return}
- editing=uid;dismiss();show();flash(prior?'Combo updated':'Saved to Collection')
+ editing=uid;dismiss();show();window.bbxSound?.('save');flash(prior?'Combo updated':'Saved to Collection')
 }
 saveForm.onsubmit=e=>{e.preventDefault();commit()}
 
