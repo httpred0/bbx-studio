@@ -414,6 +414,10 @@ window.workspace=(()=>{
  function fitSheets(){
   const v=window.visualViewport
   const keyboard=v&&v.scale===1?Math.max(0,innerHeight-v.height-v.offsetTop):0
+  if(mobileLayout.matches){
+   document.body.style.setProperty('--keyboardInset',keyboard+'px')
+   document.body.style.setProperty('--visibleHeight',(v?.height||innerHeight)+'px')
+  }
   for(const d of document.querySelectorAll('dialog[open]')){
    d.style.setProperty('--keyboard',keyboard+'px')
    d.style.setProperty('--available',(v?.height||innerHeight)+'px')

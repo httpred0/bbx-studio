@@ -459,7 +459,7 @@ header #browseBeys{display:none}
  aside:has(#back:not([hidden])) #typeToggle span{display:none}
  aside:has(#back:not([hidden])) #typeToggle{min-width:38px;padding:0}
  aside:has(#back:not([hidden])) .library{gap:6px}
- body.browsing:has(#typeOptions:not([hidden])){--sheet:78%;--sheetHeight:78dvh}
+ body.browsing:has(aside #typeOptions:not([hidden])){--sheet:78%;--sheetHeight:78dvh}
 }
 @media(min-width:801px) and (min-height:540px){
  .dial{max-width:min(98cqw,var(--available,110cqh))}

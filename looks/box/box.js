@@ -4,6 +4,51 @@
  const analysis=document.querySelector('.deckHint button:not([aria-pressed])')
  analysis?.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m6 10V4m6 15v-6m5 6H3"/></svg>')
  const root=document.documentElement,get=id=>document.getElementById(id)
+ // Reuse the actual filter controls, so selections survive rotation and editing.
+ const options=get('typeOptions'),toggle=get('typeToggle')
+ const filterHome=document.createComment('filters')
+ options.before(filterHome)
+ const filters=document.createElement('dialog')
+ filters.className='productSheet phoneFilters'
+ filters.setAttribute('aria-label','Filters')
+ filters.innerHTML='<button aria-label="Close"></button><h2>Filters</h2><button class="showMatches">Show results</button>'
+ document.body.append(filters)
+ const results=filters.querySelector('.showMatches')
+ function refreshMatches(){
+  const count=get('list').querySelectorAll(':scope > button:not(.clearResults)').length
+  results.textContent=count?'Show '+count+(count===1?' result':' results'):'Back to results'
+ }
+ const matchWatch=new MutationObserver(refreshMatches)
+ function releaseFilters(){
+  if(filters.open||options.parentNode!==filters)return
+  options.hidden=true;filterHome.after(options)
+ }
+ filters.addEventListener('close',()=>{
+  if(filters.open)return
+  matchWatch.disconnect()
+  toggle.setAttribute('aria-expanded','false')
+  setTimeout(releaseFilters,200)
+ })
+ filters.onclick=e=>{
+  if(e.target===results||e.target.closest('button[aria-label=Close]')||e.target===filters&&e.clientY<filters.getBoundingClientRect().top)filters.close()
+ }
+ mobileLayout.addEventListener('change',()=>{
+  if(filters.open)filters.close()
+  releaseFilters()
+  if(mobileLayout.matches&&!options.hidden)filterPanel(false)
+ })
+ window.phoneFilters=open=>{
+  if(!mobileLayout.matches)return false
+  if(open){
+   results.before(options)
+   options.hidden=false;options.inert=false
+   refreshMatches()
+   matchWatch.observe(get('list'),{childList:true})
+   filters.showModal()
+  }else if(filters.open)filters.close()
+  else if(options.parentNode!==filters)options.hidden=true
+  return true
+ }
  // Wording exactly as printed in Japanese on the official boxes.
  const kana={Blade:'ブレード',Ratchet:'ラチェット',Bit:'ビット','Lock Chip':'ロックチップ','Main Blade':'メインブレード','Metal Blade':'メタルブレード','Over Blade':'オーバーブレード','Assist Blade':'アシストブレード'}
  const lineName={BX:'ベーシックライン',UX:'ユニークライン',CX:'カスタムライン'}

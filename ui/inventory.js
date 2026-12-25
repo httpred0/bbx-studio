@@ -235,6 +235,7 @@ window.inventory=(()=>{
   if(!variantLabel.contains(step)){
    const label=node('span',variantLabel.firstChild.textContent)
    label.className='invColor';label.title=label.textContent
+   if(mobileLayout.matches&&document.documentElement.dataset.look==='box')label.textContent=retail.entries.get(k)?.color||label.textContent
    variantLabel.firstChild.replaceWith(label);label.after(step)
   }
   amount.textContent=count(k)

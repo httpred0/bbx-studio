@@ -104,7 +104,7 @@ async function panelOpen(on,fromSwitch=false,startBuild=false,paint=false,enterD
   }
  }
  if(paint&&!wasPainting){studio.open();if(!mobileLayout.matches)tipOnce('paint','Hold a surface on the Bey to select it.')}
- if(on)tipOnce(builds.length?'order':'import',builds.length?'Drag the grip to reorder. Every three Beys form a deck.':'Use Import to bring in a saved combo from another device.')
+ if(on&&!mobileLayout.matches)tipOnce(builds.length?'order':'import',builds.length?'Drag the grip to reorder. Every three Beys form a deck.':'Use Import to bring in a saved combo from another device.')
  if(animate&&(paint||!mobileLayout.matches||on||fromSwitch)){
   const incoming=paint?studio.panel:aside
   panelAnimation=incoming.animate([edge,center],{duration:340,easing:'cubic-bezier(.16,.85,.25,1)'})

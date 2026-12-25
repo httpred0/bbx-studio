@@ -109,6 +109,7 @@ const typeToggle=document.getElementById('typeToggle'),typeOptions=document.getE
 let filterMove
 function filterPanel(open){
  typeToggle.setAttribute('aria-expanded',String(open))
+ if(window.phoneFilters?.(open))return
  if(document.documentElement.dataset.look==='box'&&!motion.matches){
   const el=typeOptions
   if(!filterMove&&open===!el.hidden)return

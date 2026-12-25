@@ -238,7 +238,27 @@ const icon=brandIcon?'<link rel="icon" href="data:image/svg+xml,'+encodeURICompo
 const page=original?html:html.replace('<title>',icon+'<title>').replace('<body>','<link rel="stylesheet" href="/ui/paint.css"><body>').replace('</body>','<script src="/ui/paint.js"></script><script src="/ui/stickers.js"></script><script src="/ui/transfer.js"></script><script src="/ui/deck.js"></script><script src="/ui/inventory.js"></script><script src="/ui/workspace.js"></script></body>')
 // The page is printed in the Box look: its own styles, fonts and script, and its own theme, which starts in light.
 const boxTheme="<script>try{document.documentElement.dataset.theme=localStorage.getItem('bbxTheme-box')||'light'}catch{}</script>"
+const publicSite='https://bbx-studio.vercel.app/'
+const shareImage=publicSite+'ui/box/bbx-cover.jpg'
+const description='Build and paint Beyblade X combos in 3D, track your parts and plan your next deck.'
+const previewTags=`
+<meta name="description" content="${description}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BBX Studio">
+<meta property="og:title" content="BBX Studio">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${publicSite}">
+<meta property="og:image" content="${shareImage}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BBX Studio - Build your Bey in 3D with Aero Pegasus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BBX Studio">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${shareImage}">`
 const boxPage=original||stadium?'':page
+  .replace('</title>', '</title>'+previewTags)
   .replace('<html lang="en"','<html lang="en" data-look="box"')
   .replace(/<script>try\{document\.documentElement\.dataset\.theme=localStorage\.getItem\('bbxTheme'\)\|\|'dark'\}catch\{\}<\/script>/,()=>boxTheme)
   .replace(/<link href="https:\/\/fonts\.googleapis[^>]*>/,'<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+JP:wght@900&display=swap" rel="stylesheet">')

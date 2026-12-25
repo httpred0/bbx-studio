@@ -266,7 +266,7 @@ window.deckView=(()=>{
   await panelOpen(false,false,false,false,true)
   if(savedPanel.parentElement.classList.contains("collectionOpen"))return
   setSheet(false)
-  tipOnce('rename','Select the deck name to rename it.')
+  if(!mobileLayout.matches)tipOnce('rename','Select the deck name to rename it.')
   draft=structuredClone(items);baseline=JSON.stringify(items.map(b=>b.parts))
   heading.defaultValue=name;heading.value=name
   board.hidden=false;document.body.classList.add('deckMode')
