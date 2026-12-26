@@ -251,6 +251,8 @@ const page=original?html:html.replace('<title>',icon+'<title>').replace('<body>'
 // The page is printed in the Box look: its own styles, fonts and script, and its own theme, which starts in light.
 const boxTheme="<script>try{document.documentElement.dataset.theme=localStorage.getItem('bbxTheme-box')||'light'}catch{}</script>"
 // ...and on the stage: the first thing the page does on a desktop is hand itself over to stage.html (looks/box/stage.js).
+// Ahead of both: what was saved at the site's old address is handed over to the new one (looks/box/carry.js).
+const carryScript=original||stadium?'':'<script>'+(await readFile('looks/box/carry.js','utf8')).replace(/^\s*\/\/.*$/gm,'').replace(/\n\s*\n+/g,'\n').replaceAll('</script','<\\/script')+'</script>'
 const stageScript=original||stadium?'':'<script>'+(await readFile('looks/box/stage.js','utf8')).replace(/^\s*\/\/.*$/gm,'').replace(/\n\s*\n+/g,'\n').replaceAll('</script','<\\/script')+'</script>'
 const publicSite='https://bbx-station.vercel.app/'
 const shareImage=publicSite+'ui/box/bbx-share.jpg'
@@ -274,11 +276,13 @@ const previewTags=`
 const boxPage=original||stadium?'':page
   .replace('</title>', '</title>'+previewTags)
   .replace('<html lang="en"','<html lang="en" data-look="box"')
-  .replace(/<script>try\{document\.documentElement\.dataset\.theme=localStorage\.getItem\('bbxTheme'\)\|\|'dark'\}catch\{\}<\/script>/,()=>boxTheme+stageScript)
+  .replace(/<script>try\{document\.documentElement\.dataset\.theme=localStorage\.getItem\('bbxTheme'\)\|\|'dark'\}catch\{\}<\/script>/,()=>carryScript+boxTheme+stageScript)
   .replace(/<link href="https:\/\/fonts\.googleapis[^>]*>/,'<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter+Tight:wght@500;600;700&family=Noto+Sans+JP:wght@900&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">')
   .replace('/ui/studio.css','/ui/box/studio.css').replace('/ui/paint.css"','/ui/box/paint.css"><link rel="stylesheet" href="/ui/box/box.css"')
   .replace('</body>','<script src="/ui/box/box.js"></script><script src="/ui/box/audio.js"></script></body>')
 const site=boxPage||page
+// The handover must reach the page whole: the replacements above could land inside it.
+if(boxPage&&!boxPage.includes(carryScript))throw Error('The handover script was altered')
 if(boxPage&&(!boxPage.includes('data-look="box"')||!boxPage.includes('bbxTheme-box')||!boxPage.includes('/stage.html#')||!boxPage.includes('box.css')||!boxPage.includes('box.js')))throw Error('The Box page was not generated')
 const versioned=new Map()
 for(const [,path] of site.matchAll(/(?:src|href)="(\/ui\/[^"]+\.(?:js|css))"/g)){
