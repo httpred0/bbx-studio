@@ -30,6 +30,13 @@ else{
  await cp('looks/box',output+'/ui/box',{recursive:true})
  // The stage: the page a desktop browser is sent to, which shows this site in a frame scaled to the window (stage.js).
  await copyFile('looks/box/stage.html',output+'/stage.html')
+ // On a touch screen :hover stays on the last thing tapped. Every :hover of the look's stylesheets is written so that
+ // it holds only while the page is not being used by touch (box.js marks the root with .touch); :where() adds nothing
+ // to a selector's weight, so no rule changes rank. (hover:hover) in a media query is left as it is.
+ for(const sheet of ['studio.css','paint.css','box.css']){
+  const css=await readFile('looks/box/'+sheet,'utf8')
+  await writeFile(output+'/ui/box/'+sheet,css.replace(/(?<!hover\s*):hover(?![\w-])/g,':hover:where(html:not(.touch) *)'))
+ }
 }
 for(const file of ['paint.js','transfer.js','studio.js','catalog.js','controls.js','webgl.js','x-tower.png']){
   await copyFile('ui/'+file,output+'/ui/'+file)

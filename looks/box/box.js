@@ -8,6 +8,26 @@
  const options=get('typeOptions'),toggle=get('typeToggle')
  const filterHome=document.createComment('filters')
  options.before(filterHome)
+ // A tap leaves :hover on whatever was tapped until something else is, so on a touch screen a button would stay washed
+ // grey, and the handle of a sheet with it. While the page is being used by touch the root is marked, and the build has
+ // written every :hover of these stylesheets so that it holds only where the root is not (build-web.mjs).
+ const touched=on=>document.documentElement.classList.toggle('touch',on)
+ if(matchMedia('(hover:none)').matches)touched(true)
+ addEventListener('touchstart',()=>touched(true),{capture:true,passive:true})
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&document.documentElement.classList.contains('touch'))touched(false)},{capture:true,passive:true})
+ // First visit on a phone: one line under the Bey says what answers to a finger. Shown once the box is open, gone at the
+ // first touch of the Bey or of a part, and not shown again.
+ try{
+  if(!localStorage.getItem('bbx.coach')){
+   const main=document.querySelector('main'),coach=document.createElement('div')
+   coach.id='coach';coach.setAttribute('role','status');coach.textContent='Drag the Bey to turn it · Tap a part to change it'
+   main.append(coach)
+   const show=()=>{if(!document.querySelector('.lid'))coach.classList.add('on');else setTimeout(show,400)}
+   setTimeout(show,1200)
+   const done=e=>{if(!e.target.closest?.('#model,#loadout'))return;coach.classList.remove('on');try{localStorage.setItem('bbx.coach','1')}catch{};removeEventListener('pointerdown',done,true);setTimeout(()=>coach.remove(),400)}
+   addEventListener('pointerdown',done,true)
+  }
+ }catch{}
  const filters=document.createElement('dialog')
  filters.className='productSheet phoneFilters'
  filters.setAttribute('aria-label','Filters')
@@ -512,6 +532,18 @@ ${slot}
  const caption=document.querySelector('.caption'),name=document.querySelector('.modelName'),prompt=document.querySelector('.collectionPrompt'),who=get('blader')
  const bar=document.querySelector('.viewerActions'),header=document.querySelector('header'),panel=document.querySelector('aside'),tools=get('viewTools'),scene=get('scene')
  const BEY=[.165,.86],APART=[.06,.94]
+ // On a phone the camera tools are one run that slides sideways inside the strip's frame (box.css). The Appearance panel
+ // stays outside the run, so the run does not clip it. On a desktop the tools are the strip's own children again.
+ const phone=matchMedia('(max-width:800px) and (orientation:portrait),(max-width:599px)'),run=document.createElement('div')
+ run.className='toolRun'
+ const runTools=()=>{
+  if(!tools)return
+  if(phone.matches&&!run.isConnected){
+   const mine=[...tools.children].filter(n=>n.id!=='lightPanel')
+   if(mine.length){mine[0].before(run);run.append(...mine)}
+  }else if(!phone.matches&&run.isConnected)run.replaceWith(...run.childNodes)
+ }
+ phone.addEventListener('change',runTools);runTools()
  let folding=0
  const foldSoon=()=>{folding||=requestAnimationFrame(()=>{folding=0;fold()})}
  new MutationObserver(foldSoon).observe(get('explodeBtn'),{attributes:true,attributeFilter:['aria-pressed']})
@@ -527,6 +559,23 @@ ${slot}
   let low=innerHeight-34
   if(first)low=first.top-30+first.left*.268
   if(dock.width>dock.height*2)low=Math.min(low,dock.top-12+dock.left*.268)
+  // While painting on a phone the paint dock stands where the row of parts was: the band runs just above the dock instead,
+  // so the Bey keeps its name and its field behind it.
+  // On a phone View opens the camera tools as a strip above the action strip: the band clears that one as well.
+  if(innerWidth<=800&&document.body.classList.contains('cameraOpen')&&tools?.offsetParent)low=Math.min(low,tools.offsetParent.getBoundingClientRect().top+tools.offsetTop-12)
+  const easel=get('paintPanel')
+  if(innerWidth<=800&&document.body.classList.contains('painting')&&easel?.offsetHeight)low=Math.min(low,innerHeight-easel.offsetHeight-14)
+  // With a sheet open on a phone (Library, Collection, Inventory, a part's list) the Bey moves up into what is left of
+  // the stage, and the band goes with it: it runs just above the sheet's top edge, so the picture stays whole.
+  const under=lies()
+  if(innerWidth<=800&&document.body.classList.contains('browsing')&&!document.body.classList.contains('deckMode')&&under.width>innerWidth*.6
+   &&under.top-header.getBoundingClientRect().bottom>110)low=Math.min(low,under.top-10)
+  // On a phone's main page the band stands a little above the strip, and the Bey goes up with it (--bandUp, read by the
+  // stage in box.css): the picture then sits in the middle of the page, not low on it with bare paper over its head.
+  const plain=innerWidth<=800&&!['browsing','painting','cameraOpen','expanded','deckMode'].some(c=>document.body.classList.contains(c))
+  const rise=plain?Math.round(Math.min(96,Math.max(58,innerHeight*.1))):0
+  low-=rise
+  if(root.style.getPropertyValue('--bandUp')!==rise+'px')root.style.setProperty('--bandUp',rise+'px')
   // The camera tools stay clear of the band: they move up into the free paper first, then the band gives way a little.
   let up=0
   if(shown(tools)&&innerWidth>800){
@@ -571,25 +620,31 @@ ${slot}
   const names=deck?.querySelector('.deckGrid b'),rail=deck?.querySelector('.deckBar')
   const floor=names?.offsetParent?Math.round(names.getBoundingClientRect().top)-(W>800?20:12):0
   if(floor&&rail?.offsetParent)y0=Math.round(rail.getBoundingClientRect().bottom)-6
+  // On a phone the sheet (Library, Collection, Inventory, a part's list) stands over the lower part of the stage and the
+  // Bey moves up into what is left. The field goes with it: centred on the Bey again, and run on under the sheet's edge.
+  const head=header.getBoundingClientRect().bottom
+  const shelf=!deck&&W<=800&&document.body.classList.contains('browsing')&&sheet.width>W*.6&&sheet.top-head>110?Math.round(sheet.top)+30:0
   // What stands on the sheet keeps clear paper around it: every streak stops short of the camera tools, the row of parts
   // and the line's logo. Under the library sheet it simply runs on.
   const blocks=[]
   if(t)blocks.push([0,t.top-22,t.right+30,t.bottom+22])
-  if(!floor&&cards.length)blocks.push([cards[0].left-14,cards[0].top-13,cards.at(-1).right+14,H])
+  if(!floor&&!shelf&&cards.length)blocks.push([cards[0].left-14,cards[0].top-13,cards.at(-1).right+14,H])
   if(!floor&&mark)blocks.push([mark.left-18,mark.top-16,mark.right+18,mark.bottom+14])
   // Anchor the diagonal to the actual models, not the space between header and labels.
   const middle=floor&&deck.querySelector('.deckGrid button:nth-child(2) canvas')?.getBoundingClientRect()
-  const modelY=middle?.height?Math.round(middle.top+middle.height/2):0
-  const key=[W,H,y0,by,bt,Math.round(R),floor,modelY,...blocks.flat().map(Math.round)].join()
+  const modelY=middle?.height?Math.round(middle.top+middle.height/2):shelf?Math.round((head+sheet.top-8)/2):0
+  const key=[W,H,y0,by,bt,Math.round(R),floor,shelf,modelY,...blocks.flat().map(Math.round)].join()
   if(key===printed)return
   printed=key
-  const oy=y0+14,s=Math.min(1.5,Math.max(.6,R/783)),gap=Math.max(8,10*s),edge=(by-oy)*COS-R*SIN
+  // A phone's stage is narrow, which used to print the streaks at their smallest. There they are printed larger instead:
+  // thicker, and spread further above and below the band.
+  const oy=y0+14,s=Math.min(1.5,Math.max(W<=800&&!floor?1.45:.6,R/783)),gap=Math.max(8,10*s),edge=(by-oy)*COS-R*SIN
   // The field is centred on the Bey, which stands in the middle of the stage (in the deck view, on the middle of the three).
   const xB=floor?((t?t.right+30:18)+R)/2:R/2,yB=modelY||(y0+10+(floor||(cards.length?cards[0].top:H-26))-14)/2
   // How far a streak reaches is set by the room on its side of the Bey (whose half width is taken as three eighths of the
   // stage's height): the stroke stays whole for half of that room, and its streaks end across the other half, the longest
   // at the camera tools on the left and, on the right, some way under the library sheet or past the edge of the window.
-  const wide=.38*((floor||(cards.length?cards[0].top:H-26))-24-y0),roomL=xB-(t?t.right+30:18),roomR=R-xB
+  const wide=.38*((floor||shelf||(cards.length?cards[0].top:H-26))-24-y0),roomL=xB-(t?t.right+30:18),roomR=R-xB
   const way=(room,u0,u1,end)=>{const near=Math.max(.6*room,Math.min(.9*room,wide+.5*(room-wide)));return u=>(u<=u0?u*near/u0:near+Math.pow((u-u0)/(u1-u0),.9)*(end-near))/COS}
   const toL=way(roomL,232,387,roomL),toR=way(roomR,298,497,roomR*1.3)
   const sheaf={W,H,R,oy,s,blocks,left:18,sheet:beside,aB:(R-xB)*COS+(yB-oy)*SIN,along:u=>u<0?-toR(-u):toL(u)}
@@ -644,7 +699,19 @@ ${slot}
  // The library sheet cannot cast its own shadow once its corners are cut, so a twin under it does. It follows the sheet whenever the app slides it.
  const sheets=[panel,get('paintPanel')].filter(Boolean)
  let left=null
+ // On a phone the sheet stays where it is while it changes view (Library, Collection, Inventory): its paper keeps its
+ // place and only what is on it fades and settles. Faded as a whole, the sheet let the stage behind show through it.
+ function swapOnPaper(sheet,native,frames,timing){
+  const keys=frames.map(f=>f.translate==='0 42px'?{...f,translate:'0 12px'}:f)
+  const lead=native.call(sheet,[{opacity:1},{opacity:1}],timing)
+  const parts=[...sheet.children].filter(c=>c.id!=='sheetHandle').map(c=>c.animate(keys,timing))
+  const cancel=lead.cancel
+  lead.cancel=function(){for(const a of parts)a.cancel();cancel.call(this)}
+  return lead
+ }
  function swapSheet(sheet,native,frames,timing){
+  if(sheet===panel&&innerWidth<=800&&Array.isArray(frames)&&frames.length===2&&document.body.classList.contains('browsing')
+   &&!document.body.classList.contains('deckMode')&&frames.some(f=>+f.opacity<1))return swapOnPaper(sheet,native,frames,timing)
   const pair=Array.isArray(frames)&&frames.length===2&&getComputedStyle(cast).display!=='none'
   const out=pair&&+frames[1].opacity===0,into=pair&&+frames[0].opacity===0
   if(!out&&!into)return native.call(sheet,frames,timing)
@@ -670,7 +737,7 @@ ${slot}
   }
  }
  const folds=new ResizeObserver(foldSoon)
- for(const e of [caption,name,who,bar,loadout,get('scene'),panel,get('deckBoard')])if(e)folds.observe(e)
+ for(const e of [caption,name,who,bar,loadout,get('scene'),panel,get('deckBoard'),get('paintPanel')])if(e)folds.observe(e)
  addEventListener('resize',foldSoon);fold()
  new MutationObserver(foldSoon).observe(document.body,{attributes:true,attributeFilter:['class']})
  document.fonts?.ready.then(foldSoon)

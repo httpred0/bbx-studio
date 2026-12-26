@@ -133,6 +133,8 @@ aside:after,#loadout button:after{content:'';display:block;position:absolute;ins
 .logo .charmRule{flex:none;width:1px;height:18px;margin:0 13px 0 16px;background:var(--outline)}
 #beyCharm{position:relative;flex:none;width:25px;height:25px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#f2621b;cursor:pointer;letter-spacing:0;
  transition:scale .18s cubic-bezier(.16,1,.3,1)}
+/* In the dark it is the BX blue: the orange is the light theme's. */
+html[data-theme=dark] #beyCharm{color:#35b4e3}
 #beyCharm:before{content:'';position:absolute;inset:-9px;border-radius:50%}
 #beyCharm svg{display:block;width:100%;height:100%;margin:0;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.45;stroke-linecap:round;stroke-linejoin:round}
 #beyCharm .head{fill:var(--paper)}
@@ -551,12 +553,34 @@ dialog h2{font:italic 900 21px/1.05 Archivo,sans-serif!important;font-stretch:62
 @media(prefers-reduced-motion:reduce){.lid{display:none}}
 #intro #skipIntro{display:none}
 
+#coach{display:none}
 /* ---- Phones ---- */
 @media(max-width:800px) and (orientation:portrait),(max-width:599px){
  .box{--w:100vw}
  .box{--bt:84px}
- .box :is(.hole,.lineLogo,.cast,.bandName){display:none}
- .bandIn{padding-left:50px}
+ .box :is(.hole,.lineLogo,.cast){display:none}
+ /* The band keeps its whole print: the code, the name, and the name in Japanese, set to end before the screen does. */
+ .bandIn{padding-left:68px}
+ /* The action strip is a slip of the same board as on a desktop: cut at its top-left and bottom-right corners, its end
+    buttons cut with it, and it stands clear of the parts under it. */
+ body .viewerActions{padding:0;bottom:calc(var(--rack) + 9px)}
+ .viewerActions:before{clip-path:var(--slip)}
+ body .viewerActions>button{width:100%;height:100%}
+ body .viewerActions>button.capTop{clip-path:var(--capTop)}
+ body .viewerActions>button.capBottom{clip-path:var(--capBottom)}
+ .controls,.expanded .controls{bottom:calc(var(--rack) + var(--bar) + 17px)}
+ /* The Bey stands in the middle of what is left open between its name and the band's print, not of the whole stage:
+    the stage ends higher, so it no longer sinks onto the band with a gap left over its head. */
+ /* The Bey stands in the middle of the page: half way between its name and the strip, in front of the band and its
+    words. Its stage runs a little past the sides of the screen, which draws the Bey larger. */
+ /* The Bey, the band and the streaks are one group, and the group sits in the middle of the room between the name and
+    the strip: the band is raised (--bandUp, set by the layout pass) to cross behind the lower part of the Bey, and the Bey
+    goes up a little with it. */
+ body:not(.expanded,.browsing,.deckMode,.cameraOpen) #scene{bottom:calc(var(--rack) + var(--bar) + 12px + .55*var(--bandUp,0px));left:-7%;right:-7%}
+ /* The hang slot of the box is on a phone too: in the middle of the top row, between the mark and the views. */
+ body:not(.deckMode,.expanded) .box .hole{display:block;left:calc(50% - 30px);top:calc(env(safe-area-inset-top,0px) + var(--top,56px)/2 - 12px);width:60px;height:23.7px}
+ @media(max-width:349px){body:not(.deckMode,.expanded) .box .hole{display:none}}
+
  #loadout button small[data-kana]:after{display:none}
  #paintPanel [role=status]{background:var(--ink);color:var(--paper);font-weight:700;width:max-content;max-width:92vw;margin-inline:auto;padding:3px 9px}
  .caption .modelName{font-size:clamp(34px,10.6vw,50px)}
@@ -688,7 +712,11 @@ body.painting small[role=status]{color:var(--ink)}
  .box :is(.hole,.bandName){display:none}
  .box{--bt:64px}
 }
-.chipUpload{background:var(--well)!important;color:var(--ink);border:2px dashed var(--outline)!important}
+.chipUpload{background:none!important;color:var(--ink);border:1.5px dashed var(--outline)!important;border-radius:3px}
+.stickerHome button.chipUpload{padding:22px 10px}
+.stickerHome button.chipUpload:is(:hover,.dragging){background:var(--wash)!important}
+/* The way to the official sheets is a line of the list, as the rows of More and Export are: no grey box. */
+.stickerHome button.browseSheets{background:none;border-radius:0;border-top:1px solid var(--hair);margin-top:14px;padding:14px 4px}
 .chipUpload :is(b,small){color:var(--ink)}
 /* ---- Filters: each group is a row of printed tags; the ones switched on are inked in ---- */
 #typeOptions{padding:2px 0 6px}
@@ -710,18 +738,47 @@ body.painting small[role=status]{color:var(--ink)}
    its foot clear of the home bar. Whatever a thumb aims at answers on 44px or more: where a piece keeps a smaller printed
    size, an unseen margin around it takes the touch. Layout, sizes, reach and scrolling only: how a sheet moves is set elsewhere. */
 @media(max-width:800px) and (orientation:portrait),(max-width:599px){
- /* The cut of a risen sheet and the lit edge of that cut; the foot runs off the screen, so it stays square. */
+ /* The cut of a risen sheet and the lit edge of that cut. Both upper corners are cut, one on each side; the foot runs
+    off the screen, so it stays square. */
  :root{
-  --rise:polygon(22px 0,100% 0,100% 100%,0 100%,0 22px);
-  --riseEdge:polygon(0 22px,22px 0,100% 0,100% 1px,22.41px 1px,0 23.41px);
+  --rise:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%,0 22px);
+  --riseEdge:polygon(0 22px,22px 0,calc(100% - 22px) 0,100% 22px,100% 23.41px,calc(100% - 22.41px) 1px,22.41px 1px,0 23.41px);
   --riseX:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")}
  @supports (clip-path:shape(from 0 0,line to 1px 1px,close)){:root{
-  --rise:shape(from 26px 0,hline to calc(100% - 4px),curve to 100% 4px with 100% 0,vline to 100%,hline to 0,vline to 26px,curve to 2.83px 19.17px with 0 22px,line to 19.17px 2.83px,curve to 26px 0 with 22px 0,close);
-  --riseEdge:shape(from 0 26px,curve to 2.83px 19.17px with 0 22px,line to 19.17px 2.83px,curve to 26px 0 with 22px 0,hline to calc(100% - 4px),curve to 100% 4px with 100% 0,hline to calc(100% - 1px),curve to calc(100% - 4px) 1px with calc(100% - 1px) 1px,hline to 26.41px,curve to 19.58px 3.83px with 22.41px 1px,line to 2.83px 20.58px,curve to 0 27.41px with 0 23.41px,close)}}
+  --rise:shape(from 26px 0,hline to calc(100% - 26px),curve to calc(100% - 19.17px) 2.83px with calc(100% - 22px) 0,line to calc(100% - 2.83px) 19.17px,curve to 100% 26px with 100% 22px,vline to 100%,hline to 0,vline to 26px,curve to 2.83px 19.17px with 0 22px,line to 19.17px 2.83px,curve to 26px 0 with 22px 0,close);
+  --riseEdge:shape(from 0 26px,curve to 2.83px 19.17px with 0 22px,line to 19.17px 2.83px,curve to 26px 0 with 22px 0,hline to calc(100% - 26px),curve to calc(100% - 19.17px) 2.83px with calc(100% - 22px) 0,line to calc(100% - 2.83px) 19.17px,curve to 100% 26px with 100% 22px,vline to 27.41px,curve to calc(100% - 2.83px) 20.58px with 100% 23.41px,line to calc(100% - 19.58px) 3.83px,curve to calc(100% - 26.41px) 1px with calc(100% - 22.41px) 1px,hline to 26.41px,curve to 19.58px 3.83px with 22.41px 1px,line to 2.83px 20.58px,curve to 0 27.41px with 0 23.41px,close)}}
 
  /* ---- Header: the three views and the seal answer on 44px; a notice drops under the header instead of covering it ---- */
- body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab){position:relative;width:40px;height:34px}
- body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab):after{content:'';position:absolute;inset:-6.5px -4.5px}
+ /* The three views are icons on a phone, which leaves the page its width: no holder and no boxes of their own. The one
+    that is open stands on an inked tag with the look's two cut corners. Each keeps its name for a screen reader. */
+ body header .panelSwitch:has(#inventoryTab){display:flex;justify-content:flex-end;gap:0;padding:0;margin-right:-2px;height:auto;background:none;box-shadow:none;border-radius:0;overflow:visible}
+ body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab){position:relative;display:flex;align-items:center;justify-content:center;
+  flex:none;width:40px;min-width:0;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink)}
+ /* The tag is drawn behind the mark, so the whole 44px of the button takes the touch. */
+ body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab):before{content:'';display:block;position:absolute;inset:5px 4px;width:auto;height:auto;border:0;background:var(--ink);opacity:0;
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);transition:opacity var(--mo-quick,.16s) ease}
+ body header .panelSwitch:has(#inventoryTab) button[aria-pressed=true]:is(#collection,#browseBeys,#inventoryTab):before{opacity:1}
+ body header .panelSwitch:has(#inventoryTab) button[aria-pressed=true]:is(#collection,#browseBeys,#inventoryTab){background:none;color:var(--paper)}
+ body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab)>svg{display:block;position:relative;flex:none;width:20px;height:20px;margin:0}
+ /* The top row on a phone: the X mark alone (the words give way; they stay for a screen reader), a divider and the seal
+    on the left, the box's hang slot in the middle of the row, and the three views on the right. */
+ header .logo{gap:0}
+ header .logo>svg:first-child{display:block;width:50px;height:30px;margin:0 0 0 -.5px}
+ header .logo :is(b,em){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ header .logo .charmRule{display:block;height:20px;margin:0 17px}
+ header .logo #beyCharm{margin:0;width:32px;height:32px}
+ /* The two groups weigh the same: the mark, divider and seal are as wide as the three views, so the slot in the middle
+    has the same clear space on each side of it. */
+ body header .logo{margin-right:0}
+ /* The sides are equal too: the X's drawing begins 16px from the left edge of the screen, and the inked tag of the last
+    view ends 16px from the right edge. */
+ /* First visit: one line that says what the page answers to. It leaves at the first touch of the Bey or of a part. */
+ #coach{display:block;position:absolute;left:50%;bottom:calc(var(--rack) + var(--bar) + 22px);translate:-50% 0;z-index:4;pointer-events:none;width:max-content;max-width:94%;
+  padding:5px 11px;border-radius:3px;background:var(--ink);color:var(--paper);font:700 12px/1.25 Archivo,sans-serif;text-align:center;box-shadow:var(--rest);
+  opacity:0;transition:opacity .3s var(--mo-soft,ease)}
+ #coach.on{opacity:1}
+ body:is(.browsing,.expanded,.cameraOpen,.deckMode) #coach,body:has(#paintPanel:not([hidden])) #coach{display:none}
  #beyCharm:before{inset:-10px}
  /* Notices sit under the header, where they cover no button, on one line; centred by their margins, because the app's
     entry move uses the property that centred them. A notice with Undo stands below a hint that is still showing. */
@@ -752,6 +809,10 @@ body.painting small[role=status]{color:var(--ink)}
  #back{width:44px;min-width:44px;height:44px}
  #sheetDone{min-width:48px;min-height:44px}
  #typeToggle{position:relative;min-width:44px}
+ /* Filters keeps its word in a part's list too; the title gives way first when the row is short. */
+ aside:has(#back:not([hidden])) #typeToggle{min-width:44px;padding:0 12px}
+ aside:has(#back:not([hidden])) #typeToggle span{display:inline}
+ aside:has(#back:not([hidden])) .partHeading{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  #typeToggle:after{content:'';position:absolute;inset:-5.5px -3px}
  #partPicker{inset:-6px}
  /* One search field: the whole well takes the touch, the type is 16px so the phone does not zoom, and the clear mark is the look's own. */
@@ -765,6 +826,100 @@ body.painting small[role=status]{color:var(--ink)}
  .series:before{border-radius:3px}
  .series button{position:relative}
  .series button:after{content:'';position:absolute;inset:-5px 0}
+ /* More of the list on a phone. The sheet stands taller; the list of Beys gives up its title row, which only repeated
+    the switch at the top of the page, and Filters and Done move beside the search field; and each row is a little
+    shorter. (Choosing a part keeps its title row: there the title is the switch between kinds of part.) */
+ /* Only the sheet at rest: lowered to its grip, raised tall, with the search field in use or with the filters open it
+    keeps the height the app gives it (those rules sit in a layer, so anything said here would win over them). */
+ body:not(.sheetMini,.sheetTall,.deckMode):not(:has(#search:focus)):not(:has(aside #typeOptions:not([hidden]))){--sheet:72%;--sheetHeight:72dvh}
+ #list button{min-height:58px;padding-block:4px}
+ aside{gap:8px}
+ aside:not(:has(#back:not([hidden])))>.library{position:absolute;top:44px;right:15px;left:auto;width:auto;height:44px;margin:0;gap:6px}
+ aside:not(:has(#back:not([hidden])))>.library .partHeading{display:none}
+ aside:not(:has(#back:not([hidden])))>.find{margin-top:14px;margin-right:calc(var(--besideSearch,142px) + 8px)}
+ /* A part's list. Its foot is two rows: the colours with the name of the one chosen, then three controls of one height
+    and one outline (how many are owned, Products, Isolate part). When the combo can be reset, the two commands take a
+    row of their own. With that, a taller sheet and shorter rows, the list shows about four parts and a half. */
+ aside:has(#back:not([hidden])) footer:has(#variantLabel:not([hidden])){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:'sw sw sw sw name name' 'step step prod prod tools tools';gap:8px;align-items:center}
+ aside:has(#back:not([hidden])) footer:has(#variantLabel:not([hidden])):has(#variants[hidden]){grid-template-areas:'name name name name name name' 'step step prod prod tools tools'}
+ aside:has(#back:not([hidden])) footer #variantLabel:not([hidden]){display:contents}
+ aside:has(#back:not([hidden])) footer #variants{grid-area:sw;min-width:0;margin:0}
+ aside:has(#back:not([hidden])) footer #variants button.physicalColor{flex:0 0 41px}
+ aside:has(#back:not([hidden])) footer .invColor{grid-area:name;min-width:0;justify-self:end;margin:0 2px 0 auto;text-align:right;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 13px/1.2 Archivo,sans-serif;color:var(--ink)}
+ aside:has(#back:not([hidden])) footer:has(#variants[hidden]) .invColor{justify-self:start;margin:0;text-align:left}
+ aside:has(#back:not([hidden])) footer #invStep{grid-area:step;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;box-sizing:border-box;height:44px;
+  border:1.5px solid var(--outline);border-radius:3px;background:none}
+ aside:has(#back:not([hidden])) footer #variantLabel #invStep button{width:100%;height:41px}
+ aside:has(#back:not([hidden])) footer #variantLabel>button{grid-area:prod;box-sizing:border-box;justify-content:center;gap:6px;height:44px;min-width:0;padding:0 6px;
+  border:1.5px solid var(--outline);border-radius:3px;background:none;color:var(--ink);font-weight:700}
+ aside:has(#back:not([hidden])) footer:has(#variantLabel:not([hidden])) .tools{grid-area:tools;display:flex;gap:8px;min-width:0;margin:0}
+ aside:has(#back:not([hidden])) footer:has(#variantLabel:not([hidden])) .tools>button:not([hidden]){flex:1;box-sizing:border-box;height:44px;min-width:0;min-height:0;padding:0 6px;
+  border:1.5px solid var(--outline);border-radius:3px;white-space:nowrap;clip-path:none}
+ aside:has(#back:not([hidden])) footer:has(#variantLabel:not([hidden]))>:not(#variants,.tools,#variantLabel){grid-column:1/-1}
+ /* With Reset combo on show the four controls still share the one row: the count narrows, Products drops its mark and
+    the two commands say one word each (their full names stay for a screen reader). */
+ aside:has(#back:not([hidden])) footer:has(#variantLabel:not([hidden])):has(#restore:not([hidden])){grid-template-columns:repeat(13,minmax(0,1fr));grid-template-areas:'sw sw sw sw sw sw sw sw sw name name name name' 'step step step step prod prod prod tools tools tools tools tools tools'}
+ aside:has(#back:not([hidden])) footer:has(#variantLabel:not([hidden])):has(#restore:not([hidden])):has(#variants[hidden]){grid-template-areas:'name name name name name name name name name name name name name' 'step step step step prod prod prod tools tools tools tools tools tools'}
+ aside:has(#back:not([hidden])) footer:has(#restore:not([hidden])) #invStep{grid-template-columns:32px minmax(0,1fr) 32px}
+ aside:has(#back:not([hidden])) footer:has(#restore:not([hidden])) #variantLabel>button svg{display:none}
+ aside:has(#back:not([hidden])) footer:has(#variantLabel:not([hidden])):has(#restore:not([hidden])) .tools>button:is(#solo,#restore){font-size:0}
+ aside:has(#back:not([hidden])) footer:has(#variantLabel:not([hidden])):has(#restore:not([hidden])) .tools>#solo:after{content:'Isolate';font-size:13px}
+ aside:has(#back:not([hidden])) footer:has(#variantLabel:not([hidden])):has(#restore:not([hidden])) .tools>#restore:after{content:'Reset';font-size:13px}
+ /* Paint Studio on a phone. Ink marks what is switched on (Brush, the page that is open); Done is plain words, as it is
+    on the sheets. And the Bey stands clear of the dock however tall its open page is. */
+ #paintPanel .dockHead [data-do=done]{background:none;color:var(--ink);padding-inline:10px}
+ #paintPanel .dockTools [aria-expanded=true]{background:var(--ink);color:var(--paper)}
+ body.painting:has(#paintPanel:not(.folded,.tall)):has(.dockPage[data-page=finish]:not([hidden])) #scene{bottom:264px}
+ body.painting:has(#paintPanel:not(.folded,.tall)):has(.dockPage[data-page=more]:not([hidden])) #scene{bottom:304px}
+ body.painting:has(#paintPanel:not(.folded,.tall)):has(.dockPage[data-page=color]:not([hidden])) #scene{bottom:322px}
+ /* View opens the camera tools as a second strip of the same make as the action strip: the same width, the same holder
+    with its two cut corners, and a word under each mark. View itself is inked while they are open. */
+ body.cameraOpen #viewTools{display:block;width:calc(100vw - 28px);max-width:none;height:60px;padding:0;gap:0;
+  background:none;border:0;box-shadow:none;backdrop-filter:none;isolation:isolate;filter:var(--cut)}
+ body.cameraOpen #viewTools:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--coat);clip-path:var(--slip)}
+ /* The tools are one run with room between them. It is wider than the strip and slides sideways under the finger; the
+    run fades out at the right edge, which says there is more. (box.js puts the tools in the run on a phone; the
+    Appearance panel stays outside it, so the run does not clip it.) */
+ #viewTools .toolRun{display:flex;align-items:stretch;gap:14px;height:100%;padding:0 30px 0 10px;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent calc(100% - 6px));mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent calc(100% - 6px))}
+ #viewTools .toolRun::-webkit-scrollbar{display:none}
+ body.cameraOpen #viewTools :is(.scale,.angles){display:flex;flex-direction:row;position:static;flex:none;align-items:stretch;width:auto;height:100%;gap:4px;padding:0;margin:0;background:none;box-shadow:none}
+ body.cameraOpen #viewTools :is(.scale,.angles):after{display:none}
+ body.cameraOpen #viewTools .toolRun button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  flex:none;width:auto;min-width:58px;height:100%;margin:0;padding:0 4px;clip-path:none;font:700 10.5px/1 Archivo,sans-serif;color:var(--ink);white-space:nowrap}
+ body.cameraOpen #viewTools #zoomRead{font-size:11px}
+ #viewTools [aria-label="Zoom out"]:after{content:'Out'}
+ #viewTools [aria-label="Zoom in"]:after{content:'In'}
+ #viewTools #zoomRead:after{content:'Zoom';font-size:10px}
+ #viewTools [aria-label="Reset view"]:after{content:'Reset'}
+ #viewTools [aria-label="Top view"]:after{content:'Top'}
+ #viewTools [aria-label="Side view"]:after{content:'Side'}
+ #viewTools #adjust:after{content:'Appearance'}
+ /* The panel it opens is called Appearance, as on a desktop (Settings is another sheet, under More). */
+ #viewTools #focusMode:after{content:'Expand'}
+ body.expanded #viewTools #focusMode:after{content:'Shrink'}
+ body.expanded.cameraOpen #viewTools #focusMode{background:var(--ink);color:var(--paper)}
+ /* Expanded, the row of parts is put away and the strip stands at the foot of the screen. (The stickers card made the
+    row count as two rows there, which left the strip hanging in the middle.) */
+ body.expanded main:has(#loadout button){--rack:10px}
+ body.cameraOpen:not(.expanded,.browsing,.deckMode) #scene{bottom:calc(var(--rack) + var(--bar) + 126px)}
+ /* With the camera tools open, what is not theirs steps back so that they stand out: the other actions, the row of
+    parts and the top row. The Bey and its name stay as they are, since the tools act on them. All of it still takes a tap. */
+ .viewerActions>button{transition:background-color .14s ease-out,color .14s ease-out,opacity .28s var(--mo-soft)}
+ #loadout{transition:filter 350ms ease,opacity .28s var(--mo-soft)}
+ header :is(.logo,.panelSwitch),.box .hole{transition:opacity .28s var(--mo-soft)}
+ body.cameraOpen .viewerActions>button:not(#mobileView),body.cameraOpen #loadout,body.cameraOpen header :is(.logo,.panelSwitch),body.cameraOpen .box .hole{opacity:.3}
+ body .viewerActions #mobileView[aria-expanded=true]{background:var(--ink)!important;color:var(--paper)!important}
+ /* More lists only what the strip does not already hold. */
+ dialog.workMenu .workRow:is([title="Explode parts"],[title="Export"]){display:none}
+ /* Collection and Inventory the same way: the title row goes, and the close mark stands beside the search field
+    (alone in the corner while the sheet is still empty). A row of the inventory is a little shorter too. */
+ #savedPanel>.library,#inventoryPanel>.library{position:absolute;top:44px;right:10px;width:44px;height:44px;min-height:0;padding:0;margin:0;z-index:8}
+ #savedPanel>.library>h2,#inventoryPanel>.library>h2{display:none}
+ #savedPanel>.library>button,#inventoryPanel>.library>button{flex:none;width:44px;height:44px;margin:0}
+ #savedPanel>.savedTools:not([hidden]){margin-top:14px;margin-right:44px}
+ #inventoryPanel>input[type=search]{align-self:flex-start;width:calc(100% - 44px);margin-top:14px}
+ #inventoryPanel .invList>div{min-height:56px}
  /* The list and the foot run to both edges of the sheet, so the shadows of head and foot do too. */
  aside>#list{margin-inline:-15px;padding-inline:19px}
  #list:before{margin:-3px -19px -9px}
@@ -1014,6 +1169,8 @@ body dialog.sheetDragging{transition:none}
 
  body .viewerActions>button{touch-action:manipulation}
 }
+/* On a narrow phone Filters is its mark alone, as it is in a part's list, so the search field keeps its words. */
+@media(max-width:380px){aside:not(:has(#back:not([hidden]))){--besideSearch:98px}aside:not(:has(#back:not([hidden]))) #typeToggle span{display:none}}
 @media(max-width:351px){
  body.cameraOpen:not(.expanded) #scene{bottom:calc(var(--rack) + var(--bar) + 99px)}
  body.cameraOpen .controls{display:grid;grid-template-columns:repeat(4,1fr);width:216px}
@@ -1078,7 +1235,7 @@ dialog .actions button,dialog .workRow{min-height:38px;border-radius:3px}
 dialog h2 small[lang=ja]{display:block;margin-top:6px;color:var(--muted);font:700 13px/1.4 'Noto Sans JP',sans-serif;letter-spacing:.03em}
 #list button[data-format] span:before{display:inline-block;margin-right:6px;vertical-align:1px}
 @media(max-width:800px){
- body.browsing:not(.deckMode,.sheetMini,.sheetTall):has(#back:not([hidden])):not(:has(#search:focus)) {--sheet:min(68dvh,max(410px,59dvh));--sheetHeight:min(68dvh,max(410px,59dvh))}
+ body.browsing:not(.deckMode,.sheetMini,.sheetTall):has(#back:not([hidden])):not(:has(#search:focus)) {--sheet:min(70dvh,max(430px,63dvh));--sheetHeight:min(70dvh,max(430px,63dvh))}
  body.browsing:not(.deckMode) #scene{transition:height .32s var(--mo-ease),opacity .22s ease}
  body.browsing.draggingPanel:not(.deckMode) #scene{transition:none}
  #inventoryTab .mobileStock{display:block;position:absolute;right:0;top:calc(100% + 4px);font:700 10px Archivo,sans-serif;color:var(--ink);white-space:nowrap;pointer-events:none}
@@ -1110,7 +1267,7 @@ dialog button[aria-label="Close"] svg{width:18px;height:18px}
  @keyframes printThumb{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
 }
 @media(max-width:800px){
- #list button[data-k]{min-height:64px;column-gap:10px}
+ #list button[data-k]{min-height:58px;column-gap:10px}
  #savedList .deckTitle{gap:3px}
  #savedList .deckTrio img{width:21px;height:21px}
 }
