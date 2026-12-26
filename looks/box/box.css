@@ -198,7 +198,7 @@ html[data-theme=dark] #loadout button.on{background-color:#e3e6eb;color:#16191e}
  transform:skewX(var(--lean)) scaleX(.8);transform-origin:0 100%;margin-right:calc(var(--n)*-.194em + .16em);vertical-align:.02em}
 .bandName span:empty{visibility:hidden}
 /* The line's own logo sits in the corner under the band, as on the box. */
-.box .lineLogo{position:absolute;left:calc(var(--w) - 40px);bottom:var(--partsMid,30px);translate:-100% 50%;width:max-content;display:grid;justify-items:center;gap:4px;color:var(--text);white-space:nowrap}
+.box .lineLogo{position:absolute;left:calc(var(--w) - 40px);bottom:var(--partsMid,30px);translate:-100% calc(50% - 1px);width:max-content;display:grid;justify-items:center;gap:4px;color:var(--text);white-space:nowrap}
 .box .lineLogo b{font:italic 900 62px/.8 Archivo,sans-serif;font-stretch:62%;letter-spacing:-.02em}
 .box .lineLogo span{font:900 10px/1 'Noto Sans JP',sans-serif;color:var(--ink);letter-spacing:.04em}
 /* Hang slot: you see through it to whatever is behind the box. */
@@ -1504,6 +1504,48 @@ body:has(.lid.pulling) #skipIntro{cursor:grabbing}
  body.deckMode:not(.browsing) #deckBoard .deckGrid{flex:1;align-content:center}
  body.deckMode:not(.browsing) #deckBoard .deckGrid b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;max-width:100%;font-size:18px;line-height:1.04;text-wrap:balance}
  body.deckMode:not(.browsing) #deckBoard .deckGrid small{white-space:normal;line-height:1.25}
+}
+ /* The parts stand in one row. Up to four share the width; with more (a CX Bey has six or seven) each keeps its width and
+    the row scrolls sideways, the next card showing at the edge. */
+@media(max-width:800px) and (orientation:portrait),(max-width:599px){
+ body:not(.deckMode) main:has(#loadout button:nth-child(5)){--rack:calc(var(--cardH) + 16px)}
+ body:not(.deckMode,.expanded) #loadout:has(button:nth-child(5)){display:flex;flex-wrap:nowrap;gap:7px;padding-right:22px;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;
+  scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+ body:not(.deckMode,.expanded) #loadout:has(button:nth-child(5))::-webkit-scrollbar{display:none}
+ body:not(.deckMode,.expanded) #loadout:has(button:nth-child(5)) button{flex:0 0 calc((100% - 14px)/3.55);scroll-snap-align:start}
+}
+ /* ---- Phone: one system ----
+    One margin for the page and for the sheets that rise from it (16px); rows of a sheet start where its title does;
+    single-line rows share a height and a type size; a second button is outlined, never a grey slab. */
+@media(max-width:800px) and (orientation:portrait),(max-width:599px){
+ body,body.browsing{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ header .logo>svg:first-child{margin-left:-3px}
+ body header .panelSwitch:has(#inventoryTab){margin-right:-4px}
+ /* The back arrow's ink, not its 44px target, stands on the margin; so does the Bey in the head of Bey Tools. */
+ aside #back{margin-left:-8px}
+ dialog.toolsMenu .toolIdentity{padding-left:0}
+ body.cameraOpen #viewTools{width:calc(100vw - 32px)}
+ body:not(.expanded) aside{padding-inline:16px}
+ aside>#list{margin-inline:-16px;padding-inline:16px}
+ aside footer{margin-inline:-16px;padding-inline:16px}
+ aside:not(:has(#back:not([hidden])))>.library{right:16px}
+ /* Sheet rows: text on the title's edge, a hairline above and below, one height, one size. */
+ dialog.productSheet:not(.deckReport,.compareSheet,.comboActions)>button.workRow{min-height:48px;margin:0 0 -1px;padding:0;border-radius:0;border-block:1px solid var(--hair);background:none;font-size:15px}
+ dialog.productSheet:not(.deckReport,.compareSheet,.comboActions)>button.workRow.groupStart{margin-top:0}
+ dialog.productSheet:not(.deckReport,.compareSheet,.comboActions)>button.workRow.groupStart::before{display:none}
+ /* The windows that rise from the foot take the same 16px: grip, title and scrolling parts reach the edges from it,
+    and the ink of the close mark stands on the margin, as the back arrow's does. */
+ body dialog:is(#saveDialog,#inventoryDialog,.productSheet,.transferDialog){padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ body dialog>.sheetGrip,body .toolsMenu .sheetGrip{margin-inline:-16px}
+ dialog:is(.productSheet,.transferDialog)>h2,#inventoryDialog>h2{margin-inline:-16px;padding-left:16px}
+ dialog.packPicker>section{margin-inline:-16px;padding-inline:16px}
+ dialog.productSheet>button[aria-label=Close],dialog.transferDialog>button[aria-label=Close],#inventoryDialog>.invClose{margin-right:-13px}
+ /* Its touch area stops at the window's edge, so the window never scrolls sideways. */
+ dialog.productSheet>button[aria-label=Close]::after,dialog.transferDialog>button[aria-label=Close]::after,#inventoryDialog>.invClose::after{right:-3px}
+ /* Second buttons: outlined, as Filters and Products are. */
+ .collectionTransfer button,#inventoryPanel .invTools button,#productBrowser,.savedTools button,.invWelcome button+button{background:none;box-shadow:none;border:1.5px solid var(--outline);color:var(--ink);font-weight:700}
+ .savedTools button{position:relative;min-height:34px;height:34px}
+ .savedTools button:after{content:'';position:absolute;inset:-5px -3px}
 }
 /* ---- A phone lying down ---- */
 /* The page is composed for a phone held upright. Lying down there is no room for the Bey between the name and the parts,

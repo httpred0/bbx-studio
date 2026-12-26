@@ -577,7 +577,7 @@ ${slot}
   if(shown(logo)){
    const row=[...loadout.children].filter(shown).map(e=>e.getBoundingClientRect())
    if(row.length){
-    const mid=(Math.min(...row.map(r=>r.top))+Math.max(...row.map(r=>r.bottom)))/2,up=Math.round(box.getBoundingClientRect().bottom-mid)+'px'
+    const mid=(Math.min(...row.map(r=>r.top))+Math.max(...row.map(r=>r.bottom)))/2,up=Math.round(((logo.offsetParent||box).getBoundingClientRect().bottom-mid)*2)/2+'px'
     if(root.style.getPropertyValue('--partsMid')!==up)root.style.setProperty('--partsMid',up)
    }
   }

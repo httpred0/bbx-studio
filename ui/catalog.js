@@ -173,6 +173,14 @@ function configureFilters(scope){
   }
  }
  addOptions(options,filters)
+ // CX Beys have no Blade: theirs is a Lock Chip with a Main Blade and an Assist Blade. So that the line is not simply
+ // missing among the Blade's product lines, CX is offered here too, and opens the CX parts.
+ if(scope==='BD'){
+  const cx=document.createElement('button')
+  cx.textContent='CX';cx.setAttribute('aria-pressed','false');cx.title='Show the CX parts'
+  cx.onclick=()=>{filterPanel(false);category.value='LC';category.onchange()}
+  choices.append(cx)
+ }
  if(scope==='RA'){
   const heading=document.createElement('strong')
   heading.textContent='Ratchet number'
