@@ -19,14 +19,14 @@
  }
  function encode(items){
   const records=items.map(({name,source,parts,deck,stickers,paint,light,opacity,view})=>({name,source,parts,deck,stickers,paint:paint||{},light,opacity,view}))
-  return ['BBX Studio · '+items.length+' combo'+(items.length===1?'':'s'),
+  return ['BBX Station · '+items.length+' combo'+(items.length===1?'':'s'),
    ...items.map((b,i)=>((items===builds||b.deck)&&i%3===0?(b.deck||(i?'Deck '+(1+i/3):'Deck'))+'\n':'')+describe(b)),'Keep the data below to restore these combos in Collection → Import.',marker,JSON.stringify(records)].join('\n\n')
  }
  window.exportDeck=(start,name)=>{
   const trio=builds.slice(start,start+3)
   if(trio.length!==3)return
   trio[0]={...trio[0],deck:name}
-  download(trio,'BBX Studio - '+name)
+  download(trio,'BBX Station - '+name)
  }
  function download(items,name){
   const file=new Blob([encode(items)],{type:'text/plain;charset=utf-8'})
@@ -108,7 +108,7 @@
      catch{for(const k of next.keys())localStorage.removeItem(k);for(const pair of old)write(pair);return flash('Storage full. Restore cancelled.')}
      location.reload()
     })])
-  }catch{display('Unsupported backup','Choose a valid BBX Studio JSON file. Nothing changed.',[choice('Back','Backup & restore',backupMenu)])}
+  }catch{display('Unsupported backup','Choose a valid BBX Station JSON file. Nothing changed.',[choice('Back','Backup & restore',backupMenu)])}
  }
  function backupMenu(){
   const input=document.createElement('input');input.type='file';input.accept='.json';input.hidden=true
@@ -129,7 +129,7 @@
     try{await navigator.clipboard.writeText(encode([b]));flash('Combo copied')}
     catch{download([b],b.name);flash('Clipboard unavailable. Downloaded TXT instead.')}
    })]
-  if(builds.length)options.push(choice('Collection · TXT',builds.length+' saved '+(builds.length===1?'combo':'combos'),()=>download(builds,'BBX Studio Collection')))
+  if(builds.length)options.push(choice('Collection · TXT',builds.length+' saved '+(builds.length===1?'combo':'combos'),()=>download(builds,'BBX Station Collection')))
 
   options.push(choice('Image · PNG','Current view with a transparent background',exportImage))
   display('Export',b.name,options)
@@ -178,7 +178,7 @@
     if(!persist([...builds,...incoming],[...builds,...incoming].map(b=>b.deck)))return flash('Storage unavailable. Nothing imported.')
     savedList.scrollTop=savedList.scrollHeight;flash('Added to Collection')
    })])
-  }catch{display('Unable to import','Use a complete BBX Studio TXT export with supported parts. Your collection has not changed.',[action('Try again',openImport)])}
+  }catch{display('Unable to import','Use a complete BBX Station TXT export with supported parts. Your collection has not changed.',[action('Try again',openImport)])}
  }
  function openImport(){
   const text=document.createElement('textarea')
@@ -191,10 +191,10 @@
   }
   const reviewButton=action('Review combos',()=>review(text.value));reviewButton.disabled=true
   text.oninput=()=>reviewButton.disabled=!text.value.trim()
-  display('Import','Choose a combo or collection exported from BBX Studio.',[file,action('Choose TXT file',()=>file.click()),text,reviewButton])
+  display('Import','Choose a combo or collection exported from BBX Station.',[file,action('Choose TXT file',()=>file.click()),text,reviewButton])
  }
  const tools=document.createElement('div');tools.className='collectionTransfer'
- const backup=action('Export collection',()=>download(builds,'BBX Studio Collection'))
+ const backup=action('Export collection',()=>download(builds,'BBX Station Collection'))
  tools.append(action('Import',openImport),backup)
  savedList.after(tools)
  const refresh=()=>{

@@ -1,4 +1,4 @@
-# BBX Studio
+# BBX Station
 
 A 3D viewer and combo builder for BEYBLADE X EVOBATTLE. Browse BX, UX and CX builds, swap parts and colors, inspect exploded views, control spin speed and export transparent PNGs.
 
@@ -29,7 +29,7 @@ $env:BBX_GAME_DIR = "C:\Program Files (x86)\Steam\steamapps\common\BEYBLADE X EV
 & ".\Abrir BBX.cmd"
 ~~~
 
-With the default directory you can double-click **Abrir BBX.cmd**. Keep the console open while using [BBX Studio](http://127.0.0.1:58179/). Press Ctrl+C to stop the server.
+With the default directory you can double-click **Abrir BBX.cmd**. Keep the console open while using [BBX Station](http://127.0.0.1:58179/). Press Ctrl+C to stop the server.
 
 ## Your collection
 

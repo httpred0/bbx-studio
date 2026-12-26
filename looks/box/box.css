@@ -251,7 +251,16 @@ html[data-theme=dark] .trail{--s1:hsl(var(--paint-hue,205) 80% 40%)}
 @media(min-width:801px){body:not(.expanded,.deckMode) #scene{inset:var(--st,17%) 0 var(--sb,11%)}}
 
 /* ---- Hang tab: logo and the seals that switch panels ---- */
-header .logo{color:var(--ink);font-family:'Inter Tight','Segoe UI',sans-serif}
+/* The wordmark is set as the Bey titles are: the display face, leaning, the name in ink and the second word in the build's grey. */
+header .logo{color:var(--ink);font-family:Archivo,'Segoe UI',sans-serif;font-style:italic;font-stretch:62%;font-size:25px;letter-spacing:.005em;text-transform:uppercase}
+/* The face leans 9 degrees and STATION is drawn at 19: BBX is leaned the rest of the way, so every stem of the mark runs parallel. */
+header .logo b,.lid .maker b{transform:skewX(-10.2deg);transform-origin:0 80%}
+header .logo b{font-weight:900}
+/* STATION is drawn in lanes (box.js) and printed in the light grey of a build, beside the name in ink. On the dark theme that
+   grey is lifted: the lanes are too thin to carry the title's. */
+header .logo em{font-style:italic;font-weight:900;margin-left:.33em;translate:0 .03em;color:var(--build)}
+html[data-theme=dark] header .logo em{color:#8f96a3}
+@media(min-width:801px) and (max-width:1060px){header .logo{font-size:22px}}
 body header .panelSwitch:has(#inventoryTab){gap:6px;background:none;box-shadow:none}
 header .panelSwitch:has(#inventoryTab)::before{display:none}
 body header .panelSwitch:has(#inventoryTab) button:is(#collection,#browseBeys,#inventoryTab){height:30px;padding:0 11px;border:1.5px solid var(--outline);border-radius:3px;
@@ -492,10 +501,10 @@ dialog h2{font:italic 900 21px/1.05 Archivo,sans-serif!important;font-stretch:62
 .lid .plates svg{display:block;width:66%;height:auto}
 /* Above the tape: the maker's mark. Below it: the plate with what the carton holds, and the status as its small print. */
 .lid .upper{position:absolute;left:0;right:0;top:0;height:calc(50% - var(--tapeW)/2);display:grid;place-items:center;padding-top:clamp(18px,5.2vmin,54px)}
-.lid .maker{display:flex;align-items:center;white-space:nowrap;font:600 clamp(38px,min(10.6vmin,10.2vw),106px)/1 'Inter Tight','Segoe UI',sans-serif;letter-spacing:-.036em}
+.lid .maker{display:flex;align-items:center;white-space:nowrap;font:italic 900 clamp(34px,min(10.4vmin,9.6vw),104px)/1 Archivo,'Segoe UI',sans-serif;font-stretch:62%;letter-spacing:.005em;text-transform:uppercase}
 .lid .maker svg{flex:none;width:2.52em;height:1.62em;margin-right:.4em}
-.lid .maker b{font-weight:700}
-.lid .maker em{font-style:normal;font-weight:500;margin-left:.19em}
+.lid .maker b{font-weight:900}
+.lid .maker em{font-style:italic;font-weight:900;margin-left:.33em;translate:0 -.008em;opacity:.5}
 .lid .lower{position:absolute;left:0;right:0;bottom:0;height:calc(50% - var(--tapeW)/2);display:grid;justify-items:center;align-content:center;gap:clamp(12px,3vmin,30px);padding-bottom:clamp(8px,2.4vmin,26px)}
 .lid .lot{display:flex;align-items:center;gap:calc(var(--ph)*.17);white-space:nowrap}
 .lid .lot em{font:900 calc(var(--ph)*.27)/1 'Noto Sans JP',sans-serif;font-style:normal;letter-spacing:.05em;padding:.42em .5em .46em;border:max(1.5px,calc(var(--ph)*.026)) solid;border-radius:3px}

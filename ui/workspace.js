@@ -86,7 +86,7 @@ window.workspace=(()=>{
   const b=btn(label,()=>{d.close();fn()});b.className='workRow';b.disabled=disabled;d.append(b);return b
  }
  const settings=btn('Settings',()=>{
-  const d=retail.details('Settings',saved==='Ready'?'BBX Studio':saved)
+  const d=retail.details('Settings',saved==='Ready'?'BBX Station':saved)
   row(d,'Appearance',()=>theme.click()).textContent='Switch to '+(document.documentElement.dataset.theme==='dark'?'light':'dark')+' mode'
   if(navigator.vibrate&&mobileLayout.matches)d.append(haptics())
   row(d,'Data management',backupMenu)

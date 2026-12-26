@@ -556,7 +556,7 @@ ${slot}
  // A phone lying down gets a note asking for it to be turned upright (shown by the stylesheet alone).
  if(matchMedia('(pointer:coarse)').matches&&!get('upright')){
   const turn=document.createElement('div');turn.id='upright';turn.setAttribute('role','status')
-  turn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg><b>Turn your phone upright</b><span>BBX Studio is laid out for a phone held upright.</span>'
+  turn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg><b>Turn your phone upright</b><span>BBX Station is laid out for a phone held upright.</span>'
   document.body.append(turn)
  }
  const shortSheet=()=>{
@@ -788,6 +788,27 @@ ${slot}
  // flaps swing open towards you. It sits under the app's own intro layer, which it ends as soon as the Bey is ready.
  const intro=get('intro')
  if(intro?.isConnected&&intro.style.pointerEvents!=='none'){
+ // STATION is drawn, not set: wide letters, each made of two lanes of one track that bend through it side by side.
+ // Cap height 100, leaned 19 degrees. `k` is a lane's distance from the middle of the stroke, so both keep their width in the bends.
+ const word=document.querySelector('header .logo em')
+ if(word&&!word.querySelector('svg')){
+  const lane=11,slit=6.5,off=(lane+slit)/2,h=lane+slit/2,r=(100-2*h)/4,path=d=>`<path d="${d}"/>`,both=f=>path(f(off))+path(f(-off))
+  const arc=(q,turn,x,y)=>`A${q} ${q} 0 0 ${turn} ${x} ${y}`,second=lane*1.5+slit
+  const letters={
+   S:x=>[98,both(k=>`M${x+98} ${h-k}H${x+36}${arc(r+k,0,x+36,50+k)}H${x+61}${arc(r-k,1,x+61,100-h-k)}H${x}`)],
+   T:x=>[81,path(`M${x} ${lane/2}H${x+81}`)+path(`M${x} ${second}H${x+40.5-off}V100`)+path(`M${x+81} ${second}H${x+40.5+off}V100`)],
+   // The bar of the A is two lanes too: the upper one closes the eye, the lower one joins the legs.
+   A:x=>{const arch=(k,end)=>{const l=x+h-k,e=x+85-h+k,t=h-k,q=r+k;return `M${l} ${end}V${t+q}${arc(q,1,l+q,t)}H${e-q}${arc(q,1,e,t+q)}V${end}`},l=x+h+off,e=x+85-h-off;return [85,path(arch(off,100))+path(arch(-off,55)+'Z')+path(`M${l} 100V${55+lane+slit}H${e}V100`)]},
+   I:x=>[2*h,both(k=>`M${x+h+k} 0V100`)],
+   O:x=>[82,both(k=>{const l=x+h-k,e=x+82-h+k,t=h-k,u=100-h+k,q=r+k;return `M${l+q} ${t}H${e-q}${arc(q,1,e,t+q)}V${u-q}${arc(q,1,e-q,u)}H${l+q}${arc(q,1,l,u-q)}V${t+q}${arc(q,1,l+q,t)}Z`})],
+   N:x=>[82,both(k=>{const l=x+h-k,e=x+82-h+k,t=h-k,q=r+k;return `M${l} 100V${t}H${e-q}${arc(q,1,e,t+q)}V100`})]}
+  // The room after each letter: wide enough never to be read as a slit, and less beside the round shoulders of the A.
+  const room=[11,7,9,13,15,14,0],lean=34.4
+  let x=0,drawn='';[...'STATION'].forEach((c,i)=>{const [w,d]=letters[c](x);drawn+=d;x+=w+room[i]})
+  const wide=x+lean+2
+  word.setAttribute('role','img');word.setAttribute('aria-label','Station')
+  word.innerHTML=`<svg viewBox="-1 0 ${wide} 100" aria-hidden="true" style="display:inline-block;width:${(wide*.00686).toFixed(3)}em;height:.686em;margin:0;vertical-align:baseline;overflow:visible"><g transform="matrix(1 0 -.344 1 ${lean} 0)" style="fill:none;stroke:currentColor;stroke-width:${lane};stroke-linecap:butt;stroke-linejoin:miter">${drawn}</g></svg>`
+ }
   const emblem=intro.querySelector('.introMark')?.innerHTML||'',mark=(l=>{if(!l)return '';const c=l.cloneNode(true);c.querySelectorAll('#beyCharm,.charmRule').forEach(e=>e.remove());return c.innerHTML})(document.querySelector('header .logo')),status=get('bootMessage')
   // Both flaps carry the whole face and show their own half of it, so the print and the tape part exactly at the seam.
   const side=`<div class="face"><div class="art"><div class="print">

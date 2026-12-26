@@ -252,23 +252,23 @@ const page=original?html:html.replace('<title>',icon+'<title>').replace('<body>'
 const boxTheme="<script>try{document.documentElement.dataset.theme=localStorage.getItem('bbxTheme-box')||'light'}catch{}</script>"
 // ...and on the stage: the first thing the page does on a desktop is hand itself over to stage.html (looks/box/stage.js).
 const stageScript=original||stadium?'':'<script>'+(await readFile('looks/box/stage.js','utf8')).replace(/^\s*\/\/.*$/gm,'').replace(/\n\s*\n+/g,'\n').replaceAll('</script','<\\/script')+'</script>'
-const publicSite='https://bbx-studio.vercel.app/'
-const shareImage=publicSite+'ui/box/bbx-cover.jpg'
+const publicSite='https://bbx-station.vercel.app/'
+const shareImage=publicSite+'ui/box/bbx-share.jpg'
 const description='Build and paint Beyblade X combos in 3D, track your parts and plan your next deck.'
 const previewTags=`
 <meta name="description" content="${description}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="BBX Studio">
-<meta property="og:title" content="BBX Studio">
+<meta property="og:site_name" content="BBX Station">
+<meta property="og:title" content="BBX Station">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${publicSite}">
 <meta property="og:image" content="${shareImage}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BBX Studio - Build your Bey in 3D with Aero Pegasus">
+<meta property="og:image:alt" content="BBX Station: Aero Pegasus 3-70A in the 3D viewer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BBX Studio">
+<meta name="twitter:title" content="BBX Station">
 <meta name="twitter:description" content="${description}">
 <meta name="twitter:image" content="${shareImage}">`
 const boxPage=original||stadium?'':page
