@@ -551,7 +551,36 @@ ${slot}
  // Where the sheet lies in the layout, whatever it is doing at the moment (a tab change fades it, expanding slides it away).
  const lies=()=>{const at=panel.offsetParent?.getBoundingClientRect()||{left:0,top:0},left=at.left+panel.offsetLeft,top=at.top+panel.offsetTop
   return {left,top,width:panel.offsetWidth,height:panel.offsetHeight,right:left+panel.offsetWidth,bottom:top+panel.offsetHeight}}
+ // A sheet that lists only a few rows (the variants of one Bey) drops its search and line tabs and stands only as tall
+ // as its rows. The app marks nothing for this, so it is read from the sheet itself.
+ // A phone lying down gets a note asking for it to be turned upright (shown by the stylesheet alone).
+ if(matchMedia('(pointer:coarse)').matches&&!get('upright')){
+  const turn=document.createElement('div');turn.id='upright';turn.setAttribute('role','status')
+  turn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg><b>Turn your phone upright</b><span>BBX Studio is laid out for a phone held upright.</span>'
+  document.body.append(turn)
+ }
+ const shortSheet=()=>{
+  const list=get('list'),back=get('back'),search=get('search'),head=panel.querySelector('.partHeading')
+  const rows=list?[...list.children].filter(shown):[]
+  const on=innerWidth<=800&&document.body.classList.contains('browsing')&&!!back&&!back.hidden&&/^\s*Variants/.test(head?.textContent||'')&&!search?.value&&rows.length>0&&rows.length<=6
+  if(on){
+   // what stands above and below the list keeps its height whatever the sheet's own height is
+   const pr=panel.getBoundingClientRect(),lr=list.getBoundingClientRect()
+   const need=(lr.top-pr.top)+rows.reduce((h,r)=>h+r.offsetHeight,0)+(pr.bottom-lr.bottom)+4
+   root.style.setProperty('--short',Math.round(Math.min(innerHeight*.72,Math.max(innerHeight*.34,need)))+'px')
+  }
+  if(panel.classList.contains('shortList')!==on){panel.classList.toggle('shortList',on);document.body.classList.toggle('shortSheet',on)}
+ }
  const fold=()=>{
+  shortSheet()
+  // The line's logo beside the parts stands on the middle of their row (--partsMid, read by the stylesheet).
+  if(shown(logo)){
+   const row=[...loadout.children].filter(shown).map(e=>e.getBoundingClientRect())
+   if(row.length){
+    const mid=(Math.min(...row.map(r=>r.top))+Math.max(...row.map(r=>r.bottom)))/2,up=Math.round(box.getBoundingClientRect().bottom-mid)+'px'
+    if(root.style.getPropertyValue('--partsMid')!==up)root.style.setProperty('--partsMid',up)
+   }
+  }
   let edge=header.getBoundingClientRect().bottom+14
   if(shown(caption))edge=Math.max(caption.getBoundingClientRect().top,...[name,prompt,who].filter(shown).map(e=>e.getBoundingClientRect().bottom))+12
   // The code band runs just above the row of parts, so nothing ever covers its print.
@@ -638,7 +667,7 @@ ${slot}
   printed=key
   // A phone's stage is narrow, which used to print the streaks at their smallest. There they are printed larger instead:
   // thicker, and spread further above and below the band.
-  const oy=y0+14,s=Math.min(1.5,Math.max(W<=800&&!floor?1.45:.6,R/783)),gap=Math.max(8,10*s),edge=(by-oy)*COS-R*SIN
+  const oy=y0+14,s=Math.min(1.5,Math.max(W<=800?(floor?1.15:1.45):.6,R/783)),gap=Math.max(8,10*s),edge=(by-oy)*COS-R*SIN
   // The field is centred on the Bey, which stands in the middle of the stage (in the deck view, on the middle of the three).
   const xB=floor?((t?t.right+30:18)+R)/2:R/2,yB=modelY||(y0+10+(floor||(cards.length?cards[0].top:H-26))-14)/2
   // How far a streak reaches is set by the room on its side of the Bey (whose half width is taken as three eighths of the
@@ -740,6 +769,8 @@ ${slot}
  for(const e of [caption,name,who,bar,loadout,get('scene'),panel,get('deckBoard'),get('paintPanel')])if(e)folds.observe(e)
  addEventListener('resize',foldSoon);fold()
  new MutationObserver(foldSoon).observe(document.body,{attributes:true,attributeFilter:['class']})
+ if(get('list'))new MutationObserver(foldSoon).observe(get('list'),{childList:true})
+ get('search')?.addEventListener('input',foldSoon)
  document.fonts?.ready.then(foldSoon)
 
  // Saved combos carry the seal of their own line. A name wraps between words only, never inside a spec such as 3-60F:

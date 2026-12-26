@@ -198,7 +198,7 @@ html[data-theme=dark] #loadout button.on{background-color:#e3e6eb;color:#16191e}
  transform:skewX(var(--lean)) scaleX(.8);transform-origin:0 100%;margin-right:calc(var(--n)*-.194em + .16em);vertical-align:.02em}
 .bandName span:empty{visibility:hidden}
 /* The line's own logo sits in the corner under the band, as on the box. */
-.box .lineLogo{position:absolute;left:calc(var(--w) - 40px);bottom:30px;translate:-100% 0;width:max-content;display:grid;justify-items:center;gap:4px;color:var(--text);white-space:nowrap}
+.box .lineLogo{position:absolute;left:calc(var(--w) - 40px);bottom:var(--partsMid,30px);translate:-100% 50%;width:max-content;display:grid;justify-items:center;gap:4px;color:var(--text);white-space:nowrap}
 .box .lineLogo b{font:italic 900 62px/.8 Archivo,sans-serif;font-stretch:62%;letter-spacing:-.02em}
 .box .lineLogo span{font:900 10px/1 'Noto Sans JP',sans-serif;color:var(--ink);letter-spacing:.04em}
 /* Hang slot: you see through it to whatever is behind the box. */
@@ -764,10 +764,10 @@ body.painting small[role=status]{color:var(--ink)}
  /* The top row on a phone: the X mark alone (the words give way; they stay for a screen reader), a divider and the seal
     on the left, the box's hang slot in the middle of the row, and the three views on the right. */
  header .logo{gap:0}
- header .logo>svg:first-child{display:block;width:50px;height:30px;margin:0 0 0 -.5px}
+ header .logo>svg:first-child{display:block;width:60px;height:36px;margin:0 0 0 -1px}
  header .logo :is(b,em){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- header .logo .charmRule{display:block;height:20px;margin:0 17px}
- header .logo #beyCharm{margin:0;width:32px;height:32px}
+ header .logo .charmRule{display:block;height:20px;margin:0 14.5px 0 15px}
+ header .logo #beyCharm{margin:0;width:27px;height:27px}
  /* The two groups weigh the same: the mark, divider and seal are as wide as the three views, so the slot in the middle
     has the same clear space on each side of it. */
  body header .logo{margin-right:0}
@@ -1471,4 +1471,49 @@ body:has(.lid.pulling) #skipIntro{cursor:grabbing}
 @media(prefers-reduced-motion:no-preference){
  .lid:not(.opening) .openCarton{animation:cartonIn .32s var(--mo-ease) both}
  @keyframes cartonIn{from{opacity:0;scale:.92}}
+}
+/* ---- Phone: the last round of the review ---- */
+@media(max-width:800px) and (orientation:portrait),(max-width:599px){
+ /* Filters and Done in a sheet's head are 34px high to the eye; the finger still gets 44px. */
+ aside #typeToggle,aside #sheetDone{position:relative;min-height:34px;height:34px}
+ aside #typeToggle:after,aside #sheetDone:after{content:'';position:absolute;inset:-5px -3px}
+ /* A list of only a few rows (the variants of one Bey) needs neither the search nor the line tabs, and its sheet is
+    only as tall as its rows (--short, set by the layout script). */
+ aside.shortList :is(.find,.series){display:none}
+ body.shortSheet.browsing:not(.deckMode,.sheetMini,.sheetTall):has(#back:not([hidden])):not(:has(#search:focus)){--sheet:var(--short);--sheetHeight:var(--short)}
+ /* Whether a part is owned is said under the name of its colour, not on a row of its own. */
+ aside:has(#back:not([hidden])) footer #partAvailability:not([hidden]){grid-area:name;align-self:end;justify-self:end;gap:4px;margin:0 2px 0 0;padding:0;max-width:100%;font-size:11px;line-height:1.1;white-space:nowrap}
+ aside:has(#back:not([hidden])) footer #partAvailability:before{width:11px;height:11px}
+ aside:has(#back:not([hidden])) footer:has(#partAvailability:not([hidden]):not(:has(button))) .invColor{align-self:start}
+ /* When the line offers something to do (the part is in stock in another colour: "Use Teal"), it takes a row of its
+    own above the colours, with its button at the right. */
+ aside:has(#back:not([hidden])) footer #partAvailability:not([hidden]):has(button){grid-area:auto;grid-column:1/-1;grid-row:-4/-3;justify-self:stretch;align-self:center;margin:0;font-size:12px}
+ aside:has(#back:not([hidden])) footer #partAvailability:has(button):before{width:13px;height:13px}
+ aside:has(#back:not([hidden])) footer #partAvailability button{position:relative;margin-left:auto;max-width:48%;height:30px;padding:0 12px;border:1.5px solid var(--outline);border-radius:3px;background:none;color:var(--ink);font:700 12px/1 Archivo,sans-serif}
+ aside:has(#back:not([hidden])) footer #partAvailability button:after{content:'';position:absolute;inset:-7px -4px}
+ aside:has(#back:not([hidden])) footer:has(#variants[hidden]) #partAvailability:not([hidden]){align-self:center}
+ /* The plain buttons of the report and compare sheets are outlined, like the rest of the look's second buttons. */
+ dialog.deckReport>button.workRow,dialog .compareControls button{justify-content:center;border:1.5px solid var(--outline);background:none}
+ dialog.deckReport>button.workRow+button.workRow{margin-top:8px}
+ /* Settings: its rows are lines, each under a hairline, like the rows of Export and of More. */
+ dialog.productSheet:not(.deckReport,.compareSheet,.toolsMenu,.comboActions)>button.workRow{border-radius:0;border-top:1px solid var(--hair);padding-block:14px;background:none}
+ dialog.productSheet:not(.deckReport,.compareSheet,.toolsMenu,.comboActions)>button.workRow:last-of-type{border-bottom:1px solid var(--hair)}
+ /* The deck: its board runs from under the top row down to the row of parts, with the three Beys in the middle of it
+    and Spin and Analyze standing just above the parts. A long name takes two lines; it is not cut. */
+ body.deckMode:not(.browsing) #deckBoard{inset:calc(env(safe-area-inset-top,0px) + var(--top,56px) + 12px) 2% 124px;justify-content:space-between;gap:0}
+ body.deckMode:not(.browsing) #deckBoard .deckGrid{flex:1;align-content:center}
+ body.deckMode:not(.browsing) #deckBoard .deckGrid b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;max-width:100%;font-size:18px;line-height:1.04;text-wrap:balance}
+ body.deckMode:not(.browsing) #deckBoard .deckGrid small{white-space:normal;line-height:1.25}
+}
+/* ---- A phone lying down ---- */
+/* The page is composed for a phone held upright. Lying down there is no room for the Bey between the name and the parts,
+   so the page asks for the phone to be turned back (#upright is made by the look's script, on touch screens only). */
+#upright{display:none}
+@media(orientation:landscape) and (max-height:520px) and (pointer:coarse){
+ #upright{display:grid;position:fixed;inset:0;z-index:2147483000;place-content:center;justify-items:center;gap:14px;padding:24px;background:var(--paper);color:var(--ink);text-align:center}
+ #upright svg{width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ #upright b{font:italic 900 26px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;word-spacing:.12em}
+ #upright span{max-width:34ch;color:var(--muted);font:500 13px/1.4 Archivo,sans-serif}
+ @media(prefers-reduced-motion:no-preference){#upright svg{animation:uprightTurn 2.6s var(--mo-ease) infinite}}
+ @keyframes uprightTurn{0%,18%{rotate:90deg}48%,82%{rotate:0deg}to{rotate:90deg}}
 }
